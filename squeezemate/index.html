@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SqueezeMate - make a folder of photos smaller on Windows</title>
+<meta name="description" content="SqueezeMate is a free portable Windows tool that makes a whole folder of photos smaller in one go: it re-encodes each image at the quality you pick, keeps the pixel size unless you ask for less, and skips any file that would not get smaller. No upload, no install, no account.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/squeezemate/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SqueezeMate - make a folder of photos smaller on Windows">
+<meta property="og:description" content="SqueezeMate is a free portable Windows tool that makes a whole folder of photos smaller in one go: it re-encodes each image at the quality you pick, keeps the pixel size unless you ask for less, and skips any file that would not get smaller. No upload, no install, no account.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/squeezemate/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/squeezemate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SqueezeMate - make a folder of photos smaller on Windows">
+<meta name="twitter:description" content="SqueezeMate is a free portable Windows tool that makes a whole folder of photos smaller in one go: it re-encodes each image at the quality you pick, keeps the pixel size unless you ask for less, and skips any file that would not get smaller. No upload, no install, no account.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/squeezemate.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mwafak-tools.pages.dev/squeezemate/#app",
+   "name": "SqueezeMate",
+   "url": "https://mwafak-tools.pages.dev/squeezemate/",
+   "description": "SqueezeMate is a free portable Windows tool that makes a whole folder of photos smaller in one go: it re-encodes each image at the quality you pick, keeps the pixel size unless you ask for less, and skips any file that would not get smaller. No upload, no install, no account.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "fileSize": "1843988",
+   "softwareVersion": "1.0",
+   "datePublished": "2026-12-14",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "downloadUrl": "https://mwafak-tools.pages.dev/squeezemate/SqueezeMate.exe",
+   "screenshot": "https://mwafak-tools.pages.dev/assets/img/og/squeezemate.png",
+   "featureList": ["Batch image conversion", "HEIC to JPG", "PNG, WebP and BMP output", "Keeps the original file dates", "Works offline"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/squeezemate/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Does SqueezeMate need internet or an account?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. There is no network code in the program. No account, no install, no upload. Delete the .exe and it is gone."}},
+    {"@type": "Question", "name": "Which formats can it read and write?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It reads HEIC and HEIF (iPhone photos), JPG, PNG, WebP and BMP, and writes JPG, PNG, WebP or BMP. JPG and WebP take a quality setting; PNG and BMP are lossless."}},
+    {"@type": "Question", "name": "Are the original files changed?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The converted file is written next to the original, or into a folder you choose. The original is only read."}},
+    {"@type": "Question", "name": "Does it keep the file dates?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The converted file gets the original file's date and time, so sorting a folder by date still works after converting."}},
+    {"@type": "Question", "name": "How big is the download?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The .exe is 1,843,988 bytes. The converter is packed inside it and unpacks once into %LOCALAPPDATA%\\SqueezeMate (about 4.3 MB) the first time you convert; it is reused after that."}},
+    {"@type": "Question", "name": "Windows says Windows protected your PC",
+     "acceptedAnswer": {"@type": "Answer", "text": "That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 on this page with the file you downloaded."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">SqueezeMate</span>
+    <a class="langbtn" href="../index.html" style="text-decoration:none;margin-inline-start:auto">All tools</a>
+    <button class="langbtn" id="langbtn" style="margin-inline-start:0" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>Make a whole folder of photos smaller, once.</h1>
+    <p class="lead">One small .exe with the converter inside it. Add a folder, pick the quality, press Compress. Keep the pixel size or ask for less. A file that would not get smaller is left alone. Nothing is uploaded and your originals stay.</p>
+
+    <div class="cta">
+      <a class="btn" href="SqueezeMate.exe" download>Download SqueezeMate 1.0</a>
+      <a class="btn alt" href="SqueezeMate.zip" download>Download .zip</a>
+    </div>
+    <p class="meta"><b>1,843,476 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Add a whole folder (subfolders included) or drop images on the window.</li>
+        <li>Reads iPhone photos (HEIC and HEIF), JPG, PNG, WebP and BMP.</li>
+        <li>Writes JPG, PNG, WebP or BMP at the quality you pick, so the file gets smaller.</li>
+        <li>Five quality steps from "Best quality (95)" to "Smallest (40)". "Good (75)" is the default.</li>
+        <li>"Max width/height": leave it empty to keep the pixel size, or type a number to shrink the long side as well.</li>
+        <li>"Skip files that would get bigger" is on by default: if the result is not smaller, the original stays and nothing is written.</li>
+        <li>Keeps the original file dates, so sorting a folder by date still works.</li>
+        <li>The list shows the result of every file: <code>1600x1200  94-&gt;48 KB  -48%</code>.</li>
+        <li>A broken file is reported and skipped; the rest of the batch carries on.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div><b>Add the images.</b> Use "Add a folder..." for a whole folder, "Add images..." for a few files, or drop them on the window.</div></div>
+      <div class="step"><div class="num">2</div><div><b>Pick the quality.</b> Good (75) is a safe start. Type a number in "Max width/height" only if you also want fewer pixels.</div></div>
+      <div class="step"><div class="num">3</div><div><b>Press Convert.</b> Every row fills in its own result, and the bar shows how far the batch is.</div></div>
+      <div class="step"><div class="num">4</div><div><b>Collect the results.</b> They land next to the originals with <code>_small</code> added, or in the folder you chose.</div></div>
+    </div>
+
+    <h2>Who needs this</h2>
+    <div class="card">
+      <ul>
+        <li>Photos that are too heavy to email or to upload to a form with a size limit.</li>
+        <li>A folder of phone photos where every file is 3 to 5 MB and nobody needs that.</li>
+        <li>Images for a website that should load fast on a phone.</li>
+        <li>Anyone who wants the pixel size kept but the file made smaller.</li>
+      </ul>
+    </div>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li>It does not change the format unless you pick another one; it re-encodes at a lower quality.</li>
+        <li>JPG has no transparency, so a transparent PNG becomes JPG with a white background.</li>
+        <li>Compressing a JPG twice loses a little more quality each time. Keep the originals.</li>
+        <li>It does not open RAW files from cameras.</li>
+        <li>It is not code-signed yet, so SmartScreen warns the first time.</li>
+      </ul>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <div class="card">
+      <h3>Does it need internet or an account?</h3>
+      <p>No. There is no network code in the program, no account, no install. Delete the .exe and it is gone.</p>
+      <h3>Will the picture look worse?</h3>
+      <p>A little, and you choose how much. "Good (75)" is usually hard to tell apart from the original at normal viewing size. "Smallest (40)" shows. Compare the first few results before running a big folder.</p>
+      <h3>What if a file cannot get smaller?</h3>
+      <p>Then nothing is written and the row says so. A PNG screenshot or an already-compressed WebP often cannot shrink when written as JPG. Untick "Skip files that would get bigger" if you want the bigger file anyway.</p>
+      <h3>Does it change the pixel size?</h3>
+      <p>Only if you type a number in "Max width/height". Empty means the width and height stay exactly as they are.</p>
+      <h3>Does it keep the dates?</h3>
+      <p>Yes. The new file gets the original file's date and time.</p>
+      <h3>How big is the download?</h3>
+      <p>The .exe is 1,843,476 bytes. The converter is packed inside it and unpacks once into <code>%LOCALAPPDATA%\SqueezeMate</code> (about 4.3 MB) the first time you compress, then it is reused.</p>
+      <h3>Windows says "Windows protected your PC"</h3>
+      <p>That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 below with the file you downloaded.</p>
+    </div>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>SqueezeMate.exe</b> &middot; version 1.0 &middot; 1,843,476 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0 0 8px" class="meta">SqueezeMate.zip &middot; 1,739,254 bytes (same .exe plus the README)</p>
+      <p style="margin:0" class="meta">SHA-256 of SqueezeMate.exe<br><code>c32cada8500f98cb34c2096e657e3cd05b05814aa40edb54609a71318f90897d</code></p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>صغّر مجلد صور كامل مرة واحدة.</h1>
+    <p class="lead">ملف واحد صغير والمحوّل جواه. تحط المجلد، تختار الجودة، وتدوس تحويل. تحافظ على الأبعاد أو تصغّرها، والملف اللي مش هيصغر بيتساب زي ما هو. مفيش رفع لأي سيرفر، والصور الأصلية بتفضل مكانها.</p>
+
+    <div class="cta">
+      <a class="btn" href="SqueezeMate.exe" download>نزّل SqueezeMate 1.0</a>
+      <a class="btn alt" href="SqueezeMate.zip" download>نزّل ملف مضغوط</a>
+    </div>
+    <p class="meta"><b>1,843,476 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>تحط مجلد كامل (بالمجلدات اللي جواه) أو تسحب الصور على النافذة.</li>
+        <li>بيقرا صور الآيفون (HEIC و HEIF) وJPG وPNG وWebP وBMP.</li>
+        <li>بيكتب JPG أو PNG أو WebP أو BMP بالجودة اللي تختارها، فالحجم بيقل.</li>
+        <li>خمس درجات جودة من "Best quality (95)" لـ"Smallest (40)". الافتراضي "Good (75)".</li>
+        <li>خيار "Max width/height": تسيبه فاضي تحافظ على الأبعاد، أو تكتب رقم تصغّر بيه الضلع الأطول كمان.</li>
+        <li>"Skip files that would get bigger" مفعّل افتراضيًا: لو الناتج مش أصغر، الأصل بيفضل ومفيش حاجة بتتكتب.</li>
+        <li>بيحافظ على تاريخ الملف الأصلي، فالترتيب بالتاريخ يفضل صح.</li>
+        <li>القائمة بتعرض نتيجة كل ملف: <code>1600x1200  94-&gt;48 KB  -48%</code>.</li>
+        <li>الملف التالف بيتسجّل ويتخطى، والباقي بيكمّل.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حط الصور.</b> "Add a folder..." لمجلد كامل، أو "Add images..." لكام صورة، أو اسحبهم على النافذة.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>اختار الجودة.</b> "Good (75)" بداية آمنة. واكتب رقم في "Max width/height" لو عايز تقلّل البكسلات كمان.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>دوس Convert.</b> كل سطر بيمتلي بنتيجته، والشريط بيوضح الباقي.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>خد الناتج.</b> جنب الأصل ومعاه <code>_small</code>، أو في المجلد اللي اخترته.</div></div>
+    </div>
+
+    <h2>مين محتاجه</h2>
+    <div class="card">
+      <ul>
+        <li>صور تقيلة على الإيميل أو على فورم ليه حد أقصى للحجم.</li>
+        <li>مجلد صور موبايل كل ملف فيه ٣ لـ٥ ميجا ومحدش محتاج الحجم ده.</li>
+        <li>صور لموقع عايز يفتح بسرعة على الموبايل.</li>
+        <li>أي حد عايز يحافظ على الأبعاد ويقلّل حجم الملف.</li>
+      </ul>
+    </div>
+
+    <h2>اللي البرنامج مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li>مش بيغيّر الصيغة إلا لو انت اخترت صيغة تانية، هو بيعيد الترميز بجودة أقل.</li>
+        <li>JPG ملهاش شفافية، فصورة PNG شفافة بتتحوّل JPG بخلفية بيضا.</li>
+        <li>ضغط JPG مرتين بيقلّل الجودة شوية كل مرة. خلي الأصل عندك.</li>
+        <li>مش بيفتح ملفات RAW بتاعة الكاميرات.</li>
+        <li>لسه مش موقّع، فـSmartScreen هينبّه أول مرة.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة بتتكرر</h2>
+    <div class="card">
+      <h3>محتاج إنترنت أو حساب؟</h3>
+      <p>لأ. مفيش أي كود شبكة جوه البرنامج، ومفيش حساب ولا تثبيت. امسح الـexe وهيكون خلص.</p>
+      <h3>الصورة هتبان أسوأ؟</h3>
+      <p>شوية، وانت اللي بتحدد قد إيه. "Good (75)" عادةً صعب تفرّقها عن الأصل في الحجم العادي، و"Smallest (40)" بتبان. جرّب أول كام صورة قبل ما تشغّل مجلد كبير.</p>
+      <h3>ولو الملف مش هيصغر؟</h3>
+      <p>مفيش حاجة بتتكتب والسطر بيقول كده. سكرين شوت PNG أو WebP مضغوط أصلًا غالبًا مش هيصغر لو اتحوّل JPG. شيل علامة "Skip files that would get bigger" لو عايز الملف الأكبر برضه.</p>
+      <h3>بيغيّر الأبعاد؟</h3>
+      <p>بس لو كتبت رقم في "Max width/height". فاضي معناها العرض والارتفاع زي ما هما بالظبط.</p>
+      <h3>بيحافظ على التواريخ؟</h3>
+      <p>أيوه. الملف الجديد بياخد تاريخ ووقت الملف الأصلي.</p>
+      <h3>حجم التحميل قد إيه؟</h3>
+      <p>الـexe حجمه 1,843,476 بايت. المحوّل مضغوط جواه وبيتفك مرة واحدة في <code>%LOCALAPPDATA%\SqueezeMate</code> (حوالي ٤٫٣ ميجا) أول مرة، وبعد كده بيستخدمه.</p>
+      <h3>ويندوز بيقول "Windows protected your PC"</h3>
+      <p>ده SmartScreen: الملف لسه مش موقّع، فويندوز بينبّه على أي exe جديد من النت. دوس More info ثم Run anyway، وقارن بصمة SHA-256 اللي تحت بالملف اللي نزّلته.</p>
+    </div>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>SqueezeMate.exe</code> &middot; إصدار ١٫٠ &middot; 1,843,476 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0 0 8px" class="meta"><code>SqueezeMate.zip</code> &middot; 1,739,254 بايت (نفس الملف + ملف الشرح)</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>c32cada8500f98cb34c2096e657e3cd05b05814aa40edb54609a71318f90897d</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">SqueezeMate 1.0 &middot; <a href="../privacy.html">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">SqueezeMate 1.0 &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('squeezemate-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('squeezemate-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+<script src="../assets/ads.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
