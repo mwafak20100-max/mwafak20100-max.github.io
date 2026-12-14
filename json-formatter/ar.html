@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منسّق JSON والتحقق منه في المتصفح — من غير رفع</title>
+<link rel="icon" href="../assets/img/icon-64.png">
+<meta name="description" content="نسّق JSON أو صغّره أو اتأكد إنه سليم، مع رقم السطر والعمود عند الخطأ وبحث جوه النتيجة. كله في المتصفح، من غير رفع ومن غير حساب.">
+<link rel="alternate" hreflang="en" href="https://mwafak20100-max.github.io/json-formatter/">
+<link rel="alternate" hreflang="ar" href="https://mwafak20100-max.github.io/json-formatter/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://mwafak20100-max.github.io/json-formatter/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://mwafak20100-max.github.io/json-formatter/ar.html">
+<meta property="og:url" content="https://mwafak20100-max.github.io/json-formatter/ar.html">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="index.html" hreflang="en" lang="en">English</a>
+  </header>
+
+  <main class="ar">
+    <h1>نسّق <span class="ltr">JSON</span> واتأكد منه هنا في المتصفح.</h1>
+    <p class="lead">الصق النص، واخرج منه منسّق أو على سطر واحد، ومع الخطأ بتعرف السطر والعمود
+    بالظبط. مفيش رفع ومفيش تخزين.</p>
+
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <button class="btn" id="jformat" type="button">نسّق</button>
+        <button class="btn ghost" id="jminify" type="button">صغّر</button>
+        <button class="btn ghost" id="jcopy" type="button">انسخ النتيجة</button>
+        <button class="btn ghost" id="jclear" type="button">امسح</button>
+        <label class="f" style="flex:1;min-width:180px">ابحث في النتيجة
+          <input type="search" id="jsearch" placeholder="نص تدور عليه" style="width:100%;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit">
+        </label>
+        <span id="jcount" style="color:#6b7280;font-size:14px"></span>
+      </div>
+      <p class="lead" id="jstats" style="margin:12px 0 0"></p>
+      <div class="warn" id="jerror" style="display:none;margin:12px 0 0"></div>
+    </div>
+
+    <div class="card" style="display:flex;gap:16px;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px">
+        <label class="f" style="margin-bottom:6px">النص بتاعك</label>
+        <textarea id="jinput" spellcheck="false" dir="ltr" style="width:100%;height:260px;padding:12px;border:1px solid #e5e7eb;border-radius:10px;font:14px ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical"></textarea>
+      </div>
+      <div style="flex:1;min-width:280px">
+        <label class="f" style="margin-bottom:6px">النتيجة</label>
+        <pre id="jout" dir="ltr" style="margin:0;height:260px;overflow:auto;padding:12px;border:1px solid #e5e7eb;border-radius:10px;background:#fbfcfe;font:14px ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word"></pre>
+      </div>
+    </div>
+    <div id="jselftest" style="font:13px ui-monospace,Menlo,monospace;white-space:pre-wrap;margin-top:14px"></div>
+
+    <h2 style="font-size:20px;margin:26px 0 8px">حاجات تستاهل تعرفها</h2>
+    <p>الصفحة بتستخدم محلل النص اللي جوه متصفحك أصلاً، فمفيش نسخة تانية من البيانات في أي مكان.
+    التنسيق بيعمل إزاحة سطرين مسافة، وبيحافظ على ترتيب المفاتيح زي ما كتبته. التصغير بيشيل
+    المسافات بين العناصر وبس. وخانة البحث بتدور جوه النتيجة وبتعلّم على كل مرة ظهر فيها النص.</p>
+
+    <section class="faq">
+      <h2>أسئلة شائعة</h2>
+      <details><summary>النص بتاعي بيترفع لأي مكان؟</summary><p>لأ. كله بيشتغل جوه الصفحة بجافاسكريبت، ومفيش سيرفر ولا تحليلات ولا كوكيز. لو قفلت التاب النص بيروح.</p></details>
+      <details><summary>الصفحة بتصلّح النص لو فيه خطأ؟</summary><p>لأ، وده مقصود: التخمين في نص بيانات هو أسرع طريق لتخريبها. الصفحة بتقولك السطر والعمود اللي المحلل وقف عنده، وانت بتصلّح.</p></details>
+      <details><summary>ليه بيقولي السطر ١ مع إن النص طويل؟</summary><p>ده بيحصل لما المشكلة تبقى في آخر النص، زي قوس قافل ناقص. المحلل مبياخدش باله غير في الآخر، فالمكان اللي بيبلغ عنه هو آخر الملف.</p></details>
+      <details><summary>الأرقام الكبيرة بتتغير؟</summary><p>ممكن. المتصفح بيخزن الأرقام بدقة محدودة، فأي رقم صحيح أطول من حوالي ١٥ خانة ممكن يفقد دقة. لو محتاج تحفظ رقم كبير زي ما هو، سيبه بين علامات تنصيص كنص.</p></details>
+      <details><summary>ترتيب المفاتيح بيفضل زي ما هو؟</summary><p>أيوه، الترتيب اللي كتبته هو اللي هيخرج. اللي بيتغير هو المسافات بس بين التنسيق والتصغير.</p></details>
+      <details><summary>أكبر حجم يقدر يتعامل معاه؟</summary><p>كام ميجا بيشتغلوا عادي في متصفح عادي. الحد هو ذاكرة التاب، مش الصفحة دي.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <span class="ar">النسخة المجانية فيها شريط إعلان صغير واحد. الصفحة دي مفيهاش أي كود من طرف تالت: محلل النص هو اللي جوه متصفحك. <a href="../privacy-ar.html">الخصوصية</a></span>
+  </footer>
+</div>
+
+<script src="../assets/common.js"></script>
+<script src="../assets/json-tool.js"></script>
+<script>window.PT_SHARE = {
+  en: "A JSON formatter and validator that runs in your browser. No upload, no sign-up.",
+  ar: "منسّق JSON ومدقّق أخطائه بيشتغل في المتصفح من غير رفع ولا تسجيل."
+};</script>
+</body>
+</html>

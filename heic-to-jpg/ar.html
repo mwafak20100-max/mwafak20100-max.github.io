@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل HEIC إلى JPG في المتصفح — من غير رفع</title>
+<link rel="icon" href="../assets/img/icon-64.png">
+<meta name="description" content="تحويل صور الآيفون من HEIC إلى JPG في المتصفح، من غير رفع ومن غير تسجيل. التحويل بيحصل على جهازك، ومفيش سيرفر بيستقبل الصورة.">
+<link rel="alternate" hreflang="en" href="https://mwafak20100-max.github.io/heic-to-jpg/">
+<link rel="alternate" hreflang="ar" href="https://mwafak20100-max.github.io/heic-to-jpg/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://mwafak20100-max.github.io/heic-to-jpg/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://mwafak20100-max.github.io/heic-to-jpg/ar.html">
+<meta property="og:url" content="https://mwafak20100-max.github.io/heic-to-jpg/ar.html">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="index.html" hreflang="en" lang="en">English</a>
+  </header>
+
+  <main class="ar">
+    <h1>حوّل صور الآيفون من HEIC إلى JPG، في المتصفح.</h1>
+    <p class="lead">اختار الصور، وارجع تستلم ملفات JPG.&#x200F; مفيش رفع، مفيش تخزين، والصفحة دي ملهاش سيرفر أصلاً.</p>
+
+    <div class="card">
+      <div class="drop" id="drop2">
+        <b>اسحب صور HEIC هنا، أو دوس للاختيار</b>
+        <span class="lead" style="margin:0">صورة واحدة أو أكتر</span>
+        <input type="file" id="file2" accept=".heic,.heif,image/heic,image/heif" multiple hidden>
+      </div>
+      <div class="row">
+        <label class="f">جودة JPG <span id="qv2">88</span>
+          <input type="range" id="quality2" min="40" max="98" value="88">
+        </label>
+        <label class="f">أقصى عرض بالبكسل (٠ = من غير تغيير)
+          <input type="number" id="maxw2" value="0" min="0" step="100">
+        </label>
+      </div>
+      <p class="lead" id="libstat2" style="margin:14px 0 0;display:none"></p>
+    </div>
+
+    <div class="card out" id="out2">
+      <table>
+        <thead><tr><th>الملف</th><th>قبل</th><th>بعد</th><th></th></tr></thead>
+        <tbody id="rows2"></tbody>
+      </table>
+      <p class="lead" id="total2" style="margin:14px 0 0"></p>
+    </div>
+
+    <h2 style="font-size:20px;margin:26px 0 8px">ليه الصفحة محتاجة مفكك ترميز</h2>
+    <p>أغلب المتصفحات مش بتفتح HEIC لوحدها: سفاري بيفتحه، وكروم على ماك وأندرويد بس.
+    عشان كده الصفحة فيها مفكك ترميز (libheif محوّل لـWebAssembly، ترخيص LGPL-3.0، مستضاف على
+    الموقع ده نفسه مش على CDN). بيتحمّل أول مرة تختار فيها ملف HEIC، مش مع فتح الصفحة، فالصفحة
+    نفسها بتفضل خفيفة. وبعد كده المتصفح بيحتفظ بيه.</p>
+    <p>كل حاجة بتشتغل على جهازك. مفيش ملف ولا اسم ولا نتيجة بيطلعوا من المتصفح.</p>
+      <section class="faq">
+    <h2>الأسئلة الشائعة</h2>
+    <details><summary>الصورة بتترفع على سيرفر؟</summary><p>لأ. الصفحة ملهاش سيرفر أصلاً. المتصفح بتاعك بيقرا الملف من جهازك، ويحوّله عندك، وبيرجعلك النتيجة كملف تنزيل. مفيش أي حاجة بتتبعت لمكان تاني، ومفيش تحليلات في الصفحة.</p></details>
+    <details><summary>فيه حد أقصى لحجم الصورة؟</summary><p>مفيش حد ثابت؛ الحد الوحيد هو ذاكرة جهازك. صور الآيفون العادية (٢–٦ ميجا) بتتحول في ثانية أو اتنين، وتقدر تسقط ٥٠ صورة مرة واحدة. لو العدد كبير على موبايل قديم ممكن يبطأ.</p></details>
+    <details><summary>ليه ملف JPG بيطلع أكبر من HEIC؟</summary><p>HEIC بيستخدم ضغط أحدث وأقوى من JPG.&#x200F; تحويله لـJPG بيكبّر الملف شوية، وده تمن إن الصيغة تفتح على أي جهاز. قلّل الجودة أو حدد أقصى عرض لو عايز حجم أصغر.</p></details>
+    <details><summary>بيانات الكاميرا (EXIF) بتفضل في JPG؟</summary><p>لأ. الصورة بتترسم على كانفس من جديد قبل الحفظ، فموديل الكاميرا والتاريخ وموقع التصوير بيتشالوا. الصورة نفسها بتفضل زي ما هي، بما فيها اتجاهها الصح.</p></details>
+    <details><summary>ليه أول تحويل بياخد وقت أطول؟</summary><p>مفكك ترميز HEIC (حوالي ٢ ميجا) بيتحمّل أول مرة تختار فيها ملف HEIC، وبعدها المتصفح بيحتفظ بيه. التحويلات اللي بعده في نفس الجلسة بتبدأ فوراً.</p></details>
+    <details><summary>بيشتغل على الموبايل؟</summary><p>أيوه، على أي متصفح حديث: سفاري على آيفون وآيباد، وكروم على أندرويد. الأداة صفحة واحدة ومفيش أي تثبيت.</p></details>
+    </section>
+  </main>
+
+
+  <footer>
+    <span class="ar">النسخة المجانية فيها شريط إعلان صغير واحد. مفكك الترميز <span dir="ltr">libheif-js</span> بترخيص <span dir="ltr">LGPL-3.0</span> من مشروع <span dir="ltr">libheif</span> (المطوّر: <span dir="ltr">catdad-experiments</span>). <a href="../assets/LICENSE-libheif.txt">نص الترخيص كامل</a>. <a href="../privacy-ar.html">الخصوصية</a></span>
+  </footer>
+</div>
+
+<script src="../assets/common.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var libP = null;
+  function loadLib(stat) {
+    if (libP) return libP;
+    if (stat) { stat.style.display = "block"; stat.textContent = "Loading the HEIC decoder (about 2 MB, once)…"; }
+    libP = new Promise(function (res, rej) {
+      var s = document.createElement("script");
+      s.src = "../assets/vendor/libheif-bundle.js";
+      s.onload = function () {
+        /* the bundle exposes an emscripten factory: calling it returns the module */
+        var f = window.libheif;
+        Promise.resolve(typeof f === "function" ? f() : f).then(res, rej);
+      };
+      s.onerror = function () { rej(new Error("decoder")); };
+      document.head.appendChild(s);
+    });
+    return libP;
+  }
+
+  function heicToCanvas(buf, libheif) {
+    return new Promise(function (res, rej) {
+      var data;
+      try { data = new libheif.HeifDecoder().decode(new Uint8Array(buf)); }
+      catch (e) { return rej(e); }
+      if (!data || !data.length) return rej(new Error("no image"));
+      var img = data[0], w = img.get_width(), h = img.get_height();
+      var c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      var ctx = c.getContext("2d");
+      var id = ctx.createImageData(w, h);
+      img.display(id, function (out) {
+        if (!out) return rej(new Error("decode"));
+        ctx.putImageData(out, 0, 0);
+        res(c);
+      });
+    });
+  }
+
+  function convertHeic(file, quality, maxW, stat) {
+    return loadLib(stat).then(function (libheif) {
+      return file.arrayBuffer().then(function (buf) {
+        return heicToCanvas(buf, libheif);
+      });
+    }).then(function (canvas) {
+      var scaled = maxW > 0 && canvas.width > maxW ? PT.draw(canvas, maxW, true) : canvas;
+      return PT.encode(scaled, "image/jpeg", quality);
+    });
+  }
+
+  function wire(n) {
+    var drop = PT.$("drop" + n), input = PT.$("file" + n), q = PT.$("quality" + n),
+        qv = PT.$("qv" + n), maxw = PT.$("maxw" + n), out = PT.$("out" + n),
+        rows = PT.$("rows" + n), total = PT.$("total" + n), stat = PT.$("libstat" + n);
+    var L = { less: "less", download: "Download" };
+    if (!drop || !q || !out) return;   /* single-language page: this block may not exist */
+
+    q.addEventListener("input", function () { qv.textContent = q.value; });
+    drop.addEventListener("click", function () { input.click(); });
+    drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("hot"); });
+    drop.addEventListener("dragleave", function () { drop.classList.remove("hot"); });
+    drop.addEventListener("drop", function (e) {
+      e.preventDefault(); drop.classList.remove("hot"); run(e.dataTransfer.files);
+    });
+    input.addEventListener("change", function () { run(input.files); });
+
+    function run(files) {
+      if (!files || !files.length) return;
+      rows.textContent = "";
+      out.classList.add("on");
+      total.textContent = "";
+      var quality = parseInt(q.value, 10) / 100;
+      var maxW = parseInt(maxw.value, 10) || 0;
+      var pending = files.length, before = 0, after = 0;
+
+      Array.prototype.forEach.call(files, function (f) {
+        convertHeic(f, quality, maxW, stat).then(function (blob) {
+          before += f.size;
+          after += blob.size;
+          PT.row(rows, f.name, f.size, blob, PT.basename(f.name) + ".jpg", L);
+        }).catch(function (e) {
+          PT.rowError(rows, f.name + ": could not be opened (" + e.message + ").");
+        }).then(function () {
+          if (--pending === 0) {
+            stat.style.display = "none";
+            if (after) total.textContent = "Total " + PT.kb(before) + " → " + PT.kb(after) +
+              " (" + Math.round(100 - after * 100 / before) + "% less)";
+          }
+        });
+      });
+    }
+  }
+
+  wire("");
+  wire("2");
+
+  /* self test: ?selftest=1 converts test.heic next to this page */
+  if (/[?&]selftest=1/.test(location.search)) {
+    var box = PT.$("selftest");
+    fetch("test.heic").then(function (r) { return r.blob(); }).then(function (b) {
+      var f = new File([b], "test.heic", { type: "image/heic" });
+      return convertHeic(f, 0.88, 0).then(function (out) {
+        return out.arrayBuffer().then(function (ab) {
+          var head = new Uint8Array(ab).slice(0, 3);
+          var isJpg = head[0] === 0xFF && head[1] === 0xD8 && head[2] === 0xFF;
+          box.textContent = "SELFTEST " + (isJpg && out.size > 1000 ? "OK" : "FAIL") +
+            " heic=" + b.size + "B jpg=" + out.size + "B header=" +
+            Array.prototype.map.call(head, function (x) {
+              return ("0" + x.toString(16)).slice(-2);
+            }).join(" ");
+        });
+      });
+    }).catch(function (e) { box.textContent = "SELFTEST FAIL " + e.message; });
+  }
+})();
+</script>
+</body>
+</html>

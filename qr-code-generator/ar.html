@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد رموز QR في المتصفح — من غير رفع</title>
+<link rel="icon" href="../assets/img/icon-64.png">
+<meta name="description" content="اعمل رمز QR لنص أو لينك أو شبكة واي-فاي أو إيميل، ونزّله صورة. كله في المتصفح، من غير رفع ومن غير حساب، والرمز مش بينتهي.">
+<link rel="alternate" hreflang="en" href="https://mwafak20100-max.github.io/qr-code-generator/">
+<link rel="alternate" hreflang="ar" href="https://mwafak20100-max.github.io/qr-code-generator/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://mwafak20100-max.github.io/qr-code-generator/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://mwafak20100-max.github.io/qr-code-generator/ar.html">
+<meta property="og:url" content="https://mwafak20100-max.github.io/qr-code-generator/ar.html">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="index.html" hreflang="en" lang="en">English</a>
+  </header>
+
+  <main class="ar">
+    <h1>اعمل رمز <span class="ltr">QR</span> هنا في المتصفح.</h1>
+    <p class="lead">نص، أو لينك، أو شبكة واي-فاي، أو إيميل. الرمز بيترسم على جهازك وبيتنزّل صورة،
+    ومفيش أي حاجة بتترفع ومفيش حساب.</p>
+
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <label class="f">إيه اللي هيدخل في الرمز
+          <select id="qtype">
+            <option value="text">نص أو لينك</option>
+            <option value="wifi">شبكة واي-فاي</option>
+            <option value="email">إيميل</option>
+          </select>
+        </label>
+        <label class="f">حجم الصورة
+          <select id="size">
+            <option value="256">٢٥٦ بكسل</option>
+            <option value="512" selected>٥١٢ بكسل</option>
+            <option value="1024">١٠٢٤ بكسل</option>
+          </select>
+        </label>
+        <label class="f">مستوى تصحيح الخطأ
+          <select id="eclevel">
+            <option value="L">منخفض</option>
+            <option value="M" selected>متوسط</option>
+            <option value="Q">عالي</option>
+            <option value="H">عالي جداً</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="textrow" style="margin-top:14px">
+        <label class="f">النص أو اللينك
+          <input type="text" id="text" dir="ltr" placeholder="https://example.com" style="width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit">
+        </label>
+      </div>
+
+      <div id="wifirow" style="margin-top:14px;display:none">
+        <div class="row" style="margin-top:0">
+          <label class="f">اسم الشبكة
+            <input type="text" id="ssid" autocomplete="off" style="width:240px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit">
+          </label>
+          <label class="f">الباسورد
+            <input type="text" id="pass" autocomplete="off" style="width:200px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit">
+          </label>
+          <label class="f">نوع الحماية
+            <select id="enc">
+              <option value="WPA" selected>واي-فاي محمي بكلمة سر</option>
+              <option value="WEP">حماية قديمة</option>
+              <option value="nopass">شبكة مفتوحة من غير باسورد</option>
+            </select>
+          </label>
+        </div>
+        <label class="f" style="margin-top:10px;flex-direction:row;align-items:center;gap:8px">
+          <input type="checkbox" id="hidden"> شبكة مخفية
+        </label>
+      </div>
+
+      <div id="emailrow" style="margin-top:14px;display:none">
+        <div class="row" style="margin-top:0">
+          <label class="f">المستلم
+            <input type="text" id="eaddr" dir="ltr" placeholder="name@example.com" style="width:240px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit">
+          </label>
+          <label class="f">الموضوع
+            <input type="text" id="esubject" style="width:240px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit">
+          </label>
+        </div>
+        <label class="f" style="margin-top:10px">نص الرسالة
+          <input type="text" id="ebody" style="width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit">
+        </label>
+      </div>
+    </div>
+
+    <div class="card out on" id="outbox">
+      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+        <canvas id="canvas" style="width:260px;height:260px;image-rendering:pixelated;background:#fff;border:1px solid #e5e7eb;border-radius:10px"></canvas>
+        <div style="flex:1;min-width:220px">
+          <button class="btn" id="dl" type="button">نزّل الصورة</button>
+          <p class="lead" id="msg" style="margin:14px 0 0;word-break:break-word"></p>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="font-size:20px;margin:26px 0 8px">حاجات تستاهل تعرفها</h2>
+    <p>الرمز بيترسم في متصفحك بمكتبة صغيرة مستضافة على الموقع نفسه، مش من سيرفر خارجي.
+    الصورة اللي بتنزلها فيها إطار أبيض حوالين الرمز، سيب الإطار ده لأنه هو اللي القارئ بيلاقي
+    بيه الرمز. مفيش أي تتبع على الرمز، ومفيش لينك مختصر بين الرمز ومكانه.</p>
+    <div id="selftest" style="font:13px ui-monospace,Menlo,monospace;white-space:pre-wrap;margin-top:14px"></div>
+
+    <section class="faq">
+      <h2>أسئلة شائعة</h2>
+      <details><summary>فيه أي حاجة بتترفع أو بتتخزن؟</summary><p>لأ. الرمز بيتعمل بجافاسكريبت على جهازك والصورة بتتولد من كانفس. الصفحة ملهاش سيرفر ولا تحليلات ولا كوكيز، فالنص اللي جوه الرمز مبيخرجش من متصفحك.</p></details>
+      <details><summary>الرموز دي بتنتهي؟</summary><p>لأ. ده رمز ثابت، البيانات جواه الصورة نفسها. بيفضل شغال طول ما الصورة معاك، ومش معتمد على أي خدمة تفضل شغالة.</p></details>
+      <details><summary>أنزّله بأي حجم؟</summary><p>٥١٢ بكسل مناسب للشاشة والعرض والتطبع الصغير. لو هتطبعه كبير أو تحطه في بوستر، اختار ١٠٢٤. الرمز الأكبر بيتقري من مسافة أبعد.</p></details>
+      <details><summary>رمز الواي-فاي مش بيتوصل. أعمل إيه؟</summary><p>اتأكد من تلات حاجات: اسم الشبكة حساس لحالة الحروف، ونوع الحماية لازم يطابق الراوتر (معظم الراوترات الحديثة حماية بكلمة سر عادية)، والموبايل لازم يكون أندرويد ١٠ أو آيفون ١١ وفوق. لو الشبكة مخفية، علّم على الخانة قبل ما تنزّل.</p></details>
+      <details><summary>ليه الرمز بيبقى أتقل لما النص يطول؟</summary><p>لأن كل حرف لازم يدخل في نفس المربع، فالنص الأطول محتاج شبكة نقط أكبر. قصّر اللينك، وزوّد تصحيح الخطأ بس لما تحتاج الرمز يقاوم خدش أو طباعة وحشة.</p></details>
+      <details><summary>أقدر أستخدمه في محل أو على منتج؟</summary><p>أيوه، الصورة بتاعتك ومفيش عليها علامة مائية. جرّبها بموبايلين مختلفين قبل ما تطبع كمية كبيرة.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <span class="ar">النسخة المجانية فيها شريط إعلان صغير واحد. مولّد الرمز <span dir="ltr">qrcode-generator</span> بترخيص <span dir="ltr">MIT</span>، من شغل <span dir="ltr">Kazuhiko Arase</span>. <a href="../assets/LICENSE-qrcode-generator.txt">نص الترخيص كامل</a>. <a href="../privacy-ar.html">الخصوصية</a></span>
+  </footer>
+</div>
+
+<script src="../assets/vendor/qrcode-generator.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/qr-tool.js"></script>
+<script>window.PT_SHARE = {
+  en: "A QR code generator that runs in your browser. No upload, no sign-up.",
+  ar: "مولّد رموز QR بيشتغل في المتصفح من غير رفع ولا تسجيل."
+};</script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضغط الصور في المتصفح — من غير رفع</title>
+<link rel="icon" href="../assets/img/icon-64.png">
+<meta name="description" content="اضغط صور JPG وPNG وWebP في المتصفح، وشوف بالظبط وفّرت كام بايت. من غير رفع ومن غير حساب، ومفيش حاجة بتطلع من جهازك.">
+<link rel="alternate" hreflang="en" href="https://mwafak20100-max.github.io/compress/">
+<link rel="alternate" hreflang="ar" href="https://mwafak20100-max.github.io/compress/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://mwafak20100-max.github.io/compress/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://mwafak20100-max.github.io/compress/ar.html">
+<meta property="og:url" content="https://mwafak20100-max.github.io/compress/ar.html">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="index.html" hreflang="en" lang="en">English</a>
+  </header>
+
+  <main class="ar">
+    <h1>اضغط صورة، هنا في المتصفح.</h1>
+    <p class="lead">الملف مش بيطلع من جهازك. مفيش رفع، مفيش تخزين، والصفحة دي ملهاش سيرفر أصلاً.</p>
+
+    <div class="card">
+      <div class="drop" id="drop2">
+        <b>اسحب صورة هنا، أو دوس للاختيار</b>
+        <span class="lead" style="margin:0">JPG أو PNG أو WebP</span>
+        <input type="file" id="file2" accept="image/*" multiple hidden>
+      </div>
+      <div class="row">
+        <label class="f">الجودة <span id="qv2">82</span>
+          <input type="range" id="quality2" min="30" max="95" value="82">
+        </label>
+        <label class="f">أقصى عرض بالبكسل (٠ = من غير تغيير)
+          <input type="number" id="maxw2" value="0" min="0" step="100">
+        </label>
+      </div>
+    </div>
+
+    <div class="card out" id="out2">
+      <table>
+        <thead><tr><th>الملف</th><th>قبل</th><th>بعد</th><th></th></tr></thead>
+        <tbody id="rows2"></tbody>
+      </table>
+      <p class="lead" id="total2" style="margin:14px 0 0"></p>
+    </div>
+
+    <h2 style="font-size:20px;margin:26px 0 8px">الصفحة دي مش بتعمل إيه</h2>
+    <p>مفيش رفع، مفيش حساب، مفيش تحليلات، مفيش كوكيز، مفيش أي طلب لسيرفر خارجي. الضغط بيحصل
+    بمتصفحك هو، فالنتيجة بتعتمد على مشغّل الصور اللي جوه متصفحك. والملف الأصلي على جهازك مش بيتلمس.</p>
+      <section class="faq">
+    <h2>الأسئلة الشائعة</h2>
+    <details><summary>الضغط بيغيّر الصورة؟</summary><p>أيوه بشكل بسيط: الصورة بتتشفّر من جديد كـJPG، وده بيشيل تفاصيل العين بالعافية تشوفها. عند جودة ٨٠ أو أعلى الفرق صعب تلاحظه؛ تحت ٦٠ يبدأ يبان في الوشوش والتفاصيل الناعمة.</p></details>
+    <details><summary>حجم الملف هيقل قد إيه؟</summary><p>صور الموبايل عادةً بتقل ٦٠–٩٠٪ عند جودة ٨٠. الجدول بيوريك البايتات بالظبط لكل ملف، فبتشوف التوفير الحقيقي قبل التنزيل.</p></details>
+    <details><summary>فيه حد أقصى للحجم؟</summary><p>مفيش حد ثابت، الحد هو ذاكرة جهازك. دستة صور ١٢ ميجابكسل مرة واحدة تمام على لابتوب؛ على موبايل قديم اعملهم على دفعات أصغر.</p></details>
+    <details><summary>بيشيل بيانات الكاميرا والموقع؟</summary><p>أيوه. الصورة بتترسم على كانفس من جديد، فبيانات EXIF، ومنها موقع التصوير، مش بتنتقل للنتيجة. وده غالباً اللي إنت عايزه قبل ما تنشر صورة علناً.</p></details>
+    <details><summary>ليه نتيجة PNG مش أصغر؟</summary><p>PNG من غير فقد، فخانة الجودة مش بتأثر عليه، وصورة فوتوغرافية ممكن تكبر معاه. للصور استخدم JPG أو WebP؛ وسيب PNG للسكرين شوت والشعارات والشفافية.</p></details>
+    <details><summary>الملف الأصلي على جهازي بيتغير؟</summary><p>عمره ما بيتغير. إنت بتستلم ملف جديد كتنزيل، والملف اللي اختارته بيتقرا بس.</p></details>
+    </section>
+  </main>
+
+
+  <footer>
+    <span class="ar">النسخة المجانية فيها شريط إعلان صغير واحد. مفكك الترميز <span dir="ltr">libheif-js</span> بترخيص <span dir="ltr">LGPL-3.0</span> من مشروع <span dir="ltr">libheif</span> (المطوّر: <span dir="ltr">catdad-experiments</span>). <a href="../assets/LICENSE-libheif.txt">نص الترخيص كامل</a>. <a href="../privacy-ar.html">الخصوصية</a></span>
+  </footer>
+</div>
+
+<script src="../assets/common.js"></script>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---- language -------------------------------------------------- */
+  function setLang(ar) {
+    root.setAttribute("dir", ar ? "rtl" : "ltr");
+    root.setAttribute("lang", ar ? "ar" : "en");
+    $("langbtn").textContent = ar ? "English" : "العربية";
+    try { localStorage.setItem("pt-lang", ar ? "ar" : "en"); } catch (e) {}
+  }
+  var langBtn = $("langbtn");
+  if (langBtn) langBtn.addEventListener("click", function () {
+    setLang(root.getAttribute("dir") !== "rtl");
+  });
+  /* single-language page: language is fixed by the file */
+
+  /* ---- helpers --------------------------------------------------- */
+  function kb(n) {
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
+    return (n / 1048576).toFixed(2) + " MB";
+  }
+
+  function decode(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: "from-image" })
+        .catch(function () { return createImageBitmap(file); });
+    }
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () { res(im); };
+      im.onerror = rej;
+      im.src = url;
+    });
+  }
+
+  function draw(src, maxW) {
+    var w = src.width, h = src.height;
+    if (maxW > 0 && w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+    var c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    var g = c.getContext("2d");
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, w, h);
+    g.drawImage(src, 0, 0, w, h);
+    return c;
+  }
+
+  function encode(canvas, quality) {
+    return new Promise(function (res) {
+      canvas.toBlob(function (b) { res(b); }, "image/jpeg", quality);
+    });
+  }
+
+  function convert(file, quality, maxW) {
+    return decode(file).then(function (src) {
+      var c = draw(src, maxW);
+      if (src.close) src.close();
+      return encode(c, quality);
+    });
+  }
+
+  /* ---- ui -------------------------------------------------------- */
+  function wire(dropId, fileId, qId, qvId, wId, outId, rowsId, totalId) {
+    var drop = $(dropId), input = $(fileId), q = $(qId), qv = $(qvId),
+        maxw = $(wId), out = $(outId), rows = $(rowsId), total = $(totalId);
+
+    if (!drop || !q || !out) return;   /* single-language page: this block may not exist */
+    q.addEventListener("input", function () { qv.textContent = q.value; });
+    drop.addEventListener("click", function () { input.click(); });
+    drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("hot"); });
+    drop.addEventListener("dragleave", function () { drop.classList.remove("hot"); });
+    drop.addEventListener("drop", function (e) {
+      e.preventDefault();
+      drop.classList.remove("hot");
+      run(e.dataTransfer.files);
+    });
+    input.addEventListener("change", function () { run(input.files); });
+
+    function run(files) {
+      if (!files || !files.length) return;
+      rows.textContent = "";
+      out.classList.add("on");
+      var quality = parseInt(q.value, 10) / 100;
+      var maxW = parseInt(maxw.value, 10) || 0;
+      var before = 0, after = 0, pending = files.length;
+
+      Array.prototype.forEach.call(files, function (f) {
+        convert(f, quality, maxW).then(function (blob) {
+          before += f.size;
+          if (!blob) { pending--; return; }
+          after += blob.size;
+          var tr = document.createElement("tr");
+          var name = document.createElement("td");
+          name.textContent = f.name;
+          var b = document.createElement("td");
+          b.textContent = kb(f.size);
+          var a = document.createElement("td");
+          a.className = "ok";
+          a.textContent = kb(blob.size) + " (" +
+            Math.round(100 - blob.size * 100 / f.size) + "% less)";
+          var d = document.createElement("td");
+          var link = document.createElement("a");
+          link.className = "btn ghost";
+          link.href = URL.createObjectURL(blob);
+          link.download = f.name.replace(/\.[^.]+$/, "") + "-small.jpg";
+          link.textContent = "Download";
+          d.appendChild(link);
+          tr.appendChild(name); tr.appendChild(b); tr.appendChild(a); tr.appendChild(d);
+          rows.appendChild(tr);
+          if (--pending === 0) {
+            total.textContent = "Total " + kb(before) + " → " + kb(after) +
+              " (" + Math.round(100 - after * 100 / before) + "% less)";
+          }
+        }).catch(function () {
+          var tr = document.createElement("tr");
+          var td = document.createElement("td");
+          td.colSpan = 4;
+          td.textContent = f.name + ": this browser could not open that file.";
+          tr.appendChild(td);
+          rows.appendChild(tr);
+          if (--pending === 0) total.textContent = "";
+        });
+      });
+    }
+  }
+
+  wire("drop", "file", "quality", "qv", "maxw", "out", "rows", "total");
+  wire("drop2", "file2", "quality2", "qv2", "maxw2", "out2", "rows2", "total2");
+
+  /* ---- self test: ?selftest=1 proves the pipeline runs here -------- */
+  if (/[?&]selftest=1/.test(location.search)) {
+    var box = $("selftest");
+    var c = document.createElement("canvas");
+    c.width = 1600; c.height = 1000;
+    var g = c.getContext("2d");
+    var grad = g.createLinearGradient(0, 0, 1600, 1000);
+    grad.addColorStop(0, "#2563eb"); grad.addColorStop(1, "#147a3d");
+    g.fillStyle = grad; g.fillRect(0, 0, 1600, 1000);
+    for (var i = 0; i < 4000; i++) {
+      g.fillStyle = "rgba(" + (i % 255) + "," + ((i * 7) % 255) + "," + ((i * 13) % 255) + ",0.6)";
+      g.fillRect(Math.random() * 1600, Math.random() * 1000, 6, 6);
+    }
+    c.toBlob(function (png) {
+      var f = new File([png], "selftest.png", { type: "image/png" });
+      convert(f, 0.82, 0).then(function (out) {
+        box.textContent = "SELFTEST " + (out && out.size > 0 ? "OK" : "FAIL") +
+          " png=" + png.size + "B jpg=" + (out ? out.size : 0) + "B";
+      }).catch(function (e) {
+        box.textContent = "SELFTEST FAIL " + e;
+      });
+    }, "image/png");
+  }
+})();
+</script>
+</body>
+</html>

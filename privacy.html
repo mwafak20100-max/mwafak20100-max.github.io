@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — browser tools with no upload</title>
+<meta name="description" content="These tools run entirely in your browser: no upload, no account, no analytics, no cookies. Here is exactly what happens to your files.">
+<link rel="icon" href="assets/img/icon-64.png">
+<link rel="alternate" hreflang="en" href="https://mwafak20100-max.github.io/">
+<link rel="alternate" hreflang="ar" href="https://mwafak20100-max.github.io/privacy-ar.html">
+<link rel="alternate" hreflang="x-default" href="https://mwafak20100-max.github.io/">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="canonical" href="https://mwafak20100-max.github.io/privacy.html">
+<meta property="og:url" content="https://mwafak20100-max.github.io/privacy.html">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="privacy-ar.html" hreflang="ar" lang="ar">العربية</a>
+  </header>
+
+  <main class="en">
+    <h1>Privacy</h1>
+    <p class="lead">Short version: your photos are never uploaded. The tools run inside your
+    browser, and there is no server side to receive a file.</p>
+
+    <div class="card">
+      <p><b>What happens to a file you pick.</b> Your browser reads it from your disk, draws it on
+      an in-page canvas, encodes the result, and offers it back to you as a download. The file is
+      not copied to any server, because these pages have no server code at all.</p>
+    </div>
+
+    <h2 style="font-size:19px;margin:24px 0 8px">What we do not collect</h2>
+    <p>No account, no email, no name. No analytics, no telemetry, no advertising identifier, no
+    cookies of our own, no fonts or scripts loaded from other domains. Nothing on these pages
+    tracks you across sites.</p>
+
+    <h2 style="font-size:19px;margin:24px 0 8px">The HEIC decoder</h2>
+    <p>The HEIC page needs a decoder, because most browsers cannot open that format by themselves.
+    It is <a href="assets/vendor/libheif-bundle.js">libheif-js</a>, licensed LGPL-3.0, by the
+    libheif project and catdad-experiments. It is served from this site, not from a CDN, and it
+    downloads only when you pick a HEIC file. Its
+    <a href="assets/LICENSE-libheif.txt">full license text</a> is published here as the license
+    requires. The decoder runs inside your browser like the rest of the page; it has no network
+    access of its own.</p>
+
+    <h2 style="font-size:19px;margin:24px 0 8px">The one ad</h2>
+    <p>The free pages carry a single static ad strip. It is part of the page, it loads nothing from
+    another server, and it is not personalised. The paid version removes it. Checkout is not
+    connected yet, so the Pro button charges nothing.</p>
+
+    <h2 style="font-size:19px;margin:24px 0 8px">Camera data</h2>
+    <p>When a photo is re-encoded, EXIF data (camera model, date, GPS position) is not carried into
+    the result, because the picture is redrawn before it is saved. That is deliberate: a photo you
+    post publicly should not carry the place it was taken.</p>
+
+    <h2 style="font-size:19px;margin:24px 0 8px">Hosting logs</h2>
+    <p>If these pages are served from a static host such as GitHub Pages, that host may log the
+    request as any web server does. That logging belongs to the host, not to these tools.</p>
+
+    <p class="lead" style="margin-top:24px"><a href="index.html">Back to the tools</a></p>
+  </main>
+
+  
+
+  <footer>
+    <span class="en">Browser Tools, free with one small ad strip.</span>
+    <span class="ar">أدوات مجانية، وشريط إعلان صغير واحد.</span>
+  </footer>
+</div>
+<script src="assets/common.js"></script>
+
+</body>
+</html>

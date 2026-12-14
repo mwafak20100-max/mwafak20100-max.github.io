@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل الصور إلى WebP في المتصفح — من غير رفع</title>
+<link rel="icon" href="../assets/img/icon-64.png">
+<meta name="description" content="تحويل الصور من JPG وPNG وWebP إلى WebP أو JPG أو PNG في المتصفح. من غير رفع ومن غير حساب، وملفات أصغر في خطوة واحدة.">
+<link rel="alternate" hreflang="en" href="https://mwafak20100-max.github.io/webp/">
+<link rel="alternate" hreflang="ar" href="https://mwafak20100-max.github.io/webp/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://mwafak20100-max.github.io/webp/">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="canonical" href="https://mwafak20100-max.github.io/webp/ar.html">
+<meta property="og:url" content="https://mwafak20100-max.github.io/webp/ar.html">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="index.html" hreflang="en" lang="en">English</a>
+  </header>
+
+  <main class="ar">
+    <h1>حوّل الصور لـWebP، في المتصفح.</h1>
+    <p class="lead">ملفات أصغر للويب، بتتعمل على جهازك. مفيش رفع، مفيش حساب، مفيش سيرفر.</p>
+
+    <div class="card">
+      <div class="drop" id="drop2">
+        <b>اسحب الصور هنا، أو دوس للاختيار</b>
+        <span class="lead" style="margin:0">JPG أو PNG أو WebP</span>
+        <input type="file" id="file2" accept="image/*" multiple hidden>
+      </div>
+      <div class="row">
+        <label class="f">الصيغة الناتجة
+          <select id="fmt2">
+            <option value="image/webp">WebP</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </label>
+        <label class="f">الجودة <span id="qv2">85</span>
+          <input type="range" id="quality2" min="30" max="100" value="85">
+        </label>
+        <label class="f">أقصى عرض بالبكسل (٠ = من غير تغيير)
+          <input type="number" id="maxw2" value="0" min="0" step="100">
+        </label>
+      </div>
+      <p class="lead" id="fmtnote2" style="margin:14px 0 0;display:none"></p>
+    </div>
+
+    <div class="card out" id="out2">
+      <table>
+        <thead><tr><th>الملف</th><th>قبل</th><th>بعد</th><th></th></tr></thead>
+        <tbody id="rows2"></tbody>
+      </table>
+      <p class="lead" id="total2" style="margin:14px 0 0"></p>
+    </div>
+
+    <h2 style="font-size:20px;margin:26px 0 8px">حاجات تستاهل تعرفها</h2>
+    <p>WebP بيحافظ على الشفافية، وغالباً بيطلع أصغر من JPG بنسبة ٢٥–٣٥٪ عند نفس الجودة.
+    أما PNG فبيتجاهل خانة الجودة: PNG من غير فقد، فالحجم بيعتمد على الصورة نفسها مش على إعداد.
+    والملفات الأصلية على جهازك مش بتتلمس.</p>
+      <section class="faq">
+    <h2>الأسئلة الشائعة</h2>
+    <details><summary>فيه أي حاجة بتترفع؟</summary><p>لأ. التحويل بيحصل في متصفحك بواجهة الرسم (canvas). الصفحة ملهاش سيرفر ومفيش تحليلات، فالصورة مش بتطلع من جهازك.</p></details>
+    <details><summary>ملف WebP اللي هيطلع بيفتح على أي متصفح؟</summary><p>على كل المتصفحات الحديثة: كروم وإيدج وفايرفوكس وسفاري ١٤ وما بعده، ومتصفحات أندرويد وiOS.&#x200F; البرامج القديمة (بعض برامج الإيميل وبرامج عرض الصور القديمة في ويندوز) ممكن متفتحهوش، فخلي خيار JPG ليهم.</p></details>
+    <details><summary>WebP بيحافظ على الشفافية؟</summary><p>أيوه. لو حوّلت PNG بخلفية شفافة لـWebP، الشفافية بتفضل. أما JPG فمش بيحافظ عليها: المناطق الشفافة بتبقى بيضاء.</p></details>
+    <details><summary>أختار جودة قد إيه؟</summary><p>٨٠–٨٥ هو الاختيار المعتاد للصور: صعب تفرق بينها وبين الأصل، وحجمها أصغر بكتير. أما السكرين شوت والنصوص، خليها ٩٠ أو أكتر، أو استخدم PNG.&#x200F;</p></details>
+    <details><summary>ليه النتيجة أحياناً بتطلع أكبر من الأصل؟</summary><p>لو الأصل كان WebP مضغوط أصلاً أو JPG بجودة واطية، إعادة التشفير ممكن تزوّد الحجم من غير ما تزوّد تفاصيل. عشان كده الجدول بيوريك الحجم الحقيقي قبل وبعد لكل ملف.</p></details>
+    <details><summary>بيحوّل WebP المتحرك أو GIF؟</summary><p>لأ. بيتحوّل أول إطار بس من الملف المتحرك، والصفحة دي مش بتعمل صور متحركة.</p></details>
+    </section>
+  </main>
+
+
+  <footer>
+    <span class="ar">النسخة المجانية فيها شريط إعلان صغير واحد. مفكك الترميز <span dir="ltr">libheif-js</span> بترخيص <span dir="ltr">LGPL-3.0</span> من مشروع <span dir="ltr">libheif</span> (المطوّر: <span dir="ltr">catdad-experiments</span>). <a href="../assets/LICENSE-libheif.txt">نص الترخيص كامل</a>. <a href="../privacy-ar.html">الخصوصية</a></span>
+  </footer>
+</div>
+
+<script src="../assets/common.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var EXT = { "image/webp": ".webp", "image/jpeg": ".jpg", "image/png": ".png" };
+
+  function wire(n) {
+    var drop = PT.$("drop" + n), input = PT.$("file" + n), q = PT.$("quality" + n),
+        qv = PT.$("qv" + n), maxw = PT.$("maxw" + n), out = PT.$("out" + n),
+        rows = PT.$("rows" + n), total = PT.$("total" + n), fmt = PT.$("fmt" + n),
+        note = PT.$("fmtnote" + n);
+    var L = { less: "less", download: "Download" };
+    if (!drop || !q || !out) return;   /* single-language page: this block may not exist */
+
+    q.addEventListener("input", function () { qv.textContent = q.value; });
+    fmt.addEventListener("change", function () {
+      note.style.display = fmt.value === "image/png" ? "block" : "none";
+      note.textContent = "PNG is lossless: the quality slider does not apply.";
+    });
+    drop.addEventListener("click", function () { input.click(); });
+    drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("hot"); });
+    drop.addEventListener("dragleave", function () { drop.classList.remove("hot"); });
+    drop.addEventListener("drop", function (e) {
+      e.preventDefault(); drop.classList.remove("hot"); run(e.dataTransfer.files);
+    });
+    input.addEventListener("change", function () { run(input.files); });
+
+    function run(files) {
+      if (!files || !files.length) return;
+      rows.textContent = "";
+      out.classList.add("on");
+      total.textContent = "";
+      var mime = fmt.value;
+      var quality = parseInt(q.value, 10) / 100;
+      var maxW = parseInt(maxw.value, 10) || 0;
+      var pending = files.length, before = 0, after = 0, failed = 0;
+
+      Array.prototype.forEach.call(files, function (f) {
+        PT.decode(f).then(function (src) {
+          var canvas = PT.draw(src, maxW, mime !== "image/png");
+          if (src.close) src.close();
+          return PT.encode(canvas, mime, quality);
+        }).then(function (blob) {
+          if (!blob) throw new Error("encoder");
+          before += f.size; after += blob.size;
+          PT.row(rows, f.name, f.size, blob,
+                 PT.basename(f.name) + EXT[mime], L);
+        }).catch(function (e) {
+          failed++;
+          PT.rowError(rows, f.name + ": this browser could not convert it (" + e.message + ").");
+        }).then(function () {
+          if (--pending === 0 && after) {
+            total.textContent = "Total " + PT.kb(before) + " → " + PT.kb(after) +
+              " (" + Math.round(100 - after * 100 / before) + "% less)";
+          }
+        });
+      });
+    }
+  }
+
+  wire("");
+  wire("2");
+
+  /* self test: ?selftest=1 builds a picture and converts it to WebP */
+  if (/[?&]selftest=1/.test(location.search)) {
+    var box = PT.$("selftest");
+    var c = document.createElement("canvas");
+    c.width = 1400; c.height = 900;
+    var g = c.getContext("2d");
+    var grad = g.createLinearGradient(0, 0, 1400, 900);
+    grad.addColorStop(0, "#2563eb"); grad.addColorStop(1, "#147a3d");
+    g.fillStyle = grad; g.fillRect(0, 0, 1400, 900);
+    for (var i = 0; i < 3000; i++) {
+      g.fillStyle = "rgba(" + (i % 255) + "," + ((i * 7) % 255) + "," + ((i * 13) % 255) + ",0.6)";
+      g.fillRect(Math.random() * 1400, Math.random() * 900, 5, 5);
+    }
+    c.toBlob(function (png) {
+      var f = new File([png], "selftest.png", { type: "image/png" });
+      PT.decode(f).then(function (src) {
+        return PT.encode(PT.draw(src, 0, false), "image/webp", 0.85);
+      }).then(function (blob) {
+        if (!blob) { box.textContent = "SELFTEST FAIL no webp encoder"; return; }
+        return blob.arrayBuffer().then(function (ab) {
+          var b = new Uint8Array(ab).slice(0, 12);
+          var riff = String.fromCharCode(b[0], b[1], b[2], b[3]);
+          var webp = String.fromCharCode(b[8], b[9], b[10], b[11]);
+          box.textContent = "SELFTEST " + (riff === "RIFF" && webp === "WEBP" ? "OK" : "FAIL") +
+            " png=" + png.size + "B webp=" + blob.size + "B magic=" + riff + "/" + webp;
+        });
+      }).catch(function (e) { box.textContent = "SELFTEST FAIL " + e.message; });
+    }, "image/png");
+  }
+})();
+</script>
+</body>
+</html>
