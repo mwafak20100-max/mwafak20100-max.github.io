@@ -39,11 +39,17 @@
            font-size:14px;cursor:pointer;color:var(--ink)}
   #selftest{font:13px ui-monospace,Menlo,monospace;white-space:pre-wrap;margin-top:14px}
 select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
-.adstrip{display:flex;align-items:center;gap:12px;margin:26px 0 0;padding:12px 14px;
-  border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px}
-.adtag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.adtext{flex:1;color:var(--muted)}
+.adbox{position:relative;box-sizing:content-box;width:720px;max-width:100%;height:90px;
+  margin:26px auto 0;display:flex;align-items:center;justify-content:center;gap:12px;
+  border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.adtag{position:absolute;top:6px;left:8px;font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted)}
+.adslot{display:block;width:100%;height:100%;background:transparent}
+.adtext{flex:1;color:var(--muted);font-size:14px}
 .adbtn{white-space:nowrap;padding:8px 12px;font-size:13px}
+@media (max-width:780px){
+  .adbox{width:320px;height:100px}
+}
 .sharecard{margin:26px 0 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .sharecard h2{font-size:18px;margin:0 0 6px}
 .linkfield{width:100%;margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);

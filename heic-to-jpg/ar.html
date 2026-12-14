@@ -68,19 +68,23 @@
 
 
   <footer>
-    <span class="ar">النسخة المجانية فيها شريط إعلان صغير واحد. مفكك الترميز <span dir="ltr">libheif-js</span> بترخيص <span dir="ltr">LGPL-3.0</span> من مشروع <span dir="ltr">libheif</span> (المطوّر: <span dir="ltr">catdad-experiments</span>). <a href="../assets/LICENSE-libheif.txt">نص الترخيص كامل</a>. <a href="../privacy-ar.html">الخصوصية</a></span>
+    <span class="ar">أدوات مجانية. مفكك الترميز <span dir="ltr">libheif-js</span> بترخيص <span dir="ltr">LGPL-3.0</span> من مشروع <span dir="ltr">libheif</span> (المطوّر: <span dir="ltr">catdad-experiments</span>). <a href="../assets/LICENSE-libheif.txt">نص الترخيص كامل</a>. <a href="../privacy-ar.html">الخصوصية</a></span>
   </footer>
 </div>
 
+<script src="../assets/ads.js"></script>
 <script src="../assets/common.js"></script>
 <script>
 (function () {
   "use strict";
 
   var libP = null;
-  function loadLib(stat) {
+  function clearStat(stat) {
+    if (stat) { stat.style.display = "none"; stat.textContent = ""; }
+  }
+  function loadLib(stat, msg) {
     if (libP) return libP;
-    if (stat) { stat.style.display = "block"; stat.textContent = "Loading the HEIC decoder (about 2 MB, once)…"; }
+    if (stat) { stat.style.display = "block"; stat.textContent = msg || ""; }
     libP = new Promise(function (res, rej) {
       var s = document.createElement("script");
       s.src = "../assets/vendor/libheif-bundle.js";
@@ -92,6 +96,9 @@
       s.onerror = function () { rej(new Error("decoder")); };
       document.head.appendChild(s);
     });
+    /* the line is only for the wait: clear it as soon as the decoder
+       is ready or has failed, so it can never sit there stale */
+    libP.then(function () { clearStat(stat); }, function () { clearStat(stat); });
     return libP;
   }
 
@@ -114,8 +121,8 @@
     });
   }
 
-  function convertHeic(file, quality, maxW, stat) {
-    return loadLib(stat).then(function (libheif) {
+  function convertHeic(file, quality, maxW, stat, msg) {
+    return loadLib(stat, msg).then(function (libheif) {
       return file.arrayBuffer().then(function (buf) {
         return heicToCanvas(buf, libheif);
       });
@@ -129,7 +136,7 @@
     var drop = PT.$("drop" + n), input = PT.$("file" + n), q = PT.$("quality" + n),
         qv = PT.$("qv" + n), maxw = PT.$("maxw" + n), out = PT.$("out" + n),
         rows = PT.$("rows" + n), total = PT.$("total" + n), stat = PT.$("libstat" + n);
-    var L = { less: "less", download: "Download" };
+    var L = { less: "أقل", download: "تنزيل", lib: "بيتم تحميل مفكك الترميز (حوالي ٢ ميجا، مرة واحدة)…" };
     if (!drop || !q || !out) return;   /* single-language page: this block may not exist */
 
     q.addEventListener("input", function () { qv.textContent = q.value; });
@@ -151,7 +158,7 @@
       var pending = files.length, before = 0, after = 0;
 
       Array.prototype.forEach.call(files, function (f) {
-        convertHeic(f, quality, maxW, stat).then(function (blob) {
+        convertHeic(f, quality, maxW, stat, L.lib).then(function (blob) {
           before += f.size;
           after += blob.size;
           PT.row(rows, f.name, f.size, blob, PT.basename(f.name) + ".jpg", L);
@@ -159,7 +166,7 @@
           PT.rowError(rows, f.name + ": could not be opened (" + e.message + ").");
         }).then(function () {
           if (--pending === 0) {
-            stat.style.display = "none";
+            clearStat(stat);
             if (after) total.textContent = "Total " + PT.kb(before) + " → " + PT.kb(after) +
               " (" + Math.round(100 - after * 100 / before) + "% less)";
           }

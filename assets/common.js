@@ -98,29 +98,50 @@
 
   PT.basename = function (name) { return name.replace(/\.[^.]+$/, ""); };
 
-  /* ---- one light ad strip + the paid slot (no payment wired) -------- */
+  /* ---- one ad box above the footer ---------------------------------- *
+   * The box has a fixed size and reserves its space before anything
+   * loads, so the page does not jump when an ad arrives. With AD_ENABLED
+   * false nothing is inserted: no box, no gap. The switch lives in
+   * assets/ads.js.
+   */
   PT.mountAd = function (main, ar) {
+    if (!window.AD_ENABLED) return null;
+
     var box = document.createElement("div");
-    box.className = "adstrip";
+    box.className = "adbox";
+    box.setAttribute("role", "complementary");
+    box.setAttribute("aria-label", ar ? "إعلان" : "Advertisement");
+
     var tag = document.createElement("span");
     tag.className = "adtag";
     tag.textContent = ar ? "إعلان" : "AD";
-    var txt = document.createElement("span");
-    txt.className = "adtext";
-    txt.textContent = ar
-      ? "الإعلانات تحافظ على بقاء الأدوات مجانياً. النسخة المدفوعة تزيلها مقابل ٥ دولارات."
-      : "Ads keep these tools free. Pro removes them for a one-time $5.";
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn ghost adbtn";
-    btn.textContent = ar ? "النسخة المدفوعة" : "Pro - $5";
-    btn.addEventListener("click", function () {
-      alert(ar
-        ? "النسخة المدفوعة تشيل الإعلان، وسعرها ٥ دولارات مرة واحدة.\n\nالدفع لسه مش متوصل، فالزرار ده مش بيخصم أي حاجة."
-        : "Pro removes the ad. It is a one-time $5 purchase.\n\nCheckout is not connected yet, so this button charges nothing.");
-    });
-    box.appendChild(tag); box.appendChild(txt); box.appendChild(btn);
+
+    /* the ad itself goes inside #ad-slot; the element keeps its size
+       whether or not it has been filled yet */
+    var slot = document.createElement("ins");
+    slot.id = "ad-slot";
+    slot.className = "adslot";
+
+    box.appendChild(tag);
+    box.appendChild(slot);
+
+    if (window.AD_PRO_BUTTON) {
+      var txt = document.createElement("span");
+      txt.className = "adtext";
+      txt.textContent = ar
+        ? "الإعلانات تحافظ على بقاء الأدوات مجانياً."
+        : "Ads keep these tools free.";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn ghost adbtn";
+      btn.textContent = ar ? "النسخة المدفوعة" : "Pro";
+      /* wire checkout here before turning AD_PRO_BUTTON on */
+      box.appendChild(txt);
+      box.appendChild(btn);
+    }
+
     main.appendChild(box);
+    return slot;
   };
 
   /* ---- share: sentence, then the link on its own LTR line ---------- */
