@@ -17,7 +17,7 @@ var AD_PRO_BUTTON = false;
 var AD_PATHS = ["/heic-to-jpg/", "/compress/", "/webp/", "/qr-code-generator/", "/json-formatter/"];
 
 var AD_ZONE = {
-  key: "1b669d50a93ec60310b4d6a2ede6d502",
+  key: "fb7d16e1cf41b5620476c60b5db81935",
   width: 728,
   height: 90
 };
