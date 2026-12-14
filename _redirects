@@ -1,2 +1,15 @@
 /google0be5aff2150d.html  /google0be5aff2150d  200
 /0be5aff2150d.html  /0be5aff2150d  200
+
+# Arabic pages live as files (/ar, /heic-to-jpg/ar ...), so a trailing slash or an
+# /ar/<tool>/ path would 404. Send each one to the real Arabic page.
+/ar/index.html  /ar  301
+/ar/heic-to-jpg/  /heic-to-jpg/ar  301
+/ar/compress/  /compress/ar  301
+/ar/webp/  /webp/ar  301
+/ar/qr-code-generator/  /qr-code-generator/ar  301
+/ar/json-formatter/  /json-formatter/ar  301
+/ar/clickmate/  /clickmate/  301
+/ar/dupfinder/  /dupfinder/  301
+/ar/jpg2pdf/  /jpg2pdf/  301
+/ar/*  /ar  301
