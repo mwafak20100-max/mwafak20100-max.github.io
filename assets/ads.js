@@ -1,20 +1,31 @@
 /* ---- ad settings --------------------------------------------------- *
  * One banner zone, one switch, and the host and pages it may appear on.
  *
- *   AD_ENABLED     the single ad box above the footer. When this is false
- *                  the box is not put in the page at all, so there is no
- *                  empty space where it would have been.
+ *   AD_ENABLED     the single ad box. When this is false the box is not
+ *                  put in the page at all, so there is no empty space.
  *   AD_PRO_BUTTON  the paid-version button inside that box. Kept in the
  *                  code, off until checkout exists: a button that offers
  *                  something the site cannot sell costs trust.
  *
- * The zone loads only on the Cloudflare Pages host and only on tool pages.
- * GitHub Pages keeps serving the same files with no ads at all.
+ * WHERE IT MAY APPEAR
+ * Content pages only: the home page, the guide pages and the program
+ * pages. The tool pages (HEIC to JPG, compress, WebP, QR codes, JSON)
+ * are deliberately NOT in the list below. Those pages promise that a
+ * file you pick never leaves your device, so they must load nothing from
+ * another domain, and the ad frame does come from another domain.
+ *
+ * The zone also loads only on the Cloudflare Pages host. GitHub Pages
+ * keeps serving the same files with no ads at all.
  */
 var AD_ENABLED = false;
 var AD_PRO_BUTTON = false;
 
-var AD_PATHS = ["/heic-to-jpg/", "/compress/", "/webp/", "/qr-code-generator/", "/json-formatter/"];
+var AD_PATHS = [
+  "/", "/ar",
+  "/qr-wifi/", "/json-errors/", "/compress-photo/", "/webp-vs-jpg/",
+  "/auto-clicker/", "/duplicate-files/", "/photos-to-pdf/", "/heic-windows/",
+  "/clickmate/", "/dupfinder/", "/jpg2pdf/"
+];
 
 var AD_ZONE = {
   key: "fb7d16e1cf41b5620476c60b5db81935",
@@ -24,11 +35,50 @@ var AD_ZONE = {
 
 (function () {
   if (!/(^|\.)pages\.dev$/.test(location.hostname)) return;
-  var path = location.pathname.replace(/index\.html$/, "");
-  if (AD_PATHS.indexOf(path) === -1) return;
+
+  function norm(p) { return p.length > 1 ? p.replace(/\/+$/, "") : p; }
+  var here = norm(location.pathname.replace(/index\.html$/, ""));
+  var allowed = false;
+  for (var i = 0; i < AD_PATHS.length; i++) {
+    if (norm(AD_PATHS[i]) === here) { allowed = true; break; }
+  }
+  if (!allowed) return;
   AD_ENABLED = true;
 
+  var ar = (document.documentElement.lang || "en").indexOf("ar") === 0;
+
+  /* Pages that load common.js get their box from PT.mountAd. Pages that do
+     not (the guide and program pages) get one built here, in the same shape
+     and in the same place: above the footer. */
+  function mount() {
+    if (document.getElementById("ad-slot")) return true;
+    var box = document.createElement("div");
+    box.className = "adbox";
+    box.setAttribute("role", "complementary");
+    box.setAttribute("aria-label", ar ? "إعلان" : "Advertisement");
+    box.style.cssText = "max-width:760px;margin:30px auto 0;padding:0 4px;text-align:center";
+
+    var tag = document.createElement("div");
+    tag.className = "adtag";
+    tag.style.cssText = "font-size:10px;letter-spacing:.12em;color:#9aa3af;margin-bottom:6px;text-transform:uppercase";
+    tag.textContent = ar ? "إعلان" : "AD";
+
+    var slot = document.createElement("div");
+    slot.id = "ad-slot";
+    slot.className = "adslot";
+    slot.style.cssText = "min-height:90px;display:flex;justify-content:center;overflow:hidden";
+
+    box.appendChild(tag);
+    box.appendChild(slot);
+
+    var foot = document.querySelector("footer");
+    if (foot && foot.parentNode) foot.parentNode.insertBefore(box, foot);
+    else (document.querySelector(".wrap") || document.body).appendChild(box);
+    return true;
+  }
+
   function fill() {
+    if (!mount()) return false;
     var slot = document.getElementById("ad-slot");
     if (!slot) return false;
     if (slot.getAttribute("data-ad") === "on") return true;
@@ -41,6 +91,7 @@ var AD_ZONE = {
     frame.style.border = "0";
     frame.style.display = "block";
     frame.style.background = "transparent";
+    frame.style.maxWidth = "100%";
     frame.srcdoc =
       "<!doctype html><html><head><meta charset=\"utf-8\">" +
       "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>" +
@@ -66,8 +117,16 @@ var AD_ZONE = {
     return true;
   }
 
-  var tries = 0;
-  var timer = setInterval(function () {
-    if (fill() || ++tries > 40) clearInterval(timer);
-  }, 100);
+  function start() {
+    var tries = 0;
+    var timer = setInterval(function () {
+      if (fill() || ++tries > 40) clearInterval(timer);
+    }, 100);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
 })();
