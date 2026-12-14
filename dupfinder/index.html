@@ -50,6 +50,10 @@
   html[dir="rtl"] .ar{display:block}
   .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
        padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
 </style>
 <link rel="canonical" href="https://mwafak-tools.pages.dev/dupfinder/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -165,6 +169,11 @@
     <span class="brand">DupFinder</span>
     <button class="langbtn" id="langbtn" type="button">العربية</button>
   </header>
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">لاقي الملفات المكررة على ويندوز.</p>
+    <p class="t2">ملف واحد صغير. بتختار مجلد، بيقارن بالحجم ويأكد ببصمة SHA-256، والملفات اللي تشيلها بتروح سلة المحذوفات.</p>
+  </div>
 
   <!-- ================= ENGLISH ================= -->
   <main class="en">
