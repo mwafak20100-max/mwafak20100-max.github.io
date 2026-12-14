@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CueShift - shift, edit and convert SRT and VTT subtitle files</title>
+<meta name="description" content="CueShift is a free portable Windows tool for subtitle files: open an SRT or VTT, move the timing of every line or just some of them, fix the text, join two files with an offset, split one file in two, and save as SRT or VTT. No upload, no install, no account.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/cueshift/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CueShift - shift, edit and convert SRT and VTT subtitle files">
+<meta property="og:description" content="CueShift is a free portable Windows tool for subtitle files: open an SRT or VTT, move the timing of every line or just some of them, fix the text, join two files with an offset, split one file in two, and save as SRT or VTT. No upload, no install, no account.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/cueshift/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/cueshift.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CueShift - shift, edit and convert SRT and VTT subtitle files">
+<meta name="twitter:description" content="CueShift is a free portable Windows tool for subtitle files: open an SRT or VTT, move the timing of every line or just some of them, fix the text, join two files with an offset, split one file in two, and save as SRT or VTT. No upload, no install, no account.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/cueshift.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mwafak-tools.pages.dev/cueshift/#app",
+   "name": "CueShift",
+   "url": "https://mwafak-tools.pages.dev/cueshift/",
+   "description": "CueShift is a free portable Windows tool for subtitle files: open an SRT or VTT, move the timing of every line or just some of them, fix the text, join two files with an offset, split one file in two, and save as SRT or VTT. No upload, no install, no account.",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "fileSize": "189440",
+   "softwareVersion": "1.0",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "downloadUrl": "https://mwafak-tools.pages.dev/cueshift/CueShift.exe",
+   "screenshot": "https://mwafak-tools.pages.dev/assets/img/og/cueshift.png",
+   "featureList": ["SRT and VTT", "Shift all lines or some", "Edit the text of any line", "Join two files with an offset", "Split a file in two", "Works offline"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/cueshift/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Does CueShift need internet or an account?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. There is no network code in the program. No account, no install, no upload. Delete the .exe and it is gone."}},
+    {"@type": "Question", "name": "Does it change my subtitle file?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Only when you press Save. The file you opened is not touched, and you choose the name of the new file."}},
+    {"@type": "Question", "name": "Which timing formats does it understand?",
+     "acceptedAnswer": {"@type": "Answer", "text": "SRT with a comma before the milliseconds and VTT with a dot, with or without the hours, and both Windows and Unix line endings."}},
+    {"@type": "Question", "name": "Does it keep bold and italic tags?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The text of every line is copied as it is, so italic and other tags stay."}},
+    {"@type": "Question", "name": "Can I see the subtitles on the video?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. CueShift does not play video: it works on the subtitle file itself. Numbers in the list are the times you can check against your player."}},
+    {"@type": "Question", "name": "Windows says Windows protected your PC",
+     "acceptedAnswer": {"@type": "Answer", "text": "That is SmartScreen: the file is not code-signed yet. Click More info, then Run anyway, and compare the SHA-256 on this page with the file you downloaded."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">CueShift</span>
+    <a class="langbtn" href="../index.html" style="text-decoration:none;margin-inline-start:auto">All tools</a>
+    <button class="langbtn" id="langbtn" style="margin-inline-start:0" type="button">العربية</button>
+  </header>
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">حرّك توقيت الترجمة، عدّل أي سطر، وحوّل بين SRT وVTT.</p>
+    <p class="t2">تفتح ملف .srt أو .vtt، تشوف كل سطر بوقته، تحرّك التوقيت لكله أو لسطر واحد، وتدمج ملفين أو تقسّم ملف — كله من غير رفع.</p>
+  </div>
+
+  <main class="en">
+    <h1>Fix the timing and the text of a subtitle file.</h1>
+    <p class="lead">One small .exe. Open an .srt or .vtt, see every line with its time, move the timing of all the lines or only some of them, correct the text, join a second file with an offset, split one file in two, and save as SRT or VTT. Nothing is uploaded and nothing is written until you press Save.</p>
+
+    <div class="cta">
+      <a class="btn" href="CueShift.exe" download>Download CueShift 1.0</a>
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>189,440 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Opens SRT and VTT, with either line ending, and with or without a byte-order mark.</li>
+        <li>Shows every line with its start and end time, so you can see what is wrong before touching it.</li>
+        <li>Shifts the timing by any number of milliseconds: all lines, only the selected line, or the selected line and everything after it.</li>
+        <li>Edits the text of any line, including two-line subtitles.</li>
+        <li>Joins a second file to the end, with an offset in milliseconds when the second part starts later.</li>
+        <li>Splits the file at the selected line into <code>name part 1.srt</code> and <code>name part 2.srt</code>.</li>
+        <li>Saves as SRT or VTT, whichever you pick.</li>
+        <li>Nothing is written until you press a save button, and the file you opened stays as it was.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div><b>Open the subtitle file.</b> You can also drop it on the .exe.</div></div>
+      <div class="step"><div class="num">2</div><div><b>Shift if the sound is out of step.</b> Type 250 to move everything a quarter of a second later, or -250 to move it back.</div></div>
+      <div class="step"><div class="num">3</div><div><b>Fix a line.</b> Click it in the list, edit the text under it, press Update this line.</div></div>
+      <div class="step"><div class="num">4</div><div><b>Save as SRT or VTT.</b> Pick a new name; the original is left alone.</div></div>
+    </div>
+
+    <h2>Who needs this</h2>
+    <div class="card">
+      <ul>
+        <li>A subtitle file that is half a second late after the video was re-exported.</li>
+        <li>A phone or a camera that records in pieces, so the subtitles have to be joined with an offset.</li>
+        <li>A long film that has to go up in two parts, each with its own subtitle file.</li>
+        <li>A player or a website that wants VTT while the file you have is SRT.</li>
+        <li>A typo in line 214 that is not worth opening a video editor for.</li>
+      </ul>
+    </div>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li>It does not play the video. You work on the subtitle file; the list shows the times to check against your player.</li>
+        <li>It does not write subtitles for you: no speech recognition and no translation.</li>
+        <li>It does not change the styling of the lines. Tags such as <code>&lt;i&gt;</code> are copied as they are.</li>
+        <li>It works on one file at a time; joining is done by adding one file at a time to the end.</li>
+        <li>It is not code-signed yet, so SmartScreen warns the first time.</li>
+      </ul>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <div class="card">
+      <h3>Does it change my file?</h3>
+      <p>No. Saving always writes a file you name. The file you opened is only read.</p>
+      <h3>Which timing formats does it read?</h3>
+      <p>SRT like <code>00:00:01,000 --&gt; 00:00:03,500</code> and VTT like <code>00:00:01.000 --&gt; 00:00:03.500</code>, with or without the hours, with Windows or Unix line endings.</p>
+      <h3>What happens if I shift a line below zero?</h3>
+      <p>The time stops at zero instead of going negative, so the file stays valid.</p>
+      <h3>Does it keep the italic and bold tags?</h3>
+      <p>Yes. Every line of text is copied exactly as it is; only the times change when you shift.</p>
+      <h3>How big is the download?</h3>
+      <p>The .exe is 189,440 bytes. Nothing is packed inside it and nothing unpacks.</p>
+      <h3>Windows says "Windows protected your PC"</h3>
+      <p>That is SmartScreen: the file is not code-signed yet. Click More info, then Run anyway, and compare the SHA-256 below with the file you downloaded.</p>
+    </div>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>CueShift.exe</b> &middot; version 1.0 &middot; 189,440 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0" class="meta">SHA-256 of CueShift.exe<br><code>535e165d69f638b514bb54cfec02ec92736a8ea38515af08a648acbda34448a5</code></p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>صلّح توقيت الترجمة ونصها.</h1>
+    <p class="lead">ملف واحد صغير. تفتح .srt أو .vtt، تشوف كل سطر بوقته، تحرّك توقيت كل السطور أو بعضها، تصلّح النص، تضيف ملف تاني بفارق زمني، تقسّم ملف لنصين، وتحفظ SRT أو VTT. مفيش رفع، ومفيش كتابة على الديسك قبل ما تدوس Save.</p>
+
+    <div class="cta">
+      <a class="btn" href="CueShift.exe" download>نزّل CueShift 1.0</a>
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>189,440 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>بيفتح SRT وVTT، بأي نوع نهايات سطور، وبـBOM أو من غيره.</li>
+        <li>بيعرض كل سطر بوقت البداية والنهاية، فتشوف الغلط قبل ما تلمس أي حاجة.</li>
+        <li>بيحرّك التوقيت بأي عدد مللي ثانية: كل السطور، أو السطر المختار بس، أو السطر المختار وكل اللي بعده.</li>
+        <li>بتعدّل نص أي سطر، حتى لو سطرين.</li>
+        <li>بيضيف ملف تاني في الآخر، بفارق زمني بالمللي ثانية لو الجزء التاني بيبدأ متأخر.</li>
+        <li>بيقسم الملف عند السطر المختار لـ<code>name part 1.srt</code> و<code>name part 2.srt</code>.</li>
+        <li>بيحفظ SRT أو VTT، اللي تختاره.</li>
+        <li>مفيش كتابة قبل ما تدوس حفظ، والملف اللي فتحته بيفضل زي ما هو.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>افتح ملف الترجمة.</b> ينفع كمان تسحبه على الـexe.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>حرّك لو الصوت مش متزامن.</b> اكتب 250 تأخّر كل حاجة ربع ثانية، أو -250 ترجّعها.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>صلّح سطر.</b> دوس عليه في اللستة، عدّل النص اللي تحته، ودوس Update this line.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>احفظ SRT أو VTT.</b> اختار اسم جديد؛ الأصل بيفضل زي ما هو.</div></div>
+    </div>
+
+    <h2>مين محتاجه</h2>
+    <div class="card">
+      <ul>
+        <li>ملف ترجمة بقى متأخر نص ثانية بعد ما الفيديو اتعمل له export تاني.</li>
+        <li>موبايل أو كاميرا بتسجّل على أجزاء، فالترجمة محتاجة تتوصل بفارق زمني.</li>
+        <li>فيلم طويل لازم يطلع على جزئين، وكل جزء بملف ترجمة لوحده.</li>
+        <li>مشغّل أو موقع عايز VTT واللي معاك SRT.</li>
+        <li>غلطة في السطر 214 مش مستاهلة تفتح برنامج مونتاج عشانها.</li>
+      </ul>
+    </div>
+
+    <h2>مش بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>مش بيشغّل الفيديو. انت بتشتغل على ملف الترجمة، واللستة بتوري الأوقات تتأكد منها في المشغّل.</li>
+        <li>مش بيكتب ترجمة بدالك: مفيش تعرّف على الكلام ولا ترجمة آلية.</li>
+        <li>مش بيغيّر تنسيق السطور. تاجات زي <code>&lt;i&gt;</code> بتتنقل زي ما هي.</li>
+        <li>بيشتغل على ملف واحد في المرة؛ الدمج بيتم بإضافة ملف واحد في الآخر.</li>
+        <li>مش موقّع رقميًا لسه، فـSmartScreen بينبّه أول مرة.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>بيغيّر ملفي؟</h3>
+      <p>لأ. الحفظ بيكتب ملف باسم انت تختاره. الملف اللي فتحته بيتقرا بس.</p>
+      <h3>بيقرا أنهي صيغ توقيت؟</h3>
+      <p>SRT زي <code>00:00:01,000 --&gt; 00:00:03,500</code> وVTT زي <code>00:00:01.000 --&gt; 00:00:03.500</code>، بالساعات أو من غيرها، بنهايات سطور ويندوز أو لينكس.</p>
+      <h3>ولو حرّكت سطر تحت الصفر؟</h3>
+      <p>الوقت بيقف عند صفر بدل ما يبقى سالب، فالملف يفضل سليم.</p>
+      <h3>بيحافظ على تاجات الإيطاليك والتخين؟</h3>
+      <p>أيوه. كل سطر بيتنقل زي ما هو بالظبط؛ الأوقات بس هي اللي بتتغير لما تحرّك.</p>
+      <h3>حجم التحميل؟</h3>
+      <p>الـexe بـ189,440 بايت. مفيش حاجة متعبّية جواه ومفيش حاجة بتتفك.</p>
+      <h3>ويندوز بيقول "Windows protected your PC"</h3>
+      <p>ده SmartScreen: الملف مش موقّع رقميًا لسه. دوس More info وبعدين Run anyway، وقارن الـSHA-256 اللي تحت بالملف اللي نزّلته.</p>
+    </div>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>CueShift.exe</b> &middot; إصدار 1.0 &middot; 189,440 بايت &middot; ويندوز 64 بت</p>
+      <p style="margin:0" class="meta">SHA-256 لـCueShift.exe<br><code>535e165d69f638b514bb54cfec02ec92736a8ea38515af08a648acbda34448a5</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">CueShift 1.0 &middot; <a href="../privacy.html">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">CueShift 1.0 &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('cueshift-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('cueshift-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+<script src="../assets/ads.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
