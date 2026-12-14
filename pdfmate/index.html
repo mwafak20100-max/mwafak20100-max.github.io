@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDFMate - merge, split and rotate PDF files on Windows</title>
+<meta name="description" content="PDFMate is a free portable Windows tool that joins PDFs, pulls pages out into a new file, reorders and rotates them. Nothing is uploaded, nothing is re-compressed.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/pdfmate/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="PDFMate - merge, split and rotate PDF files on Windows">
+<meta property="og:description" content="PDFMate is a free portable Windows tool that joins PDFs, pulls pages out into a new file, reorders and rotates them. Nothing is uploaded, nothing is re-compressed.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/pdfmate/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/pdfmate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDFMate - merge, split and rotate PDF files on Windows">
+<meta name="twitter:description" content="PDFMate is a free portable Windows tool that joins PDFs, pulls pages out into a new file, reorders and rotates them. Nothing is uploaded, nothing is re-compressed.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/pdfmate.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mwafak-tools.pages.dev/pdfmate/#app",
+   "name": "PDFMate",
+   "url": "https://mwafak-tools.pages.dev/pdfmate/",
+   "description": "PDFMate is a free portable Windows tool that joins PDFs, pulls pages out into a new file, reorders and rotates them. Nothing is uploaded, nothing is re-compressed.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "softwareVersion": "1.0",
+   "fileSize": "208896",
+   "downloadUrl": "https://mwafak-tools.pages.dev/pdfmate/PDFMate.exe",
+   "inLanguage": [
+    "en"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/pdfmate/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does it change my original PDFs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. PDFMate only reads them and writes a new file you name. Nothing is written over a source file."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I take pages out of a big file?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Add the file, select the pages you want, then press Save selected pages only. The rest of the file is ignored and the pages keep their order."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it re-compress the pages?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Each page and everything it points to is copied byte for byte, so images, fonts and text keep exactly their original quality. The output is the size of what you put in, not smaller."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens with a password protected PDF?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is reported by name and skipped, with a message that says the file is password protected. The program does not guess passwords and does not crash. Remove the password in a reader first, then add the file again."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it open a damaged file?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It first tries to rebuild the page list by scanning the file, which fixes a surprising number of broken downloads. If the pages still cannot be found, it says so instead of writing a broken PDF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it keep the page size and the rotation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The list shows the real size of every page (A4, Letter, A3, A5 or the exact millimetres). Turning a page adds to the rotation the page already had, and the saved file opens with that rotation in any reader."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many files can it merge?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is no fixed limit: the list scrolls and each page is handled on its own. A 120 page file written by a normal office document is a fraction of a second of work, and memory is the only real limit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Windows says \"Windows protected your PC\"",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 below with the file you downloaded."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">PDFMate</span>
+    <button class="langbtn" id="langbtn" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>Join PDFs, pull pages out, turn them.</h1>
+    <p class="lead">One small .exe. Add the files, put the pages in the order you want, delete or rotate what you do not want, save. Nothing is uploaded and nothing is re-compressed.</p>
+
+    <div class="cta">
+      <a class="btn" href="PDFMate.exe" download>Download PDFMate 1.0</a>
+      <a class="btn alt" href="PDFMate.zip" download>Download .zip</a>
+    </div>
+    <p class="meta"><b>208,896 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Add as many PDFs as you like. Every page of every file lands in one list, in order.</li>
+        <li>The list shows the real size of each page (A4, Letter, A3, A5 or the exact millimetres) and how far it is turned, so you see what you are saving before you save it.</li>
+        <li>Move pages up and down, remove the ones you do not want, turn any page 90 degrees left or right.</li>
+        <li><b>Save all pages as one PDF</b> joins everything in the list: that is the merge.</li>
+        <li><b>Save selected pages only</b> writes just the pages you picked: that is the split.</li>
+        <li>Pages are copied byte for byte, so images, fonts and text keep exactly their original quality.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="step"><div class="num">1</div><div><b>Add the PDFs.</b> Add PDFs..., or drag files onto the window. Each file is checked as it is added: a password protected or damaged file is named instead of silently skipped.</div></div>
+    <div class="step"><div class="num">2</div><div><b>Arrange the pages.</b> Select rows and use Move up, Move down, Remove pages, Turn left, Turn right. Select several at once with Ctrl or Shift.</div></div>
+    <div class="step"><div class="num">3</div><div><b>Save.</b> All pages become one file, or only the selected pages become a new file.</div></div>
+    <div class="step"><div class="num">4</div><div><b>Done.</b> The new PDF opens in any reader with the page order, sizes and rotations you set.</div></div>
+
+    <h2>Who needs this</h2>
+    <p>Anyone who has to send one file instead of five: a signed contract and its annexes, scanned receipts for an expense claim, a chapter split out of a 300 page manual, a page that arrived upside down. The online tools for this all upload your documents to a server and most of them cap you per day. These are often bank statements, IDs and contracts, which is exactly the kind of file that should not leave the machine.</p>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li><b>No network.</b> The program makes no connections and collects nothing.</li>
+        <li><b>No install.</b> One .exe, nothing written to Program Files or the registry. Delete the file and it is gone.</li>
+        <li><b>No re-compression.</b> It does not shrink a PDF; the output is the sum of the pages you put in.</li>
+        <li><b>No editing.</b> It moves whole pages. It does not edit text, add pages or fill forms.</li>
+      </ul>
+      <p class="meta">Read the site <a href="../privacy.html">privacy policy</a>.</p>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <h3>Does it change my original PDFs?</h3>
+    <p>No. PDFMate only reads them and writes a new file you name. Nothing is written over a source file.</p>
+    <h3>Can I take pages out of a big file?</h3>
+    <p>Yes. Add the file, select the pages you want, then press Save selected pages only. The rest of the file is ignored and the pages keep their order.</p>
+    <h3>Does it re-compress the pages?</h3>
+    <p>No. Each page and everything it points to is copied byte for byte, so images, fonts and text keep exactly their original quality. The output is the size of what you put in, not smaller.</p>
+    <h3>What happens with a password protected PDF?</h3>
+    <p>It is reported by name and skipped, with a message that says the file is password protected. The program does not guess passwords and does not crash. Remove the password in a reader first, then add the file again.</p>
+    <h3>Will it open a damaged file?</h3>
+    <p>It first tries to rebuild the page list by scanning the file, which fixes a surprising number of broken downloads. If the pages still cannot be found, it says so instead of writing a broken PDF.</p>
+    <h3>Does it keep the page size and the rotation?</h3>
+    <p>Yes. The list shows the real size of every page (A4, Letter, A3, A5 or the exact millimetres). Turning a page adds to the rotation the page already had, and the saved file opens with that rotation in any reader.</p>
+    <h3>How many files can it merge?</h3>
+    <p>There is no fixed limit: the list scrolls and each page is handled on its own. A 120 page file written by a normal office document is a fraction of a second of work, and memory is the only real limit.</p>
+    <h3>Windows says "Windows protected your PC"</h3>
+    <p>That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 below with the file you downloaded.</p>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>PDFMate.exe</b> &middot; version 1.0 &middot; 208,896 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0 0 8px" class="meta">PDFMate.zip &middot; 99,605 bytes (same .exe plus the README)</p>
+      <p style="margin:0" class="meta">SHA-256 of PDFMate.exe<br><code>1056b05d85a24197558919b1d16f4c0e5c1f9a1c5e0d5c11d8942f378b5e766e</code></p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>اجمع ملفات PDF، طلّع منها صفحات، ولفّها.</h1>
+    <p class="lead">ملف واحد صغير. تحط الملفات، ترتّب الصفحات زي ما تحب، تشيل أو تلف اللي مش عايزه، وتحفظ. مفيش رفع لأي سيرفر ومفيش إعادة ضغط.</p>
+
+    <div class="cta">
+      <a class="btn" href="PDFMate.exe" download>نزّل PDFMate 1.0</a>
+      <a class="btn alt" href="PDFMate.zip" download>نزّل ملف مضغوط</a>
+    </div>
+    <p class="meta"><b>208,896 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>تضيف أي عدد من ملفات PDF، وكل صفحة من كل ملف بتظهر في لستة واحدة بالترتيب.</li>
+        <li>اللستة بتوريك مقاس كل صفحة الحقيقي (A4 أو Letter أو A3 أو A5 أو بالمليمتر) وزاوية لفّها، فبتشوف اللي هتحفظه قبل ما تحفظه.</li>
+        <li>ترفع وتنزّل الصفحات، تشيل اللي مش عايزه، وتلف أي صفحة ٩٠ درجة يمين أو شمال.</li>
+        <li><b>Save all pages as one PDF</b> بيجمع كل حاجة في اللستة: ده الدمج.</li>
+        <li><b>Save selected pages only</b> بيكتب الصفحات المختارة بس: ده التقسيم.</li>
+        <li>الصفحات بتتنقل بايت ببايت، فالصور والخطوط والنصوص بتفضل بجودتها الأصلية بالظبط.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="step"><div class="num">١</div><div><b>ضيف الملفات.</b> Add PDFs... أو اسحب الملفات على النافذة. كل ملف بيتفحص وهو داخل: الملف المشفّر أو التالف بيتقالك اسمه بدل ما يتخطى في السر.</div></div>
+    <div class="step"><div class="num">٢</div><div><b>رتّب الصفحات.</b> اختار السطور واستخدم Move up و Move down و Remove pages و Turn left و Turn right. وبتختار كذا سطر بـ Ctrl أو Shift.</div></div>
+    <div class="step"><div class="num">٣</div><div><b>احفظ.</b> كل الصفحات في ملف واحد، أو الصفحات المختارة بس في ملف جديد.</div></div>
+    <div class="step"><div class="num">٤</div><div><b>خلصت.</b> الملف الجديد بيفتح في أي قاري بنفس الترتيب والمقاسات واللفّ اللي ظبطتها.</div></div>
+
+    <h2>مين محتاجه</h2>
+    <p>أي حد مضطر يبعت ملف واحد بدل خمسة: عقد مع ملاحقه، فواتير مسحوبة لتقرير مصاريف، فصل من كتاب ٣٠٠ صفحة، أو صفحة جاية بالمقلوب. مواقع الويب اللي بتعمل ده كلها بترفع ملفاتك على سيرفر، وأغلبها بيحدد عدد مرات في اليوم. وده غالبًا كشف حساب أو بطاقة أو عقد، يعني بالظبط الملفات اللي مش المفروض تسيب الجهاز.</p>
+
+    <h2>اللي مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li><b>مفيش شبكة.</b> البرنامج مش بيعمل أي اتصال ومش بيجمع أي حاجة.</li>
+        <li><b>مفيش تثبيت.</b> ملف exe واحد، مفيش كتابة في Program Files ولا في الريجستري. امسح الملف ويختفي.</li>
+        <li><b>مفيش إعادة ضغط.</b> مش بيصغّر الملف؛ الناتج قد الصفحات اللي دخلتها.</li>
+        <li><b>مفيش تعديل.</b> بينقل صفحات كاملة. مش بيعدّل نص ولا بيضيف صفحات ولا بيملا فورمات.</li>
+      </ul>
+      <p class="meta">اقرا <a href="../privacy-ar.html">سياسة الخصوصية</a>.</p>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <h3>بيغيّر ملفاتي الأصلية؟</h3>
+    <p>لا. البرنامج بيقرا بس وبيكتب ملف جديد انت بتسميه. مفيش كتابة على أي ملف أصلي.</p>
+    <h3>أقدر أطلّع صفحات من ملف كبير؟</h3>
+    <p>أيوه. ضيف الملف، اختار الصفحات اللي عايزها، ودوس Save selected pages only. باقي الملف بيتجاهل والصفحات بتحافظ على ترتيبها.</p>
+    <h3>بيعيد ضغط الصفحات؟</h3>
+    <p>لا. كل صفحة وكل حاجة بتشاور عليها بتتنقل بايت ببايت، فالصور والخطوط والنصوص بجودتها الأصلية. الناتج قد اللي دخلته مش أصغر.</p>
+    <h3>والملف المشفّر بكلمة سر؟</h3>
+    <p>بيتعرض بالاسم ويتم تخطيه مع رسالة إن الملف محمي بكلمة سر. البرنامج مش بيخمّن كلمات السر ومش بيكراش. شيل كلمة السر من أي قاري وجرّب تاني.</p>
+    <h3>بيفتح الملفات التالفة؟</h3>
+    <p>بيحاول الأول يعيد بناء قايمة الصفحات بمسح الملف، وده بيصلح حالات كتير من التحميلات الناقصة. لو الصفحات لسه مش موجودة، بيقولك بدل ما يكتب ملف مكسور.</p>
+    <h3>بيحافظ على مقاس الصفحة ولفّها؟</h3>
+    <p>أيوه. اللستة بتوري المقاس الحقيقي لكل صفحة. واللفّ بيتضاف على اللفّ الأصلي، والملف المحفوظ بيفتح باللفّ ده في أي قاري.</p>
+    <h3>أجمع كام ملف؟</h3>
+    <p>مفيش حد ثابت: اللستة بتتحرك وكل صفحة بتتعامل لوحدها. ملف ١٢٠ صفحة من مستند مكتبي عادي بياخد جزء من الثانية، والذاكرة هي الحد الحقيقي.</p>
+    <h3>ويندوز بيقول "Windows protected your PC"</h3>
+    <p>ده SmartScreen: الملف مش موقّع رقميًا، فويندوز بيحذر من أي exe جديد جاي من النت. دوس More info وبعدين Run anyway، وقارن بصمة SHA-256 اللي تحت بالملف اللي نزّلته.</p>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>PDFMate.exe</code> &middot; إصدار ١٫٠ &middot; 208,896 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0 0 8px" class="meta"><code>PDFMate.zip</code> &middot; 99,605 بايت (نفس الملف + ملف الشرح)</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>1056b05d85a24197558919b1d16f4c0e5c1f9a1c5e0d5c11d8942f378b5e766e</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">PDFMate 1.0 &middot; <a href="../privacy.html">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">PDFMate 1.0 &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('pdfmate-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('pdfmate-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+<script src="../assets/ads.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
