@@ -780,7 +780,8 @@ export async function onRequest(context) {
       return htmlPage(redirectPage(lang, row.url, code), 200, {
         "cache-control": "no-store",
         "x-robots-tag": "noindex,nofollow,noarchive",
-        "referrer-policy": "no-referrer"
+        "referrer-policy": "no-referrer",
+        "vary": "Accept-Language"
       });
     }
 
