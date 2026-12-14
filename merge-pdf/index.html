@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge PDF files in your browser, with no upload</title>
+<meta name="description" content="Merge PDF files in your browser: add several PDFs, put them in order, and download one file. Everything happens on your device, nothing is uploaded, and there is no install and no account.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+.row .name{flex:1;font-size:15px;word-break:break-all}
+.row .size{color:var(--muted);font-size:14px;white-space:nowrap}
+button.mini{border:1px solid var(--line);background:#f8fafc;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;line-height:1}
+button.mini:disabled{opacity:.35;cursor:default}
+#drop{border:2px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;background:#fbfcfe;margin:6px 0 10px}
+#drop.over{border-color:var(--brand);background:#eef4ff}
+#drop p{margin:0 0 10px;color:var(--muted)}
+.empty{color:var(--muted);margin:10px 0}
+button.btn{border:0;font:inherit;cursor:pointer}
+button.btn:disabled{opacity:.5;cursor:default}
+#result .btn{display:inline-block;margin-top:12px}
+html[dir="rtl"] .en-i{display:none}
+html:not([dir="rtl"]) .ar-i{display:none}
+.en-i,.ar-i{display:inline}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/merge-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Merge PDF files in your browser, with no upload">
+<meta property="og:description" content="Merge PDF files in your browser: add several PDFs, put them in order, and download one file. Everything happens on your device, nothing is uploaded, and there is no install and no account.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/merge-pdf/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/merge-pdf.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Merge PDF files in your browser, with no upload">
+<meta name="twitter:description" content="Merge PDF files in your browser: add several PDFs, put them in order, and download one file. Everything happens on your device, nothing is uploaded, and there is no install and no account.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/merge-pdf.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/merge-pdf/#app",
+   "name": "Merge PDF",
+   "url": "https://mwafak-tools.pages.dev/merge-pdf/",
+   "description": "Merge PDF files in your browser: add several PDFs, put them in order, and download one file. Everything happens on your device, nothing is uploaded, and there is no install and no account.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "browserRequirements": "Needs JavaScript",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "featureList": ["Merge several PDFs", "Choose the order", "Runs on your device", "No upload", "No install"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/merge-pdf/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Are my files uploaded?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The PDF is read and written by the page itself, on your device. There is no server side and no network code in the tool."}},
+    {"@type": "Question", "name": "Can it open a password protected PDF?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. An encrypted PDF is refused with a message. Remove the password in a program that can open it first."}},
+    {"@type": "Question", "name": "What is lost when the files are merged?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Every page is kept as it is, with its own size and rotation. Bookmarks, form fields, comments and digital signatures belong to the original files and do not carry over."}},
+    {"@type": "Question", "name": "How many files can I add?",
+     "acceptedAnswer": {"@type": "Answer", "text": "There is no fixed limit, but everything is held in the memory of the tab. A few hundred pages is fine on a phone; a few thousand is better on a computer."}},
+    {"@type": "Question", "name": "Does it work on a phone?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The page works in the browser on Android and iOS, and the merged file goes to your downloads."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-64.png" alt="">
+    <span class="brand">Merge PDF</span>
+    <a class="langbtn" href="../index.html" style="text-decoration:none;margin-inline-start:auto">All tools</a>
+    <button class="langbtn" id="langbtn" style="margin-inline-start:0" type="button">العربية</button>
+  </header>
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">اجمع كذا ملف PDF في ملف واحد، على جهازك انت.</p>
+    <p class="t2">تسحب الملفات، ترتبهم بالترتيب اللي عايزه، وتنزّل ملف واحد — مفيش رفع ولا حساب ولا تثبيت.</p>
+  </div>
+
+  <div class="card" id="tool">
+    <div id="drop">
+      <p><b><span class="en-i">Drop PDF files here</span><span class="ar-i">اسحب ملفات PDF هنا</span></b>
+         <span class="en-i">or choose them below. You can add more at any time.</span>
+         <span class="ar-i">أو اختارهم من الزرار. ينفع تضيف كمان في أي وقت.</span></p>
+      <label class="btn" style="display:inline-block;cursor:pointer">
+        <span class="en-i">Choose PDF files</span><span class="ar-i">اختار ملفات PDF</span>
+        <input type="file" id="file" accept="application/pdf,.pdf" multiple style="display:none">
+      </label>
+    </div>
+
+    <div id="list"></div>
+
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="merge" type="button" disabled>
+        <span class="en-i">Merge into one PDF</span><span class="ar-i">اجمعهم في ملف واحد</span>
+      </button>
+      <button class="btn alt" id="clear" type="button">
+        <span class="en-i">Clear the list</span><span class="ar-i">فضّي اللستة</span>
+      </button>
+    </div>
+
+    <p class="meta" id="status" style="margin-top:14px">No files yet.</p>
+    <div id="result"></div>
+  </div>
+
+  <main class="en">
+    <h1>Put several PDFs into one file, right here.</h1>
+    <p class="lead">Add the files, put them in the order you want, press Merge. The PDF is built by this page on your own device: nothing is uploaded, and there is nothing to install.</p>
+
+    <h2>How it works</h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div><b>Add the PDFs.</b> Drag them onto the box, or use the button. Each one appears in the list with its size.</div></div>
+      <div class="step"><div class="num">2</div><div><b>Put them in order.</b> The arrows move a file up or down; the x takes it out.</div></div>
+      <div class="step"><div class="num">3</div><div><b>Press Merge.</b> The page copies every page into one new document and gives you a download.</div></div>
+      <div class="step"><div class="num">4</div><div><b>Check the count.</b> The line under the button says how many files and how many pages went in.</div></div>
+    </div>
+
+    <h2>What it keeps, and what it does not</h2>
+    <div class="card">
+      <ul>
+        <li>Every page is copied exactly as it is, with its own size, rotation and text.</li>
+        <li>Bookmarks, form fields, comments, attachments and digital signatures belong to the original files; they are not carried into the new one.</li>
+        <li>A password protected PDF is refused with a message instead of producing a broken file.</li>
+        <li>The merged file is a normal PDF: it opens anywhere, and the originals are left untouched.</li>
+      </ul>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <div class="card">
+      <h3>Are my files uploaded?</h3>
+      <p>No. The page reads and writes the PDF on your device. There is no server side, and the tool has no network code.</p>
+      <h3>Can it open a password protected PDF?</h3>
+      <p>No. It says which file is protected and stops. Open that file in a program that can remove the password first.</p>
+      <h3>How big can the files be?</h3>
+      <p>Everything is held in the memory of the tab. A few hundred pages is fine on a phone; a few thousand is better on a computer.</p>
+      <h3>Does it work on a phone?</h3>
+      <p>Yes, in the browser on Android and iOS, and the result goes to your downloads.</p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>اجمع كذا PDF في ملف واحد، من هنا.</h1>
+    <p class="lead">تحط الملفات، ترتبهم بالترتيب اللي عايزه، وتدوس Merge. الملف بيتبني على جهازك انت: مفيش رفع، ومفيش حاجة تتثبت.</p>
+
+    <h2>بيشتغل إزاي</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حط ملفات الـPDF.</b> اسحبهم على الصندوق أو استخدم الزرار. كل ملف بيظهر في اللستة بحجمه.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>رتّبهم.</b> الأسهم بتحرّك الملف فوق أو تحت، والـ× بيشيله.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>دوس Merge.</b> الصفحة بتنقل كل صفحة في مستند جديد وتديك ملف للتحميل.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>اتأكد من العدد.</b> السطر اللي تحت الزرار بيقول كام ملف وكام صفحة دخلوا.</div></div>
+    </div>
+
+    <h2>بيحافظ على إيه ومش بيحافظ على إيه</h2>
+    <div class="card">
+      <ul>
+        <li>كل صفحة بتتنقل زي ما هي، بمقاسها ودورانها ونصها.</li>
+        <li>الفهارس وحقول الفورم والتعليقات والمرفقات والتوقيعات الرقمية بتاعة الملفات الأصلية، ومش بتنتقل للملف الجديد.</li>
+        <li>ملف محمي بكلمة سر بيترفض برسالة واضحة بدل ما يطلع ملف بايظ.</li>
+        <li>الملف الناتج PDF عادي بيفتح في أي مكان، والملفات الأصلية مش بتتلمس.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>ملفاتي بتترفع؟</h3>
+      <p>لأ. الصفحة بتقرا وتكتب الـPDF على جهازك. مفيش سيرفر، والأداة مفيهاش كود شبكة.</p>
+      <h3>بتفتح ملف محمي بكلمة سر؟</h3>
+      <p>لأ. بتقولك أنهي ملف محمي وتقف. افتح الملف ده في برنامج بيشيل كلمة السر الأول.</p>
+      <h3>أقصى حجم إيه؟</h3>
+      <p>كل حاجة في ذاكرة التاب. كام مية صفحة تمام على الموبايل، وكام ألف أحسن على كمبيوتر.</p>
+      <h3>بتشتغل على الموبايل؟</h3>
+      <p>أيوه، في المتصفح على أندرويد وiOS، والناتج بيروح للتحميلات.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">Merge PDF &middot; <a href="../privacy.html">Privacy</a> &middot; The PDF never leaves your device.</div>
+    <div class="ar">دمج PDF &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الملف مش بيسيب جهازك.</div>
+  </footer>
+</div>
+
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script src="../assets/pdf-merge.js"></script>
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('mergepdf-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('mergepdf-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+</body>
+</html>
