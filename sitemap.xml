@@ -260,4 +260,20 @@
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/shortener</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/shortener"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/shortener/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/shortener"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/shortener/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/shortener"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/shortener/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/shortener"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
 </urlset>
