@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto clickers: how to use one safely, and when not to</title>
+<meta name="description" content="What an auto clicker actually does on Windows, when it is fine to use, when it gets you banned, why Windows warns about the file, and how to stop it.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/auto-clicker/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="Auto clickers: how to use one safely, and when not to">
+<meta property="og:description" content="What an auto clicker actually does on Windows, when it is fine to use, when it gets you banned, why Windows warns about the file, and how to stop it.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/auto-clicker/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/clickmate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Auto clickers: how to use one safely, and when not to">
+<meta name="twitter:description" content="What an auto clicker actually does on Windows, when it is fine to use, when it gets you banned, why Windows warns about the file, and how to stop it.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/clickmate.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mwafak-tools.pages.dev/auto-clicker/#article",
+   "headline": "Auto clickers: how to use one safely, and when not to",
+   "description": "What an auto clicker actually does on Windows, when it is fine to use, when it gets you banned, why Windows warns about the file, and how to stop it.",
+   "url": "https://mwafak-tools.pages.dev/auto-clicker/",
+   "inLanguage": "en",
+   "about": {
+    "@type": "Thing",
+    "name": "Auto clickers: safe use, and the line not to cross."
+   },
+   "isPartOf": {
+    "@id": "https://mwafak-tools.pages.dev/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/auto-clicker/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Will an auto clicker get me banned in a game?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In any online game with anti-cheat or rules against automation, yes, that is the usual outcome. Use it in offline tools and single-player idle games, not in anything competitive."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is an auto clicker a virus?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A legitimate one is a small program that sends standard Windows input. This one has no network code at all, so it cannot send anything anywhere. Check the SHA-256 on the download page against the file you saved."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does Windows say 'Windows protected your PC'?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The file is not code-signed yet, so SmartScreen warns about any new .exe from the internet. Click More info, then Run anyway."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can it click in the background or on another window?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It clicks at the current cursor position, on whatever is under the pointer. It does not click inside a background window."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I stop it quickly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Press F6 again, or move the pointer off the target first if a click could do damage. There is also a Stop button in the window."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on Windows 10 and 11?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, 64-bit Windows 10 and 11. There is no install: it is one .exe, and deleting it is the whole uninstall."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">Browser Tools</span>
+    <button class="langbtn" id="langbtn" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>Auto clickers: safe use, and the line not to cross.</h1>
+    <p class="lead">An auto clicker sends mouse clicks at a set interval. That is useful for testing and for repetitive chores, and it is a ban in most online games. Here is the honest version.</p>
+
+    <div class="cta">
+      <a class="btn" href="../clickmate/">Get ClickMate for Windows</a>
+    </div>
+    <p class="meta">Free, in the browser or a single .exe. No account.</p>
+
+    <h2>What it actually does</h2>
+    <p>It calls the standard Windows <code>SendInput</code> function, the same one a real mouse uses, at the interval you set, at the current cursor position. No hooks, no DLL injection, no reading the screen. Windows cannot tell those clicks apart from a very fast human, which is exactly why games care.</p>
+    <h2>Where it is fine</h2>
+    <ul><li><b>Repetitive chores:</b> clicking a button a few hundred times in an offline tool, expanding a long list, stepping through a form.</li><li><b>Testing your own interface:</b> does the button survive 500 clicks in a row? Does the counter drift?</li><li><b>Idle clickers and offline games</b> you play alone, where nothing is being measured against other people.</li></ul>
+    <h2>Where it is not</h2>
+    <p>Online games with anti-cheat systems, ranked matches, anything with an economy other players compete in, and any service whose rules forbid automation. Anti-cheat looks for exactly this pattern, and the outcome is usually a ban of the account, not a warning. If the rules of the game or the site do not clearly allow it, assume it is not allowed.</p>
+    <h2>Why Windows warns about the file</h2>
+    <p>Windows shows <b>Windows protected your PC</b> for any unsigned .exe downloaded from the internet. It is reputation, not a virus finding. Click <b>More info</b>, then <b>Run anyway</b>, and compare the SHA-256 on the download page with the file you saved. If an antivirus flags it, that is a different message and worth reading before you run anything.</p>
+    <h2>Starting and stopping</h2>
+    <p>The default hotkey is <b>F6</b> and it works from any window, including full-screen apps. If another program already owns F6, ClickMate tells you and you can use the Start button instead. It never clicks on its own window, so pressing Start with the pointer still on the button does not stop it by accident. The counter shows how many clicks were sent, which is the fastest way to notice the interval is wrong.</p>
+
+    <h2>Questions people actually ask</h2>
+    <h3>Will an auto clicker get me banned in a game?</h3>
+    <p>In any online game with anti-cheat or rules against automation, yes, that is the usual outcome. Use it in offline tools and single-player idle games, not in anything competitive.</p>
+    <h3>Is an auto clicker a virus?</h3>
+    <p>A legitimate one is a small program that sends standard Windows input. This one has no network code at all, so it cannot send anything anywhere. Check the SHA-256 on the download page against the file you saved.</p>
+    <h3>Why does Windows say 'Windows protected your PC'?</h3>
+    <p>The file is not code-signed yet, so SmartScreen warns about any new .exe from the internet. Click More info, then Run anyway.</p>
+    <h3>Can it click in the background or on another window?</h3>
+    <p>It clicks at the current cursor position, on whatever is under the pointer. It does not click inside a background window.</p>
+    <h3>How do I stop it quickly?</h3>
+    <p>Press F6 again, or move the pointer off the target first if a click could do damage. There is also a Stop button in the window.</p>
+    <h3>Does it work on Windows 10 and 11?</h3>
+    <p>Yes, 64-bit Windows 10 and 11. There is no install: it is one .exe, and deleting it is the whole uninstall.</p>
+
+    <h2>Related</h2>
+    <p><a href="../duplicate-files/">Find duplicate photos without deleting the wrong one</a> &middot; <a href="../photos-to-pdf/">Photos into one PDF, in the right order</a> &middot; <a href="../">All tools</a></p>
+  </main>
+
+  <main class="ar">
+    <h1>الأوتو كليكر: الاستخدام الآمن، والخط اللي متعديهوش.</h1>
+    <p class="lead">الأوتو كليكر بيبعت نقرات ماوس بفاصل زمني تحدده. ده مفيد في الاختبار والشغل المتكرر، وبان في أغلب الألعاب الأونلاين. ودي النسخة الصادقة.</p>
+
+    <div class="cta">
+      <a class="btn" href="../clickmate/">نزّل ClickMate للويندوز</a>
+    </div>
+    <p class="meta">مجاني، في المتصفح أو ملف واحد. من غير أي حساب.</p>
+
+    <h2>بيعمل إيه فعلًا</h2>
+    <p>بينادي دالة ويندوز القياسية <code>SendInput</code>، نفس اللي بيستخدمها ماوس حقيقي، بالفاصل اللي إنت محدده، ومكان المؤشر الحالي. مفيش هوكس، مفيش حقن مكتبات، ومفيش قراءة للشاشة. ويندوز مش بيفرّق بين النقرات دي وإنسان سريع جدًا، وده بالظبط اللي بيقلق الألعاب.</p>
+    <h2>فين عادي</h2>
+    <ul><li><b>شغل متكرر:</b> تدوس زرار مئات المرات في برنامج أوفلاين، تفتح ليستة طويلة، تعدّي على فورم.</li><li><b>اختبار واجهتك إنت:</b> الزرار يستحمل ٥٠٠ دوسة ورا بعض؟ العدّاد بيفلت؟</li><li><b>ألعاب أوفلاين وidle</b> بتلعبها لوحدك، ومفيش حاجة بتتقاس مع ناس تانية.</li></ul>
+    <h2>فين لأ</h2>
+    <p>الألعاب الأونلاين اللي فيها anti-cheat، والماتشات المصنّفة، وأي حاجة فيها اقتصاد بينافس فيه ناس تانية، وأي خدمة قواعدها بتمنع الأتمتة. أنظمة الحماية بتدور على النمط ده بالظبط، والنتيجة عادةً بان للحساب مش تحذير. لو قواعد اللعبة أو الموقع مش بتسمح بيه صريح، اعتبره ممنوع.</p>
+    <h2>ويندوز بيحذّر من الملف ليه</h2>
+    <p>ويندوز بيعرض <b class="ltr">Windows protected your PC</b> لأي ملف تنفيذي مش موقّع جاي من النت. ده تقييم سمعة مش نتيجة فيروس. دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>، وقارن بصمة SHA-256 اللي على صفحة التحميل بالملف اللي حفظته. أما لو برنامج الحماية نبّه، دي رسالة تانية تستاهل تقراها قبل ما تشغّل أي حاجة.</p>
+    <h2>التشغيل والإيقاف</h2>
+    <p>الهوت كي الافتراضي <b>F6</b> وشغال من أي نافذة، حتى البرامج على الشاشة الكاملة. لو برنامج تاني شغال على F6، البرنامج بيقولك وتقدر تستخدم زرار البدء. وهو مش بينقر على نافذته هو، فلو دست البدء والمؤشر لسه على الزرار مش هيوقف نفسه بالغلط. العدّاد بيوريك عدد النقرات، وده أسرع طريقة تلاحظ إن الفاصل غلط.</p>
+
+    <h2>أسئلة بتتكرر</h2>
+    <h3>الأوتو كليكر بيعمل بان في الألعاب؟</h3>
+    <p>في أي لعبة أونلاين فيها anti-cheat أو قواعد بتمنع الأتمتة، أيوة وده النتيجة المعتادة. استخدمه في أدوات أوفلاين وألعاب فردية، مش في أي حاجة تنافسية.</p>
+    <h3>الأوتو كليكر فيروس؟</h3>
+    <p>البرنامج السليم برنامج صغير بيبعت إدخال ويندوز القياسي. ده مالوش كود شبكة خالص، فمستحيل يبعت حاجة في أي مكان. قارن بصمة SHA-256 اللي على صفحة التحميل بالملف اللي نزّلته.</p>
+    <h3>ليه ويندوز بيقول رسالة حماية؟</h3>
+    <p>الملف لسه مش موقّع رقمياً، فحاجز الحماية بيحذّر من أي ملف تنفيذي جديد جاي من النت. دوس More info وبعدها Run anyway.</p>
+    <h3>بينقر في الخلفية أو على نافذة تانية؟</h3>
+    <p>بينقر مكان المؤشر الحالي، على أي حاجة تحت المؤشر. مش بينقر جوه نافذة في الخلفية.</p>
+    <h3>أوقفه بسرعة إزاي؟</h3>
+    <p>اضغط F6 تاني، أو حرّك المؤشر بعيد عن الهدف الأول لو النقرة ممكن تعمل حاجة. وفي زرار إيقاف في النافذة.</p>
+    <h3>بيشتغل على ويندوز ١٠ و ١١؟</h3>
+    <p>أيوة، ويندوز ١٠ و ١١ نسخة ٦٤ بت. مفيش تثبيت: ملف واحد، ومسحه هو كل عملية الإزالة.</p>
+
+    <h2>كمان</h2>
+    <p><a href="../duplicate-files/?lang=ar">لاقي الصور المكررة من غير ما تمسح الغلط</a> &middot; <a href="../photos-to-pdf/?lang=ar">الصور في PDF واحد بالترتيب الصح</a> &middot; <a href="../ar">كل الأدوات</a></p>
+  </main>
+
+  <footer>
+    <div class="en">
+      Browser Tools &middot; <a href="../privacy">Privacy</a> &middot; This page loads nothing from other servers.
+    </div>
+    <div class="ar">
+      أدوات المتصفح &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.
+    </div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('guide-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    setLang(root.getAttribute('dir') !== 'rtl');
+  });
+  var q = location.search.indexOf('lang=ar') >= 0;
+  try {
+    if (q || localStorage.getItem('guide-lang') === 'ar') setLang(true);
+  } catch (e) { if (q) setLang(true); }
+</script>
+</body>
+</html>

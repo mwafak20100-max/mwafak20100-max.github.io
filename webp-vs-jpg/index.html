@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebP or JPG: which one should you use?</title>
+<meta name="description" content="Where WebP is smaller and where JPG still wins, what happens to transparency, and how to convert either way in the browser without uploading.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/webp-vs-jpg/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="WebP or JPG: which one should you use?">
+<meta property="og:description" content="Where WebP is smaller and where JPG still wins, what happens to transparency, and how to convert either way in the browser without uploading.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/webp-vs-jpg/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/webp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WebP or JPG: which one should you use?">
+<meta name="twitter:description" content="Where WebP is smaller and where JPG still wins, what happens to transparency, and how to convert either way in the browser without uploading.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/webp.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mwafak-tools.pages.dev/webp-vs-jpg/#article",
+   "headline": "WebP or JPG: which one should you use?",
+   "description": "Where WebP is smaller and where JPG still wins, what happens to transparency, and how to convert either way in the browser without uploading.",
+   "url": "https://mwafak-tools.pages.dev/webp-vs-jpg/",
+   "inLanguage": "en",
+   "about": {
+    "@type": "Thing",
+    "name": "WebP or JPG: which one?"
+   },
+   "isPartOf": {
+    "@id": "https://mwafak-tools.pages.dev/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/webp-vs-jpg/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is WebP smaller than JPG?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At the same visible quality, usually yes, by roughly a quarter to a third. The saving depends on the picture: photos gain a lot, flat graphics gain even more."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does every browser show WebP?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Current Chrome, Edge, Firefox and Safari do. Very old browsers and some desktop apps do not, which is why JPG is still the safe format for anything outside a website."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can WebP have a transparent background?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, like PNG. JPG cannot keep transparency at all."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will converting lose quality?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every conversion re-encodes the image once. Converting JPG to WebP at high quality is close to invisible; converting back and forth many times slowly adds artefacts, so convert once from the original."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the file uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The converter runs in your browser, and the file never leaves your device."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I use WebP for a logo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if it goes on a website: WebP keeps transparency and is smaller than PNG. For a logo you send to a print shop, keep a PNG or a vector file."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">Browser Tools</span>
+    <button class="langbtn" id="langbtn" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>WebP or JPG: which one?</h1>
+    <p class="lead">WebP usually makes a smaller file at the same quality. JPG still opens everywhere. The right answer depends on where the image is going, not on which format is newer.</p>
+
+    <div class="cta">
+      <a class="btn" href="../webp/">Convert an image</a>
+    </div>
+    <p class="meta">Free, in the browser or a single .exe. No account.</p>
+
+    <h2>Where WebP wins</h2>
+    <ul><li><b>Websites.</b> Every current browser (Chrome, Edge, Firefox, Safari 14 and later) shows WebP, and the file is typically 25 to 35 percent smaller than JPG at the same visible quality. Smaller file, faster page.</li><li><b>Transparency.</b> WebP keeps a transparent background the way PNG does. JPG cannot: transparent areas turn white or black.</li><li><b>Mixed content.</b> One format for photos, logos and screenshots, instead of juggling PNG and JPG.</li></ul>
+    <h2>Where JPG still wins</h2>
+    <ul><li><b>Old software.</b> Some desktop programs, older Office versions and print shops' upload tools still refuse WebP. Windows also needs an extension in some versions to show WebP thumbnails.</li><li><b>Anything that gets printed.</b> A print shop will ask for JPG or TIFF, not WebP.</li><li><b>Upload forms.</b> Many government and school forms accept JPG and PNG only.</li></ul>
+    <h2>Convert either way</h2>
+    <div class="step"><div class="num">1</div><div>Open the <a href="../webp/">WebP converter</a>.</div></div><div class="step"><div class="num">2</div><div>Drop the files and choose the output format: WebP for a website, JPG for a form or a print shop, PNG when you need transparency.</div></div><div class="step"><div class="num">3</div><div>Download. Nothing is uploaded; the conversion runs in your browser.</div></div>
+    <h2>The one rule worth remembering</h2>
+    <p>Converting never adds detail back. If you start from a small JPG and convert it to WebP, you get a small WebP with the same detail. Always convert from the best copy you have, and keep it.</p>
+
+    <h2>Questions people actually ask</h2>
+    <h3>Is WebP smaller than JPG?</h3>
+    <p>At the same visible quality, usually yes, by roughly a quarter to a third. The saving depends on the picture: photos gain a lot, flat graphics gain even more.</p>
+    <h3>Does every browser show WebP?</h3>
+    <p>Current Chrome, Edge, Firefox and Safari do. Very old browsers and some desktop apps do not, which is why JPG is still the safe format for anything outside a website.</p>
+    <h3>Can WebP have a transparent background?</h3>
+    <p>Yes, like PNG. JPG cannot keep transparency at all.</p>
+    <h3>Will converting lose quality?</h3>
+    <p>Every conversion re-encodes the image once. Converting JPG to WebP at high quality is close to invisible; converting back and forth many times slowly adds artefacts, so convert once from the original.</p>
+    <h3>Is the file uploaded?</h3>
+    <p>No. The converter runs in your browser, and the file never leaves your device.</p>
+    <h3>Should I use WebP for a logo?</h3>
+    <p>Yes, if it goes on a website: WebP keeps transparency and is smaller than PNG. For a logo you send to a print shop, keep a PNG or a vector file.</p>
+
+    <h2>Related</h2>
+    <p><a href="../compress-photo/">Make a photo smaller for an upload limit</a> &middot; <a href="../json-errors/">Why your JSON is invalid, and how to find the line</a> &middot; <a href="../">All tools</a></p>
+  </main>
+
+  <main class="ar">
+    <h1>WebP ولا JPG: تختار أنهي؟</h1>
+    <p class="lead">WebP غالبًا بيدي ملف أصغر بنفس الجودة، وJPG لسه بيفتح في أي مكان. القرار بيعتمد على الصورة رايحة فين، مش على أنهي صيغة أحدث.</p>
+
+    <div class="cta">
+      <a class="btn" href="../webp/ar">حوّل صورة</a>
+    </div>
+    <p class="meta">مجاني، في المتصفح أو ملف واحد. من غير أي حساب.</p>
+
+    <h2>فين WebP بيكسب</h2>
+    <ul><li><b>المواقع.</b> كل المتصفحات الحالية (كروم وإيدج وفايرفوكس وسفاري ١٤ وأحدث) بتعرض WebP، والملف عادةً أصغر من JPG بـ٢٥ لـ٣٥٪ بنفس الجودة الظاهرة. ملف أصغر، صفحة أسرع.</li><li><b>الشفافية.</b> WebP بيحفظ الخلفية الشفافة زي PNG. JPG مش بيعرف: المناطق الشفافة بتبقى بيضاء أو سودا.</li><li><b>محتوى متنوع.</b> صيغة واحدة للصور والشعارات والسكرين شوت، بدل ما تلف بين PNG وJPG.</li></ul>
+    <h2>فين JPG لسه بيكسب</h2>
+    <ul><li><b>البرامج القديمة.</b> بعض برامج الكمبيوتر وإصدارات أوفيس القديمة وأدوات الرفع عند المطابع لسه بترفض WebP. وويندوز كمان محتاج إضافة في بعض الإصدارات عشان يعرض الصورة المصغّرة.</li><li><b>أي حاجة هتتطبع.</b> المطبعة هتطلب JPG أو TIFF، مش WebP.</li><li><b>فورمات الرفع.</b> فورمات حكومية ومدارس كتير بتقبل JPG وPNG بس.</li></ul>
+    <h2>حوّل في أي اتجاه</h2>
+    <div class="step"><div class="num">1</div><div>افتح <a href="../webp/ar">محوّل WebP</a>.</div></div><div class="step"><div class="num">2</div><div>ارمي الملفات واختار صيغة الخروج: WebP لموقع، JPG لفورم أو مطبعة، PNG لما تحتاج شفافية.</div></div><div class="step"><div class="num">3</div><div>نزّل. مفيش رفع، التحويل بيحصل في متصفحك.</div></div>
+    <h2>قاعدة واحدة تستاهل تفتكرها</h2>
+    <p>التحويل مش بيرجّع تفاصيل. لو بدأت من JPG صغيرة وحولتها WebP، بتطلع WebP صغيرة بنفس التفاصيل. حوّل دايمًا من أحسن نسخة عندك، وسيبها معاك.</p>
+
+    <h2>أسئلة بتتكرر</h2>
+    <h3>WebP أصغر من JPG؟</h3>
+    <p>على نفس الجودة الظاهرة، غالبًا أيوة، بحوالي الربع للتلت. التوفير بيعتمد على الصورة: الصور الفوتوغرافية بتكسب كتير، والرسومات المسطحة أكتر.</p>
+    <h3>كل المتصفحات بتعرض WebP؟</h3>
+    <p>كروم وإيدج وفايرفوكس وسفاري الحاليين أيوة. المتصفحات القديمة جدًا وبعض برامج الكمبيوتر لأ، عشان كده JPG لسه الصيغة الآمنة لأي حاجة بره الموقع.</p>
+    <h3>WebP بياخد خلفية شفافة؟</h3>
+    <p>أيوة، زي PNG. وJPG مش بيحفظ الشفافية خالص.</p>
+    <h3>التحويل بيقلل الجودة؟</h3>
+    <p>كل تحويل بيعيد ترميز الصورة مرة واحدة. من JPG لـWebP بجودة عالية الفرق شبه مش باين؛ لكن التحويل ذهابًا وإيابًا كتير بيجمع عيوب، فحوّل مرة واحدة من الأصل.</p>
+    <h3>الملف بيترفع؟</h3>
+    <p>لأ. المحوّل بيشتغل في متصفحك، والملف مش بيطلع من جهازك.</p>
+    <h3>أستخدم WebP للوجو؟</h3>
+    <p>أيوة لو رايح على موقع: WebP بيحفظ الشفافية وأصغر من PNG. أما لوجو لمطبعة، سيب PNG أو ملف فيكتور.</p>
+
+    <h2>كمان</h2>
+    <p><a href="../compress-photo/?lang=ar">تصغّر صورة لحد ما تدخل في حد الحجم</a> &middot; <a href="../json-errors/?lang=ar">ليه ملف الجيسون بتاعك غلط، وإزاي تلاقي السطر</a> &middot; <a href="../ar">كل الأدوات</a></p>
+  </main>
+
+  <footer>
+    <div class="en">
+      Browser Tools &middot; <a href="../privacy">Privacy</a> &middot; This page loads nothing from other servers.
+    </div>
+    <div class="ar">
+      أدوات المتصفح &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.
+    </div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('guide-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    setLang(root.getAttribute('dir') !== 'rtl');
+  });
+  var q = location.search.indexOf('lang=ar') >= 0;
+  try {
+    if (q || localStorage.getItem('guide-lang') === 'ar') setLang(true);
+  } catch (e) { if (q) setLang(true); }
+</script>
+</body>
+</html>

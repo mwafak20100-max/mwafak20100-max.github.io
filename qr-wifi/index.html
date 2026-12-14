@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi QR code: how to make one that actually connects</title>
+<meta name="description" content="How to make a QR code for a Wi-Fi network that phones actually join: the exact format, hidden networks, special characters, and why some codes never work.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/qr-wifi/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="Wi-Fi QR code: how to make one that actually connects">
+<meta property="og:description" content="How to make a QR code for a Wi-Fi network that phones actually join: the exact format, hidden networks, special characters, and why some codes never work.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/qr-wifi/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/qr-code-generator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wi-Fi QR code: how to make one that actually connects">
+<meta name="twitter:description" content="How to make a QR code for a Wi-Fi network that phones actually join: the exact format, hidden networks, special characters, and why some codes never work.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/qr-code-generator.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mwafak-tools.pages.dev/qr-wifi/#article",
+   "headline": "Wi-Fi QR code: how to make one that actually connects",
+   "description": "How to make a QR code for a Wi-Fi network that phones actually join: the exact format, hidden networks, special characters, and why some codes never work.",
+   "url": "https://mwafak-tools.pages.dev/qr-wifi/",
+   "inLanguage": "en",
+   "about": {
+    "@type": "Thing",
+    "name": "A Wi-Fi QR code that actually connects."
+   },
+   "isPartOf": {
+    "@id": "https://mwafak-tools.pages.dev/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/qr-wifi/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do I need internet to read a Wi-Fi QR code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The code is just text. The phone's camera reads it and the phone joins the network with the details inside it. That is why it works for a network that has no internet at all."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I put the Wi-Fi code on a public poster?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only for a guest network you are happy to share. Anyone who photographs it has the password. Change the guest password when you stop wanting that."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my phone say 'no usable data' or just open a text?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The code is not in the Wi-Fi format: it is probably a plain text or a link. Rebuild it with the Wi-Fi option so the text starts with WIFI:."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "The code scans but the phone does not join",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Check the network name letter by letter, the security type, and whether the network is hidden. Also check that the phone is in range of the 2.4 GHz or 5 GHz band the router is broadcasting; the code cannot choose a band."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use one code for 2.4 GHz and 5 GHz?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only if both bands share the same network name and password, which is the default on most routers. If they have different names, each needs its own code."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the code work on iPhone and Android?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Current iPhone cameras recognise it directly, and Android phones offer it through the camera or Google Lens. No app is needed."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">Browser Tools</span>
+    <button class="langbtn" id="langbtn" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>A Wi-Fi QR code that actually connects.</h1>
+    <p class="lead">Guests typing a long password is where Wi-Fi sharing goes wrong. A QR code fixes it, if it is built the right way. Here is what the code has to contain, and the three things that break most of them.</p>
+
+    <div class="cta">
+      <a class="btn" href="../qr-code-generator/">Make a Wi-Fi QR code</a>
+    </div>
+    <p class="meta">Free, in the browser or a single .exe. No account.</p>
+
+    <h2>What the code actually contains</h2>
+    <p>A Wi-Fi QR code is not a link. It holds a short line of text in a format phones recognise: <code>WIFI:T:WPA;S:NetworkName;P:password;;</code>. <b>T</b> is the security type, <b>S</b> the network name (SSID), <b>P</b> the password. The phone reads it, sees a Wi-Fi network it can join, and offers to connect. Nothing is sent to a server, and the phone does not need internet to read the code.</p><p>If the security type is wrong, or the network name does not match exactly, the phone will read the code and then fail to join. That is the most common reason a Wi-Fi code 'does not work'.</p>
+    <h2>The three things that break a Wi-Fi code</h2>
+    <ul><li><b>Security type.</b> Almost every home router today is WPA/WPA2/WPA3, which is <code>WPA</code> in the code. Only a very old router on WEP needs <code>WEP</code>, and an open network needs <code>nopass</code>.</li><li><b>Special characters in the name or password.</b> A semicolon, comma, colon or backslash has a meaning inside that format, so it has to be escaped with a backslash. A password like <code>pass;word</code> breaks the code if it is typed raw.</li><li><b>Hidden networks.</b> If the router does not broadcast its name, the code needs the hidden flag (<code>H:true</code>) as well, otherwise the phone searches for a network it cannot see.</li></ul>
+    <h2>Make one in a minute</h2>
+    <div class="step"><div class="num">1</div><div>Open the <a href="../qr-code-generator/">QR code generator</a> and choose the Wi-Fi tab.</div></div><div class="step"><div class="num">2</div><div>Type the network name exactly as the phone sees it, then the password. Tick the hidden-network box only if the router hides the name.</div></div><div class="step"><div class="num">3</div><div>Download the PNG. Test it with your own phone before you print it.</div></div><p>The code is drawn on your device, so the password never leaves it. That matters: a Wi-Fi password in a code is still a password.</p>
+    <h2>Printing it so it scans</h2>
+    <p>Print it at least 3 cm square for a phone at arm's length, keep the white border around the code (that margin is part of the format, not decoration), and never stretch it out of square. Put it where light falls on it, not behind glass that reflects a window.</p>
+    <h2>What a static code cannot do</h2>
+    <p>A static code holds the password itself. If you change the password, every printed copy becomes wrong, and you print new ones. The upside is that nothing can switch it off: there is no service in the middle, no expiry, and no way for a company to disable your code or count who scanned it.</p>
+
+    <h2>Questions people actually ask</h2>
+    <h3>Do I need internet to read a Wi-Fi QR code?</h3>
+    <p>No. The code is just text. The phone's camera reads it and the phone joins the network with the details inside it. That is why it works for a network that has no internet at all.</p>
+    <h3>Should I put the Wi-Fi code on a public poster?</h3>
+    <p>Only for a guest network you are happy to share. Anyone who photographs it has the password. Change the guest password when you stop wanting that.</p>
+    <h3>Why does my phone say 'no usable data' or just open a text?</h3>
+    <p>The code is not in the Wi-Fi format: it is probably a plain text or a link. Rebuild it with the Wi-Fi option so the text starts with WIFI:.</p>
+    <h3>The code scans but the phone does not join</h3>
+    <p>Check the network name letter by letter, the security type, and whether the network is hidden. Also check that the phone is in range of the 2.4 GHz or 5 GHz band the router is broadcasting; the code cannot choose a band.</p>
+    <h3>Can I use one code for 2.4 GHz and 5 GHz?</h3>
+    <p>Only if both bands share the same network name and password, which is the default on most routers. If they have different names, each needs its own code.</p>
+    <h3>Does the code work on iPhone and Android?</h3>
+    <p>Yes. Current iPhone cameras recognise it directly, and Android phones offer it through the camera or Google Lens. No app is needed.</p>
+
+    <h2>Related</h2>
+    <p><a href="../compress-photo/">Make a photo smaller for an upload limit</a> &middot; <a href="../webp-vs-jpg/">WebP or JPG: which one should you use?</a> &middot; <a href="../">All tools</a></p>
+  </main>
+
+  <main class="ar">
+    <h1>رمز واي-فاي بيدخل فعلًا.</h1>
+    <p class="lead">الضيوف بيكتبوا باسورد طويل، وده اللي بيبوّظ مشاركة الواي-فاي. الرمز بيحل ده لو اتعمل صح. وده اللي لازم يكون جواه، وتلات حاجات بتكسر أغلب الرموز.</p>
+
+    <div class="cta">
+      <a class="btn" href="../qr-code-generator/ar">اعمل رمز واي-فاي</a>
+    </div>
+    <p class="meta">مجاني، في المتصفح أو ملف واحد. من غير أي حساب.</p>
+
+    <h2>الرمز جواه إيه فعلًا</h2>
+    <p>رمز الواي-فاي مش لينك. جواه سطر نص قصير الموبايل بيعرفه: <code>WIFI:T:WPA;S:اسم الشبكة;P:الباسورد;;</code>. الحرف <b>T</b> نوع الحماية، و<b>S</b> اسم الشبكة، و<b>P</b> الباسورد. الموبايل بيقرا السطر، يلاقي شبكة يقدر يدخلها، ويعرض عليه الاتصال. مفيش حاجة بتتبعت لسيرفر، والموبايل مش محتاج نت عشان يقرا الرمز.</p><p>لو نوع الحماية غلط، أو اسم الشبكة مش مطابق بالحرف، الموبايل هيقرا الرمز وبعدين يفشل يدخل. وده أشهر سبب إن رمز واي-فاي «مش شغال».</p>
+    <h2>التلات حاجات اللي بتكسر الرمز</h2>
+    <ul><li><b>نوع الحماية.</b> كل راوتر البيت تقريبًا اليوم WPA/WPA2/WPA3، واللي بيتكتب في الرمز <code>WPA</code>. راوتر قديم جدًا على WEP بس هو اللي محتاج <code>WEP</code>، والشبكة المفتوحة محتاجة <code>nopass</code>.</li><li><b>حروف خاصة في الاسم أو الباسورد.</b> الفاصلة المنقوطة والفواصل والنقطتين والشرطة المائلة ليها معنى جوه الصيغة دي، فلازم يتحط قبلها شرطة مائلة عكسية. باسورد زي <code>pass;word</code> بيكسر الرمز لو اتكتب زي ما هو.</li><li><b>الشبكات المخفية.</b> لو الراوتر مش بيعلن اسمه، الرمز محتاج علامة الإخفاء (<code>H:true</code>) كمان، وإلا الموبايل بيدوّر على شبكة مش شايفها.</li></ul>
+    <h2>اعمله في دقيقة</h2>
+    <div class="step"><div class="num">1</div><div>افتح <a href="../qr-code-generator/ar">مولّد الرموز</a> واختار تبويب الواي-فاي.</div></div><div class="step"><div class="num">2</div><div>اكتب اسم الشبكة بالظبط زي ما الموبايل شايفه، وبعدين الباسورد. علّم على خانة الشبكة المخفية بس لو الراوتر مخبّي الاسم.</div></div><div class="step"><div class="num">3</div><div>نزّل الصورة، وجرّبها بموبايلك قبل ما تطبعها.</div></div><p>الرمز بيترسم على جهازك، فالباسورد مش بيطلع منه. وده مهم: باسورد الواي-فاي اللي جوه رمز هو باسورد برضه.</p>
+    <h2>طبعه عشان يتقرا</h2>
+    <p>اطبعه على الأقل ٣ سم مربع عشان موبايل على مسافة ذراع، وسيب الإطار الأبيض حواليه (الهامش ده جزء من الصيغة مش زينة)، ومطّطوش عشان يبقى مستطيل. وحطه في مكان النور بيوصله، مش ورا زجاج بيعكس شباك.</p>
+    <h2>الرمز الثابت مش بيعمل إيه</h2>
+    <p>الرمز الثابت جواه الباسورد نفسه. لو غيّرت الباسورد، كل نسخة مطبوعة بتبقى غلط وتطبع غيرها. المقابل إن مفيش حاجة تقدر توقّفه: مفيش خدمة في النص، ولا انتهاء صلاحية، ولا شركة تقدر تعطّل رمزك أو تعدّ مين قراه.</p>
+
+    <h2>أسئلة بتتكرر</h2>
+    <h3>محتاج نت عشان تقرا رمز الواي-فاي؟</h3>
+    <p>لأ. الرمز نص عادي. كاميرا الموبايل بتقراه والموبايل بيدخل الشبكة بالبيانات اللي جواه. عشان كده بيشتغل مع شبكة ملهاش نت أصلاً.</p>
+    <h3>ينفع أحط رمز الواي-فاي على بوستر عام؟</h3>
+    <p>لو دي شبكة ضيوف وإنت موافق إنها تتشارك، أي حد يصوّر الرمز بيبقى معاه الباسورد. غيّر باسورد الضيوف لما تبطّل تشاركها.</p>
+    <h3>ليه الموبايل بيقول مفيش بيانات أو بيفتح نص؟</h3>
+    <p>الرمز مش بصيغة الواي-فاي: غالبًا نص عادي أو لينك. اعمله تاني من خيار الواي-فاي عشان النص يبدأ بـ WIFI:.</p>
+    <h3>الرمز بيتقرا بس الموبايل مش بيدخل</h3>
+    <p>راجع اسم الشبكة حرف حرف، ونوع الحماية، وهل الشبكة مخفية. وكمان اتأكد إن الموبايل في مدى التردد اللي الراوتر شغال عليه (2.4 أو 5 جيجا)؛ الرمز مش بيختار تردد.</p>
+    <h3>ينفع رمز واحد للـ2.4 والـ5 جيجا؟</h3>
+    <p>لو الترددين بنفس اسم الشبكة والباسورد، وده الافتراضي في أغلب الراوترات. لو أسماء مختلفة، كل واحد محتاج رمز لوحده.</p>
+    <h3>الرمز بيشتغل على آيفون وأندرويد؟</h3>
+    <p>أيوة. كاميرا الآيفون الحالية بتقراه على طول، وأندرويد بيعرضه من الكاميرا أو Google Lens. مفيش تطبيق مطلوب.</p>
+
+    <h2>كمان</h2>
+    <p><a href="../compress-photo/?lang=ar">تصغّر صورة لحد ما تدخل في حد الحجم</a> &middot; <a href="../webp-vs-jpg/?lang=ar">WebP ولا JPG: تختار أنهي؟</a> &middot; <a href="../ar">كل الأدوات</a></p>
+  </main>
+
+  <footer>
+    <div class="en">
+      Browser Tools &middot; <a href="../privacy">Privacy</a> &middot; This page loads nothing from other servers.
+    </div>
+    <div class="ar">
+      أدوات المتصفح &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.
+    </div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('guide-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    setLang(root.getAttribute('dir') !== 'rtl');
+  });
+  var q = location.search.indexOf('lang=ar') >= 0;
+  try {
+    if (q || localStorage.getItem('guide-lang') === 'ar') setLang(true);
+  } catch (e) { if (q) setLang(true); }
+</script>
+</body>
+</html>

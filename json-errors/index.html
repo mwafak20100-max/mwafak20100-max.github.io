@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why your JSON is invalid, and how to find the line</title>
+<meta name="description" content="The six mistakes behind almost every invalid JSON file, how to read the error position, and when to format or minify instead of rewriting the file.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/json-errors/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="Why your JSON is invalid, and how to find the line">
+<meta property="og:description" content="The six mistakes behind almost every invalid JSON file, how to read the error position, and when to format or minify instead of rewriting the file.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/json-errors/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/json-formatter.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why your JSON is invalid, and how to find the line">
+<meta name="twitter:description" content="The six mistakes behind almost every invalid JSON file, how to read the error position, and when to format or minify instead of rewriting the file.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/json-formatter.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://mwafak-tools.pages.dev/json-errors/#article",
+   "headline": "Why your JSON is invalid, and how to find the line",
+   "description": "The six mistakes behind almost every invalid JSON file, how to read the error position, and when to format or minify instead of rewriting the file.",
+   "url": "https://mwafak-tools.pages.dev/json-errors/",
+   "inLanguage": "en",
+   "about": {
+    "@type": "Thing",
+    "name": "Why your JSON is invalid."
+   },
+   "isPartOf": {
+    "@id": "https://mwafak-tools.pages.dev/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/json-errors/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "The error says 'Unexpected token' but the line looks fine",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Look at the line before it. A missing or extra comma, or a bracket closed too early, is usually one line up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use a JSON file with comments?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not with a strict JSON parser. If you control the file, move the notes into a real key such as \"_comment\". Some tools accept JSON5 or JSONC, but standard parsers reject them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my file uploaded to a server?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The page parses in your browser with the same parser the browser already has. There is no server side."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between formatting and validating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Validating tells you whether the file is legal JSON and where it breaks. Formatting rewrites the whitespace of a file that is already legal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my JSON work in JavaScript but not in a parser?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "JavaScript object literals allow things JSON does not: single quotes, unquoted keys, trailing commas, comments and functions. A parser follows the JSON standard, not JavaScript."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I check a JSON file from an API response?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes: copy the response body, paste it, and format it. If it fails, the error position tells you whether the API sent broken JSON or the copy was cut short."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">Browser Tools</span>
+    <button class="langbtn" id="langbtn" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>Why your JSON is invalid.</h1>
+    <p class="lead">A JSON parser gives one error at a time, with a position. Almost every broken file has the same six causes, and you can find them by reading the line it points at.</p>
+
+    <div class="cta">
+      <a class="btn" href="../json-formatter/">Check a JSON file</a>
+    </div>
+    <p class="meta">Free, in the browser or a single .exe. No account.</p>
+
+    <h2>What the error is telling you</h2>
+    <p>A JSON parser reads the file from the start and stops at the first thing that is not allowed. The message usually carries a position (a line and column, or an offset). That position is where the parser gave up, which is often just after the real mistake: a missing comma is reported on the next line, not the one that lost it.</p>
+    <h2>The six causes that cover most files</h2>
+    <ul><li><b>A trailing comma.</b> <code>{"a":1,}</code> is not valid JSON, even though JavaScript accepts it. Remove the last comma before a closing brace or bracket.</li><li><b>Single quotes.</b> JSON strings use double quotes only. <code>'name'</code> has to become <code>"name"</code>.</li><li><b>Unquoted keys.</b> <code>{name: "x"}</code> is JavaScript, not JSON. Keys are always quoted.</li><li><b>Comments.</b> <code>//</code> and <code>/* */</code> are not part of JSON. Delete them.</li><li><b>Values that do not exist in JSON.</b> <code>NaN</code>, <code>Infinity</code> and <code>undefined</code> are not allowed. Use <code>null</code>.</li><li><b>Invisible characters.</b> A byte-order mark at the start of the file, or a raw newline inside a string, breaks the parse in a way that looks like nothing is wrong. Re-saving the file as plain UTF-8 usually clears it.</li></ul>
+    <h2>Fix it in the right order</h2>
+    <div class="step"><div class="num">1</div><div>Paste the whole file into the <a href="../json-formatter/">JSON formatter</a>. It reports the line and column of the first error.</div></div><div class="step"><div class="num">2</div><div>Fix that one, then check again. Errors come one at a time, so expect a few rounds.</div></div><div class="step"><div class="num">3</div><div>When it parses, press format to indent it and read it properly, or minify to strip the whitespace before you ship it.</div></div>
+    <h2>Format or minify?</h2>
+    <p><b>Format</b> (pretty-print) adds indentation so a human can read and diff the file. <b>Minify</b> removes every space that is not inside a string, which makes the payload smaller for an API call or a config you never read by hand. Both produce the same data; only the whitespace changes.</p>
+    <h2>Big files</h2>
+    <p>Everything happens in your browser, so the limit is your device's memory, not a server's. A few megabytes is instant; a hundred megabytes will make an old laptop work. Nothing is uploaded, which also means a file with a password or a token inside stays on your machine.</p>
+
+    <h2>Questions people actually ask</h2>
+    <h3>The error says 'Unexpected token' but the line looks fine</h3>
+    <p>Look at the line before it. A missing or extra comma, or a bracket closed too early, is usually one line up.</p>
+    <h3>Can I use a JSON file with comments?</h3>
+    <p>Not with a strict JSON parser. If you control the file, move the notes into a real key such as "_comment". Some tools accept JSON5 or JSONC, but standard parsers reject them.</p>
+    <h3>Is my file uploaded to a server?</h3>
+    <p>No. The page parses in your browser with the same parser the browser already has. There is no server side.</p>
+    <h3>What is the difference between formatting and validating?</h3>
+    <p>Validating tells you whether the file is legal JSON and where it breaks. Formatting rewrites the whitespace of a file that is already legal.</p>
+    <h3>Why does my JSON work in JavaScript but not in a parser?</h3>
+    <p>JavaScript object literals allow things JSON does not: single quotes, unquoted keys, trailing commas, comments and functions. A parser follows the JSON standard, not JavaScript.</p>
+    <h3>Can I check a JSON file from an API response?</h3>
+    <p>Yes: copy the response body, paste it, and format it. If it fails, the error position tells you whether the API sent broken JSON or the copy was cut short.</p>
+
+    <h2>Related</h2>
+    <p><a href="../webp-vs-jpg/">WebP or JPG: which one should you use?</a> &middot; <a href="../qr-wifi/">How to make a Wi-Fi QR code that actually connects</a> &middot; <a href="../">All tools</a></p>
+  </main>
+
+  <main class="ar">
+    <h1>ليه ملف الجيسون بتاعك غلط.</h1>
+    <p class="lead">المحلل بيدي خطأ واحد في المرة، ومعاه مكان. أغلب الملفات المكسورة ليها نفس الست أسباب، وتقدر تلاقيها بقراءة السطر اللي بيشاور عليه.</p>
+
+    <div class="cta">
+      <a class="btn" href="../json-formatter/ar">افحص ملف جيسون</a>
+    </div>
+    <p class="meta">مجاني، في المتصفح أو ملف واحد. من غير أي حساب.</p>
+
+    <h2>الخطأ بيقولك إيه</h2>
+    <p>محلل الجيسون بيقرا الملف من الأول ويقف عند أول حاجة مش مسموحة. الرسالة عادةً معاها مكان (سطر وعمود، أو رقم بايت). المكان ده هو اللي المحلل استسلم عنده، وده غالبًا بعد الغلطة الحقيقية بسطر: الكومة الناقصة بتتبلّغ عن السطر اللي بعدها، مش اللي ضاعت منه.</p>
+    <h2>الست أسباب اللي بتغطي أغلب الملفات</h2>
+    <ul><li><b>كومة زيادة في الآخر.</b> <code>{"a":1,}</code> مش جيسون سليم، حتى لو جافاسكريبت بتقبلها. شيل آخر كومة قبل القوس المقفول.</li><li><b>علامات تنصيص فردية.</b> الجيسون بيعرف التنصيص المزدوج بس. <code>'name'</code> لازم تبقى <code>"name"</code>.</li><li><b>مفاتيح من غير تنصيص.</b> <code>{name: "x"}</code> دي جافاسكريبت مش جيسون. المفاتيح دايمًا بين تنصيص.</li><li><b>تعليقات.</b> <code>//</code> و<code>/* */</code> مش جزء من الجيسون. امسحهم.</li><li><b>قيم مش موجودة في الجيسون.</b> <code>NaN</code> و<code>Infinity</code> و<code>undefined</code> مش مسموحين. استخدم <code>null</code>.</li><li><b>حروف مش باينة.</b> علامة ترتيب البايتات في أول الملف، أو سطر جديد جوه نص، بيكسروا القراءة بشكل يخليك مش شايف حاجة غلط. إعادة حفظ الملف UTF-8 عادي بتحل ده في الغالب.</li></ul>
+    <h2>صلّحه بالترتيب الصح</h2>
+    <div class="step"><div class="num">1</div><div>الصق الملف كله في <a href="../json-formatter/ar">منسّق الجيسون</a>. بيقولك سطر وعمود أول خطأ.</div></div><div class="step"><div class="num">2</div><div>صلّح ده وبعدين افحص تاني. الأخطاء بتيجي واحدة واحدة، فاستنى كام دورة.</div></div><div class="step"><div class="num">3</div><div>لما يعدي، دوس تنسيق عشان تقراه مظبوط، أو تصغير عشان تشيل المسافات قبل ما تنشره.</div></div>
+    <h2>تنسيق ولا تصغير؟</h2>
+    <p><b>التنسيق</b> بيضيف مسافات بادئة عشان الإنسان يقرا الملف ويقارن التغييرات. <b>التصغير</b> بيشيل كل مسافة مش جوه نص، فالحجم يبقى أصغر لطلب API أو لإعداد مش هتقراه بإيدك. الاتنين بيدوا نفس البيانات؛ اللي بيتغير المسافات بس.</p>
+    <h2>الملفات الكبيرة</h2>
+    <p>كل حاجة بتحصل في متصفحك، فالحد هو ذاكرة جهازك مش سيرفر. كام ميجا بيكون فوري؛ مية ميجا هتتقل لابتوب قديم. وإن مفيش رفع، فملف جواه باسورد أو توكن بيفضل على جهازك.</p>
+
+    <h2>أسئلة بتتكرر</h2>
+    <h3>الخطأ بيقول Unexpected token والسطر شكله سليم</h3>
+    <p>بص على السطر اللي قبله. الكومة الناقصة أو الزيادة، أو قوس اتقفل بدري، غالبًا في السطر اللي فوق.</p>
+    <h3>ينفع ملف JSON فيه تعليقات؟</h3>
+    <p>لأ مع محلل JSON صارم. لو الملف بتاعك، حط الملاحظات في مفتاح زي "_comment". فيه أدوات بتقبل JSON5 أو JSONC، بس المحللات القياسية بترفضهم.</p>
+    <h3>ملفي بيترفع على سيرفر؟</h3>
+    <p>لأ. الصفحة بتفك الملف في متصفحك بنفس المحلل اللي جوه المتصفح. مفيش سيرفر.</p>
+    <h3>إيه الفرق بين التنسيق والتحقق؟</h3>
+    <p>التحقق بيقولك لو الملف JSON سليم وفين بيكسر. التنسيق بيعيد كتابة المسافات لملف سليم أصلاً.</p>
+    <h3>ليه الجيسون بيشتغل في جافاسكريبت ومش في المحلل؟</h3>
+    <p>الجافاسكريبت بتقبل حاجات JSON مش بيقبلها: علامات تنصيص فردية، مفاتيح من غير تنصيص، كومة زيادة في الآخر، تعليقات ودوال. المحلل بيمشي على معيار JSON مش على جافاسكريبت.</p>
+    <h3>أقدر أفحص رد API؟</h3>
+    <p>أيوة: انسخ جسم الرد، الصقه، ونسّقه. لو فشل، مكان الخطأ بيقولك هل الـAPI بعت JSON مكسور ولا النسخ اتقطع.</p>
+
+    <h2>كمان</h2>
+    <p><a href="../webp-vs-jpg/?lang=ar">WebP ولا JPG: تختار أنهي؟</a> &middot; <a href="../qr-wifi/?lang=ar">إزاي تعمل رمز واي-فاي بيدخل فعلًا</a> &middot; <a href="../ar">كل الأدوات</a></p>
+  </main>
+
+  <footer>
+    <div class="en">
+      Browser Tools &middot; <a href="../privacy">Privacy</a> &middot; This page loads nothing from other servers.
+    </div>
+    <div class="ar">
+      أدوات المتصفح &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.
+    </div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('guide-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    setLang(root.getAttribute('dir') !== 'rtl');
+  });
+  var q = location.search.indexOf('lang=ar') >= 0;
+  try {
+    if (q || localStorage.getItem('guide-lang') === 'ar') setLang(true);
+  } catch (e) { if (q) setLang(true); }
+</script>
+</body>
+</html>

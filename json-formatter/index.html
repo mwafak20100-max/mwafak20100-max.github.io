@@ -162,7 +162,9 @@
     looks inside the result and marks every hit.</p>
 
     <section class="faq">
-      <h2>Questions people ask</h2>
+      <p style="margin:18px 0 0"><b>Guide:</b> <a href="../json-errors/">Why your JSON is invalid, and how to find the line</a></p>
+
+    <h2>Questions people ask</h2>
       <details><summary>Is my JSON uploaded anywhere?</summary><p>No. Everything runs in this page with JavaScript, and there is no server side, no analytics and no cookie. Close the tab and the text is gone.</p></details>
       <details><summary>Does it fix broken JSON for me?</summary><p>No, and that is on purpose: guessing what you meant is how data gets corrupted. It tells you the line and column where the parser stopped, and you fix it.</p></details>
       <details><summary>Why does the error say line 1 when my JSON spans many lines?</summary><p>That happens when the problem is at the very end of the text, for example a missing closing brace. The parser only notices at the end, so the position it reports is the end of the file.</p></details>
