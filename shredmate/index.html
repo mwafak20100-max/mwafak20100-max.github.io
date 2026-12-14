@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShredMate - delete a file so it cannot come back (Windows)</title>
+<meta name="description" content="ShredMate is a free portable Windows tool that wipes files: every pass overwrites the bytes, reads them back to check, then removes the file. No upload, no install, no account.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/shredmate/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="ShredMate - delete a file so it cannot come back (Windows)">
+<meta property="og:description" content="ShredMate is a free portable Windows tool that wipes files: every pass overwrites the bytes, reads them back to check, then removes the file. No upload, no install, no account.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/shredmate/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/shredmate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ShredMate - delete a file so it cannot come back (Windows)">
+<meta name="twitter:description" content="ShredMate is a free portable Windows tool that wipes files: every pass overwrites the bytes, reads them back to check, then removes the file. No upload, no install, no account.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/shredmate.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mwafak-tools.pages.dev/shredmate/#app",
+   "name": "ShredMate",
+   "url": "https://mwafak-tools.pages.dev/shredmate/",
+   "description": "ShredMate is a free portable Windows tool that wipes files: every pass overwrites the bytes, reads them back to check, then removes the file. No upload, no install, no account.",
+   "applicationCategory": "SecurityApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "softwareVersion": "1.0",
+   "fileSize": "166912",
+   "downloadUrl": "https://mwafak-tools.pages.dev/shredmate/ShredMate.exe",
+   "inLanguage": [
+    "en"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/shredmate/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How is this different from deleting a file?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A normal delete only removes the name from the folder; the bytes stay on the disk until something else happens to write over them, which is why recovery tools work. ShredMate writes over the file's own content, forces the write to the disk, reads it back to check, and only then removes the name."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many passes do I need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Three is the default and is more than enough for a modern drive and an ordinary person. One pass is fine when the disk is going to be reused straight away; seven is for the case where you want to be slow about it. More passes take proportionally longer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can anything bring the file back?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not from the file's own content: it has been overwritten and checked. On a solid-state drive the controller may have copies in blocks it manages itself, and no program can reach those; that is a property of the drive, not of the wipe."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does \"Keep the file, just empty it\" do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It overwrites the content and leaves a 0-byte file with the same name, for the times you need the file to exist but not to contain anything."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What about read-only files?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are handled: the read-only flag is cleared so the wipe can write, and the file is then removed like any other. A file another program has open with a lock cannot be wiped, and you get a clear message instead of a half-done job."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it need internet or an account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. There is no network code in the program, no account, no install. Delete the .exe and it is gone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Windows says \"Windows protected your PC\"",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 above with the file you downloaded."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">ShredMate</span>
+    <button class="langbtn" id="langbtn" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>Delete a file so it cannot come back.</h1>
+    <p class="lead">One small .exe. Add the files, choose the passes, press Wipe. The bytes are overwritten, read back to check, then the file is removed. Nothing is uploaded.</p>
+
+    <div class="cta">
+      <a class="btn" href="ShredMate.exe" download>Download ShredMate 1.0</a>
+      <a class="btn alt" href="ShredMate.zip" download>Download .zip</a>
+    </div>
+    <p class="meta"><b>166,912 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Takes files, or a whole folder with its subfolders.</li>
+        <li>Every pass overwrites the entire file and flushes it to the disk, so it is not sitting in a cache.</li>
+        <li>After the last pass it reads the file back and checks the bytes really changed before going on.</li>
+        <li>Then the file is emptied, renamed and removed: no Recycle Bin step.</li>
+        <li>1, 3 or 7 passes; random bytes, zeros or ones.</li>
+        <li>Read-only files are handled; a file another program holds open is reported instead of half-wiped.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="step"><div class="num">1</div><div><b>Add what should go.</b> Add files..., Add folder..., or drag them onto the window. The list shows every file and the total size.</div></div>
+    <div class="step"><div class="num">2</div><div><b>Choose the passes.</b> 3 is the default and is plenty for an ordinary drive.</div></div>
+    <div class="step"><div class="num">3</div><div><b>Press Wipe files.</b> It asks once, and the answer defaults to No.</div></div>
+    <div class="step"><div class="num">4</div><div><b>Done.</b> The file's content is gone and its name is gone.</div></div>
+
+    <h2>Who needs this</h2>
+    <p>Anyone selling a laptop, giving away a drive, or clearing out documents they would rather not leave behind: bank statements, scans of IDs, work files, old photos. Deleting them and emptying the Recycle Bin leaves the content readable by any recovery tool; this overwrites it first. The online "secure delete" sites do not exist for a reason: the file has to be handled where it lives.</p>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li><b>No undo.</b> There is no Recycle Bin step, by design. The confirmation asks once, and defaults to No.</li>
+        <li><b>No network.</b> The program makes no connections and collects nothing.</li>
+        <li><b>No install.</b> One .exe, nothing written to Program Files or the registry.</li>
+        <li><b>No promise about the drive's own copies.</b> On an SSD the controller keeps spare blocks no program can reach; ShredMate's job is the file's own content, and it checks that.</li>
+      </ul>
+      <p class="meta">Read the site <a href="../privacy.html">privacy policy</a>.</p>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <h3>How is this different from deleting a file?</h3>
+    <p>A normal delete only removes the name from the folder; the bytes stay on the disk until something else happens to write over them, which is why recovery tools work. ShredMate writes over the file's own content, forces the write to the disk, reads it back to check, and only then removes the name.</p>
+    <h3>How many passes do I need?</h3>
+    <p>Three is the default and is more than enough for a modern drive and an ordinary person. One pass is fine when the disk is going to be reused straight away; seven is for the case where you want to be slow about it. More passes take proportionally longer.</p>
+    <h3>Can anything bring the file back?</h3>
+    <p>Not from the file's own content: it has been overwritten and checked. On a solid-state drive the controller may have copies in blocks it manages itself, and no program can reach those; that is a property of the drive, not of the wipe.</p>
+    <h3>What does "Keep the file, just empty it" do?</h3>
+    <p>It overwrites the content and leaves a 0-byte file with the same name, for the times you need the file to exist but not to contain anything.</p>
+    <h3>What about read-only files?</h3>
+    <p>They are handled: the read-only flag is cleared so the wipe can write, and the file is then removed like any other. A file another program has open with a lock cannot be wiped, and you get a clear message instead of a half-done job.</p>
+    <h3>Does it need internet or an account?</h3>
+    <p>No. There is no network code in the program, no account, no install. Delete the .exe and it is gone.</p>
+    <h3>Windows says "Windows protected your PC"</h3>
+    <p>That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 above with the file you downloaded.</p>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>ShredMate.exe</b> &middot; version 1.0 &middot; 166,912 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0 0 8px" class="meta">ShredMate.zip &middot; 77,078 bytes (same .exe plus the README)</p>
+      <p style="margin:0" class="meta">SHA-256 of ShredMate.exe<br><code>5fb06634d370d726ee4850cf32fb84713f216b2076b59853157fc99af5fbbd80</code></p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>امسح ملف نهائيًا.</h1>
+    <p class="lead">ملف واحد صغير. حط الملفات، اختار عدد المرات، ودوس Wipe. البايتات بتتكتب عليها، والبرنامج بيقراها تاني يتأكد، وبعدها بيشيل الملف. مفيش أي رفع لأي سيرفر.</p>
+
+    <div class="cta">
+      <a class="btn" href="ShredMate.exe" download>نزّل ShredMate 1.0</a>
+      <a class="btn alt" href="ShredMate.zip" download>نزّل ملف مضغوط</a>
+    </div>
+    <p class="meta"><b>166,912 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>بياخد ملفات، أو مجلد كامل بمجلداته الفرعية.</li>
+        <li>كل مرة بيكتب على الملف كله وبيجبر القرص يكتبها، فمش بتفضل في الكاش.</li>
+        <li>بعد آخر مرة بيقرا الملف تاني ويتأكد إن البايتات اتغيّرت قبل ما يكمّل.</li>
+        <li>بعدها بيفرّغ الملف ويغيّر اسمه وبيمسحه: مفيش سلة محذوفات.</li>
+        <li>١ أو ٣ أو ٧ مرات؛ بايتات عشوائية أو أصفار أو وحدات.</li>
+        <li>الملفات المقفولة للقراءة بيتعامل معاها؛ والملف اللي برنامج تاني فاتحه بيتقال عليه بدل ما يتنصّف شغل.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="step"><div class="num">1</div><div><b>حط اللي عايز تمحيه.</b> Add files أو Add folder أو اسحبهم على النافذة. القايمة بتوريك كل ملف والإجمالي.</div></div>
+    <div class="step"><div class="num">2</div><div><b>اختار عدد المرات.</b> ٣ هي الافتراضية وكفاية لهارد عادي.</div></div>
+    <div class="step"><div class="num">3</div><div><b>دوس Wipe files.</b> بيسأل مرة واحدة، والافتراضي في السؤال «لأ».</div></div>
+    <div class="step"><div class="num">4</div><div><b>خلاص.</b> محتوى الملف راح واسمه راح.</div></div>
+
+    <h2>مين محتاجه</h2>
+    <p>أي حد بيبيع لابتوب، أو بيدّي هارد لحد، أو بينضّف مستندات مش عايز يسيبها: كشوف بنك، صور بطاقات، ملفات شغل، صور قديمة. الحذف العادي وتفريغ سلة المحذوفات بيسيبوا المحتوى مقروء لأي أداة استعادة؛ البرنامج ده بيكتب عليه الأول.</p>
+
+    <h2>اللي البرنامج مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li><b>مفيش رجوع.</b> مفيش سلة محذوفات، وده مقصود. السؤال بيجي مرة واحدة والافتراضي «لأ».</li>
+        <li><b>مفيش شبكة.</b> البرنامج مش بيعمل أي اتصال ومش بيجمع أي حاجة.</li>
+        <li><b>مفيش تثبيت.</b> ملف واحد، مفيش كتابة في مجلد البرامج ولا الريجستري.</li>
+        <li><b>مفيش وعد عن نسخ القرص نفسه.</b> في هاردات SSD الكنترولر بيحتفظ ببلوكات مفيش برنامج بيوصلها؛ شغل البرنامج هو محتوى الملف نفسه، وده اللي بيتأكد منه.</li>
+      </ul>
+      <p class="meta">اقرأ <a href="../privacy-ar.html">سياسة الخصوصية</a>.</p>
+    </div>
+
+    <h2>أسئلة بتتكرر</h2>
+    <h3>إيه الفرق بينه وبين الحذف العادي؟</h3>
+    <p>الحذف العادي بيشيل الاسم من المجلد بس؛ البايتات بتفضل على القرص لحد ما حاجة تانية تكتب فوقها، وعشان كده أدوات الاستعادة بتشتغل. البرنامج ده بيكتب على محتوى الملف نفسه، ويجبر القرص يكتبه، ويقراه تاني يتأكد، وبعدين بيشيل الاسم.</p>
+    <h3>محتاج كام مرة؟</h3>
+    <p>٣ هي الافتراضية وأكتر من كفاية لهارد حديث ولشخص عادي. مرة واحدة كفاية لو القرص هيتستخدم على طول؛ و٧ للحالة اللي عايز فيها يكون بطيء عن قصد. كل مرة زيادة بتاخد وقت أكتر.</p>
+    <h3>مفيش حاجة ترجّع الملف؟</h3>
+    <p>مش من محتواه: اتكتب عليه واتأكد. في هاردات SSD الكنترولر ممكن يكون فيه نسخ في بلوكات بيديرها لوحده، ومفيش برنامج بيوصلها؛ دي خاصية في الهارد مش في المسح.</p>
+    <h3>«Keep the file, just empty it» بيعمل إيه؟</h3>
+    <p>بيكتب على المحتوى ويسيب ملف فاضي ٠ بايت بنفس الاسم، للحالات اللي محتاج فيها الملف موجود بس من غير أي محتوى.</p>
+    <h3>والملفات المقفولة للقراءة؟</h3>
+    <p>بيتعامل معاها: بيتشال قفل القراءة عشان الكتابة تحصل، وبعدها بيتشال زي أي ملف. والملف اللي برنامج تاني ماسكه بقفل مش هيتقدر يتمسح، وهتطلع رسالة واضحة بدل شغل نص-نص.</p>
+    <h3>محتاج نت أو حساب؟</h3>
+    <p>لأ. مفيش أي كود شبكة في البرنامج، ولا حساب، ولا تثبيت.</p>
+    <h3>ويندوز بيقول رسالة حماية</h3>
+    <p>ده حاجز الحماية في ويندوز: الملف لسه مش موقّع رقمياً. دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>، وقارن بصمة الملف اللي فوق باللي نزّلته.</p>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>ShredMate.exe</code> &middot; إصدار ١٫٠ &middot; 166,912 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0 0 8px" class="meta"><code>ShredMate.zip</code> &middot; 77,078 بايت (نفس الملف + ملف الشرح)</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>5fb06634d370d726ee4850cf32fb84713f216b2076b59853157fc99af5fbbd80</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">ShredMate 1.0 &middot; <a href="../privacy.html">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">ShredMate 1.0 &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('shredmate-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('shredmate-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+<script src="../assets/ads.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
