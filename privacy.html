@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — browser tools with no upload</title>
-<meta name="description" content="These tools run entirely in your browser: no upload, no account, no analytics, no cookies. Here is exactly what happens to your files.">
+<meta name="description" content="These tools run entirely in your browser: no upload, no account, no tracking, no cookies. Here is exactly what happens to your files.">
 <link rel="icon" href="assets/img/icon-64.png">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="canonical" href="https://mwafak-tools.pages.dev/privacy">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Browser Tools">
 <meta property="og:title" content="Privacy — browser tools with no upload">
-<meta property="og:description" content="These tools run entirely in your browser: no upload, no account, no analytics, no cookies. Here is exactly what happens to your files.">
+<meta property="og:description" content="These tools run entirely in your browser: no upload, no account, no tracking, no cookies. Here is exactly what happens to your files.">
 <meta property="og:url" content="https://mwafak-tools.pages.dev/privacy">
 <meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/privacy.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:locale:alternate" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy — browser tools with no upload">
-<meta name="twitter:description" content="These tools run entirely in your browser: no upload, no account, no analytics, no cookies. Here is exactly what happens to your files.">
+<meta name="twitter:description" content="These tools run entirely in your browser: no upload, no account, no tracking, no cookies. Here is exactly what happens to your files.">
 <meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/privacy.png">
 <script type="application/ld+json">
 {
@@ -34,7 +34,7 @@
    "@id": "https://mwafak-tools.pages.dev/privacy#page",
    "url": "https://mwafak-tools.pages.dev/privacy",
    "name": "Privacy — browser tools with no upload",
-   "description": "These tools run entirely in your browser: no upload, no account, no analytics, no cookies. Here is exactly what happens to your files.",
+   "description": "These tools run entirely in your browser: no upload, no account, no tracking, no cookies. Here is exactly what happens to your files.",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://mwafak-tools.pages.dev/#website"
@@ -64,7 +64,7 @@
     </div>
 
     <h2 style="font-size:19px;margin:24px 0 8px">What we do not collect</h2>
-    <p>No account, no email, no name. No analytics of our own, no telemetry, no advertising
+    <p>No account, no email, no name. No telemetry, no advertising
     identifier of ours, no cookies of our own. Nothing here follows you from one site to another.</p>
 
     <h2 style="font-size:19px;margin:24px 0 8px">The HEIC decoder</h2>
@@ -98,6 +98,14 @@
     the result, because the picture is redrawn before it is saved. That is deliberate: a photo you
     post publicly should not carry the place it was taken.</p>
 
+    <h2 style="font-size:19px;margin:24px 0 8px">Visitor counts</h2>
+    <p>The content pages (home, guide pages, program pages) load Cloudflare Web Analytics, a script
+    from Cloudflare that counts page views and visits. It sets no cookies, does not fingerprint you,
+    does not follow you to other sites, and does not collect a name or an email. Cloudflare receives
+    what any web request carries, such as your IP address, and reports back only totals: how many
+    visits, and which pages were opened. The tool pages do not load it, because those pages keep
+    their promise that a file you pick never leaves your device.</p>
+
     <h2 style="font-size:19px;margin:24px 0 8px">Hosting logs</h2>
     <p>If these pages are served from a static host such as GitHub Pages, that host may log the
     request as any web server does. That logging belongs to the host, not to these tools.</p>
@@ -115,5 +123,6 @@
 <script src="assets/ads.js"></script>
 <script src="assets/common.js"></script>
 
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

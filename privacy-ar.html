@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الخصوصية — أدوات بتشتغل في المتصفح من غير رفع</title>
-<meta name="description" content="الأدوات دي بتشتغل جوه متصفحك بالكامل: مفيش رفع، مفيش حساب، مفيش تحليلات، مفيش كوكيز.">
+<meta name="description" content="الأدوات دي بتشتغل جوه متصفحك بالكامل: مفيش رفع، مفيش حساب، مفيش تتبّع، مفيش كوكيز.">
 <link rel="icon" href="assets/img/icon-64.png">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="canonical" href="https://mwafak-tools.pages.dev/privacy-ar">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Browser Tools">
 <meta property="og:title" content="الخصوصية — أدوات بتشتغل في المتصفح من غير رفع">
-<meta property="og:description" content="الأدوات دي بتشتغل جوه متصفحك بالكامل: مفيش رفع، مفيش حساب، مفيش تحليلات، مفيش كوكيز.">
+<meta property="og:description" content="الأدوات دي بتشتغل جوه متصفحك بالكامل: مفيش رفع، مفيش حساب، مفيش تتبّع، مفيش كوكيز.">
 <meta property="og:url" content="https://mwafak-tools.pages.dev/privacy-ar">
 <meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/privacy.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="الخصوصية — أدوات بتشتغل في المتصفح من غير رفع">
-<meta name="twitter:description" content="الأدوات دي بتشتغل جوه متصفحك بالكامل: مفيش رفع، مفيش حساب، مفيش تحليلات، مفيش كوكيز.">
+<meta name="twitter:description" content="الأدوات دي بتشتغل جوه متصفحك بالكامل: مفيش رفع، مفيش حساب، مفيش تتبّع، مفيش كوكيز.">
 <meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/privacy.png">
 <script type="application/ld+json">
 {
@@ -34,7 +34,7 @@
    "@id": "https://mwafak-tools.pages.dev/privacy-ar#page",
    "url": "https://mwafak-tools.pages.dev/privacy-ar",
    "name": "الخصوصية — أدوات بتشتغل في المتصفح من غير رفع",
-   "description": "الأدوات دي بتشتغل جوه متصفحك بالكامل: مفيش رفع، مفيش حساب، مفيش تحليلات، مفيش كوكيز.",
+   "description": "الأدوات دي بتشتغل جوه متصفحك بالكامل: مفيش رفع، مفيش حساب، مفيش تتبّع، مفيش كوكيز.",
    "inLanguage": "ar",
    "isPartOf": {
     "@id": "https://mwafak-tools.pages.dev/#website"
@@ -63,7 +63,7 @@
     </div>
 
     <h2 style="font-size:19px;margin:24px 0 8px">اللي مش بنجمعه</h2>
-    <p>مفيش حساب، مفيش إيميل، مفيش اسم. مفيش تحليلات من عندنا، مفيش تتبّع، مفيش معرّف إعلانات
+    <p>مفيش حساب، مفيش إيميل، مفيش اسم. مفيش تتبّع، مفيش معرّف إعلانات
     بتاعنا، ومفيش كوكيز بتاعتنا. ومفيش أي حاجة هنا بتتبعك من موقع لموقع.</p>
 
     <h2 style="font-size:19px;margin:24px 0 8px">مفكك ترميز HEIC</h2>
@@ -95,6 +95,13 @@
     للنتيجة، لأن الصورة بتترسم من جديد قبل الحفظ. وده مقصود: الصورة اللي بتنشرها علناً مش لازم
     تشيل مكان تصويرها.</p>
 
+    <h2 style="font-size:19px;margin:24px 0 8px">عدّاد الزيارات</h2>
+    <p>صفحات المحتوى (الرئيسية، صفحات الشروحات، صفحات البرامج) بتحمّل Cloudflare Web Analytics،
+    سكريبت من Cloudflare بيعدّ مشاهدات الصفحات والزيارات. مفيش كوكيز، مفيش بصمة متصفح، مش بيتبعك
+    على مواقع تانية، ومش بيجمع اسم ولا إيميل.&#x200F; Cloudflare بتستقبل اللي أي طلب ويب بيحمله زي
+    عنوان IP، وبترجّعلنا أرقام مجمّعة بس: كام زيارة، وأنهي صفحات اتفتحت. صفحات الأدوات مش بتحمّله،
+    لأن الصفحات دي محافظة على وعدها إن الملف اللي بتختاره مش بيسيب جهازك.</p>
+
     <h2 style="font-size:19px;margin:24px 0 8px">سجلات الاستضافة</h2>
     <p>لو الصفحات دي مستضافة على استضافة ثابتة زي GitHub Pages، فالمستضيف ممكن يسجّل الطلب زي أي
     سيرفر ويب. السجلات دي بتاعة المستضيف، مش بتاعة الأدوات دي.</p>
@@ -111,5 +118,6 @@
 <script src="assets/ads.js"></script>
 <script src="assets/common.js"></script>
 
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
