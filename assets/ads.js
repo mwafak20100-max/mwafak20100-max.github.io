@@ -49,6 +49,20 @@ var AD_ZONE = {
       "<scr" + "ipt src=\"https://bauval.org/22/" + AD_ZONE.key + "\"></scr" + "ipt>" +
       "</body></html>";
     slot.appendChild(frame);
+
+    /* an empty ad box looks broken, so take it away when nothing arrives */
+    setTimeout(function () {
+      var filled = false;
+      try {
+        var inner = frame.contentDocument;
+        filled = !!(inner && inner.querySelector("iframe, img, ins, object, embed"));
+      } catch (e) { filled = true; }
+      if (!filled) {
+        var box = slot.closest(".adbox");
+        if (box) box.style.display = "none";
+      }
+    }, 4000);
+
     return true;
   }
 
