@@ -165,4 +165,7 @@
   }
   render();
   status.textContent = t('No files yet.', 'مفيش ملفات لسه.');
+  window.addEventListener('langchange', function () {
+    if (!files.length && !result.innerHTML) status.textContent = t('No files yet.', 'مفيش ملفات لسه.');
+  });
 })();

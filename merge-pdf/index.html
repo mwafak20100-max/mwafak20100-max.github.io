@@ -250,6 +250,7 @@ html:not([dir="rtl"]) .ar-i{display:none}
     root.setAttribute('lang', ar ? 'ar' : 'en');
     btn.textContent = ar ? 'English' : 'العربية';
     try { localStorage.setItem('mergepdf-lang', ar ? 'ar' : 'en'); } catch (e) {}
+    window.dispatchEvent(new Event('langchange'));
   }
   btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
   try { if (localStorage.getItem('mergepdf-lang') === 'ar') setLang(true); } catch (e) {}
