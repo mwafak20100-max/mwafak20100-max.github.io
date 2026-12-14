@@ -1,0 +1,26 @@
+name: publish-site
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-site.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the site bundle from the release asset
+        run: curl -sSL -o /tmp/site.zip "https://github.com/mwafak20100-max/mwafak20100-max.github.io/releases/download/v1.0/site.zip"
+      - name: Unpack it into the repository root
+        run: |
+          unzip -o -q /tmp/site.zip -d .
+          ls -la
+      - name: Commit the site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish browser tools site" || echo "nothing to commit"
+          git push
