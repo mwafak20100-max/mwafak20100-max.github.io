@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridSplit - split an image into a grid on Windows</title>
+<meta name="description" content="GridSplit is a free portable Windows tool that cuts one picture into a grid of tiles: 3 x 3 for an Instagram grid, 3 x 1 for a carousel, or any rows and columns. No upload, no install, no account.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/gridsplit/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="GridSplit - split an image into a grid on Windows">
+<meta property="og:description" content="GridSplit is a free portable Windows tool that cuts one picture into a grid of tiles: 3 x 3 for an Instagram grid, 3 x 1 for a carousel, or any rows and columns. No upload, no install, no account.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/gridsplit/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/gridsplit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GridSplit - split an image into a grid on Windows">
+<meta name="twitter:description" content="GridSplit is a free portable Windows tool that cuts one picture into a grid of tiles: 3 x 3 for an Instagram grid, 3 x 1 for a carousel, or any rows and columns. No upload, no install, no account.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/gridsplit.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mwafak-tools.pages.dev/gridsplit/#app",
+   "name": "GridSplit",
+   "url": "https://mwafak-tools.pages.dev/gridsplit/",
+   "description": "GridSplit is a free portable Windows tool that cuts one picture into a grid of tiles: 3 x 3 for an Instagram grid, 3 x 1 for a carousel, or any rows and columns. No upload, no install, no account.",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "softwareVersion": "1.0",
+   "fileSize": "171008",
+   "downloadUrl": "https://mwafak-tools.pages.dev/gridsplit/GridSplit.exe",
+   "inLanguage": [
+    "en"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/gridsplit/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How are the tiles named?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "After the original, with the row and column added: photo_r1c1.png, photo_r1c2.png and so on, in the same folder. That order is the order you post them in an Instagram grid."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens when the picture does not divide exactly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The boundaries are spread evenly, so a 1000-pixel wide picture cut in three gives 333, 333 and 334 pixels. Nothing is lost, nothing is upscaled, and the tiles still line up perfectly when you put them back together."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it keep the quality?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PNG output is lossless. JPG output is re-encoded once at quality 92, which is what you want when the tiles go to a social app anyway. If the original is a PNG and you keep the format, the tiles stay PNG."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "My phone photo comes out sideways",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It will not here: GridSplit reads the rotation tag the camera writes and turns the picture before it cuts, so the tiles match what you see on the phone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use it for printing one picture on several pages?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes: choose the rows and columns that match your pages, and print each tile on its own sheet. The tiles are exact rectangles of the original, so they line up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it need internet or an account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. There is no network code in the program, no account, no install. Delete the .exe and it is gone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Windows says \"Windows protected your PC\"",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 above with the file you downloaded."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">GridSplit</span>
+    <button class="langbtn" id="langbtn" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>One picture, cut into a grid.</h1>
+    <p class="lead">One small .exe. Open the image, choose rows and columns, press Split. The tiles land next to the original, ready for an Instagram grid, a carousel or a printout.</p>
+
+    <div class="cta">
+      <a class="btn" href="GridSplit.exe" download>Download GridSplit 1.0</a>
+      <a class="btn alt" href="GridSplit.zip" download>Download .zip</a>
+    </div>
+    <p class="meta"><b>171,008 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Cuts one image into any grid: 3 x 3, 2 x 2, 3 x 1, 2 x 3, or your own rows and columns.</li>
+        <li>Spreads the tile boundaries evenly, so no pixel row or column is lost and nothing is upscaled.</li>
+        <li>Names the tiles after the original with the row and column: <code>photo_r1c1.png</code>, <code>photo_r1c2.png</code>.</li>
+        <li>Turns phone photos the right way first, using the rotation tag in the file.</li>
+        <li>Keeps transparency when the tiles are PNG, and keeps the original format by default.</li>
+        <li>Writes into the same folder, or into a folder you pick.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="step"><div class="num">1</div><div><b>Open the image.</b> Open image..., or drag it onto the window.</div></div>
+    <div class="step"><div class="num">2</div><div><b>Pick the grid.</b> Choose a preset, or type the rows and columns you want.</div></div>
+    <div class="step"><div class="num">3</div><div><b>Press Split.</b> You get the tile count and the name of the first tile.</div></div>
+    <div class="step"><div class="num">4</div><div><b>Post or print.</b> The tiles are numbered row by row, which is the order a grid is posted in.</div></div>
+
+    <h2>Who needs this</h2>
+    <p>Anyone making an Instagram grid, a carousel where one picture is split across slides, a puzzle printout, or a big poster printed on several A4 pages. The browser versions make you upload the picture and often add a watermark or downscale the tiles; this cuts the file you already have, at full resolution, on your own machine.</p>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li><b>No network.</b> The program makes no connections and collects nothing.</li>
+        <li><b>No install.</b> One .exe, nothing written to Program Files or the registry.</li>
+        <li><b>No cropping or retouching.</b> It cuts a grid; it does not edit the picture.</li>
+        <li><b>No uneven grids.</b> Every tile in a row has the same height, every tile in a column the same width.</li>
+      </ul>
+      <p class="meta">Read the site <a href="../privacy.html">privacy policy</a>.</p>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <h3>How are the tiles named?</h3>
+    <p>After the original, with the row and column added: photo_r1c1.png, photo_r1c2.png and so on, in the same folder. That order is the order you post them in an Instagram grid.</p>
+    <h3>What happens when the picture does not divide exactly?</h3>
+    <p>The boundaries are spread evenly, so a 1000-pixel wide picture cut in three gives 333, 333 and 334 pixels. Nothing is lost, nothing is upscaled, and the tiles still line up perfectly when you put them back together.</p>
+    <h3>Does it keep the quality?</h3>
+    <p>PNG output is lossless. JPG output is re-encoded once at quality 92, which is what you want when the tiles go to a social app anyway. If the original is a PNG and you keep the format, the tiles stay PNG.</p>
+    <h3>My phone photo comes out sideways</h3>
+    <p>It will not here: GridSplit reads the rotation tag the camera writes and turns the picture before it cuts, so the tiles match what you see on the phone.</p>
+    <h3>Can I use it for printing one picture on several pages?</h3>
+    <p>Yes: choose the rows and columns that match your pages, and print each tile on its own sheet. The tiles are exact rectangles of the original, so they line up.</p>
+    <h3>Does it need internet or an account?</h3>
+    <p>No. There is no network code in the program, no account, no install. Delete the .exe and it is gone.</p>
+    <h3>Windows says "Windows protected your PC"</h3>
+    <p>That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 above with the file you downloaded.</p>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>GridSplit.exe</b> &middot; version 1.0 &middot; 171,008 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0 0 8px" class="meta">GridSplit.zip &middot; 79,092 bytes (same .exe plus the README)</p>
+      <p style="margin:0" class="meta">SHA-256 of GridSplit.exe<br><code>7645172f4b28d3e1df0d0e7258a544a3e93d763a977cfcc190b0b8af726e6ae8</code></p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>صورة واحدة، مقسومة شبكة.</h1>
+    <p class="lead">ملف واحد صغير. افتح الصورة، اختار الصفوف والأعمدة، ودوس Split. الأجزاء بتتحفظ جنب الأصل، جاهزة لشبكة إنستجرام أو كاروسيل أو طباعة.</p>
+
+    <div class="cta">
+      <a class="btn" href="GridSplit.exe" download>نزّل GridSplit 1.0</a>
+      <a class="btn alt" href="GridSplit.zip" download>نزّل ملف مضغوط</a>
+    </div>
+    <p class="meta"><b>171,008 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>بيقسّم صورة واحدة لأي شبكة: ٣×٣، ٢×٢، ٣×١، ٢×٣، أو صفوف وأعمدة من اختيارك.</li>
+        <li>بيوزّع الحدود بالتساوي، فمفيش صف أو عمود بيضيع ومفيش جزء بيتكبّر.</li>
+        <li>بيسمّي الأجزاء باسم الأصل مع الصف والعمود: <code>photo_r1c1.png</code> و<code>photo_r1c2.png</code>.</li>
+        <li>بيلفّ صور الموبايل على وضعها الصح الأول بعلامة الدوران اللي في الملف.</li>
+        <li>بيحافظ على الشفافية لما الأجزاء تكون PNG، وبيحافظ على الصيغة الأصلية افتراضيًا.</li>
+        <li>بيحفظ في نفس المجلد، أو في مجلد تختاره.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="step"><div class="num">1</div><div><b>افتح الصورة.</b> زرار Open image، أو اسحبها على النافذة.</div></div>
+    <div class="step"><div class="num">2</div><div><b>اختار الشبكة.</b> مقاس جاهز، أو اكتب الصفوف والأعمدة اللي عايزها.</div></div>
+    <div class="step"><div class="num">3</div><div><b>دوس Split.</b> هتشوف عدد الأجزاء واسم أول جزء.</div></div>
+    <div class="step"><div class="num">4</div><div><b>انشر أو اطبع.</b> الأجزاء مرقّمة صف صف، وده ترتيب نشر الشبكة.</div></div>
+
+    <h2>مين محتاجه</h2>
+    <p>أي حد بيعمل شبكة إنستجرام، أو كاروسيل صورة واحدة مقسومة على كذا سلايد، أو بازل للطباعة، أو بوستر كبير على كذا ورقة A4. المواقع بتطلب ترفع الصورة وكثير منها بيحط ووتر مارك أو بيصغّر الأجزاء؛ ده بيقص الملف اللي عندك، بأقصى دقة، على جهازك.</p>
+
+    <h2>اللي البرنامج مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li><b>مفيش شبكة.</b> البرنامج مش بيعمل أي اتصال ومش بيجمع أي حاجة.</li>
+        <li><b>مفيش تثبيت.</b> ملف واحد، مفيش كتابة في مجلد البرامج ولا الريجستري.</li>
+        <li><b>مفيش قص ولا تعديل.</b> بيقسّم شبكة؛ مش بيعدّل الصورة.</li>
+        <li><b>مفيش شبكات غير منتظمة.</b> كل الأجزاء في الصف بنفس الارتفاع، وفي العمود بنفس العرض.</li>
+      </ul>
+      <p class="meta">اقرأ <a href="../privacy-ar.html">سياسة الخصوصية</a>.</p>
+    </div>
+
+    <h2>أسئلة بتتكرر</h2>
+    <h3>أسماء الأجزاء إيه؟</h3>
+    <p>باسم الأصل ومعاه الصف والعمود: photo_r1c1.png وphoto_r1c2.png وهكذا، في نفس المجلد. الترتيب ده هو ترتيب النشر في شبكة إنستجرام.</p>
+    <h3>لو الصورة مش بتتقسم بالتساوي؟</h3>
+    <p>الحدود بتتوزع بالتساوي، فصورة عرضها ١٠٠٠ بكسل مقسومة على ٣ بتطلع ٣٣٣ و٣٣٣ و٣٣٤. مفيش حاجة بتضيع، ومفيش جزء بيتكبّر، والأجزاء بتتركب على بعضها بالظبط.</p>
+    <h3>الجودة بتفضل؟</h3>
+    <p>PNG من غير أي فقدان. وJPG بيترمّز مرة واحدة بجودة ٩٢، وده المطلوب لما الأجزاء رايحة لتطبيق سوشيال. ولو الأصل PNG وسبت الصيغة، الأجزاء بتفضل PNG.</p>
+    <h3>صورة الموبايل بتطلع مايلة</h3>
+    <p>هنا لأ: البرنامج بيقرا علامة الدوران اللي الكاميرا بتكتبها ويلفّ الصورة قبل ما يقسمها، فالأجزاء بتبان زي الموبايل.</p>
+    <h3>ينفع أطبع صورة على كذا ورقة؟</h3>
+    <p>أيوه: اختار الصفوف والأعمدة على قد ورقك، واطبع كل جزء في ورقة. الأجزاء مستطيلات بالظبط من الأصل، فبتتركب على بعضها.</p>
+    <h3>محتاج نت أو حساب؟</h3>
+    <p>لأ. مفيش أي كود شبكة في البرنامج، ولا حساب، ولا تثبيت.</p>
+    <h3>ويندوز بيقول رسالة حماية</h3>
+    <p>ده حاجز الحماية في ويندوز: الملف لسه مش موقّع رقمياً. دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>، وقارن بصمة الملف اللي فوق باللي نزّلته.</p>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>GridSplit.exe</code> &middot; إصدار ١٫٠ &middot; 171,008 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0 0 8px" class="meta"><code>GridSplit.zip</code> &middot; 79,092 بايت (نفس الملف + ملف الشرح)</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>7645172f4b28d3e1df0d0e7258a544a3e93d763a977cfcc190b0b8af726e6ae8</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">GridSplit 1.0 &middot; <a href="../privacy.html">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">GridSplit 1.0 &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('gridsplit-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('gridsplit-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+<script src="../assets/ads.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
