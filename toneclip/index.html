@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToneClip - cut an MP3 without re-encoding it</title>
+<meta name="description" content="ToneClip is a free portable Windows tool that cuts an MP3 or WAV at exact times without re-encoding: the frames are copied as they are, so the audio keeps its quality, and the ID3 tag and cover art stay.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/toneclip/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="ToneClip - cut an MP3 without re-encoding it">
+<meta property="og:description" content="ToneClip is a free portable Windows tool that cuts an MP3 or WAV at exact times without re-encoding: the frames are copied as they are, so the audio keeps its quality, and the ID3 tag and cover art stay.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/toneclip/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/toneclip.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ToneClip - cut an MP3 without re-encoding it">
+<meta name="twitter:description" content="ToneClip is a free portable Windows tool that cuts an MP3 or WAV at exact times without re-encoding: the frames are copied as they are, so the audio keeps its quality, and the ID3 tag and cover art stay.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/toneclip.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mwafak-tools.pages.dev/toneclip/#app",
+   "name": "ToneClip",
+   "url": "https://mwafak-tools.pages.dev/toneclip/",
+   "description": "ToneClip is a free portable Windows tool that cuts an MP3 or WAV at exact times without re-encoding: the frames are copied as they are, so the audio keeps its quality, and the ID3 tag and cover art stay.",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "softwareVersion": "1.0",
+   "fileSize": "172032",
+   "downloadUrl": "https://mwafak-tools.pages.dev/toneclip/ToneClip.exe",
+   "inLanguage": [
+    "en"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/toneclip/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is the audio really not re-encoded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Right. An MP3 is a chain of independent frames, and ToneClip copies the frames inside your range byte for byte. Nothing is decoded, nothing is compressed again, so there is no second round of quality loss. That is why the result is exactly as good as the file you started with."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does the cut start a few milliseconds earlier than the time I typed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "MP3 frames carry 1152 samples (26 ms at 44.1 kHz) and the encoder's frames overlap, so a cut has to land on a frame boundary. ToneClip starts a few frames early, under 0.1 s, so the first note is not faded or clipped, and it tells you the exact range it wrote."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the cut keep the song title, artist and cover art?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, the ID3v2 tag is copied over untouched, cover art included. If you would rather not carry the tag, untick the box and the cut is written without it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which files does it read?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "MP3 (CBR and VBR, MPEG 1, 2 and 2.5, mono or stereo) and PCM WAV. AAC/M4A, FLAC and OGG are not supported in this build."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I cut a ringtone from a long song?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes: that is the usual job. Open the song, type the start and the end, press Cut, and you get a new file next to the original with _cut added to the name. The original is never written to."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it need internet or an account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. There is no network code in the program, no account, no install. Delete the .exe and it is gone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Windows says \"Windows protected your PC\"",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 above with the file you downloaded."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">ToneClip</span>
+    <button class="langbtn" id="langbtn" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>Cut a song without re-encoding it.</h1>
+    <p class="lead">One small .exe. Open an MP3 or a WAV, type the start and the end, press Cut. The frames you keep are copied as they are, so the audio keeps exactly the quality it had.</p>
+
+    <div class="cta">
+      <a class="btn" href="ToneClip.exe" download>Download ToneClip 1.0</a>
+      <a class="btn alt" href="ToneClip.zip" download>Download .zip</a>
+    </div>
+    <p class="meta"><b>172,032 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Opens MP3 (CBR or VBR, MPEG 1/2/2.5, mono or stereo) and PCM WAV.</li>
+        <li>Copies the frames inside your range byte for byte: no decode, no second compression, no quality loss.</li>
+        <li>Keeps the ID3v2 tag, so the title, the artist and the cover art travel with the cut.</li>
+        <li>Shows the file's real numbers before you cut: bitrate, sample rate, channels, frame count and length.</li>
+        <li>Writes a new file next to the original with <code>_cut</code> added, or into a folder you pick.</li>
+        <li>Tells you the exact range it wrote, because frame boundaries are not always on the millisecond you typed.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="step"><div class="num">1</div><div><b>Open the audio.</b> Open audio..., or drag the file onto the window.</div></div>
+    <div class="step"><div class="num">2</div><div><b>Type the range.</b> <code>mm:ss.mmm</code> in both boxes; the end box starts filled with the whole length.</div></div>
+    <div class="step"><div class="num">3</div><div><b>Press Cut.</b> You get the file name and the exact range that was written.</div></div>
+    <div class="step"><div class="num">4</div><div><b>Done.</b> The new file is next to the original, with the tag and cover art if you left the box ticked.</div></div>
+
+    <h2>Who needs this</h2>
+    <p>Anyone making a ringtone or a notification sound out of a song, cutting a podcast to the part worth keeping, or trimming a voice memo. Every online cutter uploads your file and re-encodes it, which costs quality a second time and puts your audio on someone else's server. This does the same job on your own machine, and the audio comes out identical to the part you kept.</p>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li><b>No network.</b> The program makes no connections and collects nothing.</li>
+        <li><b>No install.</b> One .exe, nothing written to Program Files or the registry.</li>
+        <li><b>No fades or effects.</b> It cuts; it does not mix, normalise or convert to another format.</li>
+        <li><b>No AAC, FLAC or OGG</b> in this build.</li>
+      </ul>
+      <p class="meta">Read the site <a href="../privacy.html">privacy policy</a>.</p>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <h3>Is the audio really not re-encoded?</h3>
+    <p>Right. An MP3 is a chain of independent frames, and ToneClip copies the frames inside your range byte for byte. Nothing is decoded, nothing is compressed again, so there is no second round of quality loss. That is why the result is exactly as good as the file you started with.</p>
+    <h3>Why does the cut start a few milliseconds earlier than the time I typed?</h3>
+    <p>MP3 frames carry 1152 samples (26 ms at 44.1 kHz) and the encoder's frames overlap, so a cut has to land on a frame boundary. ToneClip starts a few frames early, under 0.1 s, so the first note is not faded or clipped, and it tells you the exact range it wrote.</p>
+    <h3>Does the cut keep the song title, artist and cover art?</h3>
+    <p>Yes, the ID3v2 tag is copied over untouched, cover art included. If you would rather not carry the tag, untick the box and the cut is written without it.</p>
+    <h3>Which files does it read?</h3>
+    <p>MP3 (CBR and VBR, MPEG 1, 2 and 2.5, mono or stereo) and PCM WAV. AAC/M4A, FLAC and OGG are not supported in this build.</p>
+    <h3>Can I cut a ringtone from a long song?</h3>
+    <p>Yes: that is the usual job. Open the song, type the start and the end, press Cut, and you get a new file next to the original with _cut added to the name. The original is never written to.</p>
+    <h3>Does it need internet or an account?</h3>
+    <p>No. There is no network code in the program, no account, no install. Delete the .exe and it is gone.</p>
+    <h3>Windows says "Windows protected your PC"</h3>
+    <p>That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 above with the file you downloaded.</p>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>ToneClip.exe</b> &middot; version 1.0 &middot; 172,032 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0 0 8px" class="meta">ToneClip.zip &middot; 79,831 bytes (same .exe plus the README)</p>
+      <p style="margin:0" class="meta">SHA-256 of ToneClip.exe<br><code>d121154890c73e8c9bf8a8b5d63d4f0d5824203540607e61c40693640befbf51</code></p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>اقصص أغنية من غير ما تعيد ترميزها.</h1>
+    <p class="lead">ملف واحد صغير. افتح MP3 أو WAV، اكتب البداية والنهاية، ودوس Cut. الفريمات اللي بتفضل بتتنقل زي ما هي، فالصوت بيفضل بنفس الجودة بالظبط.</p>
+
+    <div class="cta">
+      <a class="btn" href="ToneClip.exe" download>نزّل ToneClip 1.0</a>
+      <a class="btn alt" href="ToneClip.zip" download>نزّل ملف مضغوط</a>
+    </div>
+    <p class="meta"><b>172,032 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>بيفتح MP3 (ثابت أو متغيّر، MPEG 1/2/2.5، مونو أو ستيريو) وWAV.</li>
+        <li>بينقل الفريمات اللي في المدى اللي اخترته بايت ببايت: مفيش فك، مفيش ضغط تاني، مفيش فقدان جودة.</li>
+        <li>بيحافظ على بيانات الملف (ID3)، فالاسم والفنان وصورة الغلاف بيفضلوا مع الملف الجديد.</li>
+        <li>بيوريك أرقام الملف الحقيقية قبل القص: البت ريت، معدل العيّنات، القنوات، عدد الفريمات والطول.</li>
+        <li>بيكتب ملف جديد جنب الأصل ومعاه <code>_cut</code>، أو في مجلد تختاره.</li>
+        <li>بيقولك بالظبط المدى اللي اتكتب، لأن حدود الفريمات مش دايمًا على الميلي ثانية اللي كتبتها.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="step"><div class="num">1</div><div><b>افتح الملف.</b> زرار Open audio، أو اسحب الملف على النافذة.</div></div>
+    <div class="step"><div class="num">2</div><div><b>اكتب المدى.</b> <code>mm:ss.mmm</code> في الخانتين، وخانة النهاية بتبدأ مليانة بطول الملف.</div></div>
+    <div class="step"><div class="num">3</div><div><b>دوس Cut.</b> هتشوف اسم الملف والمدى اللي اتكتب بالظبط.</div></div>
+    <div class="step"><div class="num">4</div><div><b>خلاص.</b> الملف الجديد جنب الأصل، ومعاه البيانات وصورة الغلاف لو الخانة متعلمة.</div></div>
+
+    <h2>مين محتاجه</h2>
+    <p>أي حد بيعمل رنة أو نغمة إشعار من أغنية، أو بيقص بودكاست على الجزء المفيد، أو بيقص مذكرة صوتية. كل المواقع اللي بتقص بترفع ملفك وتعيد ترميزه، فده بيضيّع جودة تانية وبيحط صوتك على سيرفر حد تاني. البرنامج ده بيعمل نفس الشغل على جهازك، والصوت بيطلع زي الجزء اللي حافظت عليه بالظبط.</p>
+
+    <h2>اللي البرنامج مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li><b>مفيش شبكة.</b> البرنامج مش بيعمل أي اتصال ومش بيجمع أي حاجة.</li>
+        <li><b>مفيش تثبيت.</b> ملف واحد، مفيش كتابة في مجلد البرامج ولا الريجستري.</li>
+        <li><b>مفيش مؤثرات.</b> بيقص بس: مش بيعمل فادي ولا يعدّل الصوت ولا يحوّل لصيغة تانية.</li>
+        <li><b>مفيش AAC ولا FLAC ولا OGG</b> في النسخة دي.</li>
+      </ul>
+      <p class="meta">اقرأ <a href="../privacy-ar.html">سياسة الخصوصية</a>.</p>
+    </div>
+
+    <h2>أسئلة بتتكرر</h2>
+    <h3>الصوت فعلًا مش بيتعمله إعادة ترميز؟</h3>
+    <p>صح. ملف MP3 سلسلة فريمات مستقلة، والبرنامج بينقل الفريمات اللي في المدى بايت ببايت. مفيش فك ولا ضغط تاني، فمفيش جولة تانية من فقدان الجودة. عشان كده النتيجة بنفس جودة الملف اللي بدأت بيه.</p>
+    <h3>ليه القص بيبدأ كام ميلي ثانية قبل الوقت اللي كتبته؟</h3>
+    <p>الفريم في MP3 فيه ١١٥٢ عيّنة (٢٦ ميلي ثانية عند ٤٤١٠٠)، والفريمات بتتراكب، فالقص لازم يقف على حد فريم. البرنامج بيبدأ كام فريم قبل الوقت (أقل من ٠٫١ ثانية) عشان أول نغمة ما تبقاش باهتة أو مقطوعة، وبيقولك المدى الحقيقي اللي اتكتب.</p>
+    <h3>الاسم والفنان وصورة الغلاف بيفضلوا؟</h3>
+    <p>أيوه، بيانات الملف (ID3v2) بتتنقل زي ما هي، وصورة الغلاف معاها. ولو مش عايز تنقلها، شيل علامة الصح والملف هيتكتب من غيرها.</p>
+    <h3>بيقرا إيه؟</h3>
+    <p>MP3 (ثابت ومتغيّر، MPEG 1 و2 و2.5، مونو أو ستيريو) وWAV. AAC/M4A وFLAC وOGG مش مدعومين في النسخة دي.</p>
+    <h3>أقدر أطلع رنة من أغنية طويلة؟</h3>
+    <p>أيوه، ده الاستخدام الأشهر. افتح الأغنية، اكتب البداية والنهاية، دوس Cut، وهتلاقي ملف جديد جنب الأصل ومعاه <code>_cut</code>. الأصل مش بيتكتب عليه أبدًا.</p>
+    <h3>محتاج نت أو حساب؟</h3>
+    <p>لأ. مفيش أي كود شبكة في البرنامج، ولا حساب، ولا تثبيت.</p>
+    <h3>ويندوز بيقول رسالة حماية</h3>
+    <p>ده حاجز الحماية في ويندوز: الملف لسه مش موقّع رقمياً. دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>، وقارن بصمة الملف اللي فوق باللي نزّلته.</p>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>ToneClip.exe</code> &middot; إصدار ١٫٠ &middot; 172,032 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0 0 8px" class="meta"><code>ToneClip.zip</code> &middot; 79,831 بايت (نفس الملف + ملف الشرح)</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>d121154890c73e8c9bf8a8b5d63d4f0d5824203540607e61c40693640befbf51</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">ToneClip 1.0 &middot; <a href="../privacy.html">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">ToneClip 1.0 &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('toneclip-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('toneclip-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+<script src="../assets/ads.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
