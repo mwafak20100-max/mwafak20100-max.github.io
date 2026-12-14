@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioMate - take the MP3 out of a video, offline on Windows</title>
+<meta name="description" content="AudioMate is a free portable Windows program that turns MP4, MKV, MOV, AVI, WEBM and FLV videos into MP3 files. The encoder is inside the .exe: no install, no account, no network. Batch queue, 96 to 320 kbps or VBR.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/audiomate/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="AudioMate - take the MP3 out of a video, offline on Windows">
+<meta property="og:description" content="AudioMate is a free portable Windows program that turns MP4, MKV, MOV, AVI, WEBM and FLV videos into MP3 files. The encoder is inside the .exe: no install, no account, no network.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/audiomate/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/audiomate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AudioMate - take the MP3 out of a video, offline on Windows">
+<meta name="twitter:description" content="AudioMate is a free portable Windows program that turns MP4, MKV, MOV, AVI, WEBM and FLV videos into MP3 files. The encoder is inside the .exe: no install, no account, no network.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/audiomate.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mwafak-tools.pages.dev/audiomate/#app",
+   "name": "AudioMate",
+   "url": "https://mwafak-tools.pages.dev/audiomate/",
+   "description": "AudioMate is a free portable Windows program that turns MP4, MKV, MOV, AVI, WEBM and FLV videos into MP3 files. The encoder is inside the .exe: no install, no account, no network.",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "softwareVersion": "1.0",
+   "fileSize": "1512980",
+   "downloadUrl": "https://mwafak-tools.pages.dev/audiomate/AudioMate.exe",
+   "inLanguage": [
+    "en"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/audiomate/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does it need an internet connection or an account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The MP3 encoder travels inside the .exe, so the program never downloads anything. There is no account, no login, no upload and no network code at all. You can unplug the network cable and it still works."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where does the encoder go on my PC?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The first time you press Extract, the program unpacks its own encoder to %LOCALAPPDATA%\\AudioMate\\ffmpeg.exe, about 3 MB, which takes a second. Every later run reuses it. Delete that folder and the program simply unpacks it again next time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which video formats work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "MP4, M4V, MKV, MOV, AVI, WEBM, FLV, WMV, MPG, MPEG, TS, M2TS, 3GP, OGV, VOB and ASF. The audio inside can be AAC, MP3, AC-3, Opus, Vorbis, PCM or anything else the encoder knows; the program picks the first audio track."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which bitrate should I pick?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "192 kbps is the default and the safe choice for music and for anything you will listen to on good headphones. 320 kbps is the highest MP3 can do. 128 or 96 kbps keep the file small for speech, lectures and voice notes. Variable V0 gives the best quality per byte but the file size is not fixed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it change the sample rate or the channels?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The audio keeps its own sample rate and its channel count: a 48 kHz stereo video stays 48 kHz stereo, a mono recording stays mono. Only the bitrate is chosen by you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if a video has no sound?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The file is marked Skipped - no audio track and no empty MP3 is written. The rest of the queue carries on, so one silent clip does not stop the batch."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if a file is broken or not a video at all?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It shows Failed in the list, with the encoder's own message in the status line, and the batch continues with the next file. Nothing is overwritten: if an MP3 with that name already exists, the new one gets a (2) after its name."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Windows says \"Windows protected your PC\"",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 below with the file you downloaded."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">AudioMate</span>
+    <button class="langbtn" id="langbtn" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>The sound, out of the video.</h1>
+    <p class="lead">Drop a video, pick a bitrate, get an MP3. The encoder travels inside the .exe, so it works on a machine with no internet and nothing to install.</p>
+    <div class="cta">
+      <a class="btn" href="AudioMate.exe" download>Download AudioMate 1.0</a>
+      <a class="btn alt" href="AudioMate.zip" download>Download .zip</a>
+    </div>
+    <p class="meta"><b>1,512,980 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Turns MP4, MKV, MOV, AVI, WEBM, FLV, WMV, MPG, TS and 3GP videos into MP3 files.</li>
+        <li>A queue: drop as many videos as you like, they convert one after another.</li>
+        <li>Quality you choose: 320, 256, 192, 128 or 96 kbps, or variable V0.</li>
+        <li>Sample rate and channels are kept exactly as they were in the video.</li>
+        <li>A progress bar and a status per file, plus a Stop button that really stops.</li>
+        <li>A video with no sound is skipped and named, never turned into an empty file.</li>
+        <li>MP3s land next to their video, or in a folder you pick.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="step"><div class="num">1</div><div><b>Drop the videos on the window.</b> Or press Add videos and pick a few. The list shows them before anything happens.</div></div>
+    <div class="step"><div class="num">2</div><div><b>Pick the quality.</b> 192 kbps is the default and right for most things; 320 for music, 128 or 96 for speech.</div></div>
+    <div class="step"><div class="num">3</div><div><b>Press Extract MP3.</b> The first run unpacks the encoder for a few seconds, then each file is done in seconds.</div></div>
+    <div class="step"><div class="num">4</div><div><b>Take the MP3s.</b> They sit next to the videos, with the same names, unless you chose another folder.</div></div>
+
+    <h2>Who needs this</h2>
+    <p>Anyone who has a video and needs only the sound: a lecture recorded on a phone, a screen recording with a voice over, a song pulled from a clip, an interview for a podcast, a memory you want on your phone as audio. Doing that on a website means uploading the video, waiting, and trusting a stranger with the file. This does it on the machine, in seconds, with no upload at all.</p>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li><b>No video work.</b> It does not trim, cut, join or re-encode the picture. It reads the sound and writes an MP3.</li>
+        <li><b>MP3 only.</b> No AAC, M4A, WAV or FLAC output.</li>
+        <li><b>No downloading from websites.</b> It converts files that are already on your disk.</li>
+        <li><b>No tag editor.</b> Title and artist are not copied from the video; the MP3 is named after the video file.</li>
+        <li><b>Nothing to install.</b> One .exe. The encoder it unpacks lives in <code>%LOCALAPPDATA%\AudioMate</code>.</li>
+      </ul>
+      <p class="meta">Read the <a href="../privacy.html">privacy note</a>.</p>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <h3>Does it need an internet connection or an account?</h3>
+    <p>No. The MP3 encoder travels inside the .exe, so the program never downloads anything. There is no account, no login, no upload and no network code at all. You can unplug the network cable and it still works.</p>
+    <h3>Where does the encoder go on my PC?</h3>
+    <p>The first time you press Extract, the program unpacks its own encoder to <code>%LOCALAPPDATA%\AudioMate\ffmpeg.exe</code>, about 3 MB, which takes a second. Every later run reuses it. Delete that folder and the program simply unpacks it again next time.</p>
+    <h3>Which video formats work?</h3>
+    <p>MP4, M4V, MKV, MOV, AVI, WEBM, FLV, WMV, MPG, MPEG, TS, M2TS, 3GP, OGV, VOB and ASF. The audio inside can be AAC, MP3, AC-3, Opus, Vorbis, PCM or anything else the encoder knows; the program takes the first audio track.</p>
+    <h3>Which bitrate should I pick?</h3>
+    <p>192 kbps is the default and the safe choice for music and for anything you will hear on good headphones. 320 kbps is the highest MP3 can do. 128 or 96 kbps keep the file small for speech, lectures and voice notes. Variable V0 gives the best quality per byte, but the file size is not fixed.</p>
+    <h3>Does it change the sample rate or the channels?</h3>
+    <p>No. The audio keeps its own sample rate and its channel count: a 48 kHz stereo video stays 48 kHz stereo, a mono recording stays mono. Only the bitrate is yours to choose.</p>
+    <h3>What if a video has no sound?</h3>
+    <p>The file is marked Skipped - no audio track and no empty MP3 is written. The rest of the queue carries on, so one silent clip does not stop the batch.</p>
+    <h3>What if a file is broken?</h3>
+    <p>It shows Failed in the list, with the encoder's own message in the status line, and the batch continues with the next file. Nothing is overwritten: if an MP3 with that name already exists, the new one gets a (2) after its name.</p>
+    <h3>Windows says "Windows protected your PC"</h3>
+    <p>That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 below with the file you downloaded.</p>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>AudioMate.exe</b> &middot; version 1.0 &middot; 1,512,980 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0 0 8px" class="meta">One file, 1.4 MB. The MP3 encoder is packed inside it, so there is nothing else to download or install.</p>
+      <p style="margin:0 0 8px" class="meta">AudioMate.zip &middot; 1,414,496 bytes (the same .exe plus the README).</p>
+      <p style="margin:0" class="meta">SHA-256 of AudioMate.exe<br><code>f51ac856a390af01b917bb45f2c1b3026735e35510bdb55883d0302b3bf9e4b5</code></p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>الصوت من الفيديو.</h1>
+    <p class="lead">ارمي الفيديو، اختار الجودة، وطلع MP3. المشفّر جوه الـ exe نفسه، فالبرنامج بيشتغل على جهاز من غير نت ومن غير أي تثبيت.</p>
+    <div class="cta">
+      <a class="btn" href="AudioMate.exe" download>نزّل AudioMate 1.0</a>
+      <a class="btn alt" href="AudioMate.zip" download>نزّل ملف مضغوط</a>
+    </div>
+    <p class="meta"><b>1,512,980 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>بيحوّل فيديوهات MP4 و MKV و MOV و AVI و WEBM و FLV و WMV و MPG و TS و 3GP لملفات MP3.</li>
+        <li>طابور: ارمي اللي انت عايزه من فيديوهات، بيتحولوا واحد ورا التاني.</li>
+        <li>الجودة انت اللي بتختارها: 320 أو 256 أو 192 أو 128 أو 96 kbps، أو Variable V0.</li>
+        <li>الـ sample rate وعدد القنوات بيفضلوا زي ما هما في الفيديو بالظبط.</li>
+        <li>شريط تقدم وحالة لكل ملف، وزر Stop بيوقف فعلًا.</li>
+        <li>الفيديو اللي من غير صوت بيتخطى وبيتكتب جنبه، ومش بيتعمل ملف فاضي.</li>
+        <li>ملفات الـ MP3 بتنزل جنب الفيديو، أو في فولدر انت تختاره.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="step"><div class="num">١</div><div><b>ارمي الفيديوهات على الشباك.</b> أو دوس Add videos واختار كام ملف. القائمة بتوريك الملفات قبل ما أي حاجة تحصل.</div></div>
+    <div class="step"><div class="num">٢</div><div><b>اختار الجودة.</b> 192 kbps هي الافتراضية ومناسبة لأغلب الحاجات؛ 320 للمزيكا، و128 أو 96 للكلام.</div></div>
+    <div class="step"><div class="num">٣</div><div><b>دوس Extract MP3.</b> أول مرة بيفك المشفّر في كام ثانية، وبعدها كل ملف بيخلص في ثواني.</div></div>
+    <div class="step"><div class="num">٤</div><div><b>خد ملفات الـ MP3.</b> بتقعد جنب الفيديوهات بنفس الأسماء، إلا لو اخترت فولدر تاني.</div></div>
+
+    <h2>مين محتاجه</h2>
+    <p>أي حد عنده فيديو وعايز الصوت بس: محاضرة متسجلة بالموبايل، تسجيل شاشة فيه شرح بالصوت، أغنية من مقطع، مقابلة بودكاست، أو ذكرى عايزها على تليفونه صوت. عمل ده على موقع يعني ترفع الفيديو، تستنى، وتسيب ملفك عند حد ما تعرفهوش. البرنامج ده بيعملها على الجهاز، في ثواني، من غير أي رفع.</p>
+
+    <h2>اللي مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li><b>مفيش شغل على الصورة.</b> مش بيقص ولا بيوصل ولا بيعيد ترميز الفيديو. بيقرا الصوت ويكتب MP3.</li>
+        <li><b>MP3 بس.</b> مفيش إخراج AAC أو M4A أو WAV أو FLAC.</li>
+        <li><b>مفيش تحميل من مواقع.</b> بيحوّل ملفات موجودة على جهازك.</li>
+        <li><b>مفيش محرر tags.</b> العنوان والفنان مش بيتنقلوا من الفيديو؛ الملف بياخد اسم الفيديو.</li>
+        <li><b>مفيش تثبيت.</b> ملف exe واحد. المشفّر اللي بيفكّه بيقعد في <code>%LOCALAPPDATA%\AudioMate</code>.</li>
+      </ul>
+      <p class="meta">اقرا <a href="../privacy-ar.html">سياسة الخصوصية</a>.</p>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <h3>محتاج نت أو حساب؟</h3>
+    <p>لا. مشفّر الـ MP3 جوه الـ exe، فالبرنامج مش بينزّل أي حاجة. مفيش حساب ولا تسجيل ولا رفع ولا أي كود شبكة. افصل النت وشغّله، هيشتغل عادي.</p>
+    <h3>المشفّر بيروح فين على جهازي؟</h3>
+    <p>أول مرة تدوس Extract، البرنامج بيفك المشفّر اللي جواه في <code>%LOCALAPPDATA%\AudioMate\ffmpeg.exe</code>، حوالي ٣ ميجا، وده بياخد ثانية. كل مرة بعدها بيستخدمه من غير ما يفكّه تاني. لو مسحت الفولدر، هيفكّه من جديد أول مرة.</p>
+    <h3>أي صيغ فيديو بتشتغل؟</h3>
+    <p>MP4 و M4V و MKV و MOV و AVI و WEBM و FLV و WMV و MPG و MPEG و TS و M2TS و 3GP و OGV و VOB و ASF. والصوت جوه الفيديو ممكن يكون AAC أو MP3 أو AC-3 أو Opus أو Vorbis أو PCM أو أي حاجة المشفّر يعرفها؛ البرنامج بياخد أول تراك صوت.</p>
+    <h3>اختار أنهي جودة؟</h3>
+    <p>192 kbps هي الافتراضية والأضمن للمزيكا ولأي حاجة هتسمعها بسماعة كويسة. 320 kbps أقصى حاجة الـ MP3 بيوصلها. 128 أو 96 بيخلّوا الملف صغير للكلام والمحاضرات والفويس نوت. Variable V0 أحسن جودة لكل بايت، بس حجم الملف مش ثابت.</p>
+    <h3>بيغيّر الـ sample rate أو القنوات؟</h3>
+    <p>لا. الصوت بيحتفظ بالـ sample rate وعدد القنوات بتوعه: فيديو 48 كيلو ستيريو بيفضل 48 كيلو ستيريو، والتسجيل المونو بيفضل مونو. الجودة بس هي اللي انت بتختارها.</p>
+    <h3>ولو الفيديو من غير صوت؟</h3>
+    <p>الملف بيتكتب جنبه Skipped - no audio track ومش بيتعمل MP3 فاضي. وباقي الطابور بيكمّل عادي، فمقطع ساكت واحد مش بيوقف الشغل.</p>
+    <h3>ولو الملف تالف؟</h3>
+    <p>بيظهر Failed في القائمة، ورسالة المشفّر نفسه في سطر الحالة، والطابور بيكمّل بالملف اللي بعده. ومفيش حاجة بتتكتب فوق حاجة: لو فيه MP3 بنفس الاسم، الجديد بياخد (2) في آخر اسمه.</p>
+    <h3>ويندوز بيقول "Windows protected your PC"</h3>
+    <p>ده SmartScreen: الملف مش موقّع رقميًا. دوس More info وبعدين Run anyway، وقارن بصمة SHA-256 اللي تحت بالملف اللي نزّلته.</p>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>AudioMate.exe</code> &middot; إصدار ١٫٠ &middot; 1,512,980 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0 0 8px" class="meta">ملف واحد، ١٫٤ ميجا. مشفّر الـ MP3 متضغوط جواه، فمفيش حاجة تانية تتنزّل ولا تتثبّت.</p>
+      <p style="margin:0 0 8px" class="meta"><code>AudioMate.zip</code> &middot; 1,414,496 بايت (نفس الملف + ملف الشرح).</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>f51ac856a390af01b917bb45f2c1b3026735e35510bdb55883d0302b3bf9e4b5</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">AudioMate 1.0 &middot; <a href="../privacy.html">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">AudioMate 1.0 &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('audiomate-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('audiomate-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+<script src="../assets/ads.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
