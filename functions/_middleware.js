@@ -513,7 +513,7 @@ function redirectPage(lang, target, code) {
       <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer">${ar
         ? "كمّل دلوقتي" : "Continue now"} (${REDIRECT_SECONDS})</a>
     </div>
-    ${AD_ON_REDIRECT ? `<div class="adbox" role="complementary" aria-label="${ar ? "إعلان" : "Advertisement"}">
+    ${AD_ON_REDIRECT ? `<div class="adbox" id="adbox" role="complementary" aria-label="${ar ? "إعلان" : "Advertisement"}" style="display:none">
       <div class="adtag">${ar ? "إعلان" : "AD"}</div>
       <div class="adslot" id="ad-slot"></div>
     </div>` : ""}
@@ -552,17 +552,29 @@ function redirectPage(lang, target, code) {
     '<scr' + 'ipt src="https://bauval.org/22/' + zoneKey + '"></scr' + 'ipt>' +
     '</body></html>';
   slot.appendChild(frame);
-  setTimeout(function () {
-    var filled = false;
+  function adLanded() {
     try {
       var inner = frame.contentDocument;
-      filled = !!(inner && inner.querySelector("iframe, img, ins, object, embed"));
-    } catch (e) { filled = true; }
-    if (!filled) {
-      var box = slot.closest(".adbox");
-      if (box) box.style.display = "none";
+      if (!inner) return true;
+      var nested = inner.querySelector("iframe");
+      if (nested && nested.getBoundingClientRect().height > 10) return true;
+      return !!(inner.querySelector("img, ins, object, embed"));
+    } catch (e) { return true; }
+  }
+  var adBox = document.getElementById("adbox");
+  var adChecks = 0;
+  var adTimer = setInterval(function () {
+    adChecks += 1;
+    if (adLanded()) {
+      clearInterval(adTimer);
+      if (adBox) adBox.style.display = "";
+      return;
     }
-  }, 4000);
+    if (adChecks >= 6) {
+      clearInterval(adTimer);
+      if (adBox && adBox.parentNode) adBox.parentNode.removeChild(adBox);
+    }
+  }, 700);
 ` : "";
 
   const scripts = `
