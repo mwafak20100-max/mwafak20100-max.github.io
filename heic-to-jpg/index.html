@@ -6,12 +6,115 @@
 <title>HEIC to JPG in your browser — no upload</title>
 <link rel="icon" href="../assets/img/icon-64.png">
 <meta name="description" content="Convert iPhone HEIC and HEIF photos to JPG in your browser. No upload, no sign-up, no server: the conversion runs on your own device.">
-<link rel="alternate" hreflang="en" href="https://mwafak20100-max.github.io/heic-to-jpg/">
-<link rel="alternate" hreflang="ar" href="https://mwafak20100-max.github.io/heic-to-jpg/ar.html">
-<link rel="alternate" hreflang="x-default" href="https://mwafak20100-max.github.io/heic-to-jpg/">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="canonical" href="https://mwafak20100-max.github.io/heic-to-jpg/">
-<meta property="og:url" content="https://mwafak20100-max.github.io/heic-to-jpg/">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/heic-to-jpg/">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/heic-to-jpg/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/heic-to-jpg/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/heic-to-jpg/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="HEIC to JPG in your browser — no upload">
+<meta property="og:description" content="Convert iPhone HEIC and HEIF photos to JPG in your browser. No upload, no sign-up, no server: the conversion runs on your own device.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/heic-to-jpg/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/heic-to-jpg.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HEIC to JPG in your browser — no upload">
+<meta name="twitter:description" content="Convert iPhone HEIC and HEIF photos to JPG in your browser. No upload, no sign-up, no server: the conversion runs on your own device.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/heic-to-jpg.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/heic-to-jpg/#app",
+   "name": "HEIC to JPG",
+   "url": "https://mwafak-tools.pages.dev/heic-to-jpg/",
+   "description": "Convert iPhone HEIC and HEIF photos to JPG in your browser. No upload, no sign-up, no server: the conversion runs on your own device.",
+   "applicationCategory": "MultimediaApplication",
+   "applicationSubCategory": "Image and file tools",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "isPartOf": {
+    "@id": "https://mwafak-tools.pages.dev/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/heic-to-jpg/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is my photo uploaded to a server?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The page has no server side. The file is read straight from your device by your own browser, converted there, and the result is handed back to you as a download. Nothing is sent anywhere, and there is no analytics on the page."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a file size limit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No fixed limit: the only limit is your device memory. Typical iPhone photos (2–6 MB) convert in a second or two, and you can drop 50 photos at once. Very large bursts on an old phone can be slow."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is the JPG bigger than the HEIC file?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "HEIC uses a newer, stronger compression than JPG. Turning it into a JPG makes the file a little bigger, and that is the price of a format that opens everywhere. Lower the quality slider or set a max width to bring the size down."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the JPG keep the camera data (EXIF)?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The photo is redrawn on a canvas before it is saved, so camera model, date and GPS position are dropped. The visible picture stays the same, including its orientation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does the first conversion take longer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The HEIC decoder (about 2 MB) downloads the first time you pick a HEIC file, then your browser keeps it. Later conversions in the same session start instantly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on a phone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, in any current browser: Safari on iPhone and iPad, Chrome on Android. The whole tool is one page and nothing is installed."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+
 </head>
 <body>
 <div class="wrap">

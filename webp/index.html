@@ -6,12 +6,115 @@
 <title>Convert images to WebP in your browser — no upload</title>
 <link rel="icon" href="../assets/img/icon-64.png">
 <meta name="description" content="Convert JPG, PNG and WebP images to WebP, JPG or PNG in your browser. No upload, no account, smaller files in one click.">
-<link rel="alternate" hreflang="en" href="https://mwafak20100-max.github.io/webp/">
-<link rel="alternate" hreflang="ar" href="https://mwafak20100-max.github.io/webp/ar.html">
-<link rel="alternate" hreflang="x-default" href="https://mwafak20100-max.github.io/webp/">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="canonical" href="https://mwafak20100-max.github.io/webp/">
-<meta property="og:url" content="https://mwafak20100-max.github.io/webp/">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/webp/">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/webp/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/webp/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/webp/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="Convert images to WebP in your browser — no upload">
+<meta property="og:description" content="Convert JPG, PNG and WebP images to WebP, JPG or PNG in your browser. No upload, no account, smaller files in one click.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/webp/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/webp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convert images to WebP in your browser — no upload">
+<meta name="twitter:description" content="Convert JPG, PNG and WebP images to WebP, JPG or PNG in your browser. No upload, no account, smaller files in one click.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/webp.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/webp/#app",
+   "name": "Convert to WebP",
+   "url": "https://mwafak-tools.pages.dev/webp/",
+   "description": "Convert JPG, PNG and WebP images to WebP, JPG or PNG in your browser. No upload, no account, smaller files in one click.",
+   "applicationCategory": "MultimediaApplication",
+   "applicationSubCategory": "Image and file tools",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "isPartOf": {
+    "@id": "https://mwafak-tools.pages.dev/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/webp/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is anything uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The conversion runs in your browser with the canvas API. The page has no server side and no analytics, so the picture never leaves your device."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which browsers can open the WebP file I get?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Every current browser: Chrome, Edge, Firefox, Safari 14 and later, and Android and iOS browsers. Older software (some email clients, old Windows viewers) may not open WebP, so keep the JPG option for those."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does WebP keep transparency?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Convert a PNG with a transparent background to WebP and the transparency stays. JPG output cannot keep it: transparent areas turn white."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What quality should I pick?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "80–85 is the usual sweet spot for photos: hard to tell from the original and much smaller. For screenshots and text, stay at 90 or above, or use PNG."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my result sometimes bigger than the original?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If the source was already a compressed WebP or a low-quality JPG, re-encoding can add weight without adding detail. That is why the table shows the real before and after size for each file."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it convert animated WebP or GIF?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Only the first frame of an animated file is converted, and this page does not make animations."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+
 </head>
 <body>
 <div class="wrap">

@@ -6,12 +6,115 @@
 <title>JSON formatter and validator in your browser — no upload</title>
 <link rel="icon" href="../assets/img/icon-64.png">
 <meta name="description" content="Format, minify and check JSON in your browser. Errors are reported with the line and column, and you can search inside the result. No upload, no account.">
-<link rel="alternate" hreflang="en" href="https://mwafak20100-max.github.io/json-formatter/">
-<link rel="alternate" hreflang="ar" href="https://mwafak20100-max.github.io/json-formatter/ar.html">
-<link rel="alternate" hreflang="x-default" href="https://mwafak20100-max.github.io/json-formatter/">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="canonical" href="https://mwafak20100-max.github.io/json-formatter/">
-<meta property="og:url" content="https://mwafak20100-max.github.io/json-formatter/">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/json-formatter/">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/json-formatter/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/json-formatter/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/json-formatter/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="JSON formatter and validator in your browser — no upload">
+<meta property="og:description" content="Format, minify and check JSON in your browser. Errors are reported with the line and column, and you can search inside the result. No upload, no account.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/json-formatter/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/json-formatter.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON formatter and validator in your browser — no upload">
+<meta name="twitter:description" content="Format, minify and check JSON in your browser. Errors are reported with the line and column, and you can search inside the result. No upload, no account.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/json-formatter.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/json-formatter/#app",
+   "name": "JSON formatter",
+   "url": "https://mwafak-tools.pages.dev/json-formatter/",
+   "description": "Format, minify and check JSON in your browser. Errors are reported with the line and column, and you can search inside the result. No upload, no account.",
+   "applicationCategory": "DeveloperApplication",
+   "applicationSubCategory": "Image and file tools",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "isPartOf": {
+    "@id": "https://mwafak-tools.pages.dev/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/json-formatter/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is my JSON uploaded anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Everything runs in this page with JavaScript, and there is no server side, no analytics and no cookie. Close the tab and the text is gone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it fix broken JSON for me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, and that is on purpose: guessing what you meant is how data gets corrupted. It tells you the line and column where the parser stopped, and you fix it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does the error say line 1 when my JSON spans many lines?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That happens when the problem is at the very end of the text, for example a missing closing brace. The parser only notices at the end, so the position it reports is the end of the file."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are big numbers changed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They can be. The browser stores numbers as doubles, so an integer longer than about 15 digits may lose precision. If you need to keep exact big numbers, keep them as strings in quotes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it keep my key order?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, the order you wrote is the order you get back. Only whitespace changes between format and minify."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How large a file can it handle?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A few megabytes work fine in a normal browser. The limit is the memory of the tab, not this page."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+
 </head>
 <body>
 <div class="wrap">

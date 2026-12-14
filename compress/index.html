@@ -6,12 +6,115 @@
 <title>Compress an image in your browser — no upload</title>
 <link rel="icon" href="../assets/img/icon-64.png">
 <meta name="description" content="Compress JPG, PNG and WebP photos in your browser and see exactly how many bytes you save. No upload, no account, nothing leaves your device.">
-<link rel="alternate" hreflang="en" href="https://mwafak20100-max.github.io/compress/">
-<link rel="alternate" hreflang="ar" href="https://mwafak20100-max.github.io/compress/ar.html">
-<link rel="alternate" hreflang="x-default" href="https://mwafak20100-max.github.io/compress/">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="canonical" href="https://mwafak20100-max.github.io/compress/">
-<meta property="og:url" content="https://mwafak20100-max.github.io/compress/">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/compress/">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/compress/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/compress/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/compress/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="Compress an image in your browser — no upload">
+<meta property="og:description" content="Compress JPG, PNG and WebP photos in your browser and see exactly how many bytes you save. No upload, no account, nothing leaves your device.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/compress/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/compress.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compress an image in your browser — no upload">
+<meta name="twitter:description" content="Compress JPG, PNG and WebP photos in your browser and see exactly how many bytes you save. No upload, no account, nothing leaves your device.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/compress.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/compress/#app",
+   "name": "Compress a photo",
+   "url": "https://mwafak-tools.pages.dev/compress/",
+   "description": "Compress JPG, PNG and WebP photos in your browser and see exactly how many bytes you save. No upload, no account, nothing leaves your device.",
+   "applicationCategory": "MultimediaApplication",
+   "applicationSubCategory": "Image and file tools",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "isPartOf": {
+    "@id": "https://mwafak-tools.pages.dev/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/compress/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does compressing change the picture?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, slightly: the photo is re-encoded as JPG, which throws away detail the eye barely notices. At 80 and above the difference is hard to see; below 60 it starts to show on faces and fine texture."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much smaller will my file be?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Photos from a phone usually drop 60–90% at quality 80. The table shows the exact bytes for every file, so you see the real saving before you download."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a file size limit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No fixed limit, only your device memory. A dozen 12 megapixel photos at once is fine on a laptop; on an older phone, do them in smaller batches."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it remove camera data and location?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The image is redrawn on a canvas, so EXIF data, including the GPS position, is not carried into the result. That is usually what you want before posting a photo publicly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my PNG result not smaller?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PNG is lossless, so the quality slider does nothing for it and a photograph can even grow. For photos use JPG or WebP; keep PNG for screenshots, logos and transparency."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the original file on my disk change?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Never. You get a new file as a download; the file you picked is only read."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+
 </head>
 <body>
 <div class="wrap">

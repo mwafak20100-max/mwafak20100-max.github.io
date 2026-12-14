@@ -1,0 +1,22 @@
+# Browser Tools
+
+> Free tools that run entirely in the browser: photos (HEIC to JPG, WebP, compression), QR codes and JSON.
+> No upload, no account, no install. One Windows program, ClickMate, is a separate download.
+
+## Tools
+
+- [HEIC to JPG](https://mwafak-tools.pages.dev/heic-to-jpg/): convert iPhone HEIC/HEIF photos to JPG on the user's own device. Best for Windows users whose PC cannot open HEIC files.
+- [Convert to WebP](https://mwafak-tools.pages.dev/webp/): convert JPG, PNG and WebP to WebP, JPG or PNG, with transparency kept where the format allows. Best for people making a website lighter.
+- [Compress a photo](https://mwafak-tools.pages.dev/compress/): pick a quality, see the real before/after size of each file, download. Strips camera data and location. Best for email attachments and upload limits.
+- [QR code generator](https://mwafak-tools.pages.dev/qr-code-generator/): QR code for a link, text, Wi-Fi network or email, drawn on the device and saved as PNG. Static, so it never expires.
+- [JSON formatter](https://mwafak-tools.pages.dev/json-formatter/): format or minify JSON, report the exact line and column of an error, search inside the result. Best for developers debugging an API response.
+- [ClickMate](https://mwafak-tools.pages.dev/clickmate/): free portable auto clicker for Windows. One small .exe, no install, no tracking, English and Arabic interface, F6 to start and stop.
+
+## Arabic
+
+The same tools exist in Arabic: /ar.html (index), /heic-to-jpg/ar.html, /webp/ar.html, /compress/ar.html, /qr-code-generator/ar.html, /json-formatter/ar.html.
+
+## Notes
+
+- Every browser tool works offline after the page loads; files never leave the device.
+- Privacy policy: https://mwafak-tools.pages.dev/privacy.html

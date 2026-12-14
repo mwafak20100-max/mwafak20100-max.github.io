@@ -6,12 +6,115 @@
 <title>منسّق JSON والتحقق منه في المتصفح — من غير رفع</title>
 <link rel="icon" href="../assets/img/icon-64.png">
 <meta name="description" content="نسّق JSON أو صغّره أو اتأكد إنه سليم، مع رقم السطر والعمود عند الخطأ وبحث جوه النتيجة. كله في المتصفح، من غير رفع ومن غير حساب.">
-<link rel="alternate" hreflang="en" href="https://mwafak20100-max.github.io/json-formatter/">
-<link rel="alternate" hreflang="ar" href="https://mwafak20100-max.github.io/json-formatter/ar.html">
-<link rel="alternate" hreflang="x-default" href="https://mwafak20100-max.github.io/json-formatter/">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="canonical" href="https://mwafak20100-max.github.io/json-formatter/ar.html">
-<meta property="og:url" content="https://mwafak20100-max.github.io/json-formatter/ar.html">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/json-formatter/ar.html">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/json-formatter/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/json-formatter/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/json-formatter/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="منسّق JSON والتحقق منه في المتصفح — من غير رفع">
+<meta property="og:description" content="نسّق JSON أو صغّره أو اتأكد إنه سليم، مع رقم السطر والعمود عند الخطأ وبحث جوه النتيجة. كله في المتصفح، من غير رفع ومن غير حساب.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/json-formatter/ar.html">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/json-formatter.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="منسّق JSON والتحقق منه في المتصفح — من غير رفع">
+<meta name="twitter:description" content="نسّق JSON أو صغّره أو اتأكد إنه سليم، مع رقم السطر والعمود عند الخطأ وبحث جوه النتيجة. كله في المتصفح، من غير رفع ومن غير حساب.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/json-formatter.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/json-formatter/ar.html#app",
+   "name": "منسّق JSON",
+   "url": "https://mwafak-tools.pages.dev/json-formatter/ar.html",
+   "description": "نسّق JSON أو صغّره أو اتأكد إنه سليم، مع رقم السطر والعمود عند الخطأ وبحث جوه النتيجة. كله في المتصفح، من غير رفع ومن غير حساب.",
+   "applicationCategory": "DeveloperApplication",
+   "applicationSubCategory": "Image and file tools",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "ar",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "isPartOf": {
+    "@id": "https://mwafak-tools.pages.dev/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/json-formatter/ar.html#faq",
+   "inLanguage": "ar",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "النص بتاعي بيترفع لأي مكان؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ. كله بيشتغل جوه الصفحة بجافاسكريبت، ومفيش سيرفر ولا تحليلات ولا كوكيز. لو قفلت التاب النص بيروح."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الصفحة بتصلّح النص لو فيه خطأ؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ، وده مقصود: التخمين في نص بيانات هو أسرع طريق لتخريبها. الصفحة بتقولك السطر والعمود اللي المحلل وقف عنده، وانت بتصلّح."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ليه بيقولي السطر ١ مع إن النص طويل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ده بيحصل لما المشكلة تبقى في آخر النص، زي قوس قافل ناقص. المحلل مبياخدش باله غير في الآخر، فالمكان اللي بيبلغ عنه هو آخر الملف."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "الأرقام الكبيرة بتتغير؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ممكن. المتصفح بيخزن الأرقام بدقة محدودة، فأي رقم صحيح أطول من حوالي ١٥ خانة ممكن يفقد دقة. لو محتاج تحفظ رقم كبير زي ما هو، سيبه بين علامات تنصيص كنص."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ترتيب المفاتيح بيفضل زي ما هو؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، الترتيب اللي كتبته هو اللي هيخرج. اللي بيتغير هو المسافات بس بين التنسيق والتصغير."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أكبر حجم يقدر يتعامل معاه؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "كام ميجا بيشتغلوا عادي في متصفح عادي. الحد هو ذاكرة التاب، مش الصفحة دي."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+
 </head>
 <body>
 <div class="wrap">
