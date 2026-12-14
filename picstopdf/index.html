@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PicsToPdf - turn a folder of images into one PDF</title>
+<meta name="description" content="PicsToPdf is a free portable Windows tool that turns a folder of pictures into one PDF: add the images, put them in the order you want, pick a page size and save. No upload, no install, no account.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/picstopdf/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PicsToPdf - turn a folder of images into one PDF">
+<meta property="og:description" content="PicsToPdf is a free portable Windows tool that turns a part of a video into a GIF: choose the start and the end, the width and the frame rate, and it builds the GIF with its own colour palette. No upload, no install, no account.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/picstopdf/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/picstopdf.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PicsToPdf - turn a folder of images into one PDF">
+<meta name="twitter:description" content="PicsToPdf is a free portable Windows tool that turns a part of a video into a GIF: choose the start and the end, the width and the frame rate, and it builds the GIF with its own colour palette. No upload, no install, no account.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/picstopdf.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mwafak-tools.pages.dev/picstopdf/#app",
+   "name": "PicsToPdf",
+   "url": "https://mwafak-tools.pages.dev/picstopdf/",
+   "description": "PicsToPdf is a free portable Windows tool that turns a folder of pictures into one PDF: add the images, put them in the order you want, pick a page size and save. No upload, no install, no account.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "fileSize": "189440",
+   "softwareVersion": "1.0",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "downloadUrl": "https://mwafak-tools.pages.dev/picstopdf/PicsToPdf.exe",
+   "screenshot": "https://mwafak-tools.pages.dev/assets/img/og/picstopdf.png",
+   "featureList": ["Many images into one PDF", "Any page order", "A4, Letter or the picture size", "Works offline"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/picstopdf/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Does PicsToPdf need internet or an account?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. There is no network code in the program. No account, no install, no upload. Delete the .exe and it is gone."}},
+    {"@type": "Question", "name": "What if it cannot reach the size I asked for?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It says so and writes nothing. A PDF that is mostly text has almost no images to shrink, so a hard limit may not be reachable without splitting the file."}},
+    {"@type": "Question", "name": "Does it keep all the pages?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every page stays, in the same order, with the same size. Only the pictures inside them are re-encoded."}},
+    {"@type": "Question", "name": "How much does the quality drop?",
+     "acceptedAnswer": {"@type": "Answer", "text": "As little as possible. It starts at high quality and steps down only until the file fits your limit, then stops."}},
+    {"@type": "Question", "name": "How big is the download?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The .exe is 230,912 bytes. Nothing is packed inside it and nothing unpacks: it uses the image codec that is already in Windows."}},
+    {"@type": "Question", "name": "Windows says Windows protected your PC",
+     "acceptedAnswer": {"@type": "Answer", "text": "That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 on this page with the file you downloaded."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">PicsToPdf</span>
+    <a class="langbtn" href="../index.html" style="text-decoration:none;margin-inline-start:auto">All tools</a>
+    <button class="langbtn" id="langbtn" style="margin-inline-start:0" type="button">العربية</button>
+  </header>
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">حوّل مجموعة صور لملف PDF واحد.</p>
+    <p class="t2">تحط الصور، ترتّبها زي ما تحب، تختار مقاس الصفحة، والناتج ملف PDF واحد — من غير رفع ومن غير تثبيت.</p>
+  </div>
+
+  <main class="en">
+    <h1>Turn a pile of pictures into one PDF.</h1>
+    <p class="lead">One small .exe. Add the images, drag them into the order you want, pick a page size, press Make the PDF. Each picture gets its own page, fitted and centred. Nothing is uploaded.</p>
+
+    <div class="cta">
+      <a class="btn" href="PicsToPdf.exe" download>Download PicsToPdf 1.0</a>
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>189,440 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Add as many pictures as you like: JPG, PNG, BMP, TIFF, GIF and WebP are read.</li>
+        <li>The list is the page order. <b>Move up</b> and <b>Move down</b> change it, <b>Remove</b> takes one out.</li>
+        <li>Page size: A4, A4 landscape, Letter, Letter landscape, or match the picture.</li>
+        <li>Every picture is fitted inside the page and centred, so nothing is stretched or cut.</li>
+        <li>A JPEG is copied into the PDF exactly as it is, so it keeps its original quality and size.</li>
+        <li>PNG, BMP, TIFF, GIF and WebP are turned into JPEG at quality 88 first.</li>
+        <li>The result is one ordinary PDF that any reader opens.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div><b>Add the images.</b> "Add images..." takes many at once, and a folder of them works too.</div></div>
+      <div class="step"><div class="num">2</div><div><b>Put them in order.</b> Click a picture, then Move up or Move down.</div></div>
+      <div class="step"><div class="num">3</div><div><b>Pick the page size.</b> A4 for printing, "Match the picture" for a PDF the same shape as the images.</div></div>
+      <div class="step"><div class="num">4</div><div><b>Press Make the PDF.</b> The status bar shows the pages and the size you got.</div></div>
+    </div>
+
+    <h2>Who needs this</h2>
+    <div class="card">
+      <ul>
+        <li>Photos of documents that have to go to an office as one PDF.</li>
+        <li>Scanned receipts, one per page, in date order.</li>
+        <li>A portfolio or a quote with pictures, ready to email.</li>
+        <li>Anyone who does not want to upload their pictures to a website.</li>
+      </ul>
+    </div>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li>It does not read or edit an existing PDF: it only makes a new one from pictures.</li>
+        <li>It does not add text, page numbers or a title page.</li>
+        <li>It does not straighten or crop a photo. What you give it is what goes in.</li>
+        <li>A very large JPEG makes a very large PDF, because the JPEG is copied as it is.</li>
+        <li>It is not code-signed yet, so SmartScreen warns the first time.</li>
+      </ul>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <div class="card">
+      <h3>Does it upload my pictures?</h3>
+      <p>No. There is no network code in the program. The PDF is built on your own machine.</p>
+      <h3>Does the quality drop?</h3>
+      <p>A JPEG goes in exactly as it is. PNG, BMP, TIFF, GIF and WebP have to become JPEG first, at quality 88.</p>
+      <h3>Can I change the order?</h3>
+      <p>Yes, the list is the page order. Move up and Move down change it before you save.</p>
+      <h3>How big is the download?</h3>
+      <p>The .exe is 189,440 bytes. Nothing is packed inside it and nothing unpacks.</p>
+      <h3>Windows says "Windows protected your PC"</h3>
+      <p>That is SmartScreen: the file is not code-signed yet. Click More info, then Run anyway, and compare the SHA-256 below with the file you downloaded.</p>
+    </div>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>PicsToPdf.exe</b> &middot; version 1.0 &middot; 189,440 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0" class="meta">SHA-256 of PicsToPdf.exe<br><code>df599ddb1d7f07884e4fe196b534609b9f2b85825ae3b0257e53ab570416a42a</code></p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>حوّل مجموعة صور لملف PDF واحد.</h1>
+    <p class="lead">ملف واحد صغير. تحط الصور، ترتّبها زي ما تحب، تختار مقاس الصفحة، وتدوس Make the PDF. كل صورة بتاخد صفحة لوحدها، متظبطة في النص. ومفيش أي رفع.</p>
+
+    <div class="cta">
+      <a class="btn" href="PicsToPdf.exe" download>نزّل PicsToPdf 1.0</a>
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>189,440 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>تحط أي عدد صور: بيقرا JPG وPNG وBMP وTIFF وGIF وWebP.</li>
+        <li>الليستة هي ترتيب الصفحات. <b>Move up</b> و<b>Move down</b> بيغيّروا الترتيب، و<b>Remove</b> بتشيل صورة.</li>
+        <li>مقاس الصفحة: A4 أو A4 بالعرض أو Letter أو Letter بالعرض أو مقاس الصورة نفسها.</li>
+        <li>كل صورة بتتظبط جوه الصفحة في النص، من غير تمديد ولا قص.</li>
+        <li>صورة الـJPEG بتتنقل جوه الـPDF زي ما هي بالظبط، فجودتها وحجمها ما بيتغيروش.</li>
+        <li>PNG وBMP وTIFF وGIF وWebP بتتحوّل JPEG بجودة 88 الأول.</li>
+        <li>الناتج ملف PDF عادي أي قارئ بيفتحه.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حط الصور.</b> "Add images..." بياخد كتير مرة واحدة، والمجلد كمان شغال.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>رتّبهم.</b> دوس على صورة وبعدها Move up أو Move down.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>اختار مقاس الصفحة.</b> A4 للطبع، و"Match the picture" لو عايز الـPDF بنفس شكل الصور.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>دوس Make the PDF.</b> شريط الحالة بيقولك عدد الصفحات والحجم اللي طلع.</div></div>
+    </div>
+
+    <h2>مين محتاجه</h2>
+    <div class="card">
+      <ul>
+        <li>صور مستندات لازم تروح لمكتب في ملف PDF واحد.</li>
+        <li>إيصالات ممسوحة، كل واحد في صفحة، بترتيب التاريخ.</li>
+        <li>بورتفوليو أو عرض سعر فيه صور، جاهز للإرسال.</li>
+        <li>أي حد مش عايز يرفع صوره على موقع.</li>
+      </ul>
+    </div>
+
+    <h2>مش بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>مش بيقرا ولا بيعدّل PDF موجود: بيعمل ملف جديد من الصور بس.</li>
+        <li>مش بيضيف نص ولا أرقام صفحات ولا صفحة غلاف.</li>
+        <li>مش بيعدّل ميل الصورة ولا بيقصها. اللي تديهوله هو اللي يدخل.</li>
+        <li>صورة JPEG كبيرة بتعمل PDF كبير، لأنها بتتنقل زي ما هي.</li>
+        <li>مش موقّع رقميًا لسه، فـSmartScreen بينبّه أول مرة.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>بيرفع صوري؟</h3>
+      <p>لأ. مفيش أي كود شبكة جوه البرنامج، والـPDF بيتعمل على جهازك.</p>
+      <h3>الجودة بتنزل؟</h3>
+      <p>الـJPEG بيدخل زي ما هو. أما PNG وBMP وTIFF وGIF وWebP لازم يتحوّلوا JPEG الأول بجودة 88.</p>
+      <h3>أقدر أغيّر الترتيب؟</h3>
+      <p>أيوه، الليستة هي ترتيب الصفحات، وMove up وMove down بيغيّروه قبل الحفظ.</p>
+      <h3>حجم التحميل؟</h3>
+      <p>الـexe بـ189,440 بايت. مفيش حاجة مضغوطة جواه ومفيش حاجة بتتفك.</p>
+      <h3>ويندوز بيقول "Windows protected your PC"</h3>
+      <p>ده SmartScreen: الملف مش موقّع رقميًا لسه. دوس More info وبعدين Run anyway، وقارن الـSHA-256 اللي تحت بالملف اللي نزّلته.</p>
+    </div>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>PicsToPdf.exe</b> &middot; إصدار 1.0 &middot; 189,440 بايت &middot; ويندوز 64 بت</p>
+      <p style="margin:0" class="meta">SHA-256 لـPicsToPdf.exe<br><code>df599ddb1d7f07884e4fe196b534609b9f2b85825ae3b0257e53ab570416a42a</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">PicsToPdf 1.0 &middot; <a href="../privacy.html">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">PicsToPdf 1.0 &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('picstopdf-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('picstopdf-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+<script src="../assets/ads.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
