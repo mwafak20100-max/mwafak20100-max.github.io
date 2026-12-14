@@ -1,0 +1,800 @@
+/* Link shortener for mwafak-tools.pages.dev
+ *
+ * Everything lives in this one file: the create API, the short links
+ * (/s/xxxx), the ad page on the way to the destination, and the click
+ * stats page. Storage is one D1 database (binding name: DB).
+ *
+ * Privacy: no IP address, no cookie, no user agent is stored. A link row
+ * keeps the target URL, when it was made, how many times it was opened,
+ * and when it was last opened. Nothing else.
+ *
+ * Safety: only http/https, no credentials in the URL, no IP literals or
+ * private hosts, no other shorteners (so a short link can never hide
+ * another short link), and never this site itself. A short link only ever
+ * redirects to the URL saved in the database, never to a URL taken from
+ * the query string, so there is no open redirect.
+ */
+
+const SELF_HOST = "mwafak-tools.pages.dev";
+const MAX_URL_LENGTH = 2048;
+const MAX_LINKS_PER_DAY = 300;
+const CODE_ALPHABET = "23456789abcdefghijkmnpqrstuvwxyz";
+const CODE_LENGTH = 7;
+const REDIRECT_SECONDS = 6;
+const AD_ZONE_KEY = "fb7d16e1cf41b5620476c60b5db81935";
+const AD_ON_REDIRECT = true;
+
+const SHORTENER_HOSTS = [
+  "bit.ly", "bitly.com", "tinyurl.com", "t.co", "goo.gl", "is.gd", "v.gd",
+  "cutt.ly", "rb.gy", "shorturl.at", "rebrand.ly", "ow.ly", "buff.ly",
+  "tiny.cc", "s.id", "t.ly", "shrtco.de", "bl.ink", "snip.ly", "lnkd.in",
+  "tr.im", "clck.ru", "cutt.us", "short.io", "trib.al", "x.gd", "shorte.st",
+  "adf.ly", "ouo.io", "bc.vc", "soo.gd", "za.gl", "u.to", "t.cn", "dlvr.it",
+  "ift.tt", "po.st", "tiny.one", "vzt.link", "surl.li", "shorturl.ae",
+  "tinu.be", "cl.gy", "link.sb", "spoo.me", "urlz.fr", "1link.club"
+];
+
+const BLOCKED_HOSTS = [
+  "localhost", "localhost.localdomain", "ip6-localhost",
+  "metadata.google.internal"
+];
+
+const PRIVATE_HOST_SUFFIXES = [
+  ".localhost", ".local", ".localdomain", ".internal", ".intranet",
+  ".home", ".lan", ".corp", ".private", ".test", ".invalid", ".onion"
+];
+
+/* ---------- small helpers ------------------------------------------- */
+
+function esc(value) {
+  return String(value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function json(body, status = 200, headers = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: Object.assign({
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-robots-tag": "noindex",
+      "x-content-type-options": "nosniff"
+    }, headers)
+  });
+}
+
+function htmlPage(markup, status = 200, headers = {}) {
+  return new Response(markup, {
+    status,
+    headers: Object.assign({
+      "content-type": "text/html; charset=utf-8",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer"
+    }, headers)
+  });
+}
+
+function pickLang(request) {
+  const header = (request.headers.get("accept-language") || "").toLowerCase();
+  return header.startsWith("ar") ? "ar" : "en";
+}
+
+function randomCode() {
+  const bytes = new Uint8Array(CODE_LENGTH);
+  crypto.getRandomValues(bytes);
+  let out = "";
+  for (let i = 0; i < CODE_LENGTH; i++) {
+    out += CODE_ALPHABET[bytes[i] % CODE_ALPHABET.length];
+  }
+  return out;
+}
+
+function randomKey() {
+  const bytes = new Uint8Array(24);
+  crypto.getRandomValues(bytes);
+  let out = "";
+  for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, "0");
+  return out;
+}
+
+function isIpLiteral(host) {
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return true;
+  if (host.startsWith("[") || host.includes(":")) return true;
+  if (/^0x[0-9a-f]+$/i.test(host)) return true;
+  if (/^\d+$/.test(host)) return true;
+  return false;
+}
+
+/* ---------- URL checking -------------------------------------------- */
+
+function checkTarget(raw) {
+  if (typeof raw !== "string") return { error: "missing_url" };
+  const value = raw.trim();
+  if (!value) return { error: "empty" };
+  if (value.length > MAX_URL_LENGTH) return { error: "too_long" };
+  if (!/^https?:\/\//i.test(value)) return { error: "scheme" };
+
+  let parsed;
+  try {
+    parsed = new URL(value);
+  } catch (e) {
+    return { error: "invalid" };
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return { error: "scheme" };
+  if (parsed.username || parsed.password) return { error: "credentials" };
+
+  const host = parsed.hostname.toLowerCase();
+  if (!host || host.length > 253) return { error: "invalid_host" };
+  if (BLOCKED_HOSTS.indexOf(host) !== -1) return { error: "private_host" };
+  if (PRIVATE_HOST_SUFFIXES.some((suffix) => host.endsWith(suffix))) return { error: "private_host" };
+  if (!host.includes(".")) return { error: "invalid_host" };
+  if (isIpLiteral(host)) return { error: "ip_host" };
+  if (parsed.port && parsed.port !== "80" && parsed.port !== "443") return { error: "port" };
+  if (host === SELF_HOST) return { error: "self" };
+  if (SHORTENER_HOSTS.some((d) => host === d || host.endsWith("." + d))) {
+    return { error: "shortener_chain" };
+  }
+  return { url: parsed.toString(), host };
+}
+
+/* Google Safe Browsing, only when a key is configured in the project. */
+async function looksMalicious(url, env) {
+  const key = env.SAFE_BROWSING_KEY;
+  if (!key) return false;
+  try {
+    const response = await fetch(
+      "https://safebrowsing.googleapis.com/v4/threatMatches:find?key=" + encodeURIComponent(key),
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          client: { clientId: "mwafak-tools", clientVersion: "1.0" },
+          threatInfo: {
+            threatTypes: ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE", "POTENTIALLY_HARMFUL_APPLICATION"],
+            platformTypes: ["ANY_PLATFORM"],
+            threatEntryTypes: ["URL"],
+            threatEntries: [{ url }]
+          }
+        })
+      }
+    );
+    if (!response.ok) return false;
+    const data = await response.json();
+    return !!(data && data.matches && data.matches.length);
+  } catch (e) {
+    return false;
+  }
+}
+
+/* ---------- storage -------------------------------------------------- */
+
+let schemaPromise = null;
+
+function ensureSchema(env) {
+  if (!env.DB) return Promise.reject(new Error("no_db"));
+  if (!schemaPromise) {
+    schemaPromise = (async () => {
+      await env.DB.prepare(
+        "CREATE TABLE IF NOT EXISTS links (code TEXT PRIMARY KEY, url TEXT NOT NULL, created_at TEXT NOT NULL, clicks INTEGER NOT NULL DEFAULT 0, last_click_at TEXT)"
+      ).run();
+      await env.DB.prepare(
+        "CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT NOT NULL)"
+      ).run();
+    })().catch((error) => {
+      schemaPromise = null;
+      throw error;
+    });
+  }
+  return schemaPromise;
+}
+
+/* ---------- create --------------------------------------------------- */
+
+const CREATE_ERRORS = {
+  missing_url: ["Paste a link first.", "الصق لينك الأول."],
+  empty: ["Paste a link first.", "الصق لينك الأول."],
+  too_long: ["That link is longer than 2,048 characters.", "اللينك أطول من ٢٠٤٨ حرف."],
+  scheme: ["Only http and https links can be shortened.", "اللينكات اللي بتبدأ بـ http أو https بس."],
+  invalid: ["That does not look like a link.", "ده مش شكله لينك."],
+  credentials: ["A link with a username or password inside it is refused.", "لينك فيه اسم مستخدم أو كلمة سر جوّاه مرفوض."],
+  invalid_host: ["That link has no usable domain.", "اللينك مالوش دومين صالح."],
+  private_host: ["Links to local or private addresses are refused.", "اللينكات للعناوين المحلية أو الخاصة مرفوضة."],
+  ip_host: ["Links to a raw IP address are refused.", "اللينكات لعنوان IP مباشر مرفوضة."],
+  port: ["Only the normal web ports are allowed.", "بورتات الويب العادية بس."],
+  self: ["That link already points at this site.", "اللينك ده بيشاور على الموقع نفسه."],
+  shortener_chain: ["Links to another shortener are refused, so a short link cannot hide another one.", "اللينك لمختصر تاني مرفوض، عشان المختصر ما يخفّيش مختصر تاني."],
+  blocked: ["That link was refused by the safety check.", "اللينك اترفض من فحص الأمان."],
+  daily_limit: ["The daily limit for new links has been reached. Try again tomorrow.", "وصلنا الحد اليومي للينكات الجديدة. جرّب بكرة."],
+  storage: ["Storage is not ready yet.", "التخزين لسه مش جاهز."]
+};
+
+function createError(code, status) {
+  const pair = CREATE_ERRORS[code] || ["That link was refused.", "اللينك اترفض."];
+  return json({ ok: false, error: code, message_en: pair[0], message_ar: pair[1] }, status || 400);
+}
+
+async function handleCreate(request, env) {
+  if (request.method !== "POST") {
+    return json({ ok: false, error: "method" }, 405, { allow: "POST" });
+  }
+  if (!env.DB) return createError("storage", 503);
+
+  const length = Number(request.headers.get("content-length") || "0");
+  if (length > 8192) return createError("too_long", 413);
+
+  let payload;
+  try {
+    payload = await request.json();
+  } catch (e) {
+    return createError("invalid", 400);
+  }
+  const checked = checkTarget(payload && payload.url);
+  if (checked.error) return createError(checked.error, 400);
+
+  const url = checked.url;
+  await ensureSchema(env);
+
+  if (await looksMalicious(url, env)) return createError("blocked", 400);
+
+  const existing = await env.DB.prepare("SELECT code FROM links WHERE url = ? LIMIT 1").bind(url).first();
+  if (existing && existing.code) {
+    return json({
+      ok: true,
+      existing: true,
+      code: existing.code,
+      short: "https://" + SELF_HOST + "/s/" + existing.code
+    });
+  }
+
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const counted = await env.DB.prepare("SELECT COUNT(*) AS n FROM links WHERE created_at >= ?").bind(since).first();
+  if (counted && counted.n >= MAX_LINKS_PER_DAY) return createError("daily_limit", 429);
+
+  const createdAt = new Date().toISOString();
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const code = randomCode();
+    try {
+      await env.DB.prepare(
+        "INSERT INTO links (code, url, created_at, clicks, last_click_at) VALUES (?, ?, ?, 0, NULL)"
+      ).bind(code, url, createdAt).run();
+      return json({
+        ok: true,
+        code,
+        short: "https://" + SELF_HOST + "/s/" + code,
+        host: checked.host
+      });
+    } catch (error) {
+      const message = String((error && error.message) || error);
+      if (!/UNIQUE|constraint/i.test(message)) {
+        return json({ ok: false, error: "storage" }, 503);
+      }
+    }
+  }
+  return json({ ok: false, error: "storage" }, 503);
+}
+
+/* ---------- shared page shell --------------------------------------- */
+
+function shell(options) {
+  const lang = options.lang === "ar" ? "ar" : "en";
+  const dir = lang === "ar" ? "rtl" : "ltr";
+  const title = esc(options.title);
+  return `<!DOCTYPE html>
+<html lang="${lang}" dir="${dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+${options.description ? `<meta name="description" content="${esc(options.description)}">` : ""}
+<meta name="robots" content="${options.robots || "index,follow"}">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+${options.head || ""}
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="/assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    ${options.langSwitch || ""}
+  </header>
+${options.body}
+  <footer>
+    <span>${lang === "ar"
+      ? 'أدوات مجانية. <a href="/privacy-ar">الخصوصية</a>'
+      : 'Free tools. <a href="/privacy">Privacy</a>'}</span>
+  </footer>
+</div>
+${options.scripts || ""}
+</body>
+</html>`;
+}
+
+/* ---------- the tool page -------------------------------------------- */
+
+const COPY = {
+  en: {
+    title: "Shorten a link — one ad page on the way",
+    description: "Paste a link and get a short link on this domain. The short link opens a small page that shows where it goes and one ad, then sends the visitor on.",
+    h1: "A short link, and one ad page on the way.",
+    lead: "Paste a link and get a short one on this domain. When someone opens the short link, they see a small page that says where they are going and shows one ad, then they land on your link. That ad is what keeps this free.",
+    label: "The link you want to shorten",
+    placeholder: "https://example.com/a/long/link",
+    button: "Shorten",
+    working: "Working…",
+    resultTitle: "Your short link",
+    copy: "Copy",
+    copied: "Copied",
+    existing: "This link was shortened before, so you get the same short link.",
+    open: "Open it",
+    rulesTitle: "What it accepts",
+    rules: [
+      "http and https only, up to 2,048 characters.",
+      "No other shorteners: a short link must not hide another short link.",
+      "No raw IP addresses, no local or private addresses, no link that points back at this site.",
+      "Links that a malware check flags are refused when that check is turned on."
+    ],
+    privacyTitle: "What is stored",
+    privacy: "For each link: the address, when it was made, how many times it was opened and when it was last opened. No IP address, no cookie, no browser fingerprint. The visitor sees the destination before the ad, and the ad page is marked noindex.",
+    stats: "Click stats",
+    note: "The ad page is the only page on this site that loads a third-party script."
+  },
+  ar: {
+    title: "مختصر اللينكات — صفحة إعلان واحدة في الطريق",
+    description: "الصق لينك وهات لينك قصير على نفس الدومين. اللينك القصير بيفتح صفحة صغيرة بتقول رايح فين وفيها إعلان واحد، وبعدها بيوصل للينك الأصلي.",
+    h1: "لينك قصير، وصفحة إعلان واحدة في الطريق.",
+    lead: "الصق لينك وهات لينك قصير على نفس الدومين. اللي يفتح اللينك القصير بيشوف صفحة صغيرة بتقول رايح فين وفيها إعلان واحد، وبعدها بيوصل للينك بتاعك. الإعلان ده هو اللي مخلي الخدمة مجانية.",
+    label: "اللينك اللي عايز تقصّره",
+    placeholder: "https://example.com/a/long/link",
+    button: "قصّر",
+    working: "لحظة…",
+    resultTitle: "اللينك القصير بتاعك",
+    copy: "انسخ",
+    copied: "اتنسخ",
+    existing: "اللينك ده اتقصّر قبل كده، فهتاخد نفس اللينك القصير.",
+    open: "افتحه",
+    rulesTitle: "بياخد إيه",
+    rules: [
+      "http و https بس، لحد ٢٠٤٨ حرف.",
+      "مفيش مختصرات تانية: المختصر ما يخفّيش مختصر تاني.",
+      "مفيش عناوين IP مباشرة، ولا عناوين محلية أو خاصة، ولا لينك بيرجع على الموقع ده.",
+      "اللينكات اللي فحص البرمجيات الضارة بيعلّم عليها بتترفض لما الفحص يكون شغال."
+    ],
+    privacyTitle: "بيتخزن إيه",
+    privacy: "لكل لينك: العنوان، وقت إنشائه، عدد مرات الفتح، وآخر مرة اتفتح. مفيش IP ولا كوكيز ولا بصمة متصفح. اللي بيفتح بيشوف الوجهة قبل الإعلان، وصفحة الإعلان معمولها noindex.",
+    stats: "إحصائيات الضغطات",
+    note: "صفحة الإعلان هي الصفحة الوحيدة على الموقع اللي بتحمّل سكريبت من دومين تاني."
+  }
+};
+
+function toolPage(lang) {
+  const t = COPY[lang];
+  const other = lang === "ar" ? "en" : "ar";
+  const body = `
+  <main>
+    <h1>${esc(t.h1)}</h1>
+    <p class="lead">${esc(t.lead)}</p>
+
+    <form class="card" id="shorten-form" novalidate>
+      <label class="f" for="target" style="margin-bottom:10px">${esc(t.label)}</label>
+      <input id="target" name="url" type="url" dir="ltr" autocomplete="off" spellcheck="false"
+             placeholder="${esc(t.placeholder)}" maxlength="2048"
+             style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff">
+      <div class="row" style="margin-top:14px">
+        <button class="btn" type="submit" id="go">${esc(t.button)}</button>
+        <a class="btn ghost" href="/links">${esc(t.stats)}</a>
+      </div>
+      <p class="warn" id="error" style="display:none;margin:16px 0 0"></p>
+    </form>
+
+    <section class="card out" id="result" aria-live="polite">
+      <h2 style="font-size:18px;margin:0 0 4px">${esc(t.resultTitle)}</h2>
+      <p class="lead" id="result-note" style="margin:6px 0 0;display:none">${esc(t.existing)}</p>
+      <input class="linkfield" id="short" type="text" readonly dir="ltr">
+      <div class="row">
+        <button class="btn" type="button" id="copy">${esc(t.copy)}</button>
+        <a class="btn ghost" id="open" href="#" target="_blank" rel="noopener">${esc(t.open)}</a>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>${esc(t.rulesTitle)}</h2>
+      <ul class="lead" style="margin:0 0 0 18px;padding:0">
+        ${t.rules.map((line) => `<li style="margin:6px 0">${esc(line)}</li>`).join("\n        ")}
+      </ul>
+      <h2 style="margin-top:24px">${esc(t.privacyTitle)}</h2>
+      <p class="lead">${esc(t.privacy)}</p>
+      <p class="lead">${esc(t.note)}</p>
+    </section>
+  </main>`;
+
+  const scripts = `
+<script>
+(function () {
+  var form = document.getElementById("shorten-form");
+  var input = document.getElementById("target");
+  var button = document.getElementById("go");
+  var errorBox = document.getElementById("error");
+  var result = document.getElementById("result");
+  var shortField = document.getElementById("short");
+  var openLink = document.getElementById("open");
+  var copyButton = document.getElementById("copy");
+  var note = document.getElementById("result-note");
+  var lang = ${JSON.stringify(lang)};
+  var labels = { button: ${JSON.stringify(t.button)}, working: ${JSON.stringify(t.working)},
+                 copy: ${JSON.stringify(t.copy)}, copied: ${JSON.stringify(t.copied)} };
+
+  function fail(message) {
+    errorBox.textContent = message;
+    errorBox.style.display = "block";
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    errorBox.style.display = "none";
+    result.classList.remove("on");
+    var value = (input.value || "").trim();
+    if (!value) { fail(lang === "ar" ? "الصق لينك الأول." : "Paste a link first."); return; }
+    button.disabled = true;
+    button.textContent = labels.working;
+    fetch("/api/links", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ url: value })
+    }).then(function (response) {
+      return response.json().then(function (data) { return { ok: response.ok, data: data }; });
+    }).then(function (out) {
+      if (!out.ok || !out.data.ok) {
+        var message = (lang === "ar" ? out.data.message_ar : out.data.message_en) ||
+          (lang === "ar" ? "حصلت مشكلة." : "Something went wrong.");
+        fail(message);
+        return;
+      }
+      shortField.value = out.data.short;
+      openLink.href = out.data.short;
+      note.style.display = out.data.existing ? "block" : "none";
+      result.classList.add("on");
+      shortField.focus();
+      shortField.select();
+    }).catch(function () {
+      fail(lang === "ar" ? "مش قادر أوصل للسيرفر." : "Could not reach the server.");
+    }).then(function () {
+      button.disabled = false;
+      button.textContent = labels.button;
+    });
+  });
+
+  copyButton.addEventListener("click", function () {
+    var text = shortField.value;
+    function done() {
+      copyButton.textContent = labels.copied;
+      setTimeout(function () { copyButton.textContent = labels.copy; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { shortField.select(); done(); });
+    } else {
+      shortField.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      done();
+    }
+  });
+})();
+</script>`;
+
+  return shell({
+    lang,
+    title: t.title,
+    description: t.description,
+    langSwitch: `<a class="langbtn" href="/shortener${other === "ar" ? "/ar" : ""}" hreflang="${other}" lang="${other}">${other === "ar" ? "العربية" : "English"}</a>`,
+    body,
+    scripts
+  });
+}
+
+/* ---------- the ad page on the way ---------------------------------- */
+
+function redirectPage(lang, target, code) {
+  const ar = lang === "ar";
+  const parsed = new URL(target);
+  const host = parsed.hostname;
+  const prettyTarget = target.length > 120 ? target.slice(0, 117) + "…" : target;
+  const body = `
+  <main>
+    <h1>${ar ? "لحظة واحدة قبل ما تكمل" : "One moment before you go"}</h1>
+    <p class="lead">${ar ? "اللينك ده بيوديك على:" : "This short link takes you to:"}</p>
+    <div class="card" style="margin-top:6px">
+      <p style="margin:0;font-weight:600;font-size:18px" dir="ltr">${esc(host)}</p>
+      <p style="margin:8px 0 0;color:var(--muted);word-break:break-all" dir="ltr"><code>${esc(prettyTarget)}</code></p>
+      <p class="lead" style="margin:14px 0 0">${ar
+        ? "لو مش عارف العنوان ده، اقفل الصفحة. الصفحة دي بتعرض إعلان واحد وهو اللي مخلي الموقع مجاني."
+        : "If you do not recognise that address, close this page. This page shows one ad, and that ad is what keeps this site free."}</p>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer">${ar
+        ? "كمّل دلوقتي" : "Continue now"} (${REDIRECT_SECONDS})</a>
+    </div>
+    ${AD_ON_REDIRECT ? `<div class="adbox" role="complementary" aria-label="${ar ? "إعلان" : "Advertisement"}">
+      <div class="adtag">${ar ? "إعلان" : "AD"}</div>
+      <div class="adslot" id="ad-slot"></div>
+    </div>` : ""}
+    <p class="lead" style="margin-top:22px;font-size:14px">${ar
+      ? `لينك قصير <code>${esc(code)}</code> على mwafak-tools.pages.dev`
+      : `Short link <code>${esc(code)}</code> on mwafak-tools.pages.dev`}</p>
+  </main>`;
+
+  const countdown = `
+  var left = ${REDIRECT_SECONDS};
+  var link = document.getElementById("continue");
+  var label = ${JSON.stringify(ar ? "كمّل دلوقتي" : "Continue now")};
+  var timer = setInterval(function () {
+    left -= 1;
+    if (left <= 0) { clearInterval(timer); location.replace(link.href); return; }
+    link.textContent = label + " (" + left + ")";
+  }, 1000);`;
+
+  const adBlock = AD_ON_REDIRECT ? `
+  var zoneKey = ${JSON.stringify(AD_ZONE_KEY)};
+  var narrow = window.innerWidth < 780;
+  var width = narrow ? 320 : 728;
+  var height = narrow ? 50 : 90;
+  var slot = document.getElementById("ad-slot");
+  var frame = document.createElement("iframe");
+  frame.title = "Advertisement";
+  frame.width = width;
+  frame.height = height;
+  frame.setAttribute("scrolling", "no");
+  frame.style.border = "0";
+  frame.style.display = "block";
+  frame.style.maxWidth = "100%";
+  frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8">' +
+    '<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>' +
+    '<scr' + 'ipt>atOptions={"key":"' + zoneKey + '","format":"iframe","height":' + height + ',"width":' + width + ',"params":{}};</scr' + 'ipt>' +
+    '<scr' + 'ipt src="https://bauval.org/22/' + zoneKey + '"></scr' + 'ipt>' +
+    '</body></html>';
+  slot.appendChild(frame);
+  setTimeout(function () {
+    var filled = false;
+    try {
+      var inner = frame.contentDocument;
+      filled = !!(inner && inner.querySelector("iframe, img, ins, object, embed"));
+    } catch (e) { filled = true; }
+    if (!filled) {
+      var box = slot.closest(".adbox");
+      if (box) box.style.display = "none";
+    }
+  }, 4000);
+` : "";
+
+  const scripts = `
+<script>
+(function () {
+${adBlock}
+${countdown}
+})();
+</script>`;
+
+  return shell({
+    lang,
+    title: ar ? "صفحة تحويل" : "Redirecting",
+    robots: "noindex,nofollow,noarchive",
+    body,
+    scripts
+  });
+}
+
+/* ---------- 404 for a short link ------------------------------------ */
+
+function missingPage(lang) {
+  const ar = lang === "ar";
+  return shell({
+    lang,
+    title: ar ? "اللينك مش موجود" : "That short link does not exist",
+    robots: "noindex",
+    body: `
+  <main>
+    <h1>${ar ? "اللينك مش موجود" : "That short link does not exist"}</h1>
+    <p class="lead">${ar
+      ? 'اللينك القصير ده مش موجود، أو اتشال. <a href="/shortener/ar">اعمل واحد جديد</a> أو <a href="/">ارجع للفهرس</a>.'
+      : 'This short link does not exist, or it was removed. <a href="/shortener">Make a new one</a> or <a href="/">go back to the index</a>.'}</p>
+  </main>`
+  });
+}
+
+/* ---------- stats --------------------------------------------------- */
+
+async function adminKey(env) {
+  const row = await env.DB.prepare("SELECT v FROM config WHERE k = 'admin_key'").first();
+  if (row && row.v) return row.v;
+  const fresh = randomKey();
+  try {
+    await env.DB.prepare("INSERT INTO config (k, v) VALUES ('admin_key', ?)").bind(fresh).run();
+    return fresh;
+  } catch (e) {
+    const again = await env.DB.prepare("SELECT v FROM config WHERE k = 'admin_key'").first();
+    return again && again.v ? again.v : null;
+  }
+}
+
+function sameKey(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+function shortenUrl(value) {
+  if (value.length <= 60) return value;
+  return value.slice(0, 57) + "…";
+}
+
+function fmtTime(iso) {
+  if (!iso) return "—";
+  return iso.replace("T", " ").replace(/\.\d+Z$/, "").replace(/Z$/, "");
+}
+
+async function handleStats(request, url, env) {
+  if (!env.DB) {
+    return htmlPage(shell({
+      lang: "en",
+      title: "Storage not ready",
+      robots: "noindex",
+      body: `<main><h1>Storage not ready</h1><p class="lead">The database binding is missing, so there are no stats to show yet.</p></main>`
+    }), 503);
+  }
+  await ensureSchema(env);
+  const stored = await adminKey(env);
+  if (!stored) {
+    return htmlPage(shell({
+      lang: "en", title: "Stats", robots: "noindex",
+      body: `<main><h1>Stats</h1><p class="lead">The stats key could not be created.</p></main>`
+    }), 503);
+  }
+
+  const given = url.searchParams.get("key");
+  if (!given || !sameKey(given, stored)) {
+    return htmlPage(shell({
+      lang: "en", title: "Not found", robots: "noindex",
+      body: `<main><h1>Not found</h1><p class="lead">This page is private. <a href="/">Back to the index</a>.</p></main>`
+    }), 404);
+  }
+
+  const rows = await env.DB.prepare(
+    "SELECT code, url, created_at, clicks, last_click_at FROM links ORDER BY created_at DESC LIMIT 500"
+  ).all();
+  const list = (rows && rows.results) || [];
+  const totalClicks = list.reduce((sum, row) => sum + (row.clicks || 0), 0);
+
+  const body = `
+  <main>
+    <h1>Click stats</h1>
+    <p class="lead">Every short link on this site, how many times it was opened, and when it was last opened. No IP address, no cookie, no visitor data is kept.</p>
+    <div class="card">
+      <div class="row" style="margin:0;gap:28px">
+        <div><div class="lead" style="margin:0;font-size:13px">Links</div><div style="font-size:26px;font-weight:600">${list.length}</div></div>
+        <div><div class="lead" style="margin:0;font-size:13px">Clicks</div><div style="font-size:26px;font-weight:600">${totalClicks}</div></div>
+      </div>
+    </div>
+    ${list.length === 0 ? `<p class="lead">No links yet. <a href="/shortener">Make the first one</a>.</p>` : `
+    <div class="card" style="padding:6px 14px;overflow-x:auto">
+      <table>
+        <thead><tr><th>Short link</th><th>Goes to</th><th>Clicks</th><th>Last click</th><th>Made</th><th></th></tr></thead>
+        <tbody>
+        ${list.map((row) => `
+          <tr>
+            <td><a href="/s/${esc(row.code)}" dir="ltr">/s/${esc(row.code)}</a></td>
+            <td dir="ltr" style="word-break:break-all;max-width:280px"><span title="${esc(row.url)}">${esc(shortenUrl(row.url))}</span></td>
+            <td><b>${row.clicks || 0}</b></td>
+            <td>${row.last_click_at ? esc(fmtTime(row.last_click_at)) : "—"}</td>
+            <td>${esc(fmtTime(row.created_at))}</td>
+            <td><button class="btn ghost" style="padding:6px 10px;font-size:13px" data-code="${esc(row.code)}">Delete</button></td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>`}
+    <p class="lead" style="font-size:14px">Times are UTC.</p>
+  </main>`;
+
+  const scripts = `
+<script>
+(function () {
+  var key = ${JSON.stringify(stored)};
+  var buttons = document.querySelectorAll("button[data-code]");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener("click", function () {
+      var code = this.getAttribute("data-code");
+      if (!confirm("Delete /s/" + code + "?")) return;
+      fetch("/api/links/delete", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ key: key, code: code })
+      }).then(function (response) { return response.json(); }).then(function (data) {
+        if (data && data.ok) location.reload();
+        else alert("Could not delete that link.");
+      }).catch(function () { alert("Could not reach the server."); });
+    });
+  }
+})();
+</script>`;
+
+  return htmlPage(shell({
+    lang: "en",
+    title: "Click stats",
+    robots: "noindex,nofollow",
+    body,
+    scripts
+  }), 200, { "cache-control": "no-store", "x-robots-tag": "noindex" });
+}
+
+async function handleDelete(request, env) {
+  if (request.method !== "POST") return json({ ok: false, error: "method" }, 405, { allow: "POST" });
+  if (!env.DB) return json({ ok: false, error: "storage" }, 503);
+  await ensureSchema(env);
+  let payload;
+  try { payload = await request.json(); } catch (e) { return json({ ok: false, error: "invalid" }, 400); }
+  const stored = await env.DB.prepare("SELECT v FROM config WHERE k = 'admin_key'").first();
+  if (!stored || !sameKey(payload && payload.key, stored.v)) return json({ ok: false, error: "forbidden" }, 403);
+  const code = String((payload && payload.code) || "");
+  if (!/^[a-z0-9]{4,16}$/i.test(code)) return json({ ok: false, error: "invalid" }, 400);
+  await env.DB.prepare("DELETE FROM links WHERE code = ?").bind(code).run();
+  return json({ ok: true });
+}
+
+/* ---------- router --------------------------------------------------- */
+
+export async function onRequest(context) {
+  const { request, env, next } = context;
+  const url = new URL(request.url);
+  const path = url.pathname;
+
+  try {
+    if (path === "/api/links") return await handleCreate(request, env);
+    if (path === "/api/links/delete") return await handleDelete(request, env);
+    if (path.startsWith("/api/")) return json({ ok: false, error: "not_found" }, 404);
+
+    if (path === "/s" || path === "/s/") {
+      return new Response(null, { status: 302, headers: { location: "/shortener", "cache-control": "no-store" } });
+    }
+    if (path.startsWith("/s/")) {
+      const code = path.slice(3).replace(/\/+$/, "");
+      const lang = pickLang(request);
+      if (!/^[a-z0-9]{4,16}$/i.test(code)) {
+        return htmlPage(missingPage(lang), 404, { "cache-control": "no-store", "x-robots-tag": "noindex" });
+      }
+      if (!env.DB) {
+        return htmlPage(shell({
+          lang,
+          title: lang === "ar" ? "التخزين مش جاهز" : "Storage not ready",
+          robots: "noindex",
+          body: `<main><h1>${lang === "ar" ? "التخزين مش جاهز" : "Storage not ready"}</h1><p class="lead">${lang === "ar" ? "قاعدة البيانات مش مربوطة لسه." : "The database binding is missing."}</p></main>`
+        }), 503, { "cache-control": "no-store" });
+      }
+      await ensureSchema(env);
+      const row = await env.DB.prepare("SELECT url FROM links WHERE code = ?").bind(code).first();
+      if (!row || !row.url) {
+        return htmlPage(missingPage(lang), 404, { "cache-control": "no-store", "x-robots-tag": "noindex" });
+      }
+      const counted = env.DB.prepare(
+        "UPDATE links SET clicks = clicks + 1, last_click_at = ? WHERE code = ?"
+      ).bind(new Date().toISOString(), code).run().catch(() => {});
+      if (context.waitUntil) context.waitUntil(counted);
+      return htmlPage(redirectPage(lang, row.url, code), 200, {
+        "cache-control": "no-store",
+        "x-robots-tag": "noindex,nofollow,noarchive",
+        "referrer-policy": "no-referrer"
+      });
+    }
+
+    if (path === "/links" || path === "/links/") return await handleStats(request, url, env);
+
+    if (path === "/shortener" || path === "/shortener/" || path === "/shortener.html") {
+      return htmlPage(toolPage("en"), 200, { "cache-control": "public, max-age=0, must-revalidate" });
+    }
+    if (path === "/shortener/ar" || path === "/shortener/ar/") {
+      return htmlPage(toolPage("ar"), 200, { "cache-control": "public, max-age=0, must-revalidate" });
+    }
+  } catch (error) {
+    return json({ ok: false, error: "server", detail: String((error && error.message) || error).slice(0, 120) }, 500);
+  }
+
+  return next();
+}
