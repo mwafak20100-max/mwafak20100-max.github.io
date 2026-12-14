@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPG2PDF - put many photos into one PDF on Windows</title>
+<meta name="description" content="JPG2PDF is a free portable Windows program that turns a stack of photos into one PDF: add images, reorder, pick page size and margin. No upload, no install, no account.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/jpg2pdf/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="JPG2PDF - put many photos into one PDF on Windows">
+<meta property="og:description" content="JPG2PDF is a free portable Windows program that turns a stack of photos into one PDF: add images, reorder, pick page size and margin. No upload, no install, no account.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/jpg2pdf/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/jpg2pdf.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JPG2PDF - put many photos into one PDF on Windows">
+<meta name="twitter:description" content="JPG2PDF is a free portable Windows program that turns a stack of photos into one PDF: add images, reorder, pick page size and margin. No upload, no install, no account.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/jpg2pdf.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mwafak-tools.pages.dev/jpg2pdf/#app",
+   "name": "JPG2PDF",
+   "url": "https://mwafak-tools.pages.dev/jpg2pdf/",
+   "description": "JPG2PDF is a free portable Windows program that turns a stack of photos into one PDF: add images, reorder, pick page size and margin. No upload, no install, no account.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "softwareVersion": "1.0",
+   "fileSize": "172032",
+   "downloadUrl": "https://mwafak-tools.pages.dev/jpg2pdf/JPG2PDF.exe",
+   "inLanguage": [
+    "en",
+    "ar"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/jpg2pdf/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Are my photos uploaded anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The program has no network code: images are read from your disk, laid out on the pages, and the PDF is written back to your disk. Nothing leaves the machine."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which image formats can I add?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "JPG, PNG, BMP, GIF, TIFF and WebP. PNG and the other non-JPEG formats are re-encoded as high-quality JPEG inside the PDF, so the file stays small."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do phone photos keep the right rotation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The EXIF orientation is read, so a photo taken sideways does not end up sideways in the PDF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I change the order of the pages?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Select an image and move it with the Up and Down buttons before saving."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What page sizes are there?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A4, Letter, A5 and fit-to-image, with automatic, portrait or landscape orientation and a margin setting. Each image gets its own page, scaled and centred."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Windows says \"Windows protected your PC\"",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is SmartScreen: the file is not code-signed yet. Click More info, then Run anyway, and compare the SHA-256 above with the file you downloaded. The interface is English in this build."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">JPG2PDF</span>
+    <button class="langbtn" id="langbtn" type="button">العربية</button>
+  </header>
+
+  <!-- ================= ENGLISH ================= -->
+  <main class="en">
+    <h1>Put a stack of photos into one PDF.</h1>
+    <p class="lead">One small .exe: add the images, put them in order, pick the page size, save one PDF. Everything runs on your machine, nothing is uploaded.</p>
+
+    <div class="cta">
+      <a class="btn" href="JPG2PDF.exe" download>Download JPG2PDF 1.0</a>
+      <a class="btn alt" href="JPG2PDF.zip" download>Download .zip</a>
+    </div>
+    <p class="meta"><b>172,032 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Add images: JPG, PNG, BMP, GIF, TIFF or WebP. Drag them in or press "Add images".</li>
+        <li>Reorder with Up and Down until the pages are in the right order.</li>
+        <li>Choose the page size (A4, Letter, A5, fit to image), the orientation (auto, portrait, landscape) and the margin.</li>
+        <li>Save one PDF: one image per page, scaled and centred.</li>
+        <li>Everything runs on your machine. No upload, no network, no account.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="step"><div class="num">1</div><div><b>Add the photos.</b> Drag them onto the window, or press "Add images" and pick them.</div></div>
+    <div class="step"><div class="num">2</div><div><b>Put them in order.</b> Select a photo and move it up or down.</div></div>
+    <div class="step"><div class="num">3</div><div><b>Pick the page setup.</b> Size, orientation and margin. Fit-to-image keeps the original proportions with no white edges.</div></div>
+    <div class="step"><div class="num">4</div><div><b>Save the PDF.</b> One file, one image per page.</div></div>
+
+    <h2>Who needs this</h2>
+    <p>Anyone who has to send a stack of photos as one document: a rental application, a school or work form, an ID and a receipt, or a scan made with a phone. It also turns a WhatsApp photo dump into something that prints and opens anywhere.</p>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li><b>No network.</b> The program makes no connections and collects nothing.</li>
+        <li><b>No install.</b> One .exe, nothing written to Program Files or the registry. Delete the file and it is gone.</li>
+        <li><b>No editing.</b> It arranges and saves; it does not crop, retouch or OCR the images.</li>
+      </ul>
+      <p class="meta">Read the site <a href="../privacy.html">privacy policy</a>.</p>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <h3>Are my photos uploaded anywhere?</h3>
+    <p>No. The program has no network code: images are read from your disk, laid out on the pages, and the PDF is written back to your disk. Nothing leaves the machine.</p>
+    <h3>Which image formats can I add?</h3>
+    <p>JPG, PNG, BMP, GIF, TIFF and WebP. PNG and the other non-JPEG formats are re-encoded as high-quality JPEG inside the PDF, so the file stays small.</p>
+    <h3>Do phone photos keep the right rotation?</h3>
+    <p>Yes. The EXIF orientation is read, so a photo taken sideways does not end up sideways in the PDF.</p>
+    <h3>Can I change the order of the pages?</h3>
+    <p>Yes. Select an image and move it with the Up and Down buttons before saving.</p>
+    <h3>What page sizes are there?</h3>
+    <p>A4, Letter, A5 and fit-to-image, with automatic, portrait or landscape orientation and a margin setting. Each image gets its own page, scaled and centred.</p>
+    <h3>Windows says "Windows protected your PC"</h3>
+    <p>That is SmartScreen: the file is not code-signed yet. Click More info, then Run anyway, and compare the SHA-256 above with the file you downloaded. The interface is English in this build.</p>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>PG2PDF.exe</b> &middot; version 1.0 &middot; 172,032 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0 0 8px" class="meta">PG2PDF.zip &middot; 79,749 bytes (same .exe plus the README)</p>
+      <p style="margin:0" class="meta">SHA-256 of PG2PDF.exe<br><code>76c9a2e57891885c887bb125671acafe0d581f2f21736f4dd10ddefa820e66d1</code></p>
+    </div>
+  </main>
+
+  <!-- ================= ARABIC ================= -->
+  <main class="ar">
+    <h1>حوّل صور كتير لملف PDF واحد.</h1>
+    <p class="lead">ملف واحد صغير: تضيف الصور، ترتّبها، تختار مقاس الصفحة، وتحفظ PDF واحد. كله على جهازك، ومفيش حاجة بتترفع.</p>
+
+    <div class="cta">
+      <a class="btn" href="JPG2PDF.exe" download>نزّل JPG2PDF 1.0</a>
+      <a class="btn alt" href="JPG2PDF.zip" download>نزّل ملف مضغوط</a>
+    </div>
+    <p class="meta"><b>172,032 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>تضيف صور: JPG أو PNG أو BMP أو GIF أو TIFF أو WebP. اسحبهم على النافذة أو دوس «Add images».</li>
+        <li>ترتبهم بزرار فوق وتحت لحد ما الصفحات تبقى بالترتيب الصح.</li>
+        <li>تختار مقاس الصفحة (A4 أو Letter أو A5 أو مقاس الصورة)، والاتجاه (أوتوماتيك أو طولي أو عرضي)، والهامش.</li>
+        <li>تحفظ PDF واحد: صورة في كل صفحة، متظبطة في النص.</li>
+        <li>كله بيشتغل على جهازك. مفيش رفع، مفيش نت، مفيش حساب.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="step"><div class="num">1</div><div><b>ضيف الصور.</b> اسحبهم على النافذة، أو دوس «Add images» واختارهم.</div></div>
+    <div class="step"><div class="num">2</div><div><b>رتّبهم.</b> اختار الصورة وحرّكها فوق أو تحت.</div></div>
+    <div class="step"><div class="num">3</div><div><b>اختار إعداد الصفحة.</b> المقاس والاتجاه والهامش. «مقاس الصورة» بيحافظ على النسب الأصلية من غير حواف بيضاء.</div></div>
+    <div class="step"><div class="num">4</div><div><b>احفظ الـPDF.</b> ملف واحد، صورة في كل صفحة.</div></div>
+
+    <h2>مين محتاجه</h2>
+    <p>أي حد محتاج يبعت مجموعة صور كملف واحد: طلب شقة، فورم مدرسة أو شغل، صورة بطاقة وإيصال، أو سكان من الموبايل. وكمان بيحوّل صور واتساب المبعترة لحاجة تتطبع وتفتح في أي مكان.</p>
+
+    <h2>اللي البرنامج مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li><b>مفيش شبكة.</b> البرنامج مش بيعمل أي اتصال ومش بيجمع أي حاجة.</li>
+        <li><b>مفيش تثبيت.</b> ملف واحد، مفيش كتابة في مجلد البرامج ولا الريجستري. امسح الملف وخلاص.</li>
+        <li><b>مفيش تعديل.</b> بيرتّب ويحفظ بس، مش بيقص ولا بيرتوش ولا بيقرا نص من الصور.</li>
+      </ul>
+      <p class="meta">اقرأ <a href="../privacy-ar.html">سياسة الخصوصية</a>.</p>
+    </div>
+
+    <h2>أسئلة بتتكرر</h2>
+    <h3>صوري بتترفع على نت؟</h3>
+    <p>لأ. البرنامج مفيش فيه كود شبكة: الصور بتتقرا من جهازك، بتترتب على الصفحات، والـPDF بيترجع على جهازك. مفيش حاجة بتطلع من الجهاز.</p>
+    <h3>بيقبل صيغ إيه؟</h3>
+    <p>JPG وPNG وBMP وGIF وTIFF وWebP. وصيغ PNG وغيرها بتتحول JPEG بجودة عالية جوه الـPDF، فالملف بيفضل صغير.</p>
+    <h3>صور الموبايل بتفضل باتجاهها الصح؟</h3>
+    <p>أيوة. البرنامج بيقرا اتجاه الصورة (EXIF)، فالصورة اللي متصوّرة بالعرض مش بتطلع بالعرض في الـPDF.</p>
+    <h3>أقدر أغيّر ترتيب الصفحات؟</h3>
+    <p>أيوة. اختار الصورة وحرّكها بزرار فوق وتحت قبل الحفظ.</p>
+    <h3>فيه مقاسات صفحة إيه؟</h3>
+    <p>A4 وLetter وA5 ومقاس الصورة نفسها، مع اتجاه أوتوماتيك أو طولي أو عرضي وإعداد للهامش. كل صورة في صفحة لوحدها، متظبطة في النص.</p>
+    <h3>ويندوز بيقول رسالة حماية</h3>
+    <p>ده حاجز الحماية في ويندوز: الملف لسه مش موقّع رقمياً. دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>، وقارن البصمة اللي فوق بالملف اللي نزّلته. والواجهة إنجليزي في النسخة دي.</p>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>PG2PDF.exe</code> &middot; إصدار 1.0 &middot; 172,032 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0 0 8px" class="meta"><code>PG2PDF.zip</code> &middot; 79,749 بايت (نفس الملف + ملف الشرح)</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>76c9a2e57891885c887bb125671acafe0d581f2f21736f4dd10ddefa820e66d1</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">
+      JPG2PDF 1.0 &middot; <a href="../privacy.html">Privacy</a> &middot; This page loads nothing from other servers.
+    </div>
+    <div class="ar">
+      JPG2PDF 1.0 &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.
+    </div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('jpg2pdf-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    setLang(root.getAttribute('dir') !== 'rtl');
+  });
+  try {
+    if (localStorage.getItem('jpg2pdf-lang') === 'ar') setLang(true);
+  } catch (e) {}
+</script>
+</body>
+</html>
