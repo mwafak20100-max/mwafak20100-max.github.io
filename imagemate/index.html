@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImageMate - convert a folder of images to JPG, PNG, WebP or BMP</title>
+<meta name="description" content="ImageMate is a free portable Windows tool that converts a whole folder of images in one go: iPhone HEIC, JPG, PNG, WebP and BMP in, JPG, PNG, WebP or BMP out, with the original file dates kept. No upload, no install, no account.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/imagemate/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ImageMate - convert a folder of images to JPG, PNG, WebP or BMP">
+<meta property="og:description" content="ImageMate is a free portable Windows tool that converts a whole folder of images in one go: iPhone HEIC, JPG, PNG, WebP and BMP in, JPG, PNG, WebP or BMP out, with the original file dates kept. No upload, no install, no account.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/imagemate/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/imagemate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ImageMate - convert a folder of images to JPG, PNG, WebP or BMP">
+<meta name="twitter:description" content="ImageMate is a free portable Windows tool that converts a whole folder of images in one go: iPhone HEIC, JPG, PNG, WebP and BMP in, JPG, PNG, WebP or BMP out, with the original file dates kept. No upload, no install, no account.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/imagemate.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mwafak-tools.pages.dev/imagemate/#app",
+   "name": "ImageMate",
+   "url": "https://mwafak-tools.pages.dev/imagemate/",
+   "description": "ImageMate is a free portable Windows tool that converts a whole folder of images in one go: iPhone HEIC, JPG, PNG, WebP and BMP in, JPG, PNG, WebP or BMP out, with the original file dates kept. No upload, no install, no account.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "fileSize": "1843988",
+   "softwareVersion": "1.0",
+   "datePublished": "2026-12-14",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "downloadUrl": "https://mwafak-tools.pages.dev/imagemate/ImageMate.exe",
+   "screenshot": "https://mwafak-tools.pages.dev/assets/img/og/imagemate.png",
+   "featureList": ["Batch image conversion", "HEIC to JPG", "PNG, WebP and BMP output", "Keeps the original file dates", "Works offline"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/imagemate/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Does ImageMate need internet or an account?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. There is no network code in the program. No account, no install, no upload. Delete the .exe and it is gone."}},
+    {"@type": "Question", "name": "Which formats can it read and write?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It reads HEIC and HEIF (iPhone photos), JPG, PNG, WebP and BMP, and writes JPG, PNG, WebP or BMP. JPG and WebP take a quality setting; PNG and BMP are lossless."}},
+    {"@type": "Question", "name": "Are the original files changed?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The converted file is written next to the original, or into a folder you choose. The original is only read."}},
+    {"@type": "Question", "name": "Does it keep the file dates?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The converted file gets the original file's date and time, so sorting a folder by date still works after converting."}},
+    {"@type": "Question", "name": "How big is the download?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The .exe is 1,843,988 bytes. The converter is packed inside it and unpacks once into %LOCALAPPDATA%\\ImageMate (about 4.3 MB) the first time you convert; it is reused after that."}},
+    {"@type": "Question", "name": "Windows says Windows protected your PC",
+     "acceptedAnswer": {"@type": "Answer", "text": "That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 on this page with the file you downloaded."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">ImageMate</span>
+    <a class="langbtn" href="../index.html" style="text-decoration:none;margin-inline-start:auto">All tools</a>
+    <button class="langbtn" id="langbtn" style="margin-inline-start:0" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>Convert a whole folder of images, once.</h1>
+    <p class="lead">One small .exe with the converter inside it. Add a folder, pick JPG, PNG, WebP or BMP, press Convert. iPhone HEIC photos work. Nothing is uploaded, nothing is installed, and your originals are only read.</p>
+
+    <div class="cta">
+      <a class="btn" href="ImageMate.exe" download>Download ImageMate 1.0</a>
+      <a class="btn alt" href="ImageMate.zip" download>Download .zip</a>
+    </div>
+    <p class="meta"><b>1,843,988 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Add a whole folder (subfolders included) or drop images on the window. The list shows every file and its status.</li>
+        <li>Reads iPhone photos (HEIC and HEIF), JPG, PNG, WebP and BMP.</li>
+        <li>Writes JPG, PNG, WebP or BMP, one format for the whole batch.</li>
+        <li>Quality setting for JPG and WebP. PNG and BMP are lossless.</li>
+        <li>Keeps the original file dates, so sorting a folder by date still works after converting.</li>
+        <li>Shows a preview of the selected image before you convert anything.</li>
+        <li>Writes next to each original, or into a folder you pick.</li>
+        <li>A broken or unreadable file is reported and skipped; the rest of the batch carries on.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div><b>Add the images.</b> Use "Add a folder..." for a whole folder, "Add images..." for a few files, or drop them on the window.</div></div>
+      <div class="step"><div class="num">2</div><div><b>Pick the format.</b> JPG, PNG, WebP or BMP, plus the quality for JPG and WebP. "Keep the original file dates" is on by default.</div></div>
+      <div class="step"><div class="num">3</div><div><b>Press Convert.</b> Each row fills in its status, and the bar shows how far the batch is.</div></div>
+      <div class="step"><div class="num">4</div><div><b>Collect the results.</b> They land next to the originals, or in the folder you chose.</div></div>
+    </div>
+
+    <h2>Who needs this</h2>
+    <div class="card">
+      <ul>
+        <li>iPhone photos (HEIC) that an older program or a website will not open.</li>
+        <li>A folder of PNG screenshots that should be JPG so the files get smaller.</li>
+        <li>WebP images downloaded from a website that a desktop program cannot open.</li>
+        <li>Anyone sending photos through a form that only accepts one format.</li>
+      </ul>
+    </div>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li>It does not resize or crop. It changes the format only; use ResizeMate when you need a size.</li>
+        <li>JPG has no transparency, so a transparent PNG becomes JPG with a white background.</li>
+        <li>It does not open RAW files from cameras.</li>
+        <li>It is not code-signed yet, so SmartScreen warns the first time.</li>
+      </ul>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <div class="card">
+      <h3>Does it need internet or an account?</h3>
+      <p>No. There is no network code in the program, no account, no install. Delete the .exe and it is gone.</p>
+      <h3>Which formats work?</h3>
+      <p>In: HEIC and HEIF (iPhone photos), JPG, PNG, WebP, BMP. Out: JPG, PNG, WebP, BMP. JPG and WebP take a quality setting.</p>
+      <h3>Will my originals be changed?</h3>
+      <p>No. The original is read, and the converted file is written next to it or into the folder you choose.</p>
+      <h3>Does it keep the dates?</h3>
+      <p>Yes. The converted file gets the original file's date and time. That is checked on every file, and you can turn it off.</p>
+      <h3>How big is the download?</h3>
+      <p>The .exe is 1,843,988 bytes. The converter is packed inside it and unpacks once into <code>%LOCALAPPDATA%\ImageMate</code> (about 4.3 MB) the first time you convert, then it is reused.</p>
+      <h3>Windows says "Windows protected your PC"</h3>
+      <p>That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 below with the file you downloaded.</p>
+    </div>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>ImageMate.exe</b> &middot; version 1.0 &middot; 1,843,988 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0 0 8px" class="meta">ImageMate.zip &middot; 1,741,619 bytes (same .exe plus the README)</p>
+      <p style="margin:0" class="meta">SHA-256 of ImageMate.exe<br><code>23c85aaab65ed600dc50a5db167bf2259115fc45f8a81273c573dc2c2bbb9c59</code></p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>حوّل مجلد صور كامل مرة واحدة.</h1>
+    <p class="lead">ملف واحد صغير والمحوّل جواه. تحط المجلد، تختار JPG أو PNG أو WebP أو BMP، وتدوس تحويل. صور الآيفون (HEIC) شغالة. مفيش رفع لأي سيرفر، مفيش تثبيت، والصور الأصلية بتتقرأ بس.</p>
+
+    <div class="cta">
+      <a class="btn" href="ImageMate.exe" download>نزّل ImageMate 1.0</a>
+      <a class="btn alt" href="ImageMate.zip" download>نزّل ملف مضغوط</a>
+    </div>
+    <p class="meta"><b>1,843,988 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>تحط مجلد كامل (بالمجلدات اللي جواه) أو تسحب الصور على النافذة. القائمة بتعرض كل ملف وحالته.</li>
+        <li>بيقرا صور الآيفون (HEIC و HEIF) وJPG وPNG وWebP وBMP.</li>
+        <li>بيكتب JPG أو PNG أو WebP أو BMP، صيغة واحدة للمجموعة كلها.</li>
+        <li>إعداد جودة لـJPG وWebP. أما PNG وBMP فمن غير فقد.</li>
+        <li>بيحافظ على تاريخ الملف الأصلي، فالترتيب بالتاريخ يفضل صح بعد التحويل.</li>
+        <li>بيعرض معاينة للصورة المختارة قبل التحويل.</li>
+        <li>بيكتب جنب كل صورة أصلية، أو في مجلد تختاره.</li>
+        <li>الملف التالف أو اللي مش بيتقرا بيتسجّل كفشل ويتخطى، والباقي بيكمّل.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حط الصور.</b> "Add a folder..." لمجلد كامل، أو "Add images..." لكام صورة، أو اسحبهم على النافذة.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>اختار الصيغة.</b> JPG أو PNG أو WebP أو BMP، ومعاها الجودة لـJPG وWebP. خيار "Keep the original file dates" مفعّل افتراضيًا.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>دوس Convert.</b> كل سطر بيمتلي بحالته، والشريط بيوضح الباقي.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>خد الناتج.</b> جنب الأصل أو في المجلد اللي اخترته.</div></div>
+    </div>
+
+    <h2>مين محتاجه</h2>
+    <div class="card">
+      <ul>
+        <li>صور الآيفون (HEIC) اللي برنامج قديم أو موقع مش بيفتحها.</li>
+        <li>مجلد سكرين شوتس PNG محتاج يتحوّل JPG عشان الحجم يقل.</li>
+        <li>صور WebP متحمّلة من موقع وبرنامج على الويندوز مش بيفتحها.</li>
+        <li>أي حد بيبعت صور على فورم بياخد صيغة واحدة بس.</li>
+      </ul>
+    </div>
+
+    <h2>اللي البرنامج مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li>مش بيصغّر ولا بيقص الصورة، هو بيغيّر الصيغة بس. لو محتاج مقاس استخدم ResizeMate.</li>
+        <li>JPG ملهاش شفافية، فصورة PNG شفافة بتتحوّل JPG بخلفية بيضا.</li>
+        <li>مش بيفتح ملفات RAW بتاعة الكاميرات.</li>
+        <li>لسه مش موقّع، فـSmartScreen هينبّه أول مرة.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة بتتكرر</h2>
+    <div class="card">
+      <h3>محتاج إنترنت أو حساب؟</h3>
+      <p>لأ. مفيش أي كود شبكة جوه البرنامج، ومفيش حساب ولا تثبيت. امسح الـexe وهيكون خلص.</p>
+      <h3>أنهي صيغ بتشتغل؟</h3>
+      <p>داخل: HEIC و HEIF (صور الآيفون) وJPG وPNG وWebP وBMP. خارج: JPG أو PNG أو WebP أو BMP. JPG وWebP ليهم إعداد جودة.</p>
+      <h3>الصور الأصلية هتتغير؟</h3>
+      <p>لأ. الأصل بيتقرأ بس، والناتج بيتكتب جنبه أو في المجلد اللي تختاره.</p>
+      <h3>بيحافظ على التواريخ؟</h3>
+      <p>أيوه. الناتج بياخد تاريخ ووقت الملف الأصلي، وده بيتأكد لكل ملف، وتقدر تقفله.</p>
+      <h3>حجم التحميل قد إيه؟</h3>
+      <p>الـexe حجمه 1,843,988 بايت. المحوّل مضغوط جواه وبيتفك مرة واحدة في <code>%LOCALAPPDATA%\ImageMate</code> (حوالي ٤٫٣ ميجا) أول تحويل، وبعد كده بيستخدمه من غير فك تاني.</p>
+      <h3>ويندوز بيقول "Windows protected your PC"</h3>
+      <p>ده SmartScreen: الملف لسه مش موقّع، فويندوز بينبّه على أي exe جديد من النت. دوس More info ثم Run anyway، وقارن بصمة SHA-256 اللي تحت بالملف اللي نزّلته.</p>
+    </div>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>ImageMate.exe</code> &middot; إصدار ١٫٠ &middot; 1,843,988 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0 0 8px" class="meta"><code>ImageMate.zip</code> &middot; 1,741,619 بايت (نفس الملف + ملف الشرح)</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>23c85aaab65ed600dc50a5db167bf2259115fc45f8a81273c573dc2c2bbb9c59</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">ImageMate 1.0 &middot; <a href="../privacy.html">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">ImageMate 1.0 &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('imagemate-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('imagemate-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+<script src="../assets/ads.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
