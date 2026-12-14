@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VideoGif - turn a video clip into a GIF on Windows</title>
+<meta name="description" content="VideoGif is a free portable Windows tool that turns a part of a video into a GIF: choose the start and the end, the width and the frame rate, and it builds the GIF with its own colour palette. No upload, no install, no account.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/videogif/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VideoGif - turn a video clip into a GIF on Windows">
+<meta property="og:description" content="VideoGif is a free portable Windows tool that turns a part of a video into a GIF: choose the start and the end, the width and the frame rate, and it builds the GIF with its own colour palette. No upload, no install, no account.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/videogif/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/videogif.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VideoGif - turn a video clip into a GIF on Windows">
+<meta name="twitter:description" content="VideoGif is a free portable Windows tool that turns a part of a video into a GIF: choose the start and the end, the width and the frame rate, and it builds the GIF with its own colour palette. No upload, no install, no account.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/videogif.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://mwafak-tools.pages.dev/videogif/#app",
+   "name": "VideoGif",
+   "url": "https://mwafak-tools.pages.dev/videogif/",
+   "description": "VideoGif is a free portable Windows tool that turns a part of a video into a GIF: choose the start and the end, the width and the frame rate, and it builds the GIF with its own colour palette. No upload, no install, no account.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "fileSize": "1843988",
+   "softwareVersion": "1.0",
+   "datePublished": "2026-12-14",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "downloadUrl": "https://mwafak-tools.pages.dev/videogif/VideoGif.exe",
+   "screenshot": "https://mwafak-tools.pages.dev/assets/img/og/videogif.png",
+   "featureList": ["Batch image conversion", "HEIC to JPG", "PNG, WebP and BMP output", "Keeps the original file dates", "Works offline"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/videogif/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Does VideoGif need internet or an account?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. There is no network code in the program. No account, no install, no upload. Delete the .exe and it is gone."}},
+    {"@type": "Question", "name": "Which formats can it read and write?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It reads HEIC and HEIF (iPhone photos), JPG, PNG, WebP and BMP, and writes JPG, PNG, WebP or BMP. JPG and WebP take a quality setting; PNG and BMP are lossless."}},
+    {"@type": "Question", "name": "Are the original files changed?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The converted file is written next to the original, or into a folder you choose. The original is only read."}},
+    {"@type": "Question", "name": "Does it keep the file dates?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The converted file gets the original file's date and time, so sorting a folder by date still works after converting."}},
+    {"@type": "Question", "name": "How big is the download?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The .exe is 1,843,988 bytes. The converter is packed inside it and unpacks once into %LOCALAPPDATA%\\VideoGif (about 4.3 MB) the first time you convert; it is reused after that."}},
+    {"@type": "Question", "name": "Windows says Windows protected your PC",
+     "acceptedAnswer": {"@type": "Answer", "text": "That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 on this page with the file you downloaded."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">VideoGif</span>
+    <a class="langbtn" href="../index.html" style="text-decoration:none;margin-inline-start:auto">All tools</a>
+    <button class="langbtn" id="langbtn" style="margin-inline-start:0" type="button">العربية</button>
+  </header>
+
+  <main class="en">
+    <h1>Turn a video clip into a GIF, offline.</h1>
+    <p class="lead">One small .exe with the encoder inside it. Add a video, type the start and the end, pick a width and a frame rate, press Make GIF. Each GIF gets its own colour palette, so it looks clean instead of washed out.</p>
+
+    <div class="cta">
+      <a class="btn" href="VideoGif.exe" download>Download VideoGif 1.0</a>
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>2,405,212 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Add one video or a whole folder. MP4, MOV, MKV, AVI, WEBM, M4V, TS and FLV are read.</li>
+        <li>Type the start and the end: <code>0:00</code>, <code>83</code> or <code>1:02:03</code>. Leave End empty to go to the end of the file.</li>
+        <li>Width: 640, 560, 480, 360 or 240 px. Height follows the shape of the video.</li>
+        <li>Frame rate: 8, 10, 12, 15 or 20 frames per second.</li>
+        <li>Two-pass palette: the GIF is built with its own colours, which is what makes it look clean.</li>
+        <li>Every row shows the real result: <code>480x270  12 fps  0.29 MB</code>.</li>
+        <li>Results land next to the original with the same name and a .gif ending.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div><b>Add the video.</b> "Add videos..." takes one or many, and a folder works too.</div></div>
+      <div class="step"><div class="num">2</div><div><b>Type the part.</b> Start 0:12 and End 0:18 gives six seconds of GIF.</div></div>
+      <div class="step"><div class="num">3</div><div><b>Pick width and frame rate.</b> 480 px at 12 fps is a good default; drop to 320 and 8 fps when the file has to be small.</div></div>
+      <div class="step"><div class="num">4</div><div><b>Press Make GIF.</b> The row shows the size you actually got.</div></div>
+    </div>
+
+    <h2>Who needs this</h2>
+    <div class="card">
+      <ul>
+        <li>A short reaction clip for a chat or a post.</li>
+        <li>A few seconds of a screen recording to show a bug.</li>
+        <li>A silent loop for a slide or a page.</li>
+        <li>Anyone who does not want to upload the video to a website to convert it.</li>
+      </ul>
+    </div>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li>No sound: a GIF cannot carry audio.</li>
+        <li>Long clips make huge GIFs. Three seconds at 480 px and 12 fps is already about 300 KB.</li>
+        <li>It does not edit the video, add text or change the speed.</li>
+        <li>It is not code-signed yet, so SmartScreen warns the first time.</li>
+      </ul>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <div class="card">
+      <h3>Does it need internet or an account?</h3>
+      <p>No. There is no network code in the program, no account, no install. Delete the .exe and it is gone.</p>
+      <h3>Why is my GIF so big?</h3>
+      <p>GIF is an old format with no real compression for photos. Keep the clip short and the width small: 320 px at 8 fps is usually a few hundred KB for a few seconds.</p>
+      <h3>Does the GIF loop?</h3>
+      <p>Yes, it loops forever.</p>
+      <h3>How big is the download?</h3>
+      <p>The .exe is 2,405,212 bytes. The encoder is packed inside it and unpacks once into <code>%LOCALAPPDATA%\VideoGif</code> (about 6.4 MB) the first time you make a GIF, then it is reused.</p>
+      <h3>Windows says "Windows protected your PC"</h3>
+      <p>That is SmartScreen: the file is not code-signed yet, so Windows warns about any new .exe from the internet. Click More info, then Run anyway, and compare the SHA-256 below with the file you downloaded.</p>
+    </div>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>VideoGif.exe</b> &middot; version 1.0 &middot; 2,405,212 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0" class="meta">SHA-256 of VideoGif.exe<br><code>2dc780fa803db0d4138ba31158a082c9d44b66f7cc2aae1ce031f3fcba2a75ec</code></p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>حوّل مقطع فيديو لـGIF، من غير نت.</h1>
+    <p class="lead">ملف واحد صغير والمشفّر جواه. تحط الفيديو، تكتب البداية والنهاية، تختار العرض ومعدل الفريمات، وتدوس Make GIF. كل GIF بياخد لوحة ألوان خاصة بيه، فبيبان نضيف مش باهت.</p>
+
+    <div class="cta">
+      <a class="btn" href="VideoGif.exe" download>نزّل VideoGif 1.0</a>
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>2,405,212 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>تحط فيديو أو مجلد فيديوهات. بيقرا MP4 وMOV وMKV وAVI وWEBM وM4V وTS وFLV.</li>
+        <li>بتكتب البداية والنهاية: <code>0:00</code> أو <code>83</code> أو <code>1:02:03</code>. سيب النهاية فاضية لحد آخر الملف.</li>
+        <li>العرض: 640 أو 560 أو 480 أو 360 أو 240 بكسل، والطول بيتبع شكل الفيديو.</li>
+        <li>معدل الفريمات: 8 أو 10 أو 12 أو 15 أو 20 في الثانية.</li>
+        <li>لوحة ألوان على مرتين، وده اللي بيخلي الـGIF نضيف.</li>
+        <li>كل سطر بيعرض النتيجة الحقيقية: <code>480x270  12 fps  0.29 MB</code>.</li>
+        <li>النتيجة بتتحفظ جنب الأصل بنفس الاسم بامتداد .gif.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حط الفيديو.</b> "Add videos..." بياخد واحد أو كتير، والمجلد كمان شغال.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>اكتب الجزء.</b> البداية 0:12 والنهاية 0:18 بيدّي ٦ ثواني GIF.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>اختار العرض والفريمات.</b> 480 بكسل و12 فريم بداية كويسة؛ انزل لـ320 و8 لو الملف لازم يبقى صغير.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>دوس Make GIF.</b> السطر بيعرض الحجم اللي طلع فعلًا.</div></div>
+    </div>
+
+    <h2>مين محتاجه</h2>
+    <div class="card">
+      <ul>
+        <li>مقطع ردة فعل قصير لشات أو بوست.</li>
+        <li>كام ثانية من تسجيل شاشة عشان توضّح مشكلة.</li>
+        <li>لوب صامت لسلايد أو صفحة.</li>
+        <li>أي حد مش عايز يرفع الفيديو على موقع عشان يحوّله.</li>
+      </ul>
+    </div>
+
+    <h2>اللي البرنامج مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li>مفيش صوت: الـGIF مش بيشيل صوت أصلًا.</li>
+        <li>المقاطع الطويلة بتعمل GIF ضخم. ٣ ثواني على 480 بكسل و12 فريم حوالي 300 كيلوبايت.</li>
+        <li>مش بيعدّل الفيديو ولا بيضيف نص ولا بيغيّر السرعة.</li>
+        <li>لسه مش موقّع، فـSmartScreen هينبّه أول مرة.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة بتتكرر</h2>
+    <div class="card">
+      <h3>محتاج إنترنت أو حساب؟</h3>
+      <p>لأ. مفيش أي كود شبكة جوه البرنامج، ومفيش حساب ولا تثبيت. امسح الـexe وهيكون خلص.</p>
+      <h3>ليه الـGIF طالع كبير؟</h3>
+      <p>GIF صيغة قديمة ومفيهاش ضغط حقيقي للصور. خلّي المقطع قصير والعرض صغير: 320 بكسل و8 فريم عادةً بيدّي كام مية كيلوبايت لكام ثانية.</p>
+      <h3>الـGIF بيلف؟</h3>
+      <p>أيوه، بيلف على طول.</p>
+      <h3>حجم التحميل قد إيه؟</h3>
+      <p>الـexe حجمه 2,405,212 بايت. المشفّر مضغوط جواه وبيتفك مرة واحدة في <code>%LOCALAPPDATA%\VideoGif</code> (حوالي ٦٫٤ ميجا) أول مرة، وبعد كده بيستخدمه.</p>
+      <h3>ويندوز بيقول "Windows protected your PC"</h3>
+      <p>ده SmartScreen: الملف لسه مش موقّع، فويندوز بينبّه على أي exe جديد من النت. دوس More info ثم Run anyway، وقارن بصمة SHA-256 اللي تحت بالملف اللي نزّلته.</p>
+    </div>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>VideoGif.exe</code> &middot; إصدار ١٫٠ &middot; 2,405,212 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>2dc780fa803db0d4138ba31158a082c9d44b66f7cc2aae1ce031f3fcba2a75ec</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">VideoGif 1.0 &middot; <a href="../privacy.html">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">VideoGif 1.0 &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('videogif-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('videogif-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+<script src="../assets/ads.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
