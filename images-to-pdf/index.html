@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pictures into one PDF in your browser, with no upload</title>
+<meta name="description" content="Turn pictures into one PDF in your browser: add JPG, PNG, WebP or BMP photos, put them in order, choose the page size, and download one file. Nothing is uploaded.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+.row .name{flex:1;font-size:15px;word-break:break-all}
+.row .size{color:var(--muted);font-size:14px;white-space:nowrap}
+button.mini{border:1px solid var(--line);background:#f8fafc;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;line-height:1}
+button.mini:disabled{opacity:.35;cursor:default}
+#drop{border:2px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;background:#fbfcfe;margin:6px 0 10px}
+#drop.over{border-color:var(--brand);background:#eef4ff}
+#drop p{margin:0 0 10px;color:var(--muted)}
+.empty{color:var(--muted);margin:10px 0}
+button.btn{border:0;font:inherit;cursor:pointer}
+button.btn:disabled{opacity:.5;cursor:default}
+#result .btn{display:inline-block;margin-top:12px}
+html[dir="rtl"] .en-i{display:none}
+html:not([dir="rtl"]) .ar-i{display:none}
+.en-i,.ar-i{display:inline}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/images-to-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pictures into one PDF in your browser, with no upload">
+<meta property="og:description" content="Turn pictures into one PDF in your browser: add JPG, PNG, WebP or BMP photos, put them in order, choose the page size, and download one file. Nothing is uploaded.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/images-to-pdf/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/images-to-pdf.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pictures into one PDF in your browser, with no upload">
+<meta name="twitter:description" content="Turn pictures into one PDF in your browser: add JPG, PNG, WebP or BMP photos, put them in order, choose the page size, and download one file. Nothing is uploaded.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/images-to-pdf.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/images-to-pdf/#app",
+   "name": "Pictures to PDF",
+   "url": "https://mwafak-tools.pages.dev/images-to-pdf/",
+   "description": "Turn pictures into one PDF in your browser: add JPG, PNG, WebP or BMP photos, put them in order, choose the page size, and download one file. Nothing is uploaded.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "browserRequirements": "Needs JavaScript",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "featureList": ["Many pictures in one PDF", "Choose the order", "A4, Letter or the size of the picture", "JPG, PNG, WebP and BMP in", "No upload"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/images-to-pdf/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Are my pictures uploaded?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The PDF is built on your device by the page itself. There is no server side and the tool has no network code."}},
+    {"@type": "Question", "name": "Which formats can I add?",
+     "acceptedAnswer": {"@type": "Answer", "text": "JPG and PNG are used exactly as they are. WebP, BMP and anything else the browser can open is converted to PNG first, on your device."}},
+    {"@type": "Question", "name": "What page size should I pick?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The size of the picture keeps every photo exactly as it is. A4 or Letter puts each picture on a page and keeps its proportions."}},
+    {"@type": "Question", "name": "Does the quality drop?",
+     "acceptedAnswer": {"@type": "Answer", "text": "A JPG is embedded without being re-encoded, so it stays exactly as it was. WebP and BMP are converted to PNG, which is lossless."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-64.png" alt="">
+    <span class="brand">Pictures to PDF</span>
+    <a class="langbtn" href="../index.html" style="text-decoration:none;margin-inline-start:auto">All tools</a>
+    <button class="langbtn" id="langbtn" style="margin-inline-start:0" type="button">العربية</button>
+  </header>
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">حوّل صورك لملف PDF واحد، على جهازك انت.</p>
+    <p class="t2">اسحب الصور، رتّبها، اختار مقاس الصفحة، ونزّل ملف واحد — مفيش رفع ولا حساب.</p>
+  </div>
+
+  <div class="card" id="tool">
+    <div id="drop">
+      <p><b><span class="en-i">Drop pictures here</span><span class="ar-i">اسحب الصور هنا</span></b>
+         <span class="en-i">or choose them below. JPG, PNG, WebP and BMP.</span>
+         <span class="ar-i">أو اختارهم من الزرار. JPG وPNG وWebP وBMP.</span></p>
+      <label class="btn" style="display:inline-block;cursor:pointer">
+        <span class="en-i">Choose pictures</span><span class="ar-i">اختار صور</span>
+        <input type="file" id="file" accept="image/*" multiple style="display:none">
+      </label>
+    </div>
+
+    <div id="list"></div>
+
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-top:14px">
+      <label class="f" style="display:block">
+        <span class="en-i">Page size</span><span class="ar-i">مقاس الصفحة</span>
+        <select id="pagesize" style="display:block;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit;min-width:250px">
+          <option value="fit" selected>The size of each picture</option>
+          <option value="a4">A4 portrait</option>
+          <option value="a4l">A4 landscape</option>
+          <option value="letter">Letter</option>
+        </select>
+      </label>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="go" type="button" disabled>
+        <span class="en-i">Make one PDF</span><span class="ar-i">اعمل ملف PDF واحد</span>
+      </button>
+      <button class="btn alt" id="clear" type="button">
+        <span class="en-i">Clear the list</span><span class="ar-i">فضّي اللستة</span>
+      </button>
+    </div>
+
+    <p class="meta" id="status" style="margin-top:14px">No pictures yet.</p>
+    <div id="result"></div>
+  </div>
+
+  <main class="en">
+    <h1>Pictures into one PDF, right here.</h1>
+    <p class="lead">Add the photos, put them in the order you want, choose the page size, and download one PDF. The page builds it on your device: nothing is uploaded and there is nothing to install.</p>
+
+    <h2>How it works</h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div><b>Add the pictures.</b> JPG and PNG go in as they are; WebP and BMP are converted to PNG on your device first.</div></div>
+      <div class="step"><div class="num">2</div><div><b>Put them in order.</b> The arrows move a picture up or down, the x takes it out.</div></div>
+      <div class="step"><div class="num">3</div><div><b>Choose the page size.</b> The size of each picture keeps the photo exactly as it is.</div></div>
+      <div class="step"><div class="num">4</div><div><b>Press Make one PDF.</b> The download link shows the file size.</div></div>
+    </div>
+
+    <h2>What you get</h2>
+    <div class="card">
+      <ul>
+        <li>One page per picture, in the order of the list.</li>
+        <li>A JPG is embedded exactly as it is: no re-encoding, no quality loss.</li>
+        <li>A picture on A4 or Letter is centred and keeps its proportions, never stretched.</li>
+        <li>The original files are only read, never changed.</li>
+      </ul>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <div class="card">
+      <h3>Are my pictures uploaded?</h3>
+      <p>No. The PDF is built on your device by the page itself.</p>
+      <h3>Does the quality drop?</h3>
+      <p>A JPG goes in untouched. WebP and BMP are converted to PNG, which is lossless.</p>
+      <h3>How many pictures can I add?</h3>
+      <p>Everything is held in the memory of the tab. A few dozen phone photos are fine; a few hundred are better on a computer.</p>
+      <h3>Does it work on a phone?</h3>
+      <p>Yes, in the browser on Android and iOS, and the PDF goes to your downloads.</p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>صورك في ملف PDF واحد، من هنا.</h1>
+    <p class="lead">حط الصور، رتّبها بالترتيب اللي عايزه، اختار مقاس الصفحة، ونزّل PDF واحد. الصفحة بتبنيه على جهازك: مفيش رفع ومفيش حاجة تتثبت.</p>
+
+    <h2>بيشتغل إزاي</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حط الصور.</b> JPG وPNG بيدخلوا زي ما هم؛ WebP وBMP بيتحولوا PNG على جهازك الأول.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>رتّبهم.</b> الأسهم بتحرّك الصورة فوق أو تحت، والـ× بيشيلها.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>اختار مقاس الصفحة.</b> مقاس الصورة نفسها بيخلي الصورة زي ما هي بالظبط.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>دوس اعمل ملف PDF واحد.</b> لينك التحميل بيوري حجم الملف.</div></div>
+    </div>
+
+    <h2>بتطلع إيه</h2>
+    <div class="card">
+      <ul>
+        <li>صفحة لكل صورة، بترتيب اللستة.</li>
+        <li>صورة JPG بتدخل زي ما هي: من غير إعادة ترميز ومن غير فقد جودة.</li>
+        <li>الصورة على A4 أو Letter بتتوسّط وبتفضل بنسبها، ومش بتتمد.</li>
+        <li>الملفات الأصلية بتتقرا بس، ومش بتتغير.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>صوري بتترفع؟</h3>
+      <p>لأ. الملف بيتبني على جهازك جوه الصفحة نفسها.</p>
+      <h3>الجودة بتنزل؟</h3>
+      <p>JPG بيدخل زي ما هو. WebP وBMP بيتحولوا PNG، والـPNG من غير فقد.</p>
+      <h3>أقدر أحط كام صورة؟</h3>
+      <p>كل حاجة في ذاكرة التاب. كام عشرين صورة موبايل تمام؛ كام مية أحسن على كمبيوتر.</p>
+      <h3>بتشتغل على الموبايل؟</h3>
+      <p>أيوه، في المتصفح على أندرويد وiOS، والملف بيروح للتحميلات.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">Pictures to PDF &middot; <a href="../privacy.html">Privacy</a> &middot; Your pictures never leave your device.</div>
+    <div class="ar">صور لـPDF &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; صورك مش بتسيب جهازك.</div>
+  </footer>
+</div>
+
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script src="../assets/images-to-pdf.js"></script>
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('imgtopdf-lang', ar ? 'ar' : 'en'); } catch (e) {}
+    window.dispatchEvent(new Event('langchange'));
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('imgtopdf-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+</body>
+</html>
