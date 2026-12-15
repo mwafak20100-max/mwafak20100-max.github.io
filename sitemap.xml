@@ -218,6 +218,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mwafak-tools.pages.dev/pdf-text/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mwafak-tools.pages.dev/pdf-to-images/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
