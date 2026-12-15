@@ -121,7 +121,7 @@ html[dir="rtl"] .artop{display:none}
      "name": "Why does Windows say 'Windows protected your PC'?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The file is not code-signed yet, so SmartScreen warns about any new .exe from the internet. Click More info, then Run anyway."
+      "text": "That is SmartScreen: the .exe downloads on this site are not code-signed, so Windows warns about any new .exe from the internet. Check that you downloaded the file from mwafak-tools.pages.dev itself, then match its SHA-256 against the fingerprint printed on the program's download page, and only then click More info, then Run anyway. The .exe downloads on this site are unsigned; the Microsoft Store signature covers the MSIX installed from the Store only, not the .exe downloaded from this page."
      }
     },
     {
@@ -184,7 +184,8 @@ html[dir="rtl"] .artop{display:none}
     <h2>Where it is not</h2>
     <p>Online games with anti-cheat systems, ranked matches, anything with an economy other players compete in, and any service whose rules forbid automation. Anti-cheat looks for exactly this pattern, and the outcome is usually a ban of the account, not a warning. If the rules of the game or the site do not clearly allow it, assume it is not allowed.</p>
     <h2>Why Windows warns about the file</h2>
-    <p>Windows shows <b>Windows protected your PC</b> for any unsigned .exe downloaded from the internet. It is reputation, not a virus finding. Click <b>More info</b>, then <b>Run anyway</b>, and compare the SHA-256 on the download page with the file you saved. If an antivirus flags it, that is a different message and worth reading before you run anything.</p>
+    <p>That is SmartScreen: the .exe downloads on this site are not code-signed, so Windows warns about any new .exe from the internet. Take it in this order. <b>1.</b> Check that you downloaded the file from mwafak-tools.pages.dev itself, this page and not a mirror or a repost. <b>2.</b> Compute the file's SHA-256 and match it against the fingerprint printed on the program's download page. <b>3.</b> Only when the two match, click <b>More info</b>, then <b>Run anyway</b>. If the fingerprint does not match, the file is not the one published here, so do not run it.</p>
+    <p>The .exe downloads on this site are unsigned. The Microsoft Store signature belongs to the MSIX package installed from the Store, and covers that package only, not the .exe downloaded from this page. If an antivirus flags it, that is a different message and worth reading before you run anything.</p>
     <h2>Starting and stopping</h2>
     <p>The default hotkey is <b>F6</b> and it works from any window, including full-screen apps. If another program already owns F6, ClickMate tells you and you can use the Start button instead. It never clicks on its own window, so pressing Start with the pointer still on the button does not stop it by accident. The counter shows how many clicks were sent, which is the fastest way to notice the interval is wrong.</p>
 
@@ -194,7 +195,8 @@ html[dir="rtl"] .artop{display:none}
     <h3>Is an auto clicker a virus?</h3>
     <p>A legitimate one is a small program that sends standard Windows input. This one has no network code at all, so it cannot send anything anywhere. Check the SHA-256 on the download page against the file you saved.</p>
     <h3>Why does Windows say 'Windows protected your PC'?</h3>
-    <p>The file is not code-signed yet, so SmartScreen warns about any new .exe from the internet. Click More info, then Run anyway.</p>
+    <p>That is SmartScreen: the .exe downloads on this site are not code-signed, so Windows warns about any new .exe from the internet. Take it in this order. <b>1.</b> Check that you downloaded the file from mwafak-tools.pages.dev itself, this page and not a mirror or a repost. <b>2.</b> Compute the file's SHA-256 and match it against the fingerprint printed on the program's download page. <b>3.</b> Only when the two match, click <b>More info</b>, then <b>Run anyway</b>. If the fingerprint does not match, the file is not the one published here, so do not run it.</p>
+    <p>The .exe downloads on this site are unsigned. The Microsoft Store signature belongs to the MSIX package installed from the Store, and covers that package only, not the .exe downloaded from this page.</p>
     <h3>Can it click in the background or on another window?</h3>
     <p>It clicks at the current cursor position, on whatever is under the pointer. It does not click inside a background window.</p>
     <h3>How do I stop it quickly?</h3>
@@ -222,7 +224,8 @@ html[dir="rtl"] .artop{display:none}
     <h2>فين لأ</h2>
     <p>الألعاب الأونلاين اللي فيها anti-cheat، والماتشات المصنّفة، وأي حاجة فيها اقتصاد بينافس فيه ناس تانية، وأي خدمة قواعدها بتمنع الأتمتة. أنظمة الحماية بتدور على النمط ده بالظبط، والنتيجة عادةً بان للحساب مش تحذير. لو قواعد اللعبة أو الموقع مش بتسمح بيه صريح، اعتبره ممنوع.</p>
     <h2>ويندوز بيحذّر من الملف ليه</h2>
-    <p>ويندوز بيعرض <b class="ltr">Windows protected your PC</b> لأي ملف تنفيذي مش موقّع جاي من النت. ده تقييم سمعة مش نتيجة فيروس. دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>، وقارن بصمة SHA-256 اللي على صفحة التحميل بالملف اللي حفظته. أما لو برنامج الحماية نبّه، دي رسالة تانية تستاهل تقراها قبل ما تشغّل أي حاجة.</p>
+    <p>ده SmartScreen: ملفات الـexe اللي على الموقع مش موقّعة رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من mwafak-tools.pages.dev نفسه، الصفحة دي مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة على صفحة تحميل البرنامج. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
+    <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً. توقيع متجر مايكروسوفت بيخص حزمة MSIX اللي بتتثبت من المتجر، وبيغطي الحزمة دي بس، مش الـexe اللي بيتنزّل من الصفحة دي.</p>
     <h2>التشغيل والإيقاف</h2>
     <p>الهوت كي الافتراضي <b>F6</b> وشغال من أي نافذة، حتى البرامج على الشاشة الكاملة. لو برنامج تاني شغال على F6، البرنامج بيقولك وتقدر تستخدم زرار البدء. وهو مش بينقر على نافذته هو، فلو دست البدء والمؤشر لسه على الزرار مش هيوقف نفسه بالغلط. العدّاد بيوريك عدد النقرات، وده أسرع طريقة تلاحظ إن الفاصل غلط.</p>
 
@@ -232,7 +235,8 @@ html[dir="rtl"] .artop{display:none}
     <h3>الأوتو كليكر فيروس؟</h3>
     <p>البرنامج السليم برنامج صغير بيبعت إدخال ويندوز القياسي. ده مالوش كود شبكة خالص، فمستحيل يبعت حاجة في أي مكان. قارن بصمة SHA-256 اللي على صفحة التحميل بالملف اللي نزّلته.</p>
     <h3>ليه ويندوز بيقول رسالة حماية؟</h3>
-    <p>الملف لسه مش موقّع رقمياً، فحاجز الحماية بيحذّر من أي ملف تنفيذي جديد جاي من النت. دوس More info وبعدها Run anyway.</p>
+    <p>ده SmartScreen: ملفات الـexe اللي على الموقع مش موقّعة رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من mwafak-tools.pages.dev نفسه، الصفحة دي مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة على صفحة تحميل البرنامج. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
+    <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً. توقيع متجر مايكروسوفت بيخص حزمة MSIX اللي بتتثبت من المتجر، وبيغطي الحزمة دي بس، مش الـexe اللي بيتنزّل من الصفحة دي.</p>
     <h3>بينقر في الخلفية أو على نافذة تانية؟</h3>
     <p>بينقر مكان المؤشر الحالي، على أي حاجة تحت المؤشر. مش بينقر جوه نافذة في الخلفية.</p>
     <h3>أوقفه بسرعة إزاي؟</h3>
