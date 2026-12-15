@@ -45,7 +45,7 @@
   /* ---------- the drawing pad ---------- */
   var ctx = draw.getContext('2d');
   var drawing = false;
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 6;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.strokeStyle = '#111827';
