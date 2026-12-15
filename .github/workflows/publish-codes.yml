@@ -1,0 +1,32 @@
+name: publish-codes
+on:
+  workflow_dispatch:
+    inputs:
+      asset:
+        description: "Asset name on release codes-bundles"
+        required: true
+        default: "codes-1.zip"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download codes-bundles -R "$GITHUB_REPOSITORY" -p "${{ inputs.asset }}" -D /tmp/bundle --clobber
+          ls -la /tmp/bundle
+      - name: Unpack
+        run: |
+          for f in /tmp/bundle/*.zip; do unzip -o -q "$f" -d .; done
+          ls ar/codes
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish Arabic mobile codes section" || echo "nothing to commit"
+          git push
