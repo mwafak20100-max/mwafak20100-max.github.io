@@ -1,0 +1,36 @@
+name: fix-sitemap
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: add missing learn and books urls
+        run: |
+          python3 -c "
+          import os,re
+          s=open('sitemap.xml',encoding='utf-8').read()
+          have=set(re.findall(r'<loc>([^<]+)</loc>',s))
+          add=[]
+          for root,dirs,files in os.walk('.'):
+              if '.git' in root or 'index.html' not in files: continue
+              d=root[2:]
+              if d and not (d.startswith('learn') or d.startswith('books')): continue
+              if d in ('books/files','learn/files'): continue
+              u='https://mwafak-tools.pages.dev/'+(d+'/' if d else '')
+              if u in have: continue
+              add.append('  <url>\n    <loc>%s</loc>\n    <lastmod>2026-12-15</lastmod>\n  </url>'%u)
+          s=s.replace('</urlset>','\n'.join(add)+'\n</urlset>')
+          open('sitemap.xml','w',encoding='utf-8').write(s)
+          print('added',len(add))
+          "
+      - name: commit
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add sitemap.xml
+          git commit -m "Add books and learn pages to sitemap" || echo none
+          git push
