@@ -14,7 +14,7 @@ jobs:
         run: |
           curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/tags/books-v1" -o /tmp/rel.json
-          jq -r '.assets[] | select(.name | test("books-.*[.]zip$")) | .browser_download_url' /tmp/rel.json > /tmp/urls.txt
+          jq -r '.assets | sort_by(.created_at) | .[] | select(.name | test("books-.*[.]zip$")) | .browser_download_url' /tmp/rel.json > /tmp/urls.txt
           echo "bundles found: $(wc -l < /tmp/urls.txt)"
           n=0
           while read -r u; do
