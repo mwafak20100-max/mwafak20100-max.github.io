@@ -11,15 +11,15 @@ jobs:
       - name: Fetch the books bundles
         run: |
           base="https://github.com/mwafak20100-max/mwafak20100-max.github.io/releases/download/books-v1"
-          for n in 1 2 3 4 5 6; do
+          for n in 1 2 3 4 5 6 7 8 9 10; do
             curl -fsSL -o /tmp/books-$n.zip "$base/books-$n.zip" && echo "got books-$n.zip" || true
           done
       - name: Unpack them into the repository root
         run: |
-          for n in 1 2 3 4 5 6; do
+          for n in 1 2 3 4 5 6 7 8 9 10; do
             if [ -f /tmp/books-$n.zip ]; then unzip -o -q /tmp/books-$n.zip -d .; fi
           done
-          ls -la books/files | head
+          ls -la books | head
       - name: Commit the books
         run: |
           git config user.name "github-actions[bot]"
