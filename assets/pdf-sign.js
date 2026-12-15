@@ -243,12 +243,25 @@
     var w = over.offsetWidth, h = over.offsetHeight;
     var left = parseFloat(over.style.left || '0');
     var top = parseFloat(over.style.top || '0');
-    var a = vp.convertToPdfPoint(left, top);
-    var b = vp.convertToPdfPoint(left + w, top + h);
+    /* viewport pixels -> PDF points, using the viewport transform itself */
+    var m = vp.transform;                    /* [a b c d e f] */
+    var det = m[0] * m[3] - m[1] * m[2];
+    function toPdf(px, py) {
+      var dx = px - m[4], dy = py - m[5];
+      return [(m[3] * dx - m[2] * dy) / det, (m[0] * dy - m[1] * dx) / det];
+    }
+    var a = toPdf(left, top);
+    var b = toPdf(left + w, top + h);
     var x = Math.min(a[0], b[0]);
     var y = Math.min(a[1], b[1]);
     var pw = Math.abs(b[0] - a[0]);
     var ph = Math.abs(b[1] - a[1]);
+    if (!isFinite(x) || !isFinite(y) || !isFinite(pw) || !isFinite(ph) || pw < 1 || ph < 1) {
+      go.disabled = false;
+      status.textContent = t('Could not work out where the signature goes. Reload the page and try again.',
+                             'مقدرتش أحسب مكان التوقيع. اعمل تحديث للصفحة وجرب تاني.');
+      return;
+    }
 
     PDFDocument.load(file.bytes, { ignoreEncryption: false }).then(function (doc) {
       return doc.embedPng(b64ToBytes(sigData)).then(function (png) {
