@@ -381,113 +381,141 @@
   <url>
     <loc>https://mwafak-tools.pages.dev/books/</loc>
     <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/sherlock-holmes/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/moby-dick/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/treasure-island/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/jane-eyre/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/meditations/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/the-prince/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/crime-and-punishment/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mwafak-tools.pages.dev/books/a-christmas-carol/</loc>
     <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/the-picture-of-dorian-gray/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mwafak-tools.pages.dev/books/a-tale-of-two-cities/</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mwafak-tools.pages.dev/books/alice-in-wonderland/</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mwafak-tools.pages.dev/books/the-count-of-monte-cristo/</loc>
+    <loc>https://mwafak-tools.pages.dev/books/crime-and-punishment/</loc>
     <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/little-women/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/pride-and-prejudice/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/war-and-peace/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/the-great-gatsby/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/books/the-metamorphosis/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mwafak-tools.pages.dev/books/dracula/</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mwafak-tools.pages.dev/books/frankenstein/</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mwafak-tools.pages.dev/books/great-expectations/</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/jane-eyre/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/little-women/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/meditations/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/moby-dick/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/pride-and-prejudice/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/sherlock-holmes/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/the-count-of-monte-cristo/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/the-great-gatsby/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/the-metamorphosis/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/the-picture-of-dorian-gray/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/the-prince/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/treasure-island/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/books/war-and-peace/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mwafak-tools.pages.dev/learn/</loc>
     <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/learn/engineering/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/learn/medicine/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/learn/pharmacy/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/learn/licenses/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://mwafak-tools.pages.dev/learn/cs/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mwafak-tools.pages.dev/learn/accounting/</loc>
     <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/learn/cs/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/learn/engineering/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/learn/licenses/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/learn/medicine/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/learn/pharmacy/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>
