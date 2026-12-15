@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page numbers and a watermark on a PDF, in your browser</title>
+<meta name="description" content="Add page numbers to a PDF and an optional text watermark, in your browser: choose the corner, the starting number, skip the cover page, set the opacity. Nothing is uploaded.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+.row .name{flex:1;font-size:15px;word-break:break-all}
+.row .size{color:var(--muted);font-size:14px;white-space:nowrap}
+button.mini{border:1px solid var(--line);background:#f8fafc;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;line-height:1}
+button.mini:disabled{opacity:.35;cursor:default}
+#drop{border:2px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;background:#fbfcfe;margin:6px 0 10px}
+#drop.over{border-color:var(--brand);background:#eef4ff}
+#drop p{margin:0 0 10px;color:var(--muted)}
+.empty{color:var(--muted);margin:10px 0}
+button.btn{border:0;font:inherit;cursor:pointer}
+button.btn:disabled{opacity:.5;cursor:default}
+#result .btn{display:inline-block;margin-top:12px}
+html[dir="rtl"] .en-i{display:none}
+html:not([dir="rtl"]) .ar-i{display:none}
+.en-i,.ar-i{display:inline}
+
+.f{display:block;margin-top:14px}
+.f span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.f input[type=text],.f input[type=number],.f select{padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit;min-width:200px}
+.f input[type=range]{width:100%;max-width:320px}
+.row2{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/pdf-number/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page numbers and a watermark on a PDF, in your browser">
+<meta property="og:description" content="Number the pages of a PDF and add a text watermark: pick the corner, the start number, skip the cover, set the opacity. Nothing is uploaded.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/pdf-number/">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/pdf-number.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Page numbers and a watermark on a PDF, in your browser">
+<meta name="twitter:description" content="Number the pages of a PDF and add a text watermark: pick the corner, the start number, skip the cover, set the opacity. Nothing is uploaded.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/pdf-number.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/pdf-number/#app",
+   "name": "PDF numbers and watermark",
+   "url": "https://mwafak-tools.pages.dev/pdf-number/",
+   "description": "Add page numbers and an optional text watermark to a PDF in the browser. Nothing is uploaded.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "browserRequirements": "Needs JavaScript",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "featureList": ["Numbers in any corner", "Start from any number", "Skip the cover page", "1 or 1 / 12", "A diagonal watermark with opacity", "No upload"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/pdf-number/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Is my PDF uploaded?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The file is opened and written on your own device, and the tool has no network code."}},
+    {"@type": "Question", "name": "Does the number cover the text?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The number sits in the margin you pick. If a page already has something there, it goes on top of it."}},
+    {"@type": "Question", "name": "Can the watermark be in Arabic?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Not yet. The built-in font only carries Latin letters and digits, so an Arabic watermark would come out empty. Numbers and Latin words work."}},
+    {"@type": "Question", "name": "Is the original changed?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. You download a new file and the original stays as it is."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-64.png" alt="">
+    <span class="brand">PDF numbers</span>
+    <a class="langbtn" href="../index.html" style="text-decoration:none;margin-inline-start:auto">All tools</a>
+    <button class="langbtn" id="langbtn" style="margin-inline-start:0" type="button">العربية</button>
+  </header>
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">رقّم صفحات PDF وحط علامة مائية، على جهازك انت.</p>
+    <p class="t2">اختار مكان الرقم ورقمه الأول، سيب الغلاف من غير رقم، وزوّد كلمة مائية شفافة لو حبيت — مفيش رفع ولا حساب.</p>
+  </div>
+
+  <div class="card" id="tool">
+    <div id="drop">
+      <p><b><span class="en-i">Drop a PDF here</span><span class="ar-i">اسحب ملف PDF هنا</span></b>
+         <span class="en-i">or choose it below.</span>
+         <span class="ar-i">أو اختاره من الزرار.</span></p>
+      <label class="btn" style="display:inline-block;cursor:pointer">
+        <span class="en-i">Choose a PDF</span><span class="ar-i">اختار ملف PDF</span>
+        <input type="file" id="file" accept="application/pdf,.pdf" style="display:none">
+      </label>
+    </div>
+
+    <div class="row2">
+      <label class="f">
+        <span class="en-i">Where the number goes</span><span class="ar-i">مكان الرقم</span>
+        <select id="where">
+          <option value="bc" selected>Bottom centre</option>
+          <option value="br">Bottom right</option>
+          <option value="bl">Bottom left</option>
+          <option value="tc">Top centre</option>
+          <option value="tr">Top right</option>
+          <option value="tl">Top left</option>
+        </select>
+      </label>
+      <label class="f">
+        <span class="en-i">The number looks like</span><span class="ar-i">شكل الرقم</span>
+        <select id="format">
+          <option value="plain" selected>3</option>
+          <option value="of">3 / 12</option>
+        </select>
+      </label>
+      <label class="f">
+        <span class="en-i">Start at</span><span class="ar-i">ابدأ من</span>
+        <input type="number" id="start" value="1" min="0" max="9999" style="min-width:100px">
+      </label>
+      <label class="f">
+        <span class="en-i">Number size</span><span class="ar-i">حجم الرقم</span>
+        <input type="number" id="numsize" value="11" min="6" max="36" style="min-width:100px">
+      </label>
+    </div>
+
+    <label class="f" style="margin-top:12px">
+      <input type="checkbox" id="skipfirst" style="width:auto;margin-inline-end:8px">
+      <span class="en-i" style="display:inline">Leave the first page without a number</span>
+      <span class="ar-i" style="display:inline">سيب أول صفحة من غير رقم</span>
+    </label>
+
+    <label class="f">
+      <span class="en-i">Watermark text (leave it empty for none)</span>
+      <span class="ar-i">نص العلامة المائية (سيبه فاضي لو مش عايزها)</span>
+      <input type="text" id="wmtext" placeholder="DRAFT" maxlength="40">
+    </label>
+
+    <label class="f">
+      <span class="en-i">Watermark strength</span><span class="ar-i">قوة العلامة المائية</span>
+      <input type="range" id="wmopacity" min="5" max="60" value="18">
+    </label>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="go" type="button" disabled>
+        <span class="en-i">Number the pages and download</span><span class="ar-i">رقّم الصفحات ونزّل</span>
+      </button>
+    </div>
+
+    <p class="meta" id="status" style="margin-top:14px">No file yet.</p>
+    <div id="result"></div>
+  </div>
+
+  <main class="en">
+    <h1>Page numbers, and a watermark if you want one.</h1>
+    <p class="lead">Load a PDF, pick the corner, say where the counting starts, and leave the cover page alone if you like. Add a word across the page in light grey when you want it marked. The page does it on your device: nothing is uploaded and there is nothing to install.</p>
+
+    <h2>How it works</h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div><b>Load the PDF.</b> The page tells you how many pages it has.</div></div>
+      <div class="step"><div class="num">2</div><div><b>Choose the place and the start.</b> Bottom centre is the usual one, and starting at 1 with the cover skipped is what most reports need.</div></div>
+      <div class="step"><div class="num">3</div><div><b>Add a watermark if you want.</b> A word, a light grey, and a strength you can see through.</div></div>
+      <div class="step"><div class="num">4</div><div><b>Press the button.</b> The link shows the size of the new file.</div></div>
+    </div>
+
+    <h2>What you get</h2>
+    <div class="card">
+      <ul>
+        <li>The same PDF, with a number in the margin of every page you chose.</li>
+        <li>Counting that starts where you say, and a cover page left clean if you asked.</li>
+        <li>An optional watermark across the page, in a grey you can read through.</li>
+        <li>Nothing uploaded. The tool has no network code at all.</li>
+      </ul>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <div class="card">
+      <h3>Is my PDF uploaded?</h3>
+      <p>No. The file is opened and written on your own device.</p>
+      <h3>Can the watermark be in Arabic?</h3>
+      <p>Not yet. The font built into the page carries Latin letters and digits only, so an Arabic word would come out blank. Numbers and Latin words are fine.</p>
+      <h3>What about a page that is already full to the edge?</h3>
+      <p>The number sits in the margin, so it lands on top of whatever is there. Pick another corner if it clashes.</p>
+      <h3>Is the original changed?</h3>
+      <p>No. You download a new file and the original stays as it is.</p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>أرقام الصفحات، وعلامة مائية لو عايزها.</h1>
+    <p class="lead">حمّل ملف PDF، اختار الركن، حدد من فين يبدأ العد، وسيب الغلاف من غير رقم لو حبيت. وزوّد كلمة على الصفحة بلون رمادي فاتح لو عايز تعليمها. الصفحة بتعمل ده على جهازك: مفيش رفع ومفيش حاجة تتثبت.</p>
+
+    <h2>بيشتغل إزاي</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حمّل الملف.</b> الصفحة بتقولك فيه كام صفحة.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>اختار المكان والبداية.</b> وسط تحت هو المعتاد، والبداية من ١ مع سيب الغلاف ده اللي معظم التقارير بتحتاجه.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>زوّد علامة مائية لو عايز.</b> كلمة، رمادي فاتح، وقوة تشوف من خلالها.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>دوس الزرار.</b> اللينك بيوري حجم الملف الجديد.</div></div>
+    </div>
+
+    <h2>بتطلع إيه</h2>
+    <div class="card">
+      <ul>
+        <li>نفس الملف، ورقم في هامش كل صفحة اخترتها.</li>
+        <li>عدّ بيبدأ من اللي تحدده، والغلاف بيفضل نضيف لو طلبت.</li>
+        <li>علامة مائية اختيارية على الصفحة، برمادي تقدر تقرا من خلاله.</li>
+        <li>مفيش رفع خالص. الأداة مفيهاش أي كود شبكة.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>ملفي بيترفع؟</h3>
+      <p>لأ. الملف بيتفتح ويتكتب على جهازك.</p>
+      <h3>العلامة المائية بالعربي؟</h3>
+      <p>لسه لأ. الخط المدمج في الصفحة فيه حروف لاتينية وأرقام بس، فالكلمة العربية هتطلع فاضية. الأرقام والكلمات اللاتينية تمام.</p>
+      <h3>وصفحة مليانة لآخرها؟</h3>
+      <p>الرقم بيقعد في الهامش، فبيطلع فوق اللي موجود. اختار ركن تاني لو حصل تعارض.</p>
+      <h3>الملف الأصلي بيتغير؟</h3>
+      <p>لأ. بتنزّل ملف جديد والأصلي زي ما هو.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">PDF numbers &middot; <a href="../privacy.html">Privacy</a> &middot; Your file never leaves your device.</div>
+    <div class="ar">أرقام PDF &middot; <a href="../privacy-ar.html">الخصوصية</a> &middot; ملفك مش بيسيب جهازك.</div>
+  </footer>
+</div>
+
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script src="../assets/pdf-number.js"></script>
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('pdfnumber-lang', ar ? 'ar' : 'en'); } catch (e) {}
+    window.dispatchEvent(new Event('langchange'));
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('pdfnumber-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+</body>
+</html>
