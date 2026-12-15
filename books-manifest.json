@@ -1,47 +1,128 @@
 [
 {
-"slug": "pride-and-prejudice",
-"title": "Pride and Prejudice",
-"author": "Jane Austen",
-"year": 1813,
+"slug": "a-book-of-remarkable-criminals",
+"title": "A Book of Remarkable Criminals",
+"author": "Irving",
+"year": "1996",
 "lang": "en",
-"pages": "428",
-"bytes": 2164662
+"pages": 0,
+"bytes": 1347981
 },
 {
-"slug": "alice-in-wonderland",
+"slug": "a-christmas-carol",
+"title": "A Christmas Carol",
+"author": "Charles Dickens",
+"year": 1843,
+"lang": "en",
+"pages": "99",
+"bytes": 529253
+},
+{
+"slug": "a-connecticut-yankee-in-king-arthur-s-court",
+"title": "A Connecticut Yankee in King Arthur's Court",
+"author": "Twain",
+"year": "2004",
+"lang": "en",
+"pages": 0,
+"bytes": 1678774
+},
+{
+"slug": "a-guide-to-the-best-historical-novels-and-tales",
+"title": "A Guide to the Best Historical Novels and Tales",
+"author": "Nield",
+"year": "1998",
+"lang": "en",
+"pages": 0,
+"bytes": 587770
+},
+{
+"slug": "a-happy-boy",
+"title": "A Happy Boy",
+"author": "Bjørnson",
+"year": "2004",
+"lang": "en",
+"pages": 0,
+"bytes": 611080
+},
+{
+"slug": "a-tale-of-a-tub",
+"title": "A Tale of a Tub",
+"author": "Swift",
+"year": "2003",
+"lang": "en",
+"pages": 0,
+"bytes": 697232
+},
+{
+"slug": "a-tale-of-two-cities",
+"title": "A Tale of Two Cities",
+"author": "Charles Dickens",
+"year": 1859,
+"lang": "en",
+"pages": "466",
+"bytes": 2407975
+},
+{
+"slug": "a-vindication-of-the-rights-of-woman-with-strictures-on-poli",
+"title": "A Vindication of the Rights of Woman\r\nWith Strictures on Political and Moral Subjects",
+"author": "Wollstonecraft",
+"year": "2002",
+"lang": "en",
+"pages": 0,
+"bytes": 1310564
+},
+{
+"slug": "al-bukhala",
+"title": "البخلاء",
+"author": "الجاحظ",
+"year": "",
+"lang": "ar",
+"pages": 0,
+"bytes": 2072620
+},
+{
+"slug": "alice-s-adventures-in-wonderland",
 "title": "Alice's Adventures in Wonderland",
-"author": "Lewis Carroll",
-"year": 1865,
+"author": "Carroll",
+"year": "",
 "lang": "en",
-"pages": "94",
-"bytes": 522711
+"pages": 94,
+"bytes": 521437
 },
 {
-"slug": "moby-dick",
-"title": "Moby Dick; or, The Whale",
-"author": "Herman Melville",
-"year": 1851,
+"slug": "an-enquiry-concerning-human-understanding",
+"title": "An Enquiry Concerning Human Understanding",
+"author": "Hume",
+"year": "2006",
 "lang": "en",
-"pages": "690",
-"bytes": 3343356
+"pages": 0,
+"bytes": 872749
 },
 {
-"slug": "frankenstein",
-"title": "Frankenstein; or, The Modern Prometheus",
-"author": "Mary Wollstonecraft Shelley",
-"year": 1818,
+"slug": "an-international-episode",
+"title": "An International Episode",
+"author": "James",
+"year": "2008",
 "lang": "en",
-"pages": "231",
-"bytes": 1123381
+"pages": 98,
+"bytes": 523680
 },
 {
-"slug": "dracula",
-"title": "Dracula",
-"author": "Bram Stoker",
-"year": 1897,
+"slug": "before-adam",
+"title": "Before Adam",
+"author": "London",
+"year": "2008",
 "lang": "en",
-"pages": "475",
-"bytes": 2410600
+"pages": 118,
+"bytes": 586920
+},
+{
+"slug": "bouvard-and-pecuchet",
+"title": "Bouvard and Pécuchet: A Tragi-comic Novel of Bourgeois Life, part 1",
+"author": "Flaubert",
+"year": "2008",
+"lang": "en",
+"pages": 295,
+"bytes": 1561849
 }
 ]
