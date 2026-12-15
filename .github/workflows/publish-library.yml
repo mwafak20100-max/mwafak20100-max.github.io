@@ -1,0 +1,50 @@
+name: publish-library
+on:
+  workflow_dispatch:
+    inputs:
+      bundle:
+        description: "Asset name of the PDF bundle on release library-bundles"
+        required: true
+        default: "library-1.zip"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download library-bundles -R "$GITHUB_REPOSITORY" -p "${{ inputs.bundle }}" -D /tmp/bundle --clobber \
+            || gh release download library-bundles -R "$GITHUB_REPOSITORY" -p "*${{ inputs.bundle }}*" -D /tmp/bundle --clobber
+          ls -la /tmp/bundle
+      - name: Unpack
+        run: |
+          mkdir -p /tmp/pdf
+          for f in /tmp/bundle/*.zip; do unzip -o -q "$f" -d /tmp/pdf; done
+          echo "pdfs: $(ls /tmp/pdf/*.pdf 2>/dev/null | wc -l)"
+      - name: Upload PDFs as individual release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view library-pdfs -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create library-pdfs -R "$GITHUB_REPOSITORY" --title "Free library PDFs" \
+              --notes "Public-domain PDFs served to mwafak-tools.pages.dev/books"
+          cd /tmp/pdf
+          n=0
+          for f in *.pdf; do
+            gh release upload library-pdfs "$f" -R "$GITHUB_REPOSITORY" --clobber || echo "skip $f"
+            n=$((n+1))
+            if [ $((n % 25)) -eq 0 ]; then echo "uploaded $n"; fi
+          done
+          echo "uploaded $n assets"
+      - name: Commit manifest
+        run: |
+          if [ -f /tmp/pdf/manifest.json ]; then cp /tmp/pdf/manifest.json books-manifest.json; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add books-manifest.json
+          git commit -m "Update library manifest" || echo "nothing to commit"
+          git push
