@@ -13,4 +13,8 @@
 /ar/clickmate/  /clickmate/  301
 /ar/dupfinder/  /dupfinder/  301
 /ar/jpg2pdf/  /jpg2pdf/  301
+# Mobile codes section: real pages under /ar/codes/, so they must not hit the /ar fallback.
+/ar/codes  /ar/codes/  301
+/ar/codes/*  /ar/codes/:splat  200
+
 /ar/*  /ar  301
