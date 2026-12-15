@@ -131,9 +131,10 @@
         var sep = t('--- Page ', '--- صفحة ');
         text = parts.map(function (p) { return sep + p.n + ' ---\n' + (p.s || ''); }).join('\n\n');
         out.textContent = text;
-        var words = text.split(/\s+/).filter(function (w) { return w.length; }).length;
-        stats.textContent = t(pages.length + ' pages, ' + text.length + ' characters, ' + words + ' words.',
-                              pages.length + ' صفحة، ' + text.length + ' حرف، ' + words + ' كلمة.');
+        var body = parts.map(function (p) { return p.s || ''; }).join('\n');
+        var words = body.split(/\s+/).filter(function (w) { return w.length; }).length;
+        stats.textContent = t(pages.length + ' pages, ' + body.length + ' characters, ' + words + ' words.',
+                              pages.length + ' صفحة، ' + body.length + ' حرف، ' + words + ' كلمة.');
         if (empty.length === pages.length) {
           status.textContent = t('No text at all. This file is probably a scan: the pages are pictures, so there are no letters to read.',
                                  'مفيش نص خالص. الملف غالبًا صورة ممسوحة: الصفحات صور، فمفيش حروف تتقري.');
