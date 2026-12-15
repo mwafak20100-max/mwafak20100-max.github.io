@@ -1,0 +1,26 @@
+name: indexnow
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          KEY=$(cat indexnow_key.txt)
+          python3 - "$KEY" <<'PY'
+import json, re, sys, urllib.request
+key = sys.argv[1]
+urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf-8").read())
+payload = {"host": "mwafak-tools.pages.dev", "key": key, "keyLocation": "https://mwafak-tools.pages.dev/%s.txt" % key, "urlList": urls[:10000]}
+req = urllib.request.Request("https://api.indexnow.org/indexnow", data=json.dumps(payload).encode(),
+                             headers={"Content-Type": "application/json; charset=utf-8"})
+try:
+    r = urllib.request.urlopen(req, timeout=30)
+    print("status", r.status, "urls", len(urls))
+except Exception as e:
+    print("error", e)
+PY
