@@ -1,0 +1,47 @@
+[
+{
+"slug": "pride-and-prejudice",
+"title": "Pride and Prejudice",
+"author": "Jane Austen",
+"year": 1813,
+"lang": "en",
+"pages": "428",
+"bytes": 2164662
+},
+{
+"slug": "alice-in-wonderland",
+"title": "Alice's Adventures in Wonderland",
+"author": "Lewis Carroll",
+"year": 1865,
+"lang": "en",
+"pages": "94",
+"bytes": 522711
+},
+{
+"slug": "moby-dick",
+"title": "Moby Dick; or, The Whale",
+"author": "Herman Melville",
+"year": 1851,
+"lang": "en",
+"pages": "690",
+"bytes": 3343356
+},
+{
+"slug": "frankenstein",
+"title": "Frankenstein; or, The Modern Prometheus",
+"author": "Mary Wollstonecraft Shelley",
+"year": 1818,
+"lang": "en",
+"pages": "231",
+"bytes": 1123381
+},
+{
+"slug": "dracula",
+"title": "Dracula",
+"author": "Bram Stoker",
+"year": 1897,
+"lang": "en",
+"pages": "475",
+"bytes": 2410600
+}
+]
