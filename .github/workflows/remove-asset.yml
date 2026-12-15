@@ -1,0 +1,23 @@
+name: remove-asset
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release tag"
+        required: true
+        default: "library-pdfs"
+      asset:
+        description: "Asset file name to delete"
+        required: true
+permissions:
+  contents: write
+jobs:
+  rm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete-asset "${{ inputs.release }}" "${{ inputs.asset }}" -R "$GITHUB_REPOSITORY" -y \
+            && echo "deleted ${{ inputs.asset }}" || echo "not found: ${{ inputs.asset }}"
