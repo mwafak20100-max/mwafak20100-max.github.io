@@ -1,0 +1,45 @@
+name: publish-libz
+on:
+  push:
+    paths:
+      - 'libz-trigger.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish every libz bundle to library-pdfs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view library-pdfs -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create library-pdfs -R "$GITHUB_REPOSITORY" --title "Free library PDFs" --notes "Public-domain PDFs served to mwafak-tools.pages.dev/books"
+          mkdir -p /tmp/b /tmp/pdf
+          gh release download library-bundles -R "$GITHUB_REPOSITORY" -p 'libz-*.zip' -D /tmp/b --clobber || true
+          for f in /tmp/b/*.zip; do [ -e "$f" ] && unzip -o -q "$f" -d /tmp/pdf; done
+          echo "pdfs in bundles: $(ls /tmp/pdf/*.pdf 2>/dev/null | wc -l)"
+          gh release view library-pdfs -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' > /tmp/have.txt || true
+          cd /tmp/pdf
+          n=0; s=0
+          for f in *.pdf; do
+            if grep -qx "$f" /tmp/have.txt; then s=$((s+1)); continue; fi
+            gh release upload library-pdfs "$f" -R "$GITHUB_REPOSITORY" --clobber
+            n=$((n+1))
+          done
+          echo "uploaded=$n already_present=$s"
+      - name: Merge manifest
+        run: |
+          if [ -f /tmp/pdf/manifest.json ]; then
+            if [ -f books-manifest.json ]; then
+              jq -s '.[0] + .[1] | unique_by(.slug) | sort_by(.slug)' books-manifest.json /tmp/pdf/manifest.json > /tmp/m.json && mv /tmp/m.json books-manifest.json
+            else
+              cp /tmp/pdf/manifest.json books-manifest.json
+            fi
+          fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add books-manifest.json
+          git commit -m "Update library manifest (libz batch)" || echo nothing
+          git push
