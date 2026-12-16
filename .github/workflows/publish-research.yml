@@ -20,20 +20,21 @@ jobs:
           ls -la /tmp/b
       - name: Unpack into the repository
         run: |
-          for f in /tmp/b/*.zip; do unzip -o -q "$f" -d .; done
+          for f in $(ls -r /tmp/b/*.zip); do unzip -o -q "$f" -d .; done
           ls -la research
-      - name: Add research pages to the sitemap
+      - name: Add research and template pages to the sitemap
         run: |
           python3 -c "
           import os,re
           s=open('sitemap.xml',encoding='utf-8').read()
           have=set(re.findall(r'<loc>([^<]+)</loc>',s))
           add=[]
-          for root,dirs,files in os.walk('research'):
-              if 'index.html' not in files: continue
-              u='https://mwafak-tools.pages.dev/'+root.replace(os.sep,'/')+'/'
-              if u in have: continue
-              add.append('  <url>\n    <loc>%s</loc>\n    <lastmod>2026-12-16</lastmod>\n  </url>'%u)
+          for base in ('research','templates'):
+              for root,dirs,files in os.walk(base):
+                  if 'index.html' not in files: continue
+                  u='https://mwafak-tools.pages.dev/'+root.replace(os.sep,'/')+'/'
+                  if u in have: continue
+                  add.append('  <url>\n    <loc>%s</loc>\n    <lastmod>2026-12-16</lastmod>\n  </url>'%u)
           if add:
               s=s.replace('</urlset>','\n'.join(add)+'\n</urlset>')
               open('sitemap.xml','w',encoding='utf-8').write(s)
@@ -44,5 +45,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Publish research section for students" || echo "nothing to commit"
-          git push
+          git commit -m "Publish research and template pages" || echo "nothing to commit"
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase --autostash origin main && git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 10
+          done
+          echo "push failed after retries"; exit 1
