@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Allow the site to shorten its own book PDFs
+      - name: Shortener targets, ad page countdown, book buttons
         run: |
           python3 - <<'PY'
-          import pathlib
+          import pathlib, re
           p = pathlib.Path('functions/_middleware.js')
           s = p.read_text(encoding='utf-8')
           old = '  if (host === SELF_HOST) return { error: "self" };\n'
@@ -30,29 +30,77 @@ jobs:
               print('checkTarget: already patched')
           else:
               print('WARNING: self rule not found')
+          pat = re.compile(r'  const countdown = `\n.*?\n  \}, 1000\);`;', re.S)
+          lines = [
+              '  const countdown = `',
+              '  var link = document.getElementById("continue");',
+              '  var label = ${JSON.stringify(ar ? "\u0643\u0645\u0651\u0644 \u062f\u0644\u0648\u0642\u062a\u064a" : "Continue now")};',
+              '  var deadline = Date.now() + ${REDIRECT_SECONDS} * 1000;',
+              '  function tick() {',
+              '    var left = Math.ceil((deadline - Date.now()) / 1000);',
+              '    if (left <= 0) { location.replace(link.href); return; }',
+              '    link.textContent = label + " (" + left + ")";',
+              '  }',
+              '  tick();',
+              '  setInterval(tick, 250);',
+              '  document.addEventListener("visibilitychange", tick);`;',
+          ]
+          s, n = pat.subn(lambda m: '\n'.join(lines), s, count=1)
+          print('countdown patched:', n)
           p.write_text(s, encoding='utf-8')
           PY
       - name: Point book download buttons at the site shortener
         run: |
           python3 - <<'PY'
-          import pathlib
+          import pathlib, re
           MAP = {
-              'fPq4WU': 'sybdfch',
+              'ZIaTCm': 'rbdnjni',
+              '7o6vB': 'wq8gy2s',
               'smnPfG': '4v5g7bc',
+              '1OkBOY0': 'nrkajq7',
+              'Ri0vqWP': '7wbr4tk',
+              'KDjwQroW': 'sc7s8zq',
+              'mVyH3': 'fg4365x',
+              'oH39UdHI': 'u42a8sc',
+              'CxJVPd': '5a6jija',
+              'KQaRhWV': 'qfju5fp',
+              'fPq4WU': 'sybdfch',
+              '5LGd': 'in8amds',
+              'FfQQaxek': 'txrtdqu',
+              'SOHCCK7': '4ehukwb',
+              '29Sl': '8hbb3xj',
+              'BMti': '4bnpg8k',
               'N2wHNG5': 'kuv95v4',
+              'K68kjnQ': 'n4jzfpz',
+              'tDD4OAgO': 'c6mxwpa',
+              'dOoMix': '438buq2',
+              'N8jrFHMR': 'mgyr7cz',
+              'yAe3VJ': '8zt4jx8',
+              'QbUy': '23zvtxw',
+              'qxTtG': 'vsfuuvw',
+              'Q4ufw': 'f3iibpq',
+              'diEHLWxc': 'rbtu7sx',
+              'CLS1B': 'dz5jstk',
           }
+          pat = re.compile(r'<a\b[^>]*href="https://shrinki\.cc/([A-Za-z0-9]+)"[^>]*>')
+          def repl(m):
+              code = m.group(1)
+              new = MAP.get(code)
+              if not new:
+                  return m.group(0)
+              tag = m.group(0).replace('https://shrinki.cc/' + code, '/s/' + new)
+              return tag.replace('rel="nofollow noopener"', 'rel="noopener"')
+          files = sorted(pathlib.Path('books').glob('*/index.html')) + [pathlib.Path('books/index.html')]
           total = 0
-          for f in sorted(pathlib.Path('books').glob('*/index.html')):
+          for f in files:
               s = f.read_text(encoding='utf-8')
-              o = s
-              for old, new in MAP.items():
-                  s = s.replace('href="https://shrinki.cc/' + old + '" rel="nofollow noopener"',
-                                'href="/s/' + new + '" rel="noopener"')
-              if s != o:
-                  f.write_text(s, encoding='utf-8')
+              out = pat.sub(repl, s)
+              if out != s:
+                  f.write_text(out, encoding='utf-8')
                   total += 1
-                  print('updated', f)
-          print('book pages updated:', total)
+          print('files updated:', total)
+          left = sum(f.read_text(encoding='utf-8').count('shrinki.cc') for f in files)
+          print('shrinki links left:', left)
           PY
       - name: Check the middleware parses
         run: node --check functions/_middleware.js
@@ -61,4 +109,4 @@ jobs:
           git config user.name "mwafak20100-max"
           git config user.email "mwafak20100-max@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Book downloads: route through the site shortener (3 books)" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Book downloads: all books through the site shortener" && git push; fi
