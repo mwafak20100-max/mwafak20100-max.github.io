@@ -528,14 +528,17 @@ function redirectPage(lang, target, code) {
   </main>`;
 
   const countdown = `
-  var left = ${REDIRECT_SECONDS};
   var link = document.getElementById("continue");
   var label = ${JSON.stringify(ar ? "كمّل دلوقتي" : "Continue now")};
-  var timer = setInterval(function () {
-    left -= 1;
-    if (left <= 0) { clearInterval(timer); location.replace(link.href); return; }
+  var deadline = Date.now() + ${REDIRECT_SECONDS} * 1000;
+  function tick() {
+    var left = Math.ceil((deadline - Date.now()) / 1000);
+    if (left <= 0) { location.replace(link.href); return; }
     link.textContent = label + " (" + left + ")";
-  }, 1000);`;
+  }
+  tick();
+  setInterval(tick, 250);
+  document.addEventListener("visibilitychange", tick);`;
 
   const adBlock = AD_ON_REDIRECT ? `
   var zoneKey = ${JSON.stringify(AD_ZONE_KEY)};
