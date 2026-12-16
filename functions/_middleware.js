@@ -133,7 +133,7 @@ function checkTarget(raw) {
   if (parsed.port && parsed.port !== "80" && parsed.port !== "443") return { error: "port" };
   if (host === SELF_HOST) {
     const own = parsed.pathname;
-    const ownPdf = /^\/books\/files\/[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$/.test(own);
+    const ownPdf = /^\/(?:books|learn)\/files\/[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$/.test(own);
     if (!ownPdf || parsed.search || parsed.hash) return { error: "self" };
   }
   if (SHORTENER_HOSTS.some((d) => host === d || host.endsWith("." + d))) {
