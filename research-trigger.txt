@@ -1,2 +1,1 @@
-batch 1-5 as before
-batch 6: ready-made projects + accounting topics; ads.js now allows /research/ and every research page loads it (research-8.zip) 2026-12-16T07:32Z
+publish templates batch 1 2026-12-16 09:38
