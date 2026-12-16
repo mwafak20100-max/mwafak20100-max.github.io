@@ -1,3 +1,4 @@
 batch 1: 9 research pages published (research-1.2.zip)
 batch 1b: mobile table fix (research-2.zip)
-batch 1c: mobile table min-width so tables scroll instead of squeezing (research-3.zip) 2026-12-16T05:28Z
+batch 1c: mobile table min-width (research-3.zip)
+batch 2: homepage nav for /research/ + indexnow key added 2026-12-16T05:36Z
