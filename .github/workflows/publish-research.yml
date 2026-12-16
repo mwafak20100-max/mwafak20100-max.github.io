@@ -20,7 +20,7 @@ jobs:
           ls -la /tmp/b
       - name: Unpack into the repository
         run: |
-          for f in $(ls -r /tmp/b/*.zip); do unzip -o -q "$f" -d .; done
+          for f in $(ls /tmp/b/*.zip | sort); do unzip -o -q "$f" -d .; done
           ls -la research
       - name: Add research and template pages to the sitemap
         run: |
