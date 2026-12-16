@@ -12,4 +12,7 @@
 /ar/clickmate/  /clickmate/  301
 /ar/dupfinder/  /dupfinder/  301
 /ar/jpg2pdf/  /jpg2pdf/  301
+# Arabic code pages are real files under /ar/codes/ - serve them, don't
+# let the catch-all below send them to /ar.
+/ar/codes/*  /ar/codes/:splat  200
 /ar/*  /ar  301
