@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Allow learn PDFs as shortener targets
+      - name: Shortener accepts books and learn PDFs
         run: |
           python3 - <<'PY'
           import pathlib
@@ -28,7 +28,7 @@ jobs:
               print('WARNING: ownPdf line not found')
           p.write_text(s, encoding='utf-8')
           PY
-      - name: "Metamorphosis page - describe the work, no download"
+      - name: Metamorphosis page text
         run: |
           python3 - <<'PY'
           import pathlib
@@ -54,7 +54,7 @@ jobs:
           p.write_text(s, encoding='utf-8')
           print('metamorphosis page edits:', n)
           PY
-      - name: "Books listing - drop the file size from that card"
+      - name: Books listing card
         run: |
           python3 - <<'PY'
           import pathlib
@@ -68,6 +68,49 @@ jobs:
               print('WARNING: listing card line not found')
           p.write_text(s, encoding='utf-8')
           PY
+      - name: Learn downloads through the shortener
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          MAP = {
+              'EpYQBy': 'n2z4x6x',
+              'NbTP': '6y2rf76',
+              'QDlb1iqd': 'whfuieg',
+              't9m8N': 'v8wy7s6',
+              'NmPqf': 'p8876h6',
+              'cI2mGra': 'xj56uqa',
+              'LjpJTdip': 'wmrhriz',
+              'Wv4xqV': 'qkvqi9r',
+              '1UkGu5': 'j5izh5m',
+              'ngDg': 'ahxsw45',
+              '1YMT': 'asdka4t',
+              'VbfhwJiO': 'jfxq8hi',
+              'zwYD1Y2C': 'jsbx3kg',
+              'UDtdXlz': 'zdc2cbm',
+              'm5JgJs': 'zkntv3i',
+              'X7i7K': '4ui7q99',
+              'MEvbqs': 'varvhme',
+          }
+
+          pat = re.compile(r'<a\b[^>]*href="https://shrinki\.cc/([A-Za-z0-9]+)"[^>]*>')
+          def repl(m):
+              code = m.group(1)
+              new = MAP.get(code)
+              if not new:
+                  return m.group(0)
+              tag = m.group(0).replace('https://shrinki.cc/' + code, '/s/' + new)
+              return tag.replace('rel="nofollow noopener"', 'rel="noopener"')
+          total = 0
+          for f in sorted(pathlib.Path('learn').glob('*/index.html')):
+              s = f.read_text(encoding='utf-8')
+              out = pat.sub(repl, s)
+              if out != s:
+                  f.write_text(out, encoding='utf-8'); total += 1
+                  print('updated', f)
+          print('learn pages updated:', total)
+          left = sum(f.read_text(encoding='utf-8').count('shrinki.cc') for f in pathlib.Path('learn').glob('*/index.html'))
+          print('shrinki left in learn:', left)
+          PY
       - name: Check the middleware parses
         run: node --check functions/_middleware.js
       - name: Commit and push
@@ -75,4 +118,4 @@ jobs:
           git config user.name "mwafak20100-max"
           git config user.email "mwafak20100-max@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Metamorphosis: source page only; shortener accepts learn PDFs" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Learn downloads: through the site shortener" && git push; fi
