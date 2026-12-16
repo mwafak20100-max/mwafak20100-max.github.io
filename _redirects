@@ -1,4 +1,3 @@
-/google9e200be5aff2150d.html /google9e200be5aff2150d 200
 /google0be5aff2150d.html  /google0be5aff2150d  200
 /0be5aff2150d.html  /0be5aff2150d  200
 
@@ -13,8 +12,4 @@
 /ar/clickmate/  /clickmate/  301
 /ar/dupfinder/  /dupfinder/  301
 /ar/jpg2pdf/  /jpg2pdf/  301
-# Mobile codes section: real pages under /ar/codes/, so they must not hit the /ar fallback.
-/ar/codes  /ar/codes/  301
-/ar/codes/*  /ar/codes/:splat  200
-
 /ar/*  /ar  301
