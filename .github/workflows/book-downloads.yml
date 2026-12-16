@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Shortener targets, ad page countdown, book buttons
+      - name: Shortener targets and ad page countdown
         run: |
           python3 - <<'PY'
           import pathlib, re
@@ -102,6 +102,25 @@ jobs:
           left = sum(f.read_text(encoding='utf-8').count('shrinki.cc') for f in files)
           print('shrinki links left:', left)
           PY
+      - name: Remove the metamorphosis download button
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          pat = re.compile(r'\n?[ \t]*<a class="btn (?:cta|dl)" href="https://shrinki\.cc/imvj"[^>]*>[^<]*</a>')
+          total = 0
+          for f in [pathlib.Path('books/the-metamorphosis/index.html'), pathlib.Path('books/index.html')]:
+              s = f.read_text(encoding='utf-8')
+              out, n = pat.subn('', s)
+              if n:
+                  f.write_text(out, encoding='utf-8')
+                  total += n
+                  print('removed', n, 'button(s) from', f)
+          print('buttons removed:', total)
+          left = 0
+          for f in sorted(pathlib.Path('books').rglob('index.html')):
+              left += f.read_text(encoding='utf-8').count('shrinki.cc')
+          print('shrinki links left in books:', left)
+          PY
       - name: Check the middleware parses
         run: node --check functions/_middleware.js
       - name: Commit and push
@@ -109,4 +128,4 @@ jobs:
           git config user.name "mwafak20100-max"
           git config user.email "mwafak20100-max@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Book downloads: all books through the site shortener" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Books: no download route for The Metamorphosis" && git push; fi
