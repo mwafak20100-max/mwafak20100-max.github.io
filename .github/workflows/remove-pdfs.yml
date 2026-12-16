@@ -1,0 +1,21 @@
+name: remove-pdfs
+on:
+  push:
+    paths:
+      - 'remove-trigger.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete listed assets from library-pdfs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          while IFS= read -r a; do
+            [ -z "$a" ] && continue
+            gh release delete-asset library-pdfs "$a" -R "$GITHUB_REPOSITORY" --yes && echo "deleted $a" || echo "missing $a"
+          done < remove-trigger.txt
