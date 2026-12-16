@@ -1,8 +1,26 @@
 [
   {
+    "slug": "a-christmas-carol",
+    "title": "A Christmas Carol",
+    "pages": 38,
+    "lang": "en"
+  },
+  {
     "slug": "a-doll-s-house-a-play",
     "title": "A Doll's House : a play",
     "pages": 44,
+    "lang": "en"
+  },
+  {
+    "slug": "a-journey-to-the-centre-of-the-earth",
+    "title": "A Journey to the Centre of the Earth",
+    "pages": 117,
+    "lang": "en"
+  },
+  {
+    "slug": "a-princess-of-mars",
+    "title": "A princess of Mars",
+    "pages": 75,
     "lang": "en"
   },
   {
@@ -36,6 +54,18 @@
     "lang": "ar"
   },
   {
+    "slug": "autobiography-of-a-yogi",
+    "title": "Autobiography of a Yogi",
+    "pages": 202,
+    "lang": "en"
+  },
+  {
+    "slug": "beasts-and-super-beasts",
+    "title": "Beasts and Super-Beasts",
+    "pages": 77,
+    "lang": "en"
+  },
+  {
     "slug": "carmilla",
     "title": "Carmilla",
     "pages": 35,
@@ -45,6 +75,12 @@
     "slug": "faust-der-tragodie-erster-teil-german",
     "title": "Faust: Der Tragödie erster Teil (German)",
     "pages": 48,
+    "lang": "en"
+  },
+  {
+    "slug": "faust-part-1-translated-into-english-in-the-original-metres",
+    "title": "Faust [part 1]. Translated Into English in the Original Metres",
+    "pages": 91,
     "lang": "en"
   },
   {
@@ -63,6 +99,12 @@
     "slug": "fundamental-principles-of-the-metaphysic-of-morals",
     "title": "Fundamental Principles of the Metaphysic of Morals",
     "pages": 32,
+    "lang": "en"
+  },
+  {
+    "slug": "giordano-bruno",
+    "title": "Giordano Bruno",
+    "pages": 131,
     "lang": "en"
   },
   {
@@ -90,9 +132,27 @@
     "lang": "en"
   },
   {
+    "slug": "how-we-think",
+    "title": "How We Think",
+    "pages": 81,
+    "lang": "en"
+  },
+  {
+    "slug": "incidents-in-the-life-of-a-slave-girl-written-by-herself",
+    "title": "Incidents in the Life of a Slave Girl, Written by Herself",
+    "pages": 82,
+    "lang": "en"
+  },
+  {
     "slug": "just-so-stories",
     "title": "Just so stories",
     "pages": 36,
+    "lang": "en"
+  },
+  {
+    "slug": "life-on-the-mississippi",
+    "title": "Life on the Mississippi",
+    "pages": 159,
     "lang": "en"
   },
   {
@@ -137,6 +197,12 @@
     "lang": "en"
   },
   {
+    "slug": "pride-and-prejudice",
+    "title": "Pride and Prejudice",
+    "pages": 140,
+    "lang": "en"
+  },
+  {
     "slug": "sahih-al-bukhari",
     "title": "صحيح البخاري",
     "pages": 1170,
@@ -152,6 +218,18 @@
     "slug": "siddhartha",
     "title": "Siddhartha",
     "pages": 43,
+    "lang": "en"
+  },
+  {
+    "slug": "south-the-story-of-shackleton-s-last-expedition-1914-1917",
+    "title": "South: The Story of Shackleton's Last Expedition, 1914-1917",
+    "pages": 145,
+    "lang": "en"
+  },
+  {
+    "slug": "st-bernard-of-clairvaux-s-life-of-st-malachy-of-armagh",
+    "title": "St. Bernard of Clairvaux's Life of St. Malachy of Armagh",
+    "pages": 118,
     "lang": "en"
   },
   {
@@ -177,6 +255,12 @@
     "title": "تاريخ الطبري",
     "pages": 966,
     "lang": "ar"
+  },
+  {
+    "slug": "the-adventures-of-pinocchio",
+    "title": "The Adventures of Pinocchio",
+    "pages": 63,
+    "lang": "en"
   },
   {
     "slug": "the-adventures-of-tom-sawyer-complete",
@@ -221,15 +305,33 @@
     "lang": "en"
   },
   {
+    "slug": "the-island-of-doctor-moreau",
+    "title": "The island of Doctor Moreau",
+    "pages": 51,
+    "lang": "en"
+  },
+  {
     "slug": "the-king-in-yellow",
     "title": "The King in Yellow",
     "pages": 94,
     "lang": "en"
   },
   {
+    "slug": "the-lady-with-the-dog-and-other-stories",
+    "title": "The Lady with the Dog and Other Stories",
+    "pages": 86,
+    "lang": "en"
+  },
+  {
     "slug": "the-life-and-adventures-of-robinson-crusoe",
     "title": "The Life and Adventures of Robinson Crusoe",
     "pages": 107,
+    "lang": "en"
+  },
+  {
+    "slug": "the-metamorphoses-of-ovid-books-viii-xv",
+    "title": "The Metamorphoses of Ovid, Books VIII-XV",
+    "pages": 146,
     "lang": "en"
   },
   {
@@ -427,6 +529,12 @@
     "slug": "utilitarianism",
     "title": "Utilitarianism",
     "pages": 28,
+    "lang": "en"
+  },
+  {
+    "slug": "white-fang",
+    "title": "White Fang",
+    "pages": 79,
     "lang": "en"
   },
   {
