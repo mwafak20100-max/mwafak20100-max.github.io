@@ -1,0 +1,42 @@
+name: book-downloads
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/book-downloads.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Allow the site to shorten its own book PDFs
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('functions/_middleware.js')
+          s = p.read_text(encoding='utf-8')
+          old = '  if (host === SELF_HOST) return { error: "self" };\n'
+          new = ('  if (host === SELF_HOST) {\n'
+                 '    const own = parsed.pathname;\n'
+                 '    const ownPdf = /^\\/books\\/files\\/[A-Za-z0-9][A-Za-z0-9._-]*\\.pdf$/.test(own);\n'
+                 '    if (!ownPdf || parsed.search || parsed.hash) return { error: "self" };\n'
+                 '  }\n')
+          if old in s:
+              s = s.replace(old, new)
+              print('checkTarget: own book PDFs allowed')
+          elif 'const ownPdf' in s:
+              print('checkTarget: already patched')
+          else:
+              print('WARNING: self rule not found')
+          p.write_text(s, encoding='utf-8')
+          PY
+      - name: Check the middleware parses
+        run: node --check functions/_middleware.js
+      - name: Commit and push
+        run: |
+          git config user.name "mwafak20100-max"
+          git config user.email "mwafak20100-max@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Shortener: allow the site's own book PDFs as link targets" && git push; fi
