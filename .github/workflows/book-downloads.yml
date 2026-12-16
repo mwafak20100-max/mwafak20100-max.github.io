@@ -14,7 +14,7 @@ jobs:
       - name: Allow the site to shorten its own book PDFs
         run: |
           python3 - <<'PY'
-          import pathlib, re
+          import pathlib
           p = pathlib.Path('functions/_middleware.js')
           s = p.read_text(encoding='utf-8')
           old = '  if (host === SELF_HOST) return { error: "self" };\n'
@@ -32,6 +32,28 @@ jobs:
               print('WARNING: self rule not found')
           p.write_text(s, encoding='utf-8')
           PY
+      - name: Point book download buttons at the site shortener
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          MAP = {
+              'fPq4WU': 'sybdfch',
+              'smnPfG': '4v5g7bc',
+              'N2wHNG5': 'kuv95v4',
+          }
+          total = 0
+          for f in sorted(pathlib.Path('books').glob('*/index.html')):
+              s = f.read_text(encoding='utf-8')
+              o = s
+              for old, new in MAP.items():
+                  s = s.replace('href="https://shrinki.cc/' + old + '" rel="nofollow noopener"',
+                                'href="/s/' + new + '" rel="noopener"')
+              if s != o:
+                  f.write_text(s, encoding='utf-8')
+                  total += 1
+                  print('updated', f)
+          print('book pages updated:', total)
+          PY
       - name: Check the middleware parses
         run: node --check functions/_middleware.js
       - name: Commit and push
@@ -39,4 +61,4 @@ jobs:
           git config user.name "mwafak20100-max"
           git config user.email "mwafak20100-max@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Shortener: allow the site's own book PDFs as link targets" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Book downloads: route through the site shortener (3 books)" && git push; fi
