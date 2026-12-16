@@ -17,7 +17,7 @@ jobs:
         run: |
           gh release view library-pdfs -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create library-pdfs -R "$GITHUB_REPOSITORY" --title "Free library PDFs" --notes "Public-domain PDFs served to mwafak-tools.pages.dev/books"
           mkdir -p /tmp/b /tmp/pdf
-          gh release download library-bundles -R "$GITHUB_REPOSITORY" -p 'libz-*.zip' -D /tmp/b --clobber || true
+          gh release download library-bundles -R "$GITHUB_REPOSITORY" -p 'libz-*' -D /tmp/b --clobber || true
           for f in /tmp/b/*.zip; do [ -e "$f" ] && unzip -o -q "$f" -d /tmp/pdf; done
           echo "pdfs in bundles: $(ls /tmp/pdf/*.pdf 2>/dev/null | wc -l)"
           gh release view library-pdfs -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' > /tmp/have.txt || true
