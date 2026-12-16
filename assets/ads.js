@@ -42,6 +42,9 @@ var AD_ZONE = {
   for (var i = 0; i < AD_PATHS.length; i++) {
     if (norm(AD_PATHS[i]) === here) { allowed = true; break; }
   }
+  /* The Arabic research section (/research/...) is a content section too,
+     so every page under it may carry the one banner. Tool pages stay out. */
+  if (!allowed && here.indexOf("/research/") === 0) allowed = true;
   if (!allowed) return;
   AD_ENABLED = true;
 
