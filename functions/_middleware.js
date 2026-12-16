@@ -820,16 +820,14 @@ export async function onRequest(context) {
     if (!/^\/(books|learn|research)\//.test(path)) return response;
     const type = response.headers.get("content-type") || "";
     if (type.indexOf("text/html") === -1) return response;
-    const original = await response.text();
-    if (original.indexOf("/assets/ads.js") !== -1) {
-      return new Response(original, response);
-    }
-    let patched = original;
+    let patched = await response.text();
     if (patched.indexOf('rel="canonical"') === -1) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
     }
-    patched = patched.replace("</body>", '<script src="/assets/ads.js"></script>\n</body>');
+    if (patched.indexOf("/assets/ads.js") === -1) {
+      patched = patched.replace("</body>", '<script src="/assets/ads.js"></script>\n</body>');
+    }
     const headers = new Headers(response.headers);
     headers.delete("content-length");
     return new Response(patched, { status: response.status, headers });
