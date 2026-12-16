@@ -24,6 +24,24 @@
     "lang": "ar"
   },
   {
+    "slug": "flatland-a-romance-of-many-dimensions",
+    "title": "Flatland: A Romance of Many Dimensions",
+    "pages": 39,
+    "lang": "en"
+  },
+  {
+    "slug": "gunpowder-and-ammunition-their-origin-and-progress",
+    "title": "Gunpowder and Ammunition, Their Origin and Progress",
+    "pages": 47,
+    "lang": "en"
+  },
+  {
+    "slug": "hamlet",
+    "title": "Hamlet",
+    "pages": 52,
+    "lang": "en"
+  },
+  {
     "slug": "history-of-the-comstock-patent-medicine-business-and-dr-morse-s-indian-root-pill",
     "title": "History of the Comstock Patent Medicine Business and Dr. Morse's Indian Root Pills",
     "pages": 27,
@@ -83,6 +101,24 @@
     "lang": "ar"
   },
   {
+    "slug": "the-first-book-of-adam-and-eve",
+    "title": "The First Book of Adam and Eve",
+    "pages": 45,
+    "lang": "en"
+  },
+  {
+    "slug": "the-problems-of-philosophy",
+    "title": "The Problems of Philosophy",
+    "pages": 44,
+    "lang": "en"
+  },
+  {
+    "slug": "the-railway-children",
+    "title": "The Railway Children",
+    "pages": 84,
+    "lang": "en"
+  },
+  {
     "slug": "the-real-mother-goose-1448",
     "title": "The Real Mother Goose 1448",
     "pages": 32,
@@ -129,6 +165,18 @@
     "pages": 70
   },
   {
+    "slug": "the-song-of-hiawatha",
+    "title": "The Song of Hiawatha",
+    "pages": 41,
+    "lang": "en"
+  },
+  {
+    "slug": "the-souls-of-black-folk",
+    "title": "The Souls of Black Folk",
+    "pages": 71,
+    "lang": "en"
+  },
+  {
     "slug": "the-stark-munro-letters-being-series-of-twelve-letters-writt",
     "title": "",
     "pages": 0
@@ -144,6 +192,12 @@
     "pages": 0
   },
   {
+    "slug": "the-tragical-history-of-doctor-faustus",
+    "title": "The Tragical History of Doctor Faustus",
+    "pages": 30,
+    "lang": "en"
+  },
+  {
     "slug": "the-tragical-history-of-doctor-faustus-from-the-quarto-of-16-2",
     "title": "",
     "pages": 0
@@ -152,6 +206,12 @@
     "slug": "the-troll-garden-and-selected-stories",
     "title": "",
     "pages": 0
+  },
+  {
+    "slug": "the-turn-of-the-screw",
+    "title": "The Turn of the Screw",
+    "pages": 50,
+    "lang": "en"
   },
   {
     "slug": "the-varieties-of-religious-experience",
