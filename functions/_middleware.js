@@ -383,7 +383,6 @@ function toolPage(lang) {
              style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff">
       <div class="row" style="margin-top:14px">
         <button class="btn" type="submit" id="go">${esc(t.button)}</button>
-        <a class="btn ghost" href="/links">${esc(t.stats)}</a>
       </div>
       <p class="warn" id="error" style="display:none;margin:16px 0 0"></p>
     </form>
@@ -666,10 +665,13 @@ async function handleStats(request, url, env) {
 
   const given = url.searchParams.get("key");
   if (!given || !sameKey(given, stored)) {
+    const lang = pickLang(request);
     return htmlPage(shell({
-      lang: "en", title: "Not found", robots: "noindex",
-      body: `<main><h1>Not found</h1><p class="lead">This page is private. <a href="/">Back to the index</a>.</p></main>`
-    }), 404);
+      lang, title: lang === "ar" ? "صفحة خاصة" : "Private page", robots: "noindex",
+      body: `<main><h1>${lang === "ar" ? "صفحة خاصة" : "Private page"}</h1>
+      <p class="lead">${lang === "ar" ? "الصفحة دي للمالك بس. لو معاك مفتاح الإحصائيات ضيفه للعنوان." : "This page is for the owner. If you have the stats key, add it to the address."}</p>
+      <p class="lead"><a href="/shortener">${lang === "ar" ? "رجوع للمختصر" : "Back to the shortener"}</a></p></main>`
+    }), 200, { "cache-control": "no-store" });
   }
 
   const rows = await env.DB.prepare(
