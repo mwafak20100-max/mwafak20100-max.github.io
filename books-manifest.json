@@ -6,6 +6,12 @@
     "lang": "en"
   },
   {
+    "slug": "a-study-in-scarlet",
+    "title": "A Study in Scarlet",
+    "pages": 51,
+    "lang": "en"
+  },
+  {
     "slug": "al-bayan-wa-al-tabyin",
     "title": "البيان والتبيين",
     "pages": 266,
@@ -24,9 +30,27 @@
     "lang": "ar"
   },
   {
+    "slug": "carmilla",
+    "title": "Carmilla",
+    "pages": 35,
+    "lang": "en"
+  },
+  {
     "slug": "flatland-a-romance-of-many-dimensions",
     "title": "Flatland: A Romance of Many Dimensions",
     "pages": 39,
+    "lang": "en"
+  },
+  {
+    "slug": "frankenstein-or-the-modern-prometheus",
+    "title": "Frankenstein; or, The modern Prometheus",
+    "pages": 78,
+    "lang": "en"
+  },
+  {
+    "slug": "grimms-fairy-tales",
+    "title": "Grimms' Fairy Tales",
+    "pages": 96,
     "lang": "en"
   },
   {
@@ -71,6 +95,24 @@
     "pages": 40
   },
   {
+    "slug": "northanger-abbey",
+    "title": "Northanger Abbey",
+    "pages": 85,
+    "lang": "en"
+  },
+  {
+    "slug": "notes-from-the-underground",
+    "title": "Notes from the Underground",
+    "pages": 46,
+    "lang": "en"
+  },
+  {
+    "slug": "paradise-lost",
+    "title": "Paradise Lost",
+    "pages": 73,
+    "lang": "en"
+  },
+  {
     "slug": "sahih-al-bukhari",
     "title": "صحيح البخاري",
     "pages": 1170,
@@ -101,15 +143,39 @@
     "lang": "ar"
   },
   {
+    "slug": "the-adventures-of-tom-sawyer-complete",
+    "title": "The Adventures of Tom Sawyer, Complete",
+    "pages": 97,
+    "lang": "en"
+  },
+  {
     "slug": "the-first-book-of-adam-and-eve",
     "title": "The First Book of Adam and Eve",
     "pages": 45,
     "lang": "en"
   },
   {
+    "slug": "the-king-in-yellow",
+    "title": "The King in Yellow",
+    "pages": 94,
+    "lang": "en"
+  },
+  {
+    "slug": "the-life-and-adventures-of-robinson-crusoe",
+    "title": "The Life and Adventures of Robinson Crusoe",
+    "pages": 107,
+    "lang": "en"
+  },
+  {
     "slug": "the-problems-of-philosophy",
     "title": "The Problems of Philosophy",
     "pages": 44,
+    "lang": "en"
+  },
+  {
+    "slug": "the-prophet",
+    "title": "The Prophet",
+    "pages": 26,
     "lang": "en"
   },
   {
@@ -219,6 +285,12 @@
     "pages": 601
   },
   {
+    "slug": "the-waterloo-roll-call",
+    "title": "The Waterloo Roll Call",
+    "pages": 222,
+    "lang": "en"
+  },
+  {
     "slug": "the-white-company",
     "title": "",
     "pages": 468
@@ -234,6 +306,12 @@
     "pages": 50
   },
   {
+    "slug": "the-works-of-edgar-allan-poe-volume-2",
+    "title": "The Works of Edgar Allan Poe — Volume 2",
+    "pages": 101,
+    "lang": "en"
+  },
+  {
     "slug": "the-works-of-henry-fielding-vol-12",
     "title": "",
     "pages": 0
@@ -244,9 +322,27 @@
     "pages": 0
   },
   {
+    "slug": "thoughts-of-marcus-aurelius-antoninus",
+    "title": "Thoughts of Marcus Aurelius Antoninus",
+    "pages": 82,
+    "lang": "en"
+  },
+  {
     "slug": "through-the-looking-glass",
     "title": "Through the Looking-Glass",
     "pages": 41,
+    "lang": "en"
+  },
+  {
+    "slug": "white-nights-and-other-stories",
+    "title": "White nights, and other stories",
+    "pages": 128,
+    "lang": "en"
+  },
+  {
+    "slug": "winnie-the-pooh",
+    "title": "Winnie-the-Pooh",
+    "pages": 40,
     "lang": "en"
   }
 ]
