@@ -6,6 +6,12 @@
     "lang": "en"
   },
   {
+    "slug": "a-selection-from-the-discourses-of-epictetus-with-the-encheiridion",
+    "title": "A Selection from the Discourses of Epictetus with the Encheiridion",
+    "pages": 58,
+    "lang": "en"
+  },
+  {
     "slug": "a-study-in-scarlet",
     "title": "A Study in Scarlet",
     "pages": 51,
@@ -36,6 +42,12 @@
     "lang": "en"
   },
   {
+    "slug": "faust-der-tragodie-erster-teil-german",
+    "title": "Faust: Der Tragödie erster Teil (German)",
+    "pages": 48,
+    "lang": "en"
+  },
+  {
     "slug": "flatland-a-romance-of-many-dimensions",
     "title": "Flatland: A Romance of Many Dimensions",
     "pages": 39,
@@ -45,6 +57,12 @@
     "slug": "frankenstein-or-the-modern-prometheus",
     "title": "Frankenstein; or, The modern Prometheus",
     "pages": 78,
+    "lang": "en"
+  },
+  {
+    "slug": "fundamental-principles-of-the-metaphysic-of-morals",
+    "title": "Fundamental Principles of the Metaphysic of Morals",
+    "pages": 32,
     "lang": "en"
   },
   {
@@ -113,6 +131,12 @@
     "lang": "en"
   },
   {
+    "slug": "poems-by-emily-dickinson-three-series-complete",
+    "title": "Poems by Emily Dickinson, Three Series, Complete",
+    "pages": 72,
+    "lang": "en"
+  },
+  {
     "slug": "sahih-al-bukhari",
     "title": "صحيح البخاري",
     "pages": 1170,
@@ -123,6 +147,18 @@
     "title": "صحيح مسلم",
     "pages": 1080,
     "lang": "ar"
+  },
+  {
+    "slug": "siddhartha",
+    "title": "Siddhartha",
+    "pages": 43,
+    "lang": "en"
+  },
+  {
+    "slug": "symposium",
+    "title": "Symposium",
+    "pages": 33,
+    "lang": "en"
   },
   {
     "slug": "tahafut-al-falasifa",
@@ -149,9 +185,39 @@
     "lang": "en"
   },
   {
+    "slug": "the-analects-of-confucius-from-the-chinese-classics",
+    "title": "The Analects of Confucius (from the Chinese Classics)",
+    "pages": 30,
+    "lang": "en"
+  },
+  {
     "slug": "the-first-book-of-adam-and-eve",
     "title": "The First Book of Adam and Eve",
     "pages": 45,
+    "lang": "en"
+  },
+  {
+    "slug": "the-four-million",
+    "title": "The Four Million",
+    "pages": 63,
+    "lang": "en"
+  },
+  {
+    "slug": "the-genealogy-of-morals",
+    "title": "The Genealogy of Morals",
+    "pages": 58,
+    "lang": "en"
+  },
+  {
+    "slug": "the-innocence-of-father-brown",
+    "title": "The innocence of Father Brown",
+    "pages": 89,
+    "lang": "en"
+  },
+  {
+    "slug": "the-invisible-man-a-grotesque-romance",
+    "title": "The Invisible Man: A Grotesque Romance",
+    "pages": 61,
     "lang": "en"
   },
   {
@@ -211,6 +277,12 @@
     "pages": 0
   },
   {
+    "slug": "the-secret-garden",
+    "title": "The Secret Garden",
+    "pages": 100,
+    "lang": "en"
+  },
+  {
     "slug": "the-sex-side-of-life",
     "title": "",
     "pages": 0
@@ -219,6 +291,12 @@
     "slug": "the-shadow-line",
     "title": "",
     "pages": 0
+  },
+  {
+    "slug": "the-sign-of-the-four",
+    "title": "The Sign of the Four",
+    "pages": 49,
+    "lang": "en"
   },
   {
     "slug": "the-snow-image-and-other-twice-told-tales",
@@ -328,9 +406,27 @@
     "lang": "en"
   },
   {
+    "slug": "three-men-in-a-boat-to-say-nothing-of-the-dog",
+    "title": "Three men in a boat (to say nothing of the dog)",
+    "pages": 79,
+    "lang": "en"
+  },
+  {
     "slug": "through-the-looking-glass",
     "title": "Through the Looking-Glass",
     "pages": 41,
+    "lang": "en"
+  },
+  {
+    "slug": "up-from-slavery-an-autobiography",
+    "title": "Up from Slavery: An Autobiography",
+    "pages": 76,
+    "lang": "en"
+  },
+  {
+    "slug": "utilitarianism",
+    "title": "Utilitarianism",
+    "pages": 28,
     "lang": "en"
   },
   {
