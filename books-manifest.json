@@ -1,5 +1,11 @@
 [
   {
+    "slug": "a-doll-s-house-a-play",
+    "title": "A Doll's House : a play",
+    "pages": 44,
+    "lang": "en"
+  },
+  {
     "slug": "al-bayan-wa-al-tabyin",
     "title": "البيان والتبيين",
     "pages": 266,
@@ -16,6 +22,24 @@
     "title": "ألف ليلة وليلة",
     "pages": 335,
     "lang": "ar"
+  },
+  {
+    "slug": "history-of-the-comstock-patent-medicine-business-and-dr-morse-s-indian-root-pill",
+    "title": "History of the Comstock Patent Medicine Business and Dr. Morse's Indian Root Pills",
+    "pages": 27,
+    "lang": "en"
+  },
+  {
+    "slug": "just-so-stories",
+    "title": "Just so stories",
+    "pages": 36,
+    "lang": "en"
+  },
+  {
+    "slug": "lyrical-ballads-with-a-few-other-poems-1798",
+    "title": "Lyrical Ballads, With a Few Other Poems (1798)",
+    "pages": 29,
+    "lang": "en"
   },
   {
     "slug": "mujam-al-buldan",
@@ -57,6 +81,12 @@
     "title": "تاريخ الطبري",
     "pages": 966,
     "lang": "ar"
+  },
+  {
+    "slug": "the-real-mother-goose-1448",
+    "title": "The Real Mother Goose 1448",
+    "pages": 32,
+    "lang": "en"
   },
   {
     "slug": "the-return-of-tarzan",
@@ -152,5 +182,11 @@
     "slug": "the-works-of-william-shakespeare-cambridge-edition-vol-5-of-",
     "title": "",
     "pages": 0
+  },
+  {
+    "slug": "through-the-looking-glass",
+    "title": "Through the Looking-Glass",
+    "pages": 41,
+    "lang": "en"
   }
 ]
