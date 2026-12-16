@@ -36,6 +36,12 @@
     "lang": "en"
   },
   {
+    "slug": "aeneidos-latin",
+    "title": "Aeneidos (Latin)",
+    "pages": 77,
+    "lang": "en"
+  },
+  {
     "slug": "al-bayan-wa-al-tabyin",
     "title": "البيان والتبيين",
     "pages": 266,
@@ -54,9 +60,27 @@
     "lang": "ar"
   },
   {
+    "slug": "alice-s-adventures-in-wonderland",
+    "title": "Alice's Adventures in Wonderland",
+    "pages": 38,
+    "lang": "en"
+  },
+  {
+    "slug": "amusements-in-mathematics",
+    "title": "Amusements in Mathematics",
+    "pages": 223,
+    "lang": "en"
+  },
+  {
     "slug": "autobiography-of-a-yogi",
     "title": "Autobiography of a Yogi",
     "pages": 202,
+    "lang": "en"
+  },
+  {
+    "slug": "babbitt",
+    "title": "Babbitt",
+    "pages": 153,
     "lang": "en"
   },
   {
@@ -69,6 +93,18 @@
     "slug": "carmilla",
     "title": "Carmilla",
     "pages": 35,
+    "lang": "en"
+  },
+  {
+    "slug": "considerations-on-representative-government",
+    "title": "Considerations on Representative Government",
+    "pages": 92,
+    "lang": "en"
+  },
+  {
+    "slug": "don-juan",
+    "title": "Don Juan",
+    "pages": 146,
     "lang": "en"
   },
   {
@@ -93,6 +129,12 @@
     "slug": "frankenstein-or-the-modern-prometheus",
     "title": "Frankenstein; or, The modern Prometheus",
     "pages": 78,
+    "lang": "en"
+  },
+  {
+    "slug": "from-the-earth-to-the-moon-and-round-the-moon",
+    "title": "From the Earth to the moon; and, round the moon",
+    "pages": 121,
     "lang": "en"
   },
   {
@@ -150,6 +192,18 @@
     "lang": "en"
   },
   {
+    "slug": "kim",
+    "title": "Kim",
+    "pages": 129,
+    "lang": "en"
+  },
+  {
+    "slug": "kwaidan-stories-and-studies-of-strange-things",
+    "title": "Kwaidan: Stories and Studies of Strange Things",
+    "pages": 44,
+    "lang": "en"
+  },
+  {
     "slug": "life-on-the-mississippi",
     "title": "Life on the Mississippi",
     "pages": 159,
@@ -159,6 +213,12 @@
     "slug": "lyrical-ballads-with-a-few-other-poems-1798",
     "title": "Lyrical Ballads, With a Few Other Poems (1798)",
     "pages": 29,
+    "lang": "en"
+  },
+  {
+    "slug": "madame-bovary-french",
+    "title": "Madame Bovary (French)",
+    "pages": 152,
     "lang": "en"
   },
   {
@@ -191,9 +251,33 @@
     "lang": "en"
   },
   {
+    "slug": "philosophiae-naturalis-principia-mathematica-latin",
+    "title": "Philosophiae Naturalis Principia Mathematica (Latin)",
+    "pages": 160,
+    "lang": "en"
+  },
+  {
+    "slug": "plays-of-sophocles-oedipus-the-king-oedipus-at-colonus-antigone",
+    "title": "Plays of Sophocles: Oedipus the King; Oedipus at Colonus; Antigone",
+    "pages": 53,
+    "lang": "en"
+  },
+  {
     "slug": "poems-by-emily-dickinson-three-series-complete",
     "title": "Poems by Emily Dickinson, Three Series, Complete",
     "pages": 72,
+    "lang": "en"
+  },
+  {
+    "slug": "politics-a-treatise-on-government",
+    "title": "Politics: A Treatise on Government",
+    "pages": 101,
+    "lang": "en"
+  },
+  {
+    "slug": "pollyanna",
+    "title": "Pollyanna",
+    "pages": 80,
     "lang": "en"
   },
   {
@@ -230,6 +314,12 @@
     "slug": "st-bernard-of-clairvaux-s-life-of-st-malachy-of-armagh",
     "title": "St. Bernard of Clairvaux's Life of St. Malachy of Armagh",
     "pages": 118,
+    "lang": "en"
+  },
+  {
+    "slug": "symbolic-logic",
+    "title": "Symbolic Logic",
+    "pages": 114,
     "lang": "en"
   },
   {
@@ -287,9 +377,21 @@
     "lang": "en"
   },
   {
+    "slug": "the-garden-party-and-other-stories",
+    "title": "The Garden Party, and Other Stories",
+    "pages": 75,
+    "lang": "en"
+  },
+  {
     "slug": "the-genealogy-of-morals",
     "title": "The Genealogy of Morals",
     "pages": 58,
+    "lang": "en"
+  },
+  {
+    "slug": "the-hacker-crackdown-law-and-disorder-on-the-electronic-frontier",
+    "title": "The Hacker Crackdown: Law and Disorder on the Electronic Frontier",
+    "pages": 126,
     "lang": "en"
   },
   {
@@ -329,9 +431,39 @@
     "lang": "en"
   },
   {
+    "slug": "the-lost-world",
+    "title": "The Lost World",
+    "pages": 85,
+    "lang": "en"
+  },
+  {
+    "slug": "the-marvelous-land-of-oz",
+    "title": "The Marvelous Land of Oz",
+    "pages": 62,
+    "lang": "en"
+  },
+  {
     "slug": "the-metamorphoses-of-ovid-books-viii-xv",
     "title": "The Metamorphoses of Ovid, Books VIII-XV",
     "pages": 146,
+    "lang": "en"
+  },
+  {
+    "slug": "the-montessori-method",
+    "title": "The Montessori Method",
+    "pages": 135,
+    "lang": "en"
+  },
+  {
+    "slug": "the-online-world",
+    "title": "The Online World",
+    "pages": 89,
+    "lang": "en"
+  },
+  {
+    "slug": "the-philippine-islands-1493-1898-volume-33-1519-1522",
+    "title": "The Philippine Islands, 1493-1898, Volume 33, 1519-1522",
+    "pages": 100,
     "lang": "en"
   },
   {
@@ -428,6 +560,12 @@
     "pages": 0
   },
   {
+    "slug": "the-story-of-doctor-dolittle",
+    "title": "The Story of Doctor Dolittle",
+    "pages": 37,
+    "lang": "en"
+  },
+  {
     "slug": "the-strange-case-of-dr-jekyll-and-mr-hyde",
     "title": "",
     "pages": 0
@@ -497,9 +635,27 @@
     "pages": 0
   },
   {
+    "slug": "the-works-of-the-right-honourable-edmund-burke-vol-03-of-12",
+    "title": "The Works of the Right Honourable Edmund Burke, Vol. 03 (of 12)",
+    "pages": 165,
+    "lang": "en"
+  },
+  {
     "slug": "the-works-of-william-shakespeare-cambridge-edition-vol-5-of-",
     "title": "",
     "pages": 0
+  },
+  {
+    "slug": "the-younger-edda-also-called-snorre-s-edda-or-the-prose-edda",
+    "title": "The Younger Edda; Also called Snorre's Edda, or The Prose Edda",
+    "pages": 75,
+    "lang": "en"
+  },
+  {
+    "slug": "theaetetus",
+    "title": "Theaetetus",
+    "pages": 79,
+    "lang": "en"
   },
   {
     "slug": "thoughts-of-marcus-aurelius-antoninus",
@@ -529,6 +685,12 @@
     "slug": "utilitarianism",
     "title": "Utilitarianism",
     "pages": 28,
+    "lang": "en"
+  },
+  {
+    "slug": "we",
+    "title": "We",
+    "pages": 79,
     "lang": "en"
   },
   {
