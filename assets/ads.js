@@ -27,10 +27,6 @@ var AD_PATHS = [
   "/clickmate/", "/dupfinder/", "/jpg2pdf/"
 ];
 
-var AD_PREFIXES = [
-  "/research/", "/books/", "/learn/", "/ar/codes/"
-];
-
 var AD_ZONE = {
   key: "fb7d16e1cf41b5620476c60b5db81935",
   width: 728,
@@ -45,11 +41,6 @@ var AD_ZONE = {
   var allowed = false;
   for (var i = 0; i < AD_PATHS.length; i++) {
     if (norm(AD_PATHS[i]) === here) { allowed = true; break; }
-  }
-  if (!allowed) {
-    for (var j = 0; j < AD_PREFIXES.length; j++) {
-      if ((here + "/").indexOf(AD_PREFIXES[j]) === 0) { allowed = true; break; }
-    }
   }
   /* The Arabic research section (/research/...) is a content section too,
      so every page under it may carry the one banner. Tool pages stay out. */
