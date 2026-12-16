@@ -1,1 +1,2 @@
-research batch 1: 9 pages under /research/ (hub, sources, cs projects, engineering projects, topics, writing, proposal, scholarships, study abroad). Bundle: research-1.2.zip on release research-bundles. 2026-12-16T05:24Z
+batch 1: 9 research pages published (research-1.2.zip)
+batch 1b: table overflow fix on mobile (research-2.zip) 2026-12-16T05:27Z
