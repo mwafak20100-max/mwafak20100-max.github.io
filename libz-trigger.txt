@@ -1,1 +1,1 @@
-libz batch 1 retry: libz-01..04 assets (05:03:05Z)
+arabic batch 1: libz-05.zip (05:32:07Z)
