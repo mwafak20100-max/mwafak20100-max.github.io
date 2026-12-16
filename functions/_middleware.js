@@ -131,7 +131,11 @@ function checkTarget(raw) {
   if (!host.includes(".")) return { error: "invalid_host" };
   if (isIpLiteral(host)) return { error: "ip_host" };
   if (parsed.port && parsed.port !== "80" && parsed.port !== "443") return { error: "port" };
-  if (host === SELF_HOST) return { error: "self" };
+  if (host === SELF_HOST) {
+    const own = parsed.pathname;
+    const ownPdf = /^\/books\/files\/[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$/.test(own);
+    if (!ownPdf || parsed.search || parsed.hash) return { error: "self" };
+  }
   if (SHORTENER_HOSTS.some((d) => host === d || host.endsWith("." + d))) {
     return { error: "shortener_chain" };
   }
