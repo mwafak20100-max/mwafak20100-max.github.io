@@ -287,6 +287,7 @@ function shell(options) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 ${options.description ? `<meta name="description" content="${esc(options.description)}">` : ""}
+${options.canonical ? `<link rel="canonical" href="${esc(options.canonical)}">` : ""}
 <meta name="robots" content="${options.robots || "index,follow"}">
 <link rel="icon" href="/assets/img/icon-64.png">
 <link rel="stylesheet" href="/assets/style.css">
@@ -485,6 +486,7 @@ function toolPage(lang) {
     lang,
     title: t.title,
     description: t.description,
+    canonical: "https://" + SELF_HOST + (lang === "ar" ? "/shortener/ar" : "/shortener"),
     langSwitch: `<a class="langbtn" href="/shortener${other === "ar" ? "/ar" : ""}" hreflang="${other}" lang="${other}">${other === "ar" ? "العربية" : "English"}</a>`,
     body,
     scripts
