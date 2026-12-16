@@ -1,22 +1,74 @@
-# Browser Tools
+# Mwafak Tools
 
-> Free tools that run entirely in the browser: photos (HEIC to JPG, WebP, compression), QR codes and JSON.
-> No upload, no account, no install. One Windows program, ClickMate, is a separate download.
+> Free tools that run in your browser without uploading anything, portable Windows programs, a free PDF book library, study and research guides, Arabic templates, and Egyptian mobile-network codes with a source for each one. English and Arabic.
 
-## Tools
+Nothing on this site needs an account. The browser tools do their work locally: the file you pick is never uploaded, and the tool pages load no third-party scripts.
 
-- [HEIC to JPG](https://mwafak-tools.pages.dev/heic-to-jpg/): convert iPhone HEIC/HEIF photos to JPG on the user's own device. Best for Windows users whose PC cannot open HEIC files.
-- [Convert to WebP](https://mwafak-tools.pages.dev/webp/): convert JPG, PNG and WebP to WebP, JPG or PNG, with transparency kept where the format allows. Best for people making a website lighter.
-- [Compress a photo](https://mwafak-tools.pages.dev/compress/): pick a quality, see the real before/after size of each file, download. Strips camera data and location. Best for email attachments and upload limits.
-- [QR code generator](https://mwafak-tools.pages.dev/qr-code-generator/): QR code for a link, text, Wi-Fi network or email, drawn on the device and saved as PNG. Static, so it never expires.
-- [JSON formatter](https://mwafak-tools.pages.dev/json-formatter/): format or minify JSON, report the exact line and column of an error, search inside the result. Best for developers debugging an API response.
-- [ClickMate](https://mwafak-tools.pages.dev/clickmate/): free portable auto clicker for Windows. One small .exe, no install, no tracking, English and Arabic interface, F6 to start and stop.
+## Browser tools (no upload, no install)
 
-## Arabic
+- [HEIC to JPG](https://mwafak-tools.pages.dev/heic-to-jpg/): convert iPhone HEIC photos to JPG in the browser.
+- [Compress an image](https://mwafak-tools.pages.dev/compress/): shrink a photo without uploading it.
+- [Convert to WebP](https://mwafak-tools.pages.dev/webp/): turn images into WebP in the browser.
+- [Image converter](https://mwafak-tools.pages.dev/image-convert/): JPG, PNG, WebP and BMP in one place.
+- [Crop and rotate](https://mwafak-tools.pages.dev/image-crop/): crop a picture at its own size.
+- [Squeeze under a size](https://mwafak-tools.pages.dev/image-compress/): compress to a size you choose.
+- [QR code generator](https://mwafak-tools.pages.dev/qr-code-generator/): make a QR code locally.
+- [JSON formatter](https://mwafak-tools.pages.dev/json-formatter/): format and validate JSON.
+- [Merge PDF](https://mwafak-tools.pages.dev/merge-pdf/): join several PDFs into one file.
+- [Split PDF](https://mwafak-tools.pages.dev/split-pdf/): cut a PDF into separate files.
+- [PDF pages](https://mwafak-tools.pages.dev/pdf-pages/): rotate, reorder and delete pages.
+- [Page numbers](https://mwafak-tools.pages.dev/pdf-number/): add page numbers or a watermark.
+- [Sign a PDF](https://mwafak-tools.pages.dev/pdf-sign/): put your signature on a page.
+- [PDF text](https://mwafak-tools.pages.dev/pdf-text/): extract the text from a PDF.
+- [PDF to images](https://mwafak-tools.pages.dev/pdf-to-images/): every page as a picture.
+- [Images to PDF](https://mwafak-tools.pages.dev/images-to-pdf/): pictures into one PDF.
 
-The same tools exist in Arabic: /ar.html (index), /heic-to-jpg/ar.html, /webp/ar.html, /compress/ar.html, /qr-code-generator/ar.html, /json-formatter/ar.html.
+## Windows programs (portable, no install)
 
-## Notes
+- [ClickMate](https://mwafak-tools.pages.dev/clickmate/): a small, portable auto clicker.
+- [DupFinder](https://mwafak-tools.pages.dev/dupfinder/): find duplicate files on Windows.
+- [JPG2PDF](https://mwafak-tools.pages.dev/jpg2pdf/): put many photos into one PDF.
+- [InvoiceMate](https://mwafak-tools.pages.dev/invoicemate/): offline invoice and receipt maker.
+- [PDFMate](https://mwafak-tools.pages.dev/pdfmate/): merge, split and rotate PDF files.
+- [PdfPages](https://mwafak-tools.pages.dev/pdfpages/): move and delete PDF pages.
+- [PdfSlim](https://mwafak-tools.pages.dev/pdfslim/): make a PDF smaller, save pages as JPG.
+- [PdfTarget](https://mwafak-tools.pages.dev/pdftarget/): get a PDF under the size you set.
+- [PdfToImages](https://mwafak-tools.pages.dev/pdftoimages/): every page of a PDF as a picture.
+- [PicsToPdf](https://mwafak-tools.pages.dev/picstopdf/): a folder of images into one PDF.
+- [ResizeMate](https://mwafak-tools.pages.dev/resizemate/): resize many photos at once.
+- [SizeFit](https://mwafak-tools.pages.dev/sizefit/): compress a photo to an exact file size.
+- [SqueezeMate](https://mwafak-tools.pages.dev/squeezemate/): make a folder of photos smaller.
+- [ImageMate](https://mwafak-tools.pages.dev/imagemate/): convert a folder of images to JPG, PNG or WebP.
+- [CollageKit](https://mwafak-tools.pages.dev/collagekit/): several photos into one picture.
+- [GridSplit](https://mwafak-tools.pages.dev/gridsplit/): split an image into a grid.
+- [ShredMate](https://mwafak-tools.pages.dev/shredmate/): delete a file so it cannot come back.
+- [NameShift](https://mwafak-tools.pages.dev/nameshift/): rename a folder of files, with a preview first.
+- [DupShift](https://mwafak-tools.pages.dev/dupshift/): find duplicates by content and free the space.
+- [AudioMate](https://mwafak-tools.pages.dev/audiomate/): take the MP3 out of a video.
+- [AudioShift](https://mwafak-tools.pages.dev/audioshift/): audio files to MP3 or WAV in a batch.
+- [ToneClip](https://mwafak-tools.pages.dev/toneclip/): cut an MP3 without re-encoding it.
+- [VideoTrim](https://mwafak-tools.pages.dev/videotrim/): cut a video without re-encoding.
+- [VideoSqueeze](https://mwafak-tools.pages.dev/videosqueeze/): make a video file smaller.
+- [VideoGif](https://mwafak-tools.pages.dev/videogif/): turn a video clip into a GIF.
+- [CueShift](https://mwafak-tools.pages.dev/cueshift/): shift, edit and convert SRT and VTT subtitles.
 
-- Every browser tool works offline after the page loads; files never leave the device.
-- Privacy policy: https://mwafak-tools.pages.dev/privacy.html
+## Library and guides
+
+- [Books](https://mwafak-tools.pages.dev/books/): public-domain books as ready-to-download PDF, in English and Arabic.
+- [Learn](https://mwafak-tools.pages.dev/learn/): free study material by field (medicine, engineering, pharmacy, accounting, computing).
+- [Research](https://mwafak-tools.pages.dev/research/): choosing a research topic or a graduation project, free legal sources, and how to write it.
+- [Templates](https://mwafak-tools.pages.dev/templates/): Arabic Word and PDF templates (CV, cover letter, cash receipt).
+- [Mobile codes (Arabic)](https://mwafak-tools.pages.dev/ar/codes/): Vodafone, Etisalat, Orange and WE codes, each with the operator's own source and a last-checked date.
+- [How to open HEIC on Windows](https://mwafak-tools.pages.dev/heic-windows/): what to install and what to avoid.
+- [WebP or JPG](https://mwafak-tools.pages.dev/webp-vs-jpg/): which format to use and when.
+- [Make a photo smaller for an upload limit](https://mwafak-tools.pages.dev/compress-photo/): without ruining it.
+- [Find duplicate photos](https://mwafak-tools.pages.dev/duplicate-files/): without deleting the wrong one.
+- [Photos into one PDF](https://mwafak-tools.pages.dev/photos-to-pdf/): for a form or an application.
+- [Auto clickers](https://mwafak-tools.pages.dev/auto-clicker/): how to use one safely, and when not to.
+- [Why your JSON is invalid](https://mwafak-tools.pages.dev/json-errors/): how to find the line.
+- [Wi-Fi QR codes](https://mwafak-tools.pages.dev/qr-wifi/): how to make one that actually connects.
+
+## Index
+
+- [Sitemap](https://mwafak-tools.pages.dev/sitemap.xml): every page on the site (138 URLs).
+- Arabic version of the site: [mwafak-tools.pages.dev/ar](https://mwafak-tools.pages.dev/ar)
