@@ -1,8 +1,62 @@
 [
   {
+    "slug": "al-bayan-wa-al-tabyin",
+    "title": "البيان والتبيين",
+    "pages": 266,
+    "lang": "ar"
+  },
+  {
+    "slug": "al-bidaya-wa-al-nihaya",
+    "title": "البداية والنهاية",
+    "pages": 935,
+    "lang": "ar"
+  },
+  {
+    "slug": "alf-layla-wa-layla",
+    "title": "ألف ليلة وليلة",
+    "pages": 335,
+    "lang": "ar"
+  },
+  {
+    "slug": "mujam-al-buldan",
+    "title": "معجم البلدان",
+    "pages": 774,
+    "lang": "ar"
+  },
+  {
     "slug": "narrative-of-the-life-of-frederick-douglass-an-american-slave",
     "title": "Narrative of the Life of Frederick Douglass, an American Slave",
     "pages": 40
+  },
+  {
+    "slug": "sahih-al-bukhari",
+    "title": "صحيح البخاري",
+    "pages": 1170,
+    "lang": "ar"
+  },
+  {
+    "slug": "sahih-muslim",
+    "title": "صحيح مسلم",
+    "pages": 1080,
+    "lang": "ar"
+  },
+  {
+    "slug": "tahafut-al-falasifa",
+    "title": "تهافت الفلاسفة",
+    "pages": 60,
+    "lang": "ar"
+  },
+  {
+    "slug": "tarikh-al-khulafa",
+    "title": "تاريخ الخلفاء",
+    "pages": 304,
+    "lang": "ar"
+  },
+  {
+    "slug": "tarikh-al-tabari",
+    "title": "تاريخ الطبري",
+    "pages": 966,
+    "lang": "ar"
   },
   {
     "slug": "the-return-of-tarzan",
