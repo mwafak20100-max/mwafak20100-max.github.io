@@ -1,2 +1,3 @@
 batch 1: 9 research pages published (research-1.2.zip)
-batch 1b: table overflow fix on mobile (research-2.zip) 2026-12-16T05:27Z
+batch 1b: mobile table fix (research-2.zip)
+batch 1c: mobile table min-width so tables scroll instead of squeezing (research-3.zip) 2026-12-16T05:28Z
