@@ -824,7 +824,12 @@ export async function onRequest(context) {
     if (original.indexOf("/assets/ads.js") !== -1) {
       return new Response(original, response);
     }
-    const patched = original.replace("</body>", '<script src="/assets/ads.js"></script>\n</body>');
+    let patched = original;
+    if (patched.indexOf('rel="canonical"') === -1) {
+      const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
+      patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
+    }
+    patched = patched.replace("</body>", '<script src="/assets/ads.js"></script>\n</body>');
     const headers = new Headers(response.headers);
     headers.delete("content-length");
     return new Response(patched, { status: response.status, headers });
