@@ -1,6 +1,2 @@
-batch 1: 9 pages (research-1.2.zip)
-batch 1b/1c: mobile table fixes (research-2.zip, research-3.zip)
-batch 2: nursing + law topics (research-4.zip)
-batch 3: Turkey, Saudi, Germany scholarships (research-5.zip)
-batch 4: Italy, Qatar/UAE scholarships (research-6.zip)
-batch 5: engineering branch project pages: electrical, communications, civil, mechanical, architecture (research-7.zip) 2026-12-16T05:59Z
+batch 1-5 as before
+batch 6: ready-made projects + accounting topics; ads.js now allows /research/ and every research page loads it (research-8.zip) 2026-12-16T07:32Z
