@@ -11,115 +11,62 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Shortener targets and ad page countdown
+      - name: Allow learn PDFs as shortener targets
         run: |
           python3 - <<'PY'
-          import pathlib, re
+          import pathlib
           p = pathlib.Path('functions/_middleware.js')
           s = p.read_text(encoding='utf-8')
-          old = '  if (host === SELF_HOST) return { error: "self" };\n'
-          new = ('  if (host === SELF_HOST) {\n'
-                 '    const own = parsed.pathname;\n'
-                 '    const ownPdf = /^\\/books\\/files\\/[A-Za-z0-9][A-Za-z0-9._-]*\\.pdf$/.test(own);\n'
-                 '    if (!ownPdf || parsed.search || parsed.hash) return { error: "self" };\n'
-                 '  }\n')
-          if old in s:
-              s = s.replace(old, new)
-              print('checkTarget: own book PDFs allowed')
-          elif 'const ownPdf' in s:
-              print('checkTarget: already patched')
+          old_line = "    const ownPdf = /^\\/books\\/files\\/[A-Za-z0-9][A-Za-z0-9._-]*\\.pdf$/.test(own);"
+          new_line = "    const ownPdf = /^\\/(?:books|learn)\\/files\\/[A-Za-z0-9][A-Za-z0-9._-]*\\.pdf$/.test(own);"
+          if old_line in s:
+              s = s.replace(old_line, new_line)
+              print('checkTarget: learn PDFs allowed too')
+          elif new_line in s:
+              print('checkTarget: already allows learn')
           else:
-              print('WARNING: self rule not found')
-          pat = re.compile(r'  const countdown = `\n.*?\n  \}, 1000\);`;', re.S)
-          lines = [
-              '  const countdown = `',
-              '  var link = document.getElementById("continue");',
-              '  var label = ${JSON.stringify(ar ? "\u0643\u0645\u0651\u0644 \u062f\u0644\u0648\u0642\u062a\u064a" : "Continue now")};',
-              '  var deadline = Date.now() + ${REDIRECT_SECONDS} * 1000;',
-              '  function tick() {',
-              '    var left = Math.ceil((deadline - Date.now()) / 1000);',
-              '    if (left <= 0) { location.replace(link.href); return; }',
-              '    link.textContent = label + " (" + left + ")";',
-              '  }',
-              '  tick();',
-              '  setInterval(tick, 250);',
-              '  document.addEventListener("visibilitychange", tick);`;',
-          ]
-          s, n = pat.subn(lambda m: '\n'.join(lines), s, count=1)
-          print('countdown patched:', n)
+              print('WARNING: ownPdf line not found')
           p.write_text(s, encoding='utf-8')
           PY
-      - name: Point book download buttons at the site shortener
+      - name: "Metamorphosis page - describe the work, no download"
         run: |
           python3 - <<'PY'
-          import pathlib, re
-          MAP = {
-              'ZIaTCm': 'rbdnjni',
-              '7o6vB': 'wq8gy2s',
-              'smnPfG': '4v5g7bc',
-              '1OkBOY0': 'nrkajq7',
-              'Ri0vqWP': '7wbr4tk',
-              'KDjwQroW': 'sc7s8zq',
-              'mVyH3': 'fg4365x',
-              'oH39UdHI': 'u42a8sc',
-              'CxJVPd': '5a6jija',
-              'KQaRhWV': 'qfju5fp',
-              'fPq4WU': 'sybdfch',
-              '5LGd': 'in8amds',
-              'FfQQaxek': 'txrtdqu',
-              'SOHCCK7': '4ehukwb',
-              '29Sl': '8hbb3xj',
-              'BMti': '4bnpg8k',
-              'N2wHNG5': 'kuv95v4',
-              'K68kjnQ': 'n4jzfpz',
-              'tDD4OAgO': 'c6mxwpa',
-              'dOoMix': '438buq2',
-              'N8jrFHMR': 'mgyr7cz',
-              'yAe3VJ': '8zt4jx8',
-              'QbUy': '23zvtxw',
-              'qxTtG': 'vsfuuvw',
-              'Q4ufw': 'f3iibpq',
-              'diEHLWxc': 'rbtu7sx',
-              'CLS1B': 'dz5jstk',
-          }
-          pat = re.compile(r'<a\b[^>]*href="https://shrinki\.cc/([A-Za-z0-9]+)"[^>]*>')
-          def repl(m):
-              code = m.group(1)
-              new = MAP.get(code)
-              if not new:
-                  return m.group(0)
-              tag = m.group(0).replace('https://shrinki.cc/' + code, '/s/' + new)
-              return tag.replace('rel="nofollow noopener"', 'rel="noopener"')
-          files = sorted(pathlib.Path('books').glob('*/index.html')) + [pathlib.Path('books/index.html')]
-          total = 0
-          for f in files:
-              s = f.read_text(encoding='utf-8')
-              out = pat.sub(repl, s)
-              if out != s:
-                  f.write_text(out, encoding='utf-8')
-                  total += 1
-          print('files updated:', total)
-          left = sum(f.read_text(encoding='utf-8').count('shrinki.cc') for f in files)
-          print('shrinki links left:', left)
+          import pathlib
+          p = pathlib.Path('books/the-metamorphosis/index.html')
+          s = p.read_text(encoding='utf-8')
+          reps = [
+              ('<title>\u062a\u062d\u0645\u064a\u0644 \u0643\u062a\u0627\u0628 \u0627\u0644\u062a\u062d\u0648\u0651\u0644 (The Metamorphosis) PDF \u0645\u062c\u0627\u0646\u064b\u0627</title>',
+               '<title>\u0627\u0644\u062a\u062d\u0648\u0651\u0644 (The Metamorphosis) \u2014 \u0641\u0631\u0627\u0646\u062a\u0633 \u0643\u0627\u0641\u0643\u0627 1915</title>'),
+              ('content="\u0627\u0644\u062a\u062d\u0648\u0651\u0644 (\u0627\u0644\u0627\u0646\u0645\u0633\u0627\u062e) \u2014 \u062a\u062d\u0645\u064a\u0644 PDF \u0645\u062c\u0627\u0646\u064b\u0627. ',
+               'content="\u0627\u0644\u062a\u062d\u0648\u0651\u0644 (\u0627\u0644\u0627\u0646\u0645\u0633\u0627\u062e) \u2014 \u0635\u0641\u062d\u0629 \u062a\u0639\u0631\u064a\u0641 \u0628\u0627\u0644\u0639\u0645\u0644. '),
+              ('"bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,', ''),
+              ('<h1>\u062a\u062d\u0645\u064a\u0644 \u0643\u062a\u0627\u0628 \u0627\u0644\u062a\u062d\u0648\u0651\u0644 (\u0627\u0644\u0627\u0646\u0645\u0633\u0627\u062e) ', '<h1>\u0627\u0644\u062a\u062d\u0648\u0651\u0644 (\u0627\u0644\u0627\u0646\u0645\u0633\u0627\u062e) '),
+              ('<span class="ltr">(The Metamorphosis)</span> PDF \u0645\u062c\u0627\u0646\u064b\u0627</h1>', '<span class="ltr">(The Metamorphosis)</span></h1>'),
+              ('<div class="meta"><span><b>62</b> \u0635\u0641\u062d\u0629</span><span><b>0.3 \u0645\u064a\u062c\u0627</b></span><span>PDF</span><span>\u0627\u0644\u0646\u0635 \u0643\u0627\u0645\u0644</span></div>',
+               '<div class="meta"><span><b>62</b> \u0635\u0641\u062d\u0629</span><span>\u0642\u0635\u0629 \u0642\u0635\u064a\u0631\u0629</span><span>\u0646\u064f\u0634\u0631\u062a 1915</span></div>'),
+          ]
+          n = 0
+          for old, new in reps:
+              if old in s:
+                  s = s.replace(old, new, 1); n += 1
+              else:
+                  print('MISS:', old[:60])
+          p.write_text(s, encoding='utf-8')
+          print('metamorphosis page edits:', n)
           PY
-      - name: Remove the metamorphosis download button
+      - name: "Books listing - drop the file size from that card"
         run: |
           python3 - <<'PY'
-          import pathlib, re
-          pat = re.compile(r'\n?[ \t]*<a class="btn (?:cta|dl)" href="https://shrinki\.cc/imvj"[^>]*>[^<]*</a>')
-          total = 0
-          for f in [pathlib.Path('books/the-metamorphosis/index.html'), pathlib.Path('books/index.html')]:
-              s = f.read_text(encoding='utf-8')
-              out, n = pat.subn('', s)
-              if n:
-                  f.write_text(out, encoding='utf-8')
-                  total += n
-                  print('removed', n, 'button(s) from', f)
-          print('buttons removed:', total)
-          left = 0
-          for f in sorted(pathlib.Path('books').rglob('index.html')):
-              left += f.read_text(encoding='utf-8').count('shrinki.cc')
-          print('shrinki links left in books:', left)
+          import pathlib
+          p = pathlib.Path('books/index.html')
+          s = p.read_text(encoding='utf-8')
+          old = '62 \u0635\u0641\u062d\u0629 &middot; 0.3 \u0645\u064a\u062c\u0627 &middot; 1,987'
+          new = '62 \u0635\u0641\u062d\u0629 &middot; 1,987'
+          if old in s:
+              s = s.replace(old, new, 1); print('listing card: size removed')
+          else:
+              print('WARNING: listing card line not found')
+          p.write_text(s, encoding='utf-8')
           PY
       - name: Check the middleware parses
         run: node --check functions/_middleware.js
@@ -128,4 +75,4 @@ jobs:
           git config user.name "mwafak20100-max"
           git config user.email "mwafak20100-max@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Books: no download route for The Metamorphosis" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Metamorphosis: source page only; shortener accepts learn PDFs" && git push; fi
