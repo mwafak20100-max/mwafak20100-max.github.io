@@ -45,6 +45,8 @@ var AD_ZONE = {
   /* The Arabic research section (/research/...) is a content section too,
      so every page under it may carry the one banner. Tool pages stay out. */
   if (!allowed && here.indexOf("/research/") === 0) allowed = true;
+  /* The templates section (/templates/...) is content too: same one banner. */
+  if (!allowed && here.indexOf("/templates/") === 0) allowed = true;
   if (!allowed) return;
   AD_ENABLED = true;
 
