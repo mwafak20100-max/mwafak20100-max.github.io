@@ -1,3 +1,4 @@
-batch 1: 9 research pages (research-1.2.zip)
+batch 1: 9 pages (research-1.2.zip)
 batch 1b/1c: mobile table fixes (research-2.zip, research-3.zip)
-batch 2: +2 pages: nursing research topics, law research topics (research-4.zip) 2026-12-16T05:38Z
+batch 2: nursing + law topic pages (research-4.zip)
+batch 3: country scholarship pages: Turkey, Saudi Arabia, Germany (research-5.zip) 2026-12-16T05:47Z
