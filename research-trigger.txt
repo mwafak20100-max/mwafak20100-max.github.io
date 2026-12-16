@@ -1,1 +1,1 @@
-publish templates batch 1 2026-12-16 09:38
+publish templates batch 2 2026-12-16 09:40
