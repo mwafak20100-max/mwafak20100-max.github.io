@@ -809,5 +809,26 @@ export async function onRequest(context) {
     return json({ ok: false, error: "server", detail: String((error && error.message) || error).slice(0, 120) }, 500);
   }
 
-  return next();
+  /* Static content pages get the ad script injected here, so a new page does
+     not need the tag added by hand. Tool pages are never touched: they promise
+     that a file you pick never leaves your device, so they must load nothing
+     from another domain. Pages that already carry the tag are passed through. */
+  const response = await next();
+  try {
+    if (request.method !== "GET") return response;
+    if (!response || response.status !== 200) return response;
+    if (!/^\/(books|learn|research)\//.test(path)) return response;
+    const type = response.headers.get("content-type") || "";
+    if (type.indexOf("text/html") === -1) return response;
+    const original = await response.text();
+    if (original.indexOf("/assets/ads.js") !== -1) {
+      return new Response(original, response);
+    }
+    const patched = original.replace("</body>", '<script src="/assets/ads.js"></script>\n</body>');
+    const headers = new Headers(response.headers);
+    headers.delete("content-length");
+    return new Response(patched, { status: response.status, headers });
+  } catch (e) {
+    return response;
+  }
 }
