@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin the wheel — free random picker, no upload</title>
+<meta name="description" content="A free spin-the-wheel picker that runs in your browser. Eight options, a fair spin using your device's secure random generator, and no upload.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wheelbox{position:relative;display:flex;justify-content:center;align-items:center;margin:6px 0 0}
+  .wheelbox canvas{width:100%;max-width:360px;height:auto;display:block;touch-action:manipulation}
+  .pointer{position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:0;height:0;
+    border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--blue);
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));z-index:2}
+  .result{margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;
+    text-align:center;font-size:18px;font-weight:600;min-height:56px;display:flex;align-items:center;justify-content:center}
+  .result span{color:var(--blue)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 0}
+  .hint{text-align:center;color:var(--muted);font-size:14px;margin:10px 0 0}
+  @media (max-width:420px){
+    h1{font-size:24px}
+    .card{padding:16px}
+    .wheelbox canvas{max-width:300px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <button class="langbtn" id="lang" type="button">العربية</button>
+  </header>
+
+  <h1><span class="en">Spin the wheel</span><span class="ar">عجلة الحظ</span></h1>
+  <p class="lead"><span class="en">Eight options, one fair spin. Everything runs in your browser — nothing is uploaded, no account.</span><span class="ar">ثمانية اختيارات ودورة واحدة عادلة. كل شيء يعمل داخل متصفحك، بدون رفع وبدون حساب.</span></p>
+
+  <div class="card">
+    <div class="wheelbox">
+      <div class="pointer" aria-hidden="true"></div>
+      <canvas id="wheel" width="720" height="720" role="img" aria-label="Wheel with eight options"></canvas>
+    </div>
+    <div class="result" id="result" aria-live="polite"><span class="en">Press Spin, or the space bar.</span><span class="ar">اضغط «لف» أو مفتاح المسافة.</span></div>
+    <div class="controls">
+      <button class="btn" id="spin" type="button"><span class="en">Spin</span><span class="ar">لف</span></button>
+      <button class="btn ghost" id="reset" type="button"><span class="en">Reset</span><span class="ar">إعادة</span></button>
+    </div>
+    <p class="hint"><span class="en">Space to spin. The result is picked first, then the wheel is turned to match it.</span><span class="ar">المسافة للّف. النتيجة تُختار أولًا ثم تدور العجلة لتطابقها.</span></p>
+  </div>
+
+  <footer>
+    <p><span class="en">Runs offline in the browser. No upload, no account, no tracking.</span><span class="ar">يعمل داخل المتصفح. بدون رفع، بدون حساب، بدون تتبع.</span></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var OPTIONS = ["Option 1","Option 2","Option 3","Option 4","Option 5","Option 6","Option 7","Option 8"];
+  var N = OPTIONS.length;
+  var SLICE = 360 / N;
+  var COLORS = ["#2563eb","#1d4ed8","#3b82f6","#60a5fa","#147a3d","#15803d","#22c55e","#4ade80"];
+
+  var canvas = document.getElementById('wheel');
+  var ctx = canvas.getContext('2d');
+  var resultEl = document.getElementById('result');
+  var spinBtn = document.getElementById('spin');
+  var resetBtn = document.getElementById('reset');
+  var langBtn = document.getElementById('lang');
+
+  var rotation = 0;      // current rotation in degrees, clockwise
+  var spinning = false;
+
+  function draw(){
+    var size = canvas.width, r = size/2, cx = r, cy = r;
+    ctx.clearRect(0,0,size,size);
+    for (var i=0;i<N;i++){
+      var start = (i*SLICE - 90) * Math.PI/180;
+      var end = ((i+1)*SLICE - 90) * Math.PI/180;
+      ctx.beginPath();
+      ctx.moveTo(cx,cy);
+      ctx.arc(cx,cy,r-8,start,end);
+      ctx.closePath();
+      ctx.fillStyle = COLORS[i % COLORS.length];
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // label
+      var mid = (i*SLICE + SLICE/2 - 90) * Math.PI/180;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(mid);
+      var flip = (mid > Math.PI/2 && mid < 3*Math.PI/2);
+      if (flip) ctx.rotate(Math.PI);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 34px -apple-system,Segoe UI,Roboto,Arial,sans-serif";
+      ctx.textAlign = flip ? "left" : "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(i+1), flip ? -(r*0.86) : r*0.86, 0);
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(cx,cy,42,0,Math.PI*2);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#e5e7eb";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    canvas.style.transform = 'rotate(' + rotation + 'deg)';
+  }
+
+  // Uniform random integer in [0, max) with no modulo bias.
+  function randomInt(max){
+    if (!(window.crypto && window.crypto.getRandomValues)) {
+      return Math.floor(Math.random()*max); // fallback only on very old browsers
+    }
+    var limit = Math.floor(0xFFFFFFFF / max) * max;
+    var buf = new Uint32Array(1);
+    var v;
+    do { window.crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+    return v % max;
+  }
+
+  function spin(){
+    if (spinning) return;
+    spinning = true;
+    resultEl.innerHTML = '<span class="en">Spinning…</span><span class="ar">تدور…</span>';
+
+    var index = randomInt(N);                 // the result is decided first
+    var center = index * SLICE + SLICE/2;     // slice centre measured clockwise from the top
+    var currentMod = ((rotation % 360) + 360) % 360;
+    var need = ((-center - currentMod) % 360 + 360) % 360;
+    var turns = 5;
+    var target = rotation + turns*360 + need;
+
+    var from = rotation, to = target, start = null, DURATION = 4200;
+    function ease(t){ return 1 - Math.pow(1-t, 3); }
+
+    function frame(ts){
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start)/DURATION);
+      rotation = from + (to - from) * ease(t);
+      draw();
+      if (t < 1) { requestAnimationFrame(frame); }
+      else {
+        rotation = ((to % 360) + 360) % 360;
+        draw();
+        show(index);
+        spinning = false;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function show(index){
+    var isAr = document.documentElement.getAttribute('dir') === 'rtl';
+    resultEl.innerHTML = (isAr ? 'النتيجة: ' : 'Result: ') + '<span>' + OPTIONS[index] + '</span>';
+  }
+
+  function reset(){
+    if (spinning) return;
+    rotation = 0;
+    draw();
+    resultEl.innerHTML = '<span class="en">Press Spin, or the space bar.</span><span class="ar">اضغط «لف» أو مفتاح المسافة.</span>';
+  }
+
+  spinBtn.addEventListener('click', spin);
+  resetBtn.addEventListener('click', reset);
+  document.addEventListener('keydown', function(e){
+    if (e.code === 'Space' || e.key === ' ') {
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+      e.preventDefault();
+      spin();
+    }
+  });
+
+  langBtn.addEventListener('click', function(){
+    var html = document.documentElement;
+    var rtl = html.getAttribute('dir') === 'rtl';
+    html.setAttribute('dir', rtl ? 'ltr' : 'rtl');
+    html.setAttribute('lang', rtl ? 'en' : 'ar');
+    langBtn.textContent = rtl ? 'العربية' : 'English';
+    // swap the inline styles used by the shared sheet
+    document.querySelectorAll('.en').forEach(function(el){ el.style.display = rtl ? '' : 'none'; });
+    document.querySelectorAll('.ar').forEach(function(el){ el.style.display = rtl ? 'none' : 'block'; });
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>
