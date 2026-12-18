@@ -108,16 +108,12 @@ function adZoneFor(viewWidth) {
     return true;
   }
 
-  function fill() {
-    if (!mount()) return false;
-    var slot = document.getElementById("ad-slot");
-    if (!slot) return false;
-    if (slot.getAttribute("data-ad") === "on") return true;
-    slot.setAttribute("data-ad", "on");
-
-    /* The ad sits above the content, right under the header, so a visitor
-       sees it without scrolling. Boxes built by common.js land at the end
-       of the main block, so lift them to the top. */
+  /* The ad sits above the content, right under the header, so a visitor
+     sees it without scrolling. Boxes built by common.js or by the older
+     ads.js land at the end of the block, so lift them to the top. This runs
+     on every try, because on the guide pages the box comes from ads.js and
+     has already marked the slot as filled by the time this file looks. */
+  function hoist() {
     Array.prototype.forEach.call(document.querySelectorAll(".adbox"), function (b) {
       var host = b.parentNode;
       if (!host || host.firstElementChild === b) return;
@@ -126,12 +122,19 @@ function adZoneFor(viewWidth) {
         return;
       }
       /* The guide pages (the research section) have no <main>, so the box
-         built by common.js lands at the end of .wrap: below the whole
-         article. Lift it above the page title, so the banner still sits
-         above the content. */
+         lands at the end of .wrap: below the whole article. Lift it above
+         the page title, so the banner still sits above the content. */
       var title = host.querySelector ? host.querySelector("h1") : null;
       if (title && title.parentNode === host) host.insertBefore(b, title);
     });
+  }
+
+  function fill() {
+    if (!mount()) return false;
+    var slot = document.getElementById("ad-slot");
+    if (!slot) return false;
+    if (slot.getAttribute("data-ad") === "on") return true;
+    slot.setAttribute("data-ad", "on");
 
     var zone = adZoneFor(window.innerWidth);
     slot.style.minHeight = zone.height + "px";
@@ -193,6 +196,7 @@ function adZoneFor(viewWidth) {
   function start() {
     var tries = 0;
     var timer = setInterval(function () {
+      hoist();
       if (fill() || ++tries > 40) clearInterval(timer);
     }, 100);
   }
