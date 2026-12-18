@@ -1770,7 +1770,7 @@ def games_page():
     <span class="ar">ألعاب مجانية في المتصفح — من غير تحميل ولا تسجيل. <a href="/ar">كل الأدوات</a> · <a href="/privacy-ar">الخصوصية</a></span>
   </footer>
 </div>
-<script src="/assets/common.js"></script>
+<script src="/assets/adslot.js?v=9"></script>
 {GAMES_JS}
 </body>
 </html>
@@ -2142,6 +2142,20 @@ def main():
             print("middleware: game short codes now open the PDFs")
         else:
             print("  already patched: middleware PDFs")
+
+    # ads: the games section may carry the one banner, mounted at the top of
+    # <main>, so it stays above the grid and away from the running game
+    ap = os.path.join(ROOT, "assets/adslot.js")
+    if os.path.exists(ap):
+        with open(ap, encoding="utf-8") as f:
+            ad = f.read()
+        if '"/ar/games/"' not in ad and ad.count('"/ar/game-codes/"') == 1:
+            ad = ad.replace('"/ar/game-codes/"', '"/ar/game-codes/", "/ar/games/"', 1)
+            with open(ap, "w", encoding="utf-8") as f:
+                f.write(ad)
+            print("adslot: /ar/games/ allowed")
+        else:
+            print("  already patched: adslot")
 
     cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "__pycache__")
     if os.path.isdir(cache):
