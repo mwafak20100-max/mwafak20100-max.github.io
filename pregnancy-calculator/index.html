@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الحمل والتبويض: موعد الولادة وأيام الخصوبة</title>
+<meta name="description" content="حاسبة الحمل بالعربي: احسبي موعد الولادة المتوقع من آخر دورة، وأيام التبويض وفترة الخصوبة، مع شرح طريقة الحساب وحدودها.">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/pregnancy-calculator/">
+<meta property="og:title" content="حاسبة الحمل والتبويض: موعد الولادة وأيام الخصوبة">
+<meta property="og:description" content="حاسبة الحمل بالعربي: احسبي موعد الولادة المتوقع من آخر دورة، وأيام التبويض وفترة الخصوبة، مع شرح طريقة الحساب وحدودها.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<style>
+.art{margin:22px 0 0}
+.art h2{font-size:21px;margin:30px 0 8px;line-height:1.35}
+.art p{margin:0 0 12px}
+.art ul,.art ol{margin:0 0 14px;padding-inline-start:22px}
+.art li{margin:0 0 6px}
+.note{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.warn2{background:#fffaeb;border:1px solid #f0b429;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.calc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0 8px}
+.calc .row{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.calc label{flex:1 1 170px;font-size:14.5px;font-weight:600;color:#374151;display:block}
+.calc input,.calc select{width:100%;padding:11px 12px;border:1px solid #d7dbe3;border-radius:10px;font:inherit;font-size:16px;background:#fbfcfe;color:#1f2328;margin-top:6px}
+.calc button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.out{margin-top:14px;font-size:17px;line-height:1.9}
+.out b{font-size:23px}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;margin-inline-start:6px}
+.ok{background:#e8f5ec;color:#146c2e}.mid{background:#fff4e5;color:#a35b00}.hi{background:#fdecea;color:#a12a1f}
+.tbl{overflow-x:auto;margin:14px 0 18px}
+.tbl table{margin:0;min-width:420px}
+.faq2{margin:26px 0 0}
+.faq2 h2{font-size:20px;margin:0 0 10px}
+.faq2 details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 8px}
+.faq2 summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.faq2 details p{margin:10px 0 0;color:#374151;font-size:15px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 0}
+.toc b{display:block;margin:0 0 8px;font-size:15px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:4px 0;font-size:15px;border-bottom:1px solid #f1f3f7}
+.toc a:last-child{border-bottom:0}
+.crumbs{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+.crumbs a{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;margin:16px 0 0}
+.card2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card2 a.t{font-weight:700;color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.35}
+.card2 .d{font-size:14.5px;line-height:1.6;color:#374151}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="brand"><img src="/assets/img/icon-64.png" alt="">Browser Tools</div><a class="langbtn" href="/#tools">كل الأدوات</a></header>
+
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">أدوات</a> / <span>حاسبة الحمل والتبويض</span></p>
+<h1>حاسبة الحمل والتبويض</h1>
+<p class="lead">اكتبي أول يوم لآخر دورة وطول دورتك، وهتطلعلك موعد الولادة المتوقع، والتبويض المتوقع، وأيام الخصوبة التقديرية. الحساب في متصفحك بالكامل.</p>
+
+<div class="calc" dir="rtl">
+  <div class="row">
+    <label>أول يوم لآخر دورة شهرية<input type="date" id="lmp" max="2026-12-31"></label>
+    <label>طول الدورة (يوم)<input type="number" id="cyc" value="28" min="20" max="45" step="1"></label>
+  </div>
+  <button type="button" id="go">احسب</button>
+  <div class="out" id="out" aria-live="polite">اختار تاريخ أول يوم لآخر دورة واضغط احسب.</div>
+</div>
+<script>
+(function(){
+  var lmp=document.getElementById('lmp'), cyc=document.getElementById('cyc'), out=document.getElementById('out');
+  function fmt(d){ return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}); }
+  function addDays(d,n){ var x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+  document.getElementById('go').addEventListener('click', function(){
+    if(!lmp.value){ out.textContent='اختار تاريخ أول يوم لآخر دورة.'; return; }
+    var start=new Date(lmp.value+'T00:00:00');
+    if(isNaN(start)){ out.textContent='التاريخ مش صحيح.'; return; }
+    var c=parseInt(cyc.value,10)||28;
+    var due=addDays(start,280);                 // Naegele: LMP + 280 days
+    var ovu=addDays(start, c-14);               // ovulation ~14 days before next period
+    var f1=addDays(ovu,-5), f2=addDays(ovu,1);  // fertile window
+    var today=new Date(); today.setHours(0,0,0,0);
+    var week=Math.floor((today-start)/86400000/7);
+    var wtxt='';
+    if(week>=0&&week<45){ wtxt='<br>أنت في الأسبوع <b style="font-size:18px">'+week+'</b> من الحمل (تقديري).'; }
+    else if(week<0){ wtxt='<br>التاريخ في المستقبل، فالأسبوع لسه مش بدأ.'; }
+    out.innerHTML='موعد الولادة المتوقع: <b>'+fmt(due)+'</b>'+wtxt+
+      '<br>التبويض المتوقع: <b style="font-size:18px">'+fmt(ovu)+'</b>'+
+      '<br>أيام الخصوبة التقديرية: <b style="font-size:18px">'+fmt(f1)+'</b> إلى <b style="font-size:18px">'+fmt(f2)+'</b>'+
+      '<br><span style="font-size:13.5px;color:#6b7280">تقديرات حسابية، مش تشخيص. أكدها مع طبيبك أو بسونار.</span>';
+  });
+})();
+</script>
+
+<div class="toc">
+<b>محتوى الصفحة</b>
+<a href="#how">إزاي بيتحسب موعد الولادة</a><a href="#ovu">التبويض وأيام الخصوبة</a><a href="#limits">حدود الحساب</a><a href="#next">خطوات عملية</a><a href="#faq">أسئلة متكررة</a>
+</div>
+
+<div class="art">
+<h2 id="how">إزاي بيتحسب موعد الولادة</h2>
+<p>الطريقة المتعارف عليها (قاعدة نيجيله): أول يوم لآخر دورة + ٢٨٠ يوم (٤٠ أسبوع). بتفترض دورة منتظمة طولها ٢٨ يوم وتبويض في اليوم ال١٤، وده سبب إن النتيجة تقريبية.</p><p>السونار في الثلث الأول من الحمل أدق من الحساب، ولذلك الطبيب غالبًا بيعدّل الموعد بعد أول فحص.</p><h2 id="ovu">التبويض وأيام الخصوبة</h2>
+<p>الحاسبة بتقدّر التبويض بطرح ١٤ يوم من طول الدورة (تقريبًا ١٤ يوم قبل الدورة الجاية)، وفترة الخصوبة بتشمل ٥ أيام قبله ويوم بعده، لأن الحيوانات المنوية بتعيش أيامًا في الجهاز التناسلي.</p><div class="note"><b>للتوضيح:</b> ده تقدير إحصائي لامرأة بدورة منتظمة. التبويض بيتأثر بالتوتر والمرض والسفر والنوم، وممكن يتغير من شهر لشهر.</div><h2 id="limits">حدود الحساب</h2>
+<ul><li><b>الدورة غير المنتظمة:</b> التقدير بيقل دقته بشكل واضح.</li><li><b>الرضاعة أو بعد وقف حبوب منع الحمل:</b> الدورة ممكن تتلخبط شهور.</li><li><b>الحمل بتلقيح صناعي أو بموعد إباضة معروف:</b> الحساب من تاريخ الإجراء أدق.</li><li><b>توأم أو أكثر:</b> الموعد المتوقع بيختلف.</li></ul><div class="warn2"><b>تنبيه:</b> الصفحة دي للحساب التوعوي، مش تشخيص ولا بديل عن متابعة الحمل مع طبيب. أي نزيف أو ألم شديد أو توقف حركة الجنين = مستشفى فورًا.</div><h2 id="next">خطوات عملية</h2>
+<ol><li>سجّلي تاريخ أول يوم لآخر دورة في تطبيق أو مفكرة.</li><li>سجّلي طول الدورة لثلاث شهور متتالية قبل ما تعتمدي على التقدير.</li><li>احتفظي بالموعد المتوقع كبداية كلام مع الطبيب، مش كحقيقة نهائية.</li><li>في حالة محاولة الحمل، تتبعي علامات التبويض (مخاط عنق الرحم، اختبارات التبويض) مش الحاسبة بس.</li></ol>
+<h2>صفحات مرتبطة</h2>
+<div class="grid"><div class="card2"><a class="t" href="حاسبة العمر">/age-calculator/</a><div class="d">عمرك بالسنين والشهور والأيام.</div></div><div class="card2"><a class="t" href="حاسبة كتلة الجسم">/bmi-calculator/</a><div class="d">وزنك الصحي حسب طولك.</div></div><div class="card2"><a class="t" href="الإسعافات الأولية">/research/first-aid-guide/</a><div class="d">دليل عملي للحالات الطارئة.</div></div></div>
+</div>
+
+<div class="faq2" id="faq">
+<h2>أسئلة متكررة</h2>
+<details><summary>هل موعد الولادة المتوقع دقيق؟</summary><p>تقريبي. حوالي ٤٪ فقط من الولادات بتحصل في التاريخ المتوقع بالظبط، وأغلبها في نطاق أسبوعين قبله أو بعده.</p></details><details><summary>إزاي أحسب الحمل لو دورتي ٣٠ يوم؟</summary><p>الحاسبة بتاخد طول الدورة في الاعتبار في تقدير التبويض، لكن موعد الولادة بيتحسب من آخر دورة + ٢٨٠ يوم، والطبيب بيعدّله بالسونار.</p></details><details><summary>هل الحاسبة بتحدد نوع الجنين؟</summary><p>لأ، وما فيش طريقة حسابية بتحدد نوع الجنين. التحديد بيتم بالسونار في مرحلة معينة أو بتحليل طبي.</p></details>
+</div>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mwafak-tools.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "أدوات المتصفح", "item": "https://mwafak-tools.pages.dev/#tools"}, {"@type": "ListItem", "position": 3, "name": "حاسبة الحمل والتبويض", "item": "https://mwafak-tools.pages.dev/pregnancy-calculator/"}]}, {"@type": "WebApplication", "name": "حاسبة الحمل والتبويض", "url": "https://mwafak-tools.pages.dev/pregnancy-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "inLanguage": "ar"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل موعد الولادة المتوقع دقيق؟", "acceptedAnswer": {"@type": "Answer", "text": "تقريبي. حوالي ٤٪ فقط من الولادات بتحصل في التاريخ المتوقع بالظبط، وأغلبها في نطاق أسبوعين قبله أو بعده."}}, {"@type": "Question", "name": "إزاي أحسب الحمل لو دورتي ٣٠ يوم؟", "acceptedAnswer": {"@type": "Answer", "text": "الحاسبة بتاخد طول الدورة في الاعتبار في تقدير التبويض، لكن موعد الولادة بيتحسب من آخر دورة + ٢٨٠ يوم، والطبيب بيعدّله بالسونار."}}, {"@type": "Question", "name": "هل الحاسبة بتحدد نوع الجنين؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ، وما فيش طريقة حسابية بتحدد نوع الجنين. التحديد بيتم بالسونار في مرحلة معينة أو بتحليل طبي."}}]}]}
+</script>
+
+<p class="footline">الحساب بيتم في متصفحك: مفيش بيانات بتتسجل عندنا ولا بتتبعت لأي سيرفر. <a href="/#tools">أدوات تانية</a> · <a href="/research/">أبحاث ومراجع</a> · <a href="/books/">كتب مجانية</a>.</p>
+<script src="/assets/adslot.js?v=1" defer></script>
+</div></body></html>
