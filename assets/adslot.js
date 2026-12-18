@@ -22,6 +22,7 @@ var AD_PRO_BUTTON = false;
 
 var AD_PATHS = [
   "/", "/ar", "/en",
+  "/bmi-calculator/", "/age-calculator/", "/percentage-calculator/", "/pregnancy-calculator/",
   "/qr-wifi/", "/json-errors/", "/compress-photo/", "/webp-vs-jpg/",
   "/auto-clicker/", "/duplicate-files/", "/photos-to-pdf/", "/heic-windows/",
   "/clickmate/", "/dupfinder/", "/jpg2pdf/"
@@ -172,7 +173,8 @@ function adZoneFor(viewWidth) {
 
     slot.appendChild(tag);
 
-    /* An empty ad box looks broken, so it goes away after a while. The
+    /* An empty ad box looks broken, so it goes away after about six
+       seconds. The
        check keeps running: on a slow phone the ad can arrive later than
        the first look, and hiding a box that is about to fill would hide a
        real ad. */
@@ -186,7 +188,7 @@ function adZoneFor(viewWidth) {
         return;
       }
       looks += 1;
-      if (looks === 21 && box) box.style.display = "none";
+      if (looks === 9 && box) box.style.display = "none";
       if (looks >= 85) clearInterval(watcher);
     }, 700);
 
