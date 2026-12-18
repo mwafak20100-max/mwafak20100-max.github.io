@@ -1,0 +1,43 @@
+name: nav-crumbs-fix
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nav-crumbs-fix.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drop breadcrumb lines the pages already had
+        run: |
+          cat > /tmp/crumbs_fix.py <<'PY'
+          #!/usr/bin/env python3
+          """Drop the breadcrumb line this site's pages already had before the change."""
+          import pathlib, re
+          
+          BR = re.compile(r'<p[^>]*>(?:(?!</p>).)*?الرئيسية(?:(?!</p>).)*?(?:›| / )(?:(?!</p>).)*?</p>', re.S)
+          
+          n = 0
+          for p in sorted(pathlib.Path('.').rglob('*.html')):
+              if '.git' in p.parts or 'files' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8', errors='replace')
+              mine = re.search(r'\n?<p class="crumbs"><a href="/">.*?</p>\n?', s, re.S)
+              if not mine:
+                  continue
+              rest = s[:mine.start()] + s[mine.end():]
+              if BR.search(rest) or 'class="crumbs"' in rest:
+                  s2 = s[:mine.start()] + '\n' + s[mine.end():]
+                  p.write_text(s2, encoding='utf-8')
+                  n += 1
+          print('pages fixed:', n)
+          PY
+          python3 /tmp/crumbs_fix.py
+          git config user.name "mwafak20100-max"
+          git config user.email "mwafak20100@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Keep one breadcrumb line per page"; fi
+          git push
