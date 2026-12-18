@@ -186,6 +186,7 @@ jobs:
           q1vd6la3utWtbj9N+x99EwEAAKAAAA==
           B64
           python3 /tmp/build/gen.py
+           python3 scripts/remove-site-content-counts.py
           git config user.name "mwafak20100-max"
           git config user.email "mwafak20100@gmail.com"
           git add -A

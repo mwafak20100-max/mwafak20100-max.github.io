@@ -774,8 +774,8 @@ GAMES_SITE = [
         "ar": "فلاج راش",
         "icon": "🚩",
         "c1": "#0b2540", "c2": "#2f9cf4",
-        "line": "لودو ضد ٣ دول: خد قطعهم وارفع علمك.",
-        "desc": "لودو بأربع فرق: أنت ضد ٣ دول. اتحرّك بالزهر، خد قطع الخصم، وأول واحد يوصّل كل قطعه ويرفع علمه يكسب. ٦ مستويات من السهل للصعب.",
+        "line": "لودو ضد الكمبيوتر: خد قطعهم وارفع علمك.",
+        "desc": "العب لودو ضد الكمبيوتر. اتحرك بالزهر، خد قطع الخصم، ووصل قطعك للهدف وارفع علمك. مستويات متدرجة من السهل للصعب.",
         "tags": ["لودو", "ضد الكمبيوتر", "جولات قصيرة"],
         "url": "https://mwafak20100-max.github.io/flag-rush/web/",
     },
@@ -786,8 +786,8 @@ GAMES_SITE = [
         "icon": "🧩",
         "c1": "#2b1055", "c2": "#f472b6",
         "line": "بلوك بازل: نزّل القطع وامسح الصفوف.",
-        "desc": "لعبة بلوكات: نزّل القطع على الشبكة، كمّل صفوف وأعمدة كاملة عشان تمسحها، وخد بالك الشبكة متتملاش. ٣٠ مستوى بنجوم وتحدي يومي.",
-        "tags": ["بلوك بازل", "٣٠ مستوى", "تحدي يومي"],
+        "desc": "لعبة بلوكات: نزّل القطع على الشبكة، كمّل صفوف وأعمدة كاملة عشان تمسحها، وخد بالك الشبكة متتملاش. تحدي يومي وتقييم بالنجوم.",
+        "tags": ["بلوك بازل", "تحدي يومي", "تقييم بالنجوم"],
         "url": "https://mwafak20100-max.github.io/prism-pop/web/",
     },
     {
@@ -797,7 +797,7 @@ GAMES_SITE = [
         "icon": "🧠",
         "c1": "#3b1d0e", "c2": "#f59e0b",
         "line": "سودوكو بموضوع الكابيبارا، والتلميح بيعلّمك.",
-        "desc": "سودوكو عادي بقواعد بسيطة، بس التلميح مش بيحطلك الرقم: بيقولك اسم التقنية اللي فاتتك (زوج مخفي، خط واحد، وهكذا) عشان تتعلمها.",
+        "desc": "سودوكو عادي بقواعد بسيطة، بس التلميح مش بيحطلك الرقم: بيقولك اسم التقنية اللي فاتتك (زوج مخفي، خط، وهكذا) عشان تتعلمها.",
         "tags": ["سودوكو", "تلميحات تعلّم", "للموبايل"],
         "url": "https://mwafak20100-max.github.io/ember-sudoku/web/",
     },
@@ -818,9 +818,9 @@ GAMES_SITE = [
         "ar": "صب واي راش",
         "icon": "🚇",
         "c1": "#052e2b", "c2": "#22d3ee",
-        "line": "عدّاء لا نهائي بلمسة واحدة.",
-        "desc": "عدّاء لا نهائي: دوسة واحدة تنقلك، اتجنّب العوائق، اجمع العملات، وشوف هتوصل لفين. الجولات قصيرة والريتري فوري.",
-        "tags": ["عدّاء", "لمسة واحدة", "جولات قصيرة"],
+        "line": "عدّاء لا نهائي بتحكم باللمس.",
+        "desc": "عدّاء لا نهائي: المس الشاشة للقفز، اتجنب العوائق، اجمع العملات، وشوف هتوصل لفين. الجولات قصيرة والريتري فوري.",
+        "tags": ["عدّاء", "تحكم باللمس", "جولات قصيرة"],
         "url": "https://mwafak20100-max.github.io/subway-rush/",
     },
     {
@@ -830,8 +830,8 @@ GAMES_SITE = [
         "icon": "🥷",
         "c1": "#1e1b4b", "c2": "#7c3aed",
         "line": "تسلّل: امشي من ورا الحراس وافتح الصندوق.",
-        "desc": "تسلّل ثلاثي الأبعاد: اسحب على الشاشة تمشي، ابعد عن مخاريط نظر الحراس، اضرب واحد من ورا وافتح الصندوق. ٣ نجوم لو خلصت المستوى من غير إنذار.",
-        "tags": ["تسلّل", "٣ نجوم", "للموبايل"],
+        "desc": "تسلّل ثلاثي الأبعاد: اسحب على الشاشة تمشي، ابعد عن مخاريط نظر الحراس، واضرب من ورا وافتح الصندوق. اكسب تقييم مميز لو خلصت المستوى من غير إنذار.",
+        "tags": ["تسلّل", "تقييم مميز", "للموبايل"],
         "url": "https://mwafak20100-max.github.io/shadowstep/",
     },
     {
@@ -1258,16 +1258,14 @@ def card_button(code, effect, note):
 def game_page(g, idx):
     slug = g["slug"]
     url = f"{SITE}{SECTION}{slug}/"
-    n = count_codes(g)
     short = SHORT.get(slug, g["ar"])
     ar_short = AR_SHORT.get(slug, g["ar"])
     en_short = EN_SHORT.get(slug, g["en"])
-    title = f"أكواد {en_short} — كل أكواد {ar_short} الثابتة ({arnum(n)} كود)"
-    desc = (f"كل أكواد {en_short} ({ar_short}) في مكان واحد: {arnum(n)} كود ثابت بشرح كل كود وطريقة إدخاله "
-            f"في اللعبة، مقسّمين على {arnum(len(g['groups']))} أقسام، ومصدر كل كود مكتوب في آخر الصفحة. "
-            f"آخر تحديث: {TODAY_AR}.")
+    title = f"أكواد {en_short} — كل أكواد {ar_short} الثابتة"
+    desc = (f"كل أكواد {en_short} ({ar_short}) في مكان واحد، بشرح واضح وطريقة إدخال كل كود، "
+            f"مقسّمة لفئات، مع مصدر كل كود وتاريخ آخر تحديث: {TODAY_AR}.")
     ogimg = f"{SECTION}img/og/{slug}.png"
-    ogalt = f"أكواد {ar_short} ({en_short}) — {arnum(n)} كود ثابت"
+    ogalt = f"أكواد {ar_short} ({en_short}) — الشرح وطريقة الإدخال والمصدر"
     platforms = [p.strip() for p in g["plat"].split("·") if p.strip()]
     ld = {
         "@context": "https://schema.org",
@@ -1328,10 +1326,10 @@ def game_page(g, idx):
     <p class="crumbs"><a href="/ar">الرئيسية</a> › <a href="{SECTION}">أكواد الألعاب</a> › {esc(g['ar'])}</p>
     <div class="gchero">
       <div class="hx">
-        <h1>أكواد {esc(short)} — {arnum(n)} كود ثابت</h1>
+        <h1>أكواد {esc(short)} الثابتة بشرحها</h1>
         <p class="lead" style="margin:0">كل الأكواد الثابتة في {esc(g['ar'])} في صفحة واحدة: كل كود مكتوب جنبه بيعمل إيه، ومعاه طريقة إدخاله في اللعبة.</p>
         <div class="gmeta">
-          <span><b>{arnum(n)}</b> كود</span>
+          <span>شرح الأكواد ومصادرها</span>
           <span>المنصات: <b>{esc(g['plat'])}</b></span>
           <span>آخر تحديث: <b>{TODAY_AR}</b></span>
         </div>
@@ -1347,7 +1345,7 @@ def game_page(g, idx):
     <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between">
       <div style="flex:1;min-width:210px">
         <h2 style="font-size:18px;margin:0 0 4px">جرّب لعبة مجانية في المتصفح</h2>
-        <p style="margin:0;color:#6b7280;font-size:14.5px">٧ ألعاب من صنعنا، تلعبها دلوقتي من غير تحميل ولا تسجيل.</p>
+        <p style="margin:0;color:#6b7280;font-size:14.5px">ألعاب مجانية من صنعنا، تلعبها دلوقتي من غير تحميل ولا تسجيل.</p>
       </div>
       <a class="dlbtn" style="font-size:15.5px;padding:12px 20px" href="{GAMES_URL}">جرّب لعبة مجانية</a>
     </div>
@@ -1424,10 +1422,10 @@ def game_page(g, idx):
     related = "".join(
         f'<li><a href="{SECTION}{r}/">أكواد {esc(EN_SHORT.get(r, r))} — كل أكواد {esc(AR_SHORT.get(r, r))}</a></li>'
         for r in rel_slugs
-    ) + f'<li><a href="{SECTION}">كل أكواد الألعاب — {arnum(len(GAMES))} لعبة في صفحة واحدة</a></li>'
+    ) + f'<li><a href="{SECTION}">كل أكواد الألعاب الثابتة</a></li>'
     others = "".join(
         f'<a href="{SECTION}{o["slug"]}/"><img src="{SECTION}img/{o["slug"]}.svg" alt="أكواد {esc(AR_SHORT.get(o["slug"], o["en"]))} ({esc(EN_SHORT.get(o["slug"], o["en"]))})" loading="lazy" decoding="async" width="640" height="400">'
-        f'<b>{esc(o["ar"].split("—")[0].strip())}</b><span>{arnum(count_codes(o))} كود</span></a>'
+        f'<b>{esc(o["ar"].split("—")[0].strip())}</b><span>{esc(o["plat"].split("·")[0].strip())}</span></a>'
         for o in GAMES if o["slug"] != slug
     )
     parts.append(f"""
@@ -1460,11 +1458,9 @@ def game_page(g, idx):
 
 def index_page():
     url = f"{SITE}{SECTION}"
-    total = sum(count_codes(g) for g in GAMES)
-    title = f"أكواد ألعاب ثابتة ({arnum(len(GAMES))} لعبة) — كل الأكواد بشرحها وطريقة إدخالها"
-    desc = (f"{arnum(total)} كود ثابت لـ{arnum(len(GAMES))} لعبة: "
-            + "، ".join(g["ar"].split("—")[0].strip() for g in GAMES[:6])
-            + " وغيرها. كل كود بشرحه ومصدره.")
+    title = "أكواد ألعاب ثابتة — الشرح وطريقة الإدخال والمصادر"
+    desc = ("أكواد ألعاب ثابتة لجاتا وماينكرافت وسيمز ودوم وغيرها، "
+            "كل كود بشرحه وطريقة إدخاله ومصدره.")
     ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1500,18 +1496,18 @@ def index_page():
     cards = "".join(
         f'<a href="{SECTION}{g["slug"]}/"><img src="{SECTION}img/{g["slug"]}.svg" alt="أكواد {esc(AR_SHORT.get(g["slug"], g["en"]))} ({esc(EN_SHORT.get(g["slug"], g["en"]))})" loading="lazy" decoding="async" width="640" height="400">'
         f'<b>{esc(g["ar"].split("—")[0].strip())}</b><span>{esc(g["en"])}</span>'
-        f'<span>{arnum(count_codes(g))} كود · {esc(g["plat"].split("·")[0].strip())}</span></a>'
+        f'<span>{esc(g["plat"].split("·")[0].strip())}</span></a>'
         for g in GAMES
     )
     return head(title, desc, url, ld, SECTION + "img/og/section.png",
-                f"أكواد ألعاب ثابتة — {arnum(len(GAMES))} لعبة و{arnum(total)} كود بشرحها") + f"""
+                "أكواد ألعاب ثابتة — الشرح والمصدر وطريقة الإدخال") + f"""
   <main class="ar">
     <p class="crumbs"><a href="/ar">الرئيسية</a> › أكواد الألعاب</p>
-    <h1>أكواد ألعاب ثابتة: {arnum(total)} كود لـ{arnum(len(GAMES))} لعبة</h1>
+    <h1>أكواد ألعاب ثابتة بشرحها ومصادرها</h1>
     <p class="lead">أكواد مكتوبة جوّه الألعاب نفسها، مش أكواد برومو بتنتهي بعد أسبوع. كل كود هنا مكتوب جنبه بيعمل إيه بالظبط، وكل صفحة فيها طريقة إدخال الكود في اللعبة، وملف تحميل فيه كل حاجة.</p>
     <div class="gmeta">
-      <span><b>{arnum(len(GAMES))}</b> لعبة</span>
-      <span><b>{arnum(total)}</b> كود</span>
+      <span>ألعاب متنوعة</span>
+      <span>شرح كل كود ومصدره</span>
       <span>آخر تحديث: <b>{TODAY_AR}</b></span>
     </div>
     <div class="gnote"><b>إزاي بتتأكد من كود؟</b>كل كود بنطابقه على مصدر مرجعي (ويكي اللعبة أو صفحة الدعم الرسمية)، وبنكتب المصدر في آخر كل صفحة. الكود اللي مش متأكدين منه مش بنكتبه، واللعبة اللي مفيهاش أكواد حقيقية مش بنعملها صفحة.</div>
@@ -1522,7 +1518,7 @@ def index_page():
     <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:18px">
       <div style="flex:1;min-width:210px">
         <h2 style="font-size:18px;margin:0 0 4px">جرّب لعبة مجانية في المتصفح</h2>
-        <p style="margin:0;color:#6b7280;font-size:14.5px">٧ ألعاب من صنعنا تلعبها دلوقتي من غير تحميل ولا تسجيل.</p>
+        <p style="margin:0;color:#6b7280;font-size:14.5px">ألعاب مجانية من صنعنا تلعبها دلوقتي من غير تحميل ولا تسجيل.</p>
       </div>
       <a class="dlbtn" style="font-size:15.5px;padding:12px 20px" href="{GAMES_URL}">جرّب لعبة مجانية</a>
     </div>
@@ -1644,8 +1640,7 @@ def games_cover_svg(g):
 
 def games_page():
     url = f"{SITE}{GAMES_URL}"
-    n = len(GAMES_SITE)
-    title = f"ألعاب مجانية تلعبها في المتصفح ({arnum(n)} ألعاب) — من غير تحميل ولا تسجيل"
+    title = "ألعاب مجانية تلعبها في المتصفح — من غير تحميل ولا تسجيل"
     desc = ("ألعاب من صنعنا تلعبها مباشرة في المتصفح: لودو، بلوك بازل، سودوكو، أكشن بالجت باك، "
             "عدّاء، تسلّل، ومنصات. من غير تحميل ولا حساب، وعلى الموبايل كمان.")
     ld = {
@@ -1713,7 +1708,7 @@ def games_page():
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/ar/game-codes/img/og/section.png">
+<meta property="og:image" content="{SITE}{GAMES_URL}img/og/section.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_EG">
@@ -1731,7 +1726,7 @@ def games_page():
 {NAV}
   <main class="ar">
     <p class="crumbs"><a href="/ar">الرئيسية</a> › ألعاب مجانية</p>
-    <h1>ألعاب مجانية تلعبها في المتصفح: {arnum(n)} ألعاب</h1>
+    <h1>ألعاب مجانية تلعبها في المتصفح</h1>
     <p class="lead">مفيش تحميل ومفيش تسجيل: دوس «العب دلوقتي» واللعبة تفتح هنا. كلها تشتغل على الموبايل، وبعضها أحسن في الوضع الأفقي.</p>
 
     <section id="gplayer" hidden>
@@ -1763,7 +1758,7 @@ def games_page():
     <div class="card faq"><h2>أسئلة بتتكرر</h2>
       <h3 style="font-size:17px;margin:16px 0 4px">الألعاب دي مجانية فعلاً؟</h3><p style="margin:0">أيوة. كل الألعاب هنا مجانية بالكامل، ومفيش تحميل ولا حساب ولا دفع.</p>
       <h3 style="font-size:17px;margin:16px 0 4px">بتشتغل على الموبايل؟</h3><p style="margin:0">أيوة، كلها ليها تحكم باللمس. جتبولت أرينا أحسن في الوضع الأفقي.</p>
-      <h3 style="font-size:17px;margin:16px 0 4px">محتاجة نت قوي؟</h3><p style="margin:0">لأ، أي نت عادي يكفي. أول تحميل للعبة بياخد ثانية أو اتنين.</p>
+      <h3 style="font-size:17px;margin:16px 0 4px">محتاجة نت قوي؟</h3><p style="margin:0">لأ، أي نت عادي يكفي. تحميل اللعبة سريع مع اتصال عادي.</p>
     </div>
   </main>
   <footer>
@@ -1781,7 +1776,6 @@ def games_page():
 def og_page(g):
     """A 1200x630 social card, rendered to PNG by the workflow."""
     slug = g["slug"]
-    n = count_codes(g)
     short = SHORT.get(slug, g["en"])
     ar_short = AR_SHORT.get(slug, g["ar"])
     en_short = EN_SHORT.get(slug, g["en"])
@@ -1818,7 +1812,7 @@ body{{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;
     <div class="en">{esc(en_short)}</div>
   </div>
   <div class="bot">
-    <div class="count">{arnum(n)} كود بشرحه ومصدره</div>
+    <div class="count">أكواد ثابتة بشرحها ومصدرها</div>
     <div class="tag">{esc(g['tag'])} · {esc(g['plat'].split('·')[0].strip())}</div>
   </div>
 </div>
@@ -1842,7 +1836,6 @@ def pdf_font_face():
 
 def pdf_page(g):
     slug = g["slug"]
-    n = count_codes(g)
     short = SHORT.get(slug, g["ar"])
     ar_short = AR_SHORT.get(slug, g["ar"])
     en_short = EN_SHORT.get(slug, g["en"])
@@ -1926,7 +1919,7 @@ td.nt{{color:#6b7280;font-size:9pt}}
   <div class="site">mwafak-tools.pages.dev</div>
 </div>
 <div class="meta">
-  <span>{arnum(n)} كود</span>
+  <span>شرح الأكواد ومصادرها</span>
   <span>المنصات: {esc(g['plat'])}</span>
   <span>آخر مراجعة: {TODAY_AR}</span>
 </div>
@@ -1953,7 +1946,6 @@ def txt_for(g):
     lines.append(f"أكواد {g['ar']}")
     lines.append(g["en"])
     lines.append("")
-    lines.append(f"عدد الأكواد: {arnum(count_codes(g))}")
     lines.append(f"المنصات: {g['plat']}")
     lines.append(f"آخر تحديث: {TODAY_AR}")
     lines.append(f"الصفحة: {SITE}{SECTION}{g['slug']}/")
@@ -2105,13 +2097,13 @@ def main():
     patch(os.path.join(ROOT, "index.html"),
           '<a href="/ar/codes/"><b>أكواد المشغلين</b><span>فودافون واتصالات وأورنج وWE بمصادرها.</span></a>',
           '<a href="/ar/codes/"><b>أكواد المشغلين</b><span>فودافون واتصالات وأورنج وWE بمصادرها.</span></a>\n'
-          f'<a href="/ar/game-codes/"><b>أكواد الألعاب</b><span>{arnum(sum(count_codes(g) for g in GAMES))} كود ثابت لـ{arnum(len(GAMES))} لعبة: جاتا وماينكرافت وسيمز ودوم وغيرها.</span></a>',
+          f'<a href="/ar/game-codes/"><b>أكواد الألعاب</b><span>أكواد ثابتة لألعاب كبيرة، بشرح وطريقة إدخال ومصادر.</span></a>',
           'أكواد الألعاب</b><span>')
 
     total = sum(count_codes(g) for g in GAMES)
     section_html = f"""    <h2 id="gamecodes" style="font-size:20px;margin:26px 0 8px">أكواد ألعاب ثابتة</h2>
     <div class="card">
-      <h2 style="font-size:19px;margin:0 0 6px"><a href="/ar/game-codes/">أكواد {arnum(len(GAMES))} لعبة: {arnum(total)} كود ثابت بشرحه</a></h2>
+      <h2 style="font-size:19px;margin:0 0 6px"><a href="/ar/game-codes/">أكواد ألعاب ثابتة بشرحها</a></h2>
       <p style="margin:0">جاتا سان أندرياس وفايس سيتي وV وIV، وماينكرافت، وسيمز ٤، وإيج أوف إمبايرز ٢، ودوم، وووركرافت ٣، وكاونتر سترايك ٢، وهيروز ٣، وسكايريم. كل كود مكتوب جنبه بيعمل إيه، وطريقة إدخاله في اللعبة، وملف تحميل فيه القائمة كلها.</p>
     </div>
 
@@ -2129,13 +2121,13 @@ def main():
     patch(os.path.join(ROOT, "index.html"),
           '<a href="/ar/codes/"><b>أكواد المشغلين</b><span>فودافون واتصالات وأورنج وWE بمصادرها.</span></a>',
           '<a href="/ar/codes/"><b>أكواد المشغلين</b><span>فودافون واتصالات وأورنج وWE بمصادرها.</span></a>\n'
-          '<a href="/ar/games/"><b>ألعاب مجانية</b><span>٧ ألعاب تلعبها في المتصفح من غير تحميل ولا تسجيل.</span></a>',
+          '<a href="/ar/games/"><b>ألعاب مجانية</b><span>ألعاب تلعبها في المتصفح من غير تحميل ولا تسجيل.</span></a>',
           'ألعاب مجانية</b><span>')
 
     games_section = f"""    <h2 id="freegames" style="font-size:20px;margin:26px 0 8px">ألعاب مجانية تلعبها هنا</h2>
     <div class="card">
-      <h2 style="font-size:19px;margin:0 0 6px"><a href="{GAMES_URL}">ألعاب مجانية في المتصفح: {arnum(len(GAMES_SITE))} ألعاب</a></h2>
-      <p style="margin:0">لودو ضد ٣ دول، بلوك بازل، سودوكو، أكشن بالجت باك، عدّاء، تسلّل، ومنصات. دوس واللعبة تفتح في الصفحة، من غير تحميل ولا تسجيل.</p>
+      <h2 style="font-size:19px;margin:0 0 6px"><a href="{GAMES_URL}">ألعاب مجانية في المتصفح</a></h2>
+      <p style="margin:0">لودو ضد دول الكمبيوتر، بلوك بازل، سودوكو، أكشن بالجت باك، عدّاء، تسلّل، ومنصات. دوس واللعبة تفتح في الصفحة، من غير تحميل ولا تسجيل.</p>
     </div>
 
 """
@@ -2221,4 +2213,5 @@ def main():
     print("done")
 
 
-main()
+if __name__ == "__main__":
+    main()

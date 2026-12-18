@@ -33,9 +33,9 @@
       matched.forEach(function(c){grid.appendChild(c);});
     }
     cards.forEach(function(c){ c.style.display=c.__m&&matched.indexOf(c)<shown?'':'none'; });
-    count.innerHTML='بيظهر <b>'+Math.min(shown,matched.length)+'</b> من '+matched.length+' كتاب'+(cat?' في «'+cat+'»':'');
+    count.textContent='بتظهر الكتب المطابقة هنا.';
     more.hidden=matched.length<=shown;
-    if(!more.hidden) more.textContent='شوف المزيد ('+(matched.length-shown)+')';
+    if(!more.hidden) more.textContent='شوف المزيد';
     if(none) none.className=matched.length?'bnone':'bnone on';
   }
   if(chips){

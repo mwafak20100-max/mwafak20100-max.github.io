@@ -35,9 +35,7 @@
         g.style.display = vis ? '' : 'none';
         hideSection(g, !vis);
       });
-      if(count) count.innerHTML = v
-        ? ('بيظهر <b>'+shown+'</b> من '+cards.length+' كتاب في الصفحة دي.')
-        : (cards.length+' كتاب في الصفحة دي، والمكتبة كلها <a href="/books/all/">596 كتاب</a>.');
+      if(count) count.textContent = v ? 'بتظهر الكتب المطابقة هنا.' : 'ابحث بالاسم أو المؤلف.';
       if(none) none.className = (v && !shown) ? 'bnone on' : 'bnone';
       if(all) all.href = '/books/all/' + (v ? ('?q='+encodeURIComponent(q.value.trim())) : '');
     } else if(rows.length){
@@ -45,9 +43,7 @@
         var ok=parts.every(function(p){return rowText[i].indexOf(p)>=0});
         r.style.display = ok ? '' : 'none'; if(ok) shown++;
       });
-      if(count) count.innerHTML = v
-        ? ('بيظهر <b>'+shown+'</b> من '+rows.length+' كتاب.')
-        : (rows.length+' كتاب في القائمة.');
+      if(count) count.textContent = v ? 'بتظهر الكتب المطابقة هنا.' : 'ابحث بالاسم أو المؤلف.';
       if(none) none.className = (v && !shown) ? 'bnone on' : 'bnone';
     }
   }
