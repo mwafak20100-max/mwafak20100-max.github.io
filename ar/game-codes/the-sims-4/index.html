@@ -142,6 +142,13 @@
 .dlbtn:hover{background:#1a44bd}
 .dlwrap{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;margin:18px 0;text-align:center}
 .dlwrap p{margin:10px 0 0;font-size:13.5px;color:#6b7280}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.ptab{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:9px 15px;font-size:14.5px;
+ font-family:inherit;color:#1f2328;cursor:pointer}
+.ptab.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff;font-weight:700}
+.ptab:hover{border-color:#c7d2fe}
+.platset[hidden]{display:none}
+.plnote{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;color:#374151}
 .gtoc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .gtoc a{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:7px 13px;font-size:14px;
  color:#1f2328;text-decoration:none}
@@ -218,6 +225,8 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
       <ol class="steps"><li>دوس Ctrl + Shift + C عشان تفتح خانة الأكواد فوق الشاشة (على البلايستيشن والإكس بوكس: كل أزرار الكتفين مرة واحدة).</li><li>اكتب الكود واضغط Enter. الأكواد اللي محتاجة تفعيل بيبدأ اسمها بـ testingcheats on وبتتكتب الأول.</li><li>الأكواد بتشتغل في وضع اللعب (Live Mode)، وبعض أكواد البناء بتشتغل في وضع البناء بس.</li><li>عشان تلغي الكود: اكتب نفس الأمر مع off، أو اكتب testingcheats off لإقفال كل حاجة.</li></ol>
       <p style="margin:10px 0 0;color:#6b7280;font-size:14px">كل الأكواد دي رسمية من EA ومكتوبة في خانة الأكواد نفسها، مفيش أي مود مطلوب.</p>
     </div>
+    <div class="ptabs" role="tablist" aria-label="المنصات"><button class="ptab on" type="button" data-plat="pc">الكمبيوتر (PC)</button><button class="ptab" type="button" data-plat="console">بلايستيشن وإكس بوكس</button></div>
+    <section class="platset" data-plat="pc">
     <nav class="gtoc" aria-label="أقسام الأكواد"><a href="#the-sims-4-0">تفعيل الأكواد</a><a href="#the-sims-4-1">فلوس</a><a href="#the-sims-4-2">سيمز والعلاقات</a><a href="#the-sims-4-3">مهارات وبناء</a></nav>
 
     <div class="card" id="the-sims-4-0"><h2 style="font-size:19px;margin:0 0 10px">تفعيل الأكواد</h2>
@@ -235,7 +244,30 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
     <div class="card" id="the-sims-4-3"><h2 style="font-size:19px;margin:0 0 10px">مهارات وبناء</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
       <tbody><tr><td class="cd"><code>stats.set_skill_level Major_Handiness 10</code></td><td class="ef">المهارة توصل ١٠ على طول</td><td class="nt">بدّل Major_Handiness بأي مهارة، واكتب اسمها بالشكل اللي في اللعبة.</td></tr><tr><td class="cd"><code>bb.moveobjects</code></td><td class="ef">تحريك أي حاجة في أي مكان في البناء</td><td class="nt">بعدها استخدم ٩ و ٠ لرفع وتنزيل القطعة.</td></tr><tr><td class="cd"><code>bb.showhiddenobjects</code></td><td class="ef">إظهار عناصر مخفية في وضع الشراء</td><td class="nt">بعد التفعيل اكتب في البحث debug عشان تلاقيها.</td></tr><tr><td class="cd"><code>bb.ignoregameplayunlocksentitlement</code></td><td class="ef">فتح عناصر مقفولة بالوظايف</td><td class="nt"></td></tr><tr><td class="cd"><code>headlineeffects off</code></td><td class="ef">إخفاء الفقاعات والأشكال فوق راس السيم</td><td class="nt">مفيد للتصوير.</td></tr></tbody></table>
-    </div>
+    </div></section>
+    <section class="platset" data-plat="console" id="plat-console" hidden>
+      <div class="plnote">الأكواد نفسها زي الكمبيوتر، بس على الكونسول لازم تفتح خانة الأكواد بأربع أزرار الكتف مرة واحدة، وتكتب testingcheats true الأول.</div>
+      <nav class="gtoc" aria-label="أقسام أكواد بلايستيشن وإكس بوكس"><a href="#plat-console-0">اللي بيتغير على الكونسول</a></nav>
+      <div class="card" id="plat-console-0"><h2 style="font-size:19px;margin:0 0 10px">اللي بيتغير على الكونسول</h2>
+        <table class="gc"><thead><tr><th>الأزرار</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
+        <tbody><tr><td class="cd"><code>L1 + L2 + R1 + R2 (بلايستيشن) / LB + LT + RB + RT (إكس بوكس)</code></td><td class="ef">فتح خانة الأكواد</td><td class="nt">الأربعة مع بعض وانت في وضع اللعب. بتكتب بعدها بالكيبورد اللي على الشاشة.</td></tr><tr><td class="cd"><code>testingcheats true</code></td><td class="ef">تفعيل الأكواد</td><td class="nt">على الكونسول لازم تكتبه الأول قبل motherlode وأي كود محتاج تفعيل.</td></tr><tr><td class="cd"><code>motherlode</code></td><td class="ef">٥٠ ألف سيموليون</td><td class="nt">بعد testingcheats true.</td></tr><tr><td class="cd"><code>rosebud</code></td><td class="ef">١٠٠٠ سيموليون</td><td class="nt">نفس kaching.</td></tr><tr><td class="cd"><code>FreeRealEstate on</code></td><td class="ef">كل البيوت مجانًا</td><td class="nt">بيتكتب في وضع اللعب، وبيتقفل بـ off.</td></tr><tr><td class="cd"><code>bb.moveobjects on</code></td><td class="ef">تحريك الأثاث بحرية</td><td class="nt">في وضع البناء.</td></tr><tr><td class="cd"><code>cas.fulleditmode</code></td><td class="ef">تعديل كامل للشخصية</td><td class="nt">بعد ما تفتحه، ادخل تعديل الأسرة.</td></tr></tbody></table>
+      </div>
+      <p style="margin:12px 0 0;font-size:13.5px;color:#6b7280">مصدر أكواد بلايستيشن وإكس بوكس: <a href="https://www.ea.com/games/the-sims/the-sims-4/faq/cheats" rel="nofollow noopener" target="_blank">EA — The Sims 4 cheats FAQ</a></p>
+    </section>
+    <script>
+    (function(){
+      var tabs = document.querySelectorAll('.ptab');
+      var sets = document.querySelectorAll('.platset');
+      if (!tabs.length) return;
+      function show(k){
+        for (var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-plat')===k);
+        for (var j=0;j<sets.length;j++) sets[j].hidden = sets[j].getAttribute('data-plat')!==k;
+      }
+      for (var i=0;i<tabs.length;i++){
+        tabs[i].addEventListener('click', function(){ show(this.getAttribute('data-plat')); });
+      }
+    })();
+    </script>
     <div class="card"><h2 style="font-size:19px;margin:0 0 8px">المصدر</h2>
       <p style="margin:0 0 8px;color:#6b7280;font-size:14px">كل كود في الصفحة دي اتطابق مع المصدر اللي تحت، وده اللي بنراجعه كل مرة.</p>
       <ul style="margin:0;padding-inline-start:20px"><li><a href="https://www.carls-sims-4-guide.com/cheats.php" rel="nofollow noopener" target="_blank">دليل أكواد Sims 4 (قائمة محدّثة بأكواد EA الرسمية)</a></li><li><a href="https://sims.fandom.com/wiki/Cheats" rel="nofollow noopener" target="_blank">The Sims Wiki — Cheats (طريقة فتح خانة الأكواد)</a></li></ul>

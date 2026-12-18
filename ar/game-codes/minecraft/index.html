@@ -141,6 +141,13 @@
 .dlbtn:hover{background:#1a44bd}
 .dlwrap{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;margin:18px 0;text-align:center}
 .dlwrap p{margin:10px 0 0;font-size:13.5px;color:#6b7280}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.ptab{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:9px 15px;font-size:14.5px;
+ font-family:inherit;color:#1f2328;cursor:pointer}
+.ptab.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff;font-weight:700}
+.ptab:hover{border-color:#c7d2fe}
+.platset[hidden]{display:none}
+.plnote{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;color:#374151}
 .gtoc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .gtoc a{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:7px 13px;font-size:14px;
  color:#1f2328;text-decoration:none}
@@ -217,6 +224,8 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
       <ol class="steps"><li>الأوامر بتشتغل لما الأوامر (Cheats) تكون مفعّلة في العالم. لو العالم قديم ومفيهاش أوامر، مفيش طريقة تفعّلها عليه.</li><li>دوس T أو / عشان تفتح الشات، واكتب الأمر، وبعدين Enter.</li><li>لو الأمر محتاج مستوى صلاحيات، اكتب /op &lt;اسمك&gt; وانت في سيرفر، أو فعّل الأوامر من إعدادات العالم في اللعب الفردي.</li><li>@p معناها «أقرب لاعب ليك». بدّلها باسم اللاعب لو بتلعب مع حد.</li><li>في نسخة Bedrock الأوامر زيها تقريبًا، والاختلاف في أسماء قليلة (زي /effect و /enchant بتاخد صيغة مختلفة شوية).</li></ol>
       <p style="margin:10px 0 0;color:#6b7280;font-size:14px">دي أوامر رسمية جوّه اللعبة، مش أكواد غش مخفية: مكتوبة في ويكي ماينكرافت الرسمي ومفيهاش أي برنامج خارجي.</p>
     </div>
+    <div class="ptabs" role="tablist" aria-label="المنصات"><button class="ptab on" type="button" data-plat="pc">الكمبيوتر (PC)</button><button class="ptab" type="button" data-plat="bedrock">بيدروك (Bedrock)</button></div>
+    <section class="platset" data-plat="pc">
     <nav class="gtoc" aria-label="أقسام الأكواد"><a href="#minecraft-0">وضع اللعب والقدرات</a><a href="#minecraft-1">فلوس وموارد وأدوات</a><a href="#minecraft-2">عالم وزمن وجو</a><a href="#minecraft-3">تنقّل وتحكّم في العالم</a></nav>
 
     <div class="card" id="minecraft-0"><h2 style="font-size:19px;margin:0 0 10px">وضع اللعب والقدرات</h2>
@@ -234,7 +243,30 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
     <div class="card" id="minecraft-3"><h2 style="font-size:19px;margin:0 0 10px">تنقّل وتحكّم في العالم</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
       <tbody><tr><td class="cd"><code>/tp @p 0 100 0</code></td><td class="ef">تنقّل لإحداثيات محددة</td><td class="nt">الترتيب: X ثم Y (الارتفاع) ثم Z.</td></tr><tr><td class="cd"><code>/spawnpoint @p</code></td><td class="ef">تحديد نقطة الرجوع مكانك</td><td class="nt"></td></tr><tr><td class="cd"><code>/locate structure village</code></td><td class="ef">يدلّك على أقرب قرية</td><td class="nt">كمان: fortress أو stronghold أو ancient_city.</td></tr><tr><td class="cd"><code>/summon lightning_bolt</code></td><td class="ef">تنزيل صاعقة مكانك</td><td class="nt"></td></tr><tr><td class="cd"><code>/fill ~ ~ ~ ~10 ~5 ~10 stone</code></td><td class="ef">بناء مكعّب حجر ١٠×٥×١٠</td><td class="nt">أقصى حجم ٣٢٧٦٨ بلوك في المرة.</td></tr><tr><td class="cd"><code>/setblock ~ ~-1 ~ gold_block</code></td><td class="ef">تحويل البلوك اللي تحتك لبلوك دهب</td><td class="nt"></td></tr><tr><td class="cd"><code>/kill @e[type=zombie]</code></td><td class="ef">قتل كل الزومبي اللي حواليك</td><td class="nt">/kill @p بيموّتك انت.</td></tr></tbody></table>
-    </div>
+    </div></section>
+    <section class="platset" data-plat="bedrock" id="plat-bedrock" hidden>
+      <div class="plnote">الفرق مش في الأوامر نفسها، الفرق في الصيغة: بيدروك مش بتقبل خصائص (NBT) جوه الأمر، وأسماء قواعد اللعب مختلفة.</div>
+      <nav class="gtoc" aria-label="أقسام أكواد بيدروك (Bedrock)"><a href="#plat-bedrock-0">أوامر بتتكتب بشكل مختلف</a></nav>
+      <div class="card" id="plat-bedrock-0"><h2 style="font-size:19px;margin:0 0 10px">أوامر بتتكتب بشكل مختلف</h2>
+        <table class="gc"><thead><tr><th>الأزرار</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
+        <tbody><tr><td class="cd"><code>/give @p diamond_sword 1</code></td><td class="ef">إعطاء أداة</td><td class="nt">في الجافا ينفع تضيف تعويذة جوه الأمر، في بيدروك لأ: بتدي الأداة الأول وبعدين /enchant.</td></tr><tr><td class="cd"><code>/enchant @p sharpness 5</code></td><td class="ef">تعويذة للأداة اللي في إيدك</td><td class="nt">لازم تكون ماسك الأداة.</td></tr><tr><td class="cd"><code>/summon zombie</code></td><td class="ef">استدعاء مخلوق</td><td class="nt">من غير خصائص (اسم أو عتاد) في بيدروك.</td></tr><tr><td class="cd"><code>/gamerule keepinventory true</code></td><td class="ef">الاحتفاظ بالأغراض بعد الموت</td><td class="nt">في الجافا الاسم keep_inventory بشرطة سفلية.</td></tr><tr><td class="cd"><code>/gamerule dodaylightcycle false</code></td><td class="ef">تثبيت النهار والليل</td><td class="nt">في الجافا الاسم advance_time.</td></tr><tr><td class="cd"><code>/gamerule doweathercycle false</code></td><td class="ef">تثبيت الجو</td><td class="nt">في الجافا الاسم advance_weather.</td></tr></tbody></table>
+      </div>
+      <p style="margin:12px 0 0;font-size:13.5px;color:#6b7280">مصدر أكواد بيدروك (Bedrock): <a href="https://www.craftcmd.com/guides/java-vs-bedrock-minecraft-commands" rel="nofollow noopener" target="_blank">CraftCMD — Java vs Bedrock command differences</a></p>
+    </section>
+    <script>
+    (function(){
+      var tabs = document.querySelectorAll('.ptab');
+      var sets = document.querySelectorAll('.platset');
+      if (!tabs.length) return;
+      function show(k){
+        for (var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-plat')===k);
+        for (var j=0;j<sets.length;j++) sets[j].hidden = sets[j].getAttribute('data-plat')!==k;
+      }
+      for (var i=0;i<tabs.length;i++){
+        tabs[i].addEventListener('click', function(){ show(this.getAttribute('data-plat')); });
+      }
+    })();
+    </script>
     <div class="card"><h2 style="font-size:19px;margin:0 0 8px">المصدر</h2>
       <p style="margin:0 0 8px;color:#6b7280;font-size:14px">كل كود في الصفحة دي اتطابق مع المصدر اللي تحت، وده اللي بنراجعه كل مرة.</p>
       <ul style="margin:0;padding-inline-start:20px"><li><a href="https://minecraft.wiki/w/Commands" rel="nofollow noopener" target="_blank">Minecraft Wiki — قائمة الأوامر الرسمية</a></li></ul>
