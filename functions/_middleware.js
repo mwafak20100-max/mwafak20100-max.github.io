@@ -919,7 +919,7 @@ export async function onRequest(context) {
   try {
     if (request.method !== "GET") return response;
     if (!response || response.status !== 200) return response;
-    const staticContentPath = /^\/(books|learn|research)\//.test(path);
+    const staticContentPath = /^\/(books|learn|research|templates)\//.test(path);
     const downloadContentPath = /^\/(books|templates)\//.test(path);
     const analyticsPath = /^\/(books|learn|spin|shortener)\//.test(path);
     const programPath = /^\/[a-z0-9-]+\/?$/.test(path);
