@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mwafak-tools.pages.dev/sitemap.xml
+Sitemap: https://mwafak-tools.pages.dev/sitemap-books.xml
