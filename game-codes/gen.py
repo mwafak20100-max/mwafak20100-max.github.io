@@ -1022,7 +1022,7 @@ def game_page(g, idx):
         for r in rel_slugs
     ) + f'<li><a href="{SECTION}">كل أكواد الألعاب — {arnum(len(GAMES))} لعبة في صفحة واحدة</a></li>'
     others = "".join(
-        f'<a href="{SECTION}{o["slug"]}/"><img src="{SECTION}img/{o["slug"]}.svg" alt="{esc(o["en"])}" loading="lazy" width="640" height="400">'
+        f'<a href="{SECTION}{o["slug"]}/"><img src="{SECTION}img/{o["slug"]}.svg" alt="أكواد {esc(AR_SHORT.get(o["slug"], o["en"]))} ({esc(EN_SHORT.get(o["slug"], o["en"]))})" loading="lazy" decoding="async" width="640" height="400">'
         f'<b>{esc(o["ar"].split("—")[0].strip())}</b><span>{arnum(count_codes(o))} كود</span></a>'
         for o in GAMES if o["slug"] != slug
     )
@@ -1083,12 +1083,13 @@ def index_page():
         ],
     }
     cards = "".join(
-        f'<a href="{SECTION}{g["slug"]}/"><img src="{SECTION}img/{g["slug"]}.svg" alt="{esc(g["en"])}" loading="lazy" width="640" height="400">'
+        f'<a href="{SECTION}{g["slug"]}/"><img src="{SECTION}img/{g["slug"]}.svg" alt="أكواد {esc(AR_SHORT.get(g["slug"], g["en"]))} ({esc(EN_SHORT.get(g["slug"], g["en"]))})" loading="lazy" decoding="async" width="640" height="400">'
         f'<b>{esc(g["ar"].split("—")[0].strip())}</b><span>{esc(g["en"])}</span>'
         f'<span>{arnum(count_codes(g))} كود · {esc(g["plat"].split("·")[0].strip())}</span></a>'
         for g in GAMES
     )
-    return head(title, desc, url, ld, "/assets/img/og/index.png") + f"""
+    return head(title, desc, url, ld, SECTION + "img/og/section.png",
+                "أكواد ألعاب ثابتة — ١٢ لعبة و٢٩٧ كود بشرحها") + f"""
   <main class="ar">
     <p class="crumbs"><a href="/ar">الرئيسية</a> › أكواد الألعاب</p>
     <h1>أكواد ألعاب ثابتة: {arnum(total)} كود لـ{arnum(len(GAMES))} لعبة</h1>
