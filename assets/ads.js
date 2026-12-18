@@ -147,14 +147,23 @@ function adZoneFor(viewWidth) {
 
     slot.appendChild(tag);
 
-    /* an empty ad box looks broken, so take it away when nothing arrives */
-    setTimeout(function () {
+    /* An empty ad box looks broken, so it goes away after a while. The
+       check keeps running: on a slow phone the ad can arrive later than
+       the first look, and hiding a box that is about to fill would hide a
+       real ad. */
+    var box = slot.closest(".adbox");
+    var looks = 0;
+    var watcher = setInterval(function () {
       var filled = !!(slot.querySelector("iframe, img, ins, object, embed"));
-      if (!filled) {
-        var box = slot.closest(".adbox");
-        if (box) box.style.display = "none";
+      if (filled) {
+        if (box) box.style.display = "";
+        clearInterval(watcher);
+        return;
       }
-    }, 8000);
+      looks += 1;
+      if (looks === 21 && box) box.style.display = "none";
+      if (looks >= 85) clearInterval(watcher);
+    }, 700);
 
     return true;
   }
