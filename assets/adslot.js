@@ -229,8 +229,8 @@ function adZoneFor(viewWidth) {
     if (document.getElementById("ad-slot-inline")) return true;
     var main = document.querySelector("main") || document.body;
     var heads = main.querySelectorAll("h2");
-    if (heads.length < 2) return true;
-    var anchor = heads[1];
+    if (heads.length === 0) return true;
+    var anchor = heads.length > 1 ? heads[1] : heads[0];
     var ar = (document.documentElement.lang || "en").indexOf("ar") === 0;
 
     var box = document.createElement("div");
