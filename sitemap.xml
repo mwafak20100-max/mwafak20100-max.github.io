@@ -822,4 +822,10 @@
     <loc>https://mwafak-tools.pages.dev/templates/invoice/</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/spin/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
