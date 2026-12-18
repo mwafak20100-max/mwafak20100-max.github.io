@@ -64,3 +64,9 @@ select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inhe
 
 /* latin names inside arabic sentences must never break across a hyphen */
 footer [dir="ltr"], .ar [dir="ltr"] { white-space: nowrap; }
+
+/* Phones: a wide table scrolls sideways instead of being cut off
+   (the calculator tables). */
+@media (max-width:760px){
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+}
