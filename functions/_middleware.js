@@ -21,6 +21,7 @@ const MAX_LINKS_PER_DAY = 300;
 const CODE_ALPHABET = "23456789abcdefghijkmnpqrstuvwxyz";
 const CODE_LENGTH = 7;
 const AD_ZONE_KEY = "fb7d16e1cf41b5620476c60b5db81935";
+const AD_ZONE_KEY_MOBILE = "21950d481f07bec2c03ace3a24223dc7";
 const AD_ON_REDIRECT = true;
 
 const SHORTENER_HOSTS = [
@@ -527,8 +528,8 @@ function redirectPage(lang, target, code) {
   </main>`;
 
   const adBlock = AD_ON_REDIRECT ? `
-  var zoneKey = ${JSON.stringify(AD_ZONE_KEY)};
   var narrow = window.innerWidth < 780;
+  var zoneKey = narrow ? ${JSON.stringify(AD_ZONE_KEY_MOBILE)} : ${JSON.stringify(AD_ZONE_KEY)};
   var width = narrow ? 320 : 728;
   var height = narrow ? 50 : 90;
   var slot = document.getElementById("ad-slot");
@@ -872,8 +873,8 @@ export async function onRequest(context) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
     }
-    if (staticContentPath && patched.indexOf("/assets/ads.js?v=2") === -1) {
-      patched = patched.replace("</body>", '<script src="/assets/ads.js?v=2"></script>\n</body>');
+    if (staticContentPath && patched.indexOf("/assets/ads.js?v=3") === -1) {
+      patched = patched.replace("</body>", '<script src="/assets/ads.js?v=3"></script>\n</body>');
     }
     if (analyticsPath) patched = addAnalyticsBeacon(patched);
     const headers = new Headers(response.headers);
