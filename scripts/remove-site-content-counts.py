@@ -87,10 +87,39 @@ def all_books(text):
                   '<div class="bcount" id="bookcount">ابحث بالاسم أو المؤلف.</div>', text, count=1, flags=re.S)
     return text
 
+def author_index(text):
+    text = re.sub(r'<meta name="description" content="[^"]*">',
+                  '<meta name="description" content="مؤلفو المكتبة وكتبهم المتاحة بصيغة PDF، مع روابط لصفحات كل مؤلف.">', text, count=1)
+    text = re.sub(r'<p class="lead">.*?</p>',
+                  '<p class="lead">تصفح مؤلفي المكتبة واطلع على الكتب المتاحة لكل مؤلف.</p>', text, count=1, flags=re.S)
+    text = re.sub(r'\s*<span class="cnt">[^<]*</span>', '', text)
+    return text
+
+def author_page(text):
+    def remove_total(match):
+        tag = match.group(0)
+        return re.sub(
+            r'(content=")([^"]*)(")',
+            lambda m: m.group(1) + re.sub(
+                r'[:：،,]?\s*[0-9٠-٩][0-9٠-٩,،]*\s*(?:كتاب|كتب|books?)\s*(?=بصيغة PDF)',
+                '', m.group(2), flags=re.I) + m.group(3),
+            tag, count=1)
+    text = re.sub(r'<meta\b(?=[^>]*(?:name="description"|property="og:description"|name="twitter:description"))[^>]*>',
+                  remove_total, text, flags=re.I)
+    text = re.sub(r'<p class="lead">.*?</p>',
+                  '<p class="lead">كتب متاحة في المكتبة بصيغة PDF، كلها ملك عام وتحميل مباشر.</p>', text, count=1, flags=re.S)
+    return text
+
+def clean_authors():
+    edit("books/authors/index.html", author_index)
+    for path in sorted((ROOT / "books/authors").glob("*/index.html")):
+        edit(str(path.relative_to(ROOT)), author_page)
+
 for name in ("index.html", "ar.html"):
     edit(name, home)
 edit("books/index.html", books)
 edit("books/all/index.html", all_books)
+clean_authors()
 
 # Search works normally without displaying changing totals.
 p = ROOT / "assets/books-catalog.js"
