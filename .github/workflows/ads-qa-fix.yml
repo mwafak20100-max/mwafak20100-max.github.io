@@ -8,12 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Bump ad script version
+      - name: Set ad script version token
         run: |
           set -e
-          sed -i 's#/assets/adslot\.js?v=3#/assets/adslot.js?v=4#g' functions/_middleware.js
+          sed -i -E 's#/assets/adslot\.js\?v=[0-9]+#/assets/adslot.js?v=5#g' functions/_middleware.js
           grep -n 'adslot.js?v=' functions/_middleware.js || true
           git config user.name "ads-qa-bot"
           git config user.email "ads-qa@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "qa: serve adslot.js v4 (inline 300x250 on books and research)" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "qa: pin ad script to v5 so browsers fetch the inline-ad build" && git push; fi
