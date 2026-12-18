@@ -74,3 +74,9 @@ body.reading .bka,body.reading .bkm{font-size:14px}
 /* opaque sticky bar + anchor offset (2026-12-18) */
 .sitebar{background:#f6f7fb;box-shadow:0 1px 0 #e5e7eb}
 [id]{scroll-margin-top:76px}
+
+/* Phones: a wide table scrolls sideways instead of being cut off
+   (the all-books list and the code tables). */
+@media (max-width:760px){
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+}
