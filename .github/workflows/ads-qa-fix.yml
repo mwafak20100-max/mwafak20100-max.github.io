@@ -14,7 +14,7 @@ jobs:
           echo "== remove legacy /assets/ads.js tag"
           grep -rl 'assets/ads.js' --include='*.html' . > /tmp/hits.txt || true
           echo "files hit: $(wc -l < /tmp/hits.txt)"
-          xargs -r sed -i -E 's#[[:space:]]*<script src="/assets/ads\.js"[^>]*></script>##g' < /tmp/hits.txt
+          xargs -r sed -i -E 's#[[:space:]]*<script src="/assets/ads\.js[^"]*"[^>]*></script>##g' < /tmp/hits.txt
           echo "== dedupe adslot.js includes"
           for f in $(grep -rl 'assets/adslot.js' --include='*.html' .); do
             perl -0pi -e 'my $first=""; s{(<script src="/assets/adslot\.js[^"]*"[^>]*></script>)}{ if($first eq ""){ $first=$1; $1 } else { "" } }ge' "$f"
