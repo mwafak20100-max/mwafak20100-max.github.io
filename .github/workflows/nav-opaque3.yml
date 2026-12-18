@@ -1,0 +1,35 @@
+name: nav-opaque3
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nav-opaque3.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Opaque sticky bar and anchor offset
+        run: |
+          base64 -d <<'B64' | gunzip > /tmp/fix.py
+          H4sICLDJJGsCA3NpdGViYXJfZml4LnB5AGWQTW6DMBCF9z7FiCwgaQ0EKRBR5Q7dV1XlX7BCbNdj
+          Gqood69R21VmMyPNp5n3nrl4FyJ4FsfJcOLh9D+Xr6kXOUNUESvLvkqBmG8JrkgZFJMfUS2xUFY4
+          aexwyueo6TERTMrEZFlGqh04zz5nBRiNOH8DZwGegFkxugBO63QbiqZuWrpv6P64hV1FSjRRJfDG
+          mTgPwc1W9hvd6k7zF+4WiiOT7trXsPcL1LBRB9UpfidvRr7fUAQ3TfTCwmAsjc73XeuXO1nVGA35
+          g5wcrItgLGBPIJUvryH9//WGq1gpn+HRpA/GxiL/y2UNTYxKpsUPmIE30lIBAAA=
+          B64
+          python3 /tmp/fix.py
+          git config user.name "mwafak20100-max"
+          git config user.email "mwafak20100@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Make the sticky bar opaque and offset anchors"
+          for i in 1 2 3 4 5; do
+            git fetch origin main || true
+            git rebase origin/main || git rebase --abort || true
+            if git push; then echo pushed; exit 0; fi
+            sleep 6
+          done
+          echo "push failed"; exit 1
