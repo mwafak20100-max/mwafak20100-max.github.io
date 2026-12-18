@@ -16,3 +16,8 @@
 # let the catch-all below send them to /ar.
 /ar/codes/*  /ar/codes/:splat  200
 /ar/*  /ar  301
+
+# The programs list lives on the home page; a guessed /programs/ URL should
+# land there instead of a 404.
+/programs/  /#programs  301
+/programs  /#programs  301
