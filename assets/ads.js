@@ -28,7 +28,7 @@ var AD_PATHS = [
 ];
 
 var AD_PREFIXES = [
-  "/research/", "/books/", "/learn/", "/ar/codes/"
+  "/research/", "/books/", "/learn/", "/ar/codes/", "/templates/"
 ];
 
 var AD_ZONE = {
