@@ -716,6 +716,39 @@ SHORT = {
     "skyrim": "Skyrim",
 }
 
+AR_SHORT = {
+    "gta-san-andreas": "سان أندرياس",
+    "gta-vice-city": "فايس سيتي",
+    "gta-5": "جراند ثفت أوتو ٥",
+    "gta-4": "جراند ثفت أوتو ٤",
+    "minecraft": "ماينكرافت",
+    "the-sims-4": "سيمز ٤",
+    "age-of-empires-2": "إيج أوف إمبايرز ٢",
+    "doom": "دوم",
+    "warcraft-3": "ووركرافت ٣",
+    "counter-strike-2": "كاونتر سترايك ٢",
+    "heroes-3": "هيروز ٣",
+    "skyrim": "سكايرم",
+}
+
+EN_SHORT = SHORT
+
+# three related games per page, for the internal links block
+RELATED = {
+    "gta-san-andreas": ["gta-vice-city", "gta-5", "gta-4"],
+    "gta-vice-city": ["gta-san-andreas", "gta-5", "gta-4"],
+    "gta-5": ["gta-4", "gta-san-andreas", "gta-vice-city"],
+    "gta-4": ["gta-5", "gta-san-andreas", "gta-vice-city"],
+    "minecraft": ["the-sims-4", "skyrim", "age-of-empires-2"],
+    "the-sims-4": ["minecraft", "skyrim", "gta-5"],
+    "age-of-empires-2": ["warcraft-3", "heroes-3", "counter-strike-2"],
+    "doom": ["counter-strike-2", "skyrim", "minecraft"],
+    "warcraft-3": ["age-of-empires-2", "heroes-3", "doom"],
+    "counter-strike-2": ["doom", "gta-5", "minecraft"],
+    "heroes-3": ["age-of-empires-2", "warcraft-3", "skyrim"],
+    "skyrim": ["minecraft", "the-sims-4", "doom"],
+}
+
 
 def arnum(n):
     return str(n).translate(AR_DIGITS)
@@ -796,7 +829,7 @@ NAV = """<div class="sitebar"><nav class="sitenav" aria-label="أقسام الم
 """
 
 
-def head(title, desc, url, ld, ogimg):
+def head(title, desc, url, ld, ogimg, ogalt="أكواد ألعاب ثابتة — Browser Tools", ogw=1200, ogh=630):
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -816,10 +849,15 @@ def head(title, desc, url, ld, ogimg):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{ogimg}">
+<meta property="og:image:width" content="{ogw}">
+<meta property="og:image:height" content="{ogh}">
+<meta property="og:image:alt" content="{esc(ogalt)}">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{SITE}{ogimg}">
+<meta name="twitter:image:alt" content="{esc(ogalt)}">
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
@@ -877,24 +915,42 @@ def game_page(g, idx):
     url = f"{SITE}{SECTION}{slug}/"
     n = count_codes(g)
     short = SHORT.get(slug, g["ar"])
-    title = f"أكواد {short}: القائمة الكاملة ({arnum(n)} كود ثابت) وطريقة إدخالها"
-    desc = (f"{arnum(n)} كود ثابت للعبة {g['ar']} ({g['en']}) بشرح كل كود وطريقة إدخاله في اللعبة، "
-            f"مع ملف تحميل ومصدر كل كود. آخر تحديث: {TODAY_AR}.")
+    ar_short = AR_SHORT.get(slug, g["ar"])
+    en_short = EN_SHORT.get(slug, g["en"])
+    title = f"أكواد {en_short} — كل أكواد {ar_short} الثابتة ({arnum(n)} كود)"
+    desc = (f"كل أكواد {en_short} ({ar_short}) في مكان واحد: {arnum(n)} كود ثابت بشرح كل كود وطريقة إدخاله "
+            f"في اللعبة، مقسّمين على {arnum(len(g['groups']))} أقسام، ومصدر كل كود مكتوب في آخر الصفحة. "
+            f"آخر تحديث: {TODAY_AR}.")
+    ogimg = f"{SECTION}img/og/{slug}.png"
+    ogalt = f"أكواد {ar_short} ({en_short}) — {arnum(n)} كود ثابت"
+    platforms = [p.strip() for p in g["plat"].split("·") if p.strip()]
     ld = {
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "Article",
                 "@id": url + "#article",
-                "headline": f"أكواد {g['ar']} — القائمة الكاملة بشرح كل كود",
+                "headline": f"أكواد {ar_short} ({en_short}) — كل الأكواد الثابتة بشرح كل كود",
                 "description": desc,
                 "inLanguage": "ar",
                 "datePublished": TODAY_ISO,
                 "dateModified": TODAY_ISO,
                 "isPartOf": {"@id": SITE + "/#website"},
                 "mainEntityOfPage": url,
+                "about": {"@id": url + "#videogame"},
                 "author": {"@type": "Organization", "name": "Browser Tools"},
                 "publisher": {"@type": "Organization", "name": "Browser Tools"},
+                "image": SITE + ogimg,
+            },
+            {
+                "@type": "VideoGame",
+                "@id": url + "#videogame",
+                "name": g["en"],
+                "alternateName": ar_short,
+                "url": url,
+                "gamePlatform": platforms,
+                "genre": g["tag"],
+                "inLanguage": "ar",
             },
             {
                 "@type": "BreadcrumbList",
@@ -913,7 +969,7 @@ def game_page(g, idx):
             },
         ],
     }
-    parts = [head(title, desc, url, ld, "/assets/img/og/index.png")]
+    parts = [head(title, desc, url, ld, ogimg, ogalt)]
     parts.append(f"""
   <main class="ar">
     <p class="crumbs"><a href="/ar">الرئيسية</a> › <a href="{SECTION}">أكواد الألعاب</a> › {esc(g['ar'])}</p>
@@ -927,7 +983,7 @@ def game_page(g, idx):
           <span>آخر تحديث: <b>{TODAY_AR}</b></span>
         </div>
       </div>
-      <img src="{SECTION}img/{slug}.svg" alt="{esc(g['en'])} — أكواد ثابتة" width="640" height="400">
+      <img src="{SECTION}img/{slug}.svg" alt="أكواد لعبة {esc(ar_short)} ({esc(en_short)}) — غلاف صفحة أكواد {esc(ar_short)}" width="640" height="400" loading="eager" decoding="async">
     </div>
     <div class="gnote"><b>الأكواد دي ثابتة، مش برومو</b>الأكواد اللي في الصفحة دي جزء من اللعبة نفسها: مكتوبة جوّاها من يوم ما نزلت ومش بتنتهي. اللي بيتغيّر بس هو إصدار اللعبة، عشان كده كل صفحة مكتوب فيها تاريخ آخر مراجعة.</div>
     <div class="dlwrap">
@@ -960,6 +1016,11 @@ def game_page(g, idx):
         f'<h3 style="font-size:17px;margin:16px 0 4px">{esc(q)}</h3><p style="margin:0">{esc(a)}</p>'
         for q, a in g["faq"]
     )
+    rel_slugs = RELATED.get(slug, [o["slug"] for o in GAMES if o["slug"] != slug][:3])
+    related = "".join(
+        f'<li><a href="{SECTION}{r}/">أكواد {esc(EN_SHORT.get(r, r))} — كل أكواد {esc(AR_SHORT.get(r, r))}</a></li>'
+        for r in rel_slugs
+    ) + f'<li><a href="{SECTION}">كل أكواد الألعاب — {arnum(len(GAMES))} لعبة في صفحة واحدة</a></li>'
     others = "".join(
         f'<a href="{SECTION}{o["slug"]}/"><img src="{SECTION}img/{o["slug"]}.svg" alt="{esc(o["en"])}" loading="lazy" width="640" height="400">'
         f'<b>{esc(o["ar"].split("—")[0].strip())}</b><span>{arnum(count_codes(o))} كود</span></a>'
@@ -971,6 +1032,9 @@ def game_page(g, idx):
       <ul style="margin:0;padding-inline-start:20px">{srcs}</ul>
     </div>
     <div class="card faq"><h2>أسئلة بتتكرر</h2>{faq}</div>
+    <div class="card"><h2 style="font-size:19px;margin:0 0 8px">أكواد ألعاب قريبة</h2>
+      <ul style="margin:0;padding-inline-start:20px">{related}</ul>
+    </div>
     <h2 style="font-size:20px;margin:26px 0 6px">ألعاب تانية بنفس الأكواد الثابتة</h2>
     <div class="ggrid">{others}</div>
     <p style="margin:18px 0 0;font-size:13.5px;color:#6b7280">ملاحظة: إحنا مش بنبيع أكواد ولا بنطلب منك تسجّل دخول. كل الأكواد مكتوبة هنا، والملف تحميله مجاني.</p>
@@ -1035,6 +1099,8 @@ def index_page():
       <span>آخر تحديث: <b>{TODAY_AR}</b></span>
     </div>
     <div class="gnote"><b>إزاي بتتأكد من كود؟</b>كل كود بنطابقه على مصدر مرجعي (ويكي اللعبة أو صفحة الدعم الرسمية)، وبنكتب المصدر في آخر كل صفحة. الكود اللي مش متأكدين منه مش بنكتبه، واللعبة اللي مفيهاش أكواد حقيقية مش بنعملها صفحة.</div>
+    <h2 style="font-size:20px;margin:26px 0 6px">إيه اللي في كل صفحة</h2>
+    <p>كل لعبة ليها صفحة لوحدها فيها: جدول أكواد مقسّم بفئات (صحة وفلوس، أسلحة، مركبات، تحكّم في المباراة، وهكذا)، وكل كود مكتوب جنبه بيعمل إيه بالعربي، وملاحظات التحذير (زي الأكواد اللي بتفشّل مهمة في جاتا)، وطريقة إدخال الكود في اللعبة خطوة بخطوة حسب المنصة، ومصدر كل كود في آخر الصفحة. وفي آخر كل صفحة ملف TXT فيه القائمة كاملة + طريقة الإدخال تقدر تحمّله وتفتحه من غير نت.</p>
     <h2 style="font-size:20px;margin:26px 0 6px">اختار اللعبة</h2>
     <div class="ggrid">{cards}</div>
     <div class="card" style="margin-top:22px"><h2 style="font-size:19px;margin:0 0 8px">الفرق بين «كود ثابت» و«كود برومو»</h2>
