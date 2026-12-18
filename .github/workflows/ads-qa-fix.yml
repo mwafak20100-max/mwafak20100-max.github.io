@@ -8,14 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Apply fixes
+      - name: Bump ad script version
         run: |
           set -e
-          echo "== include templates in ad-script injection"
-          sed -i 's#(books|learn|research)#(books|learn|research|templates)#' functions/_middleware.js
-          grep -n 'staticContentPath =' functions/_middleware.js
-          echo "== commit"
+          sed -i 's#/assets/adslot\.js?v=3#/assets/adslot.js?v=4#g' functions/_middleware.js
+          grep -n 'adslot.js?v=' functions/_middleware.js || true
           git config user.name "ads-qa-bot"
           git config user.email "ads-qa@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "qa: inject ad script on template pages too" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "qa: serve adslot.js v4 (inline 300x250 on books and research)" && git push; fi
