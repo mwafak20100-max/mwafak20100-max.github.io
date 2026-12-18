@@ -1,0 +1,25 @@
+name: ads-cleanup
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ads-cleanup.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove stray ad-script copies
+        run: |
+          for f in "assets/ads (2).js" "assets/ads (3).js" "assets/ads (4).js" "assets/ads (5).js" "assets/ads.js" "functions/_middleware (2).js"; do
+            if [ -e "$f" ]; then git rm -f "$f" && echo "removed: $f"; fi
+          done
+          ls -1 assets | grep -i '^ads' || true
+      - name: Commit and push
+        run: |
+          git config user.name "mwafak20100-max"
+          git config user.email "mwafak20100-max@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Remove stray copies of the ad script" && git push; fi
