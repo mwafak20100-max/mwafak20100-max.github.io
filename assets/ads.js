@@ -12,7 +12,7 @@
  * pages. The tool pages (HEIC to JPG, compress, WebP, QR codes, JSON)
  * are deliberately NOT in the list below. Those pages promise that a
  * file you pick never leaves your device, so they must load nothing from
- * another domain, and the ad frame does come from another domain.
+ * another domain, and the ad itself comes from another domain.
  *
  * The zone also loads only on the Cloudflare Pages host. GitHub Pages
  * keeps serving the same files with no ads at all.
@@ -97,36 +97,48 @@ var AD_ZONE = {
     if (!slot) return false;
     if (slot.getAttribute("data-ad") === "on") return true;
     slot.setAttribute("data-ad", "on");
-    var frame = document.createElement("iframe");
-    frame.title = "Advertisement";
-    frame.width = AD_ZONE.width;
-    frame.height = AD_ZONE.height;
-    frame.setAttribute("scrolling", "no");
-    frame.style.border = "0";
-    frame.style.display = "block";
-    frame.style.background = "transparent";
-    frame.style.maxWidth = "100%";
-    frame.srcdoc =
-      "<!doctype html><html><head><meta charset=\"utf-8\">" +
-      "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>" +
-      "</head><body>" +
-      "<scr" + "ipt>atOptions={'key':'" + AD_ZONE.key + "','format':'iframe','height':" + AD_ZONE.height + ",'width':" + AD_ZONE.width + ",'params':{}};</scr" + "ipt>" +
-      "<scr" + "ipt src=\"https://bauval.org/22/" + AD_ZONE.key + "\"></scr" + "ipt>" +
-      "</body></html>";
-    slot.appendChild(frame);
+
+    /* The Adsterra tag goes straight into the page, inside the slot:
+       Adsterra's terms do not allow their tag inside an iframe we build. */
+    var conf = document.createElement("script");
+    conf.type = "text/javascript";
+    conf.text = "atOptions = {'key':'" + AD_ZONE.key + "','format':'iframe','height':" + AD_ZONE.height + ",'width':" + AD_ZONE.width + ",'params':{}};";
+    slot.appendChild(conf);
+
+    var tag = document.createElement("script");
+    tag.type = "text/javascript";
+    tag.setAttribute("data-cfasync", "false");
+    tag.src = "https://bauval.org/22/" + AD_ZONE.key;
+
+    /* Their loader may write its iframe with document.write. Catch it for
+       the length of the load so the markup lands in the slot instead of
+       replacing the page. */
+    var realWrite = document.write;
+    var realWriteln = document.writeln;
+    var restored = false;
+    function restore() {
+      if (restored) return;
+      restored = true;
+      document.write = realWrite;
+      document.writeln = realWriteln;
+    }
+    document.write = document.writeln = function (html) {
+      slot.insertAdjacentHTML("beforeend", String(html));
+    };
+    tag.onload = restore;
+    tag.onerror = restore;
+    setTimeout(restore, 5000);
+
+    slot.appendChild(tag);
 
     /* an empty ad box looks broken, so take it away when nothing arrives */
     setTimeout(function () {
-      var filled = false;
-      try {
-        var inner = frame.contentDocument;
-        filled = !!(inner && inner.querySelector("iframe, img, ins, object, embed"));
-      } catch (e) { filled = true; }
+      var filled = !!(slot.querySelector("iframe, img, ins, object, embed"));
       if (!filled) {
         var box = slot.closest(".adbox");
         if (box) box.style.display = "none";
       }
-    }, 4000);
+    }, 8000);
 
     return true;
   }
