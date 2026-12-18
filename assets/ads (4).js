@@ -1,0 +1,197 @@
+/* ---- ad settings --------------------------------------------------- *
+ * One banner zone, one switch, and the host and pages it may appear on.
+ *
+ *   AD_ENABLED     the single ad box. When this is false the box is not
+ *                  put in the page at all, so there is no empty space.
+ *   AD_PRO_BUTTON  the paid-version button inside that box. Kept in the
+ *                  code, off until checkout exists: a button that offers
+ *                  something the site cannot sell costs trust.
+ *
+ * WHERE IT MAY APPEAR
+ * Content pages only: the home page, the guide pages and the program
+ * pages. The tool pages (HEIC to JPG, compress, WebP, QR codes, JSON)
+ * are deliberately NOT in the list below. Those pages promise that a
+ * file you pick never leaves your device, so they must load nothing from
+ * another domain, and the ad itself comes from another domain.
+ *
+ * The zone also loads only on the Cloudflare Pages host. GitHub Pages
+ * keeps serving the same files with no ads at all.
+ */
+var AD_ENABLED = false;
+var AD_PRO_BUTTON = false;
+
+var AD_PATHS = [
+  "/", "/ar",
+  "/qr-wifi/", "/json-errors/", "/compress-photo/", "/webp-vs-jpg/",
+  "/auto-clicker/", "/duplicate-files/", "/photos-to-pdf/", "/heic-windows/",
+  "/clickmate/", "/dupfinder/", "/jpg2pdf/"
+];
+
+var AD_PREFIXES = [
+  "/research/", "/books/", "/learn/", "/ar/codes/"
+];
+
+/* Two zones, one per screen size: the 728x90 banner on a wide screen and
+   the 320x50 banner on a phone. A zone only serves the size it was made
+   for, so the size and the key have to be picked together. */
+var AD_ZONE = {
+  key: "fb7d16e1cf41b5620476c60b5db81935",
+  width: 728,
+  height: 90,
+  mobileKey: "21950d481f07bec2c03ace3a24223dc7",
+  mobileWidth: 320,
+  mobileHeight: 50
+};
+
+function adZoneFor(viewWidth) {
+  if (viewWidth < 780) {
+    return { key: AD_ZONE.mobileKey, width: AD_ZONE.mobileWidth, height: AD_ZONE.mobileHeight };
+  }
+  return { key: AD_ZONE.key, width: AD_ZONE.width, height: AD_ZONE.height };
+}
+
+(function () {
+  if (!/(^|\.)pages\.dev$/.test(location.hostname)) return;
+
+  function norm(p) { return p.length > 1 ? p.replace(/\/+$/, "") : p; }
+  var here = norm(location.pathname.replace(/index\.html$/, ""));
+  var allowed = false;
+  for (var i = 0; i < AD_PATHS.length; i++) {
+    if (norm(AD_PATHS[i]) === here) { allowed = true; break; }
+  }
+  if (!allowed) {
+    for (var j = 0; j < AD_PREFIXES.length; j++) {
+      if ((here + "/").indexOf(AD_PREFIXES[j]) === 0) { allowed = true; break; }
+    }
+  }
+  /* The Arabic research section (/research/...) is a content section too,
+     so every page under it may carry the one banner. Tool pages stay out. */
+  if (!allowed && here.indexOf("/research/") === 0) allowed = true;
+  /* The templates section (/templates/...) is content too: same one banner. */
+  if (!allowed && here.indexOf("/templates/") === 0) allowed = true;
+  if (!allowed) return;
+  AD_ENABLED = true;
+
+  var ar = (document.documentElement.lang || "en").indexOf("ar") === 0;
+
+  /* Pages that load common.js get their box from PT.mountAd. Pages that do
+     not (the guide and program pages) get one built here, in the same shape
+     and in the same place: at the top of the content. */
+  function mount() {
+    if (document.getElementById("ad-slot")) return true;
+    var box = document.createElement("div");
+    box.className = "adbox";
+    box.setAttribute("role", "complementary");
+    box.setAttribute("aria-label", ar ? "إعلان" : "Advertisement");
+    box.style.cssText = "max-width:760px;margin:30px auto 0;padding:0 4px;text-align:center";
+
+    var tag = document.createElement("div");
+    tag.className = "adtag";
+    tag.style.cssText = "font-size:10px;letter-spacing:.12em;color:#9aa3af;margin-bottom:6px;text-transform:uppercase";
+    tag.textContent = ar ? "إعلان" : "AD";
+
+    var slot = document.createElement("div");
+    slot.id = "ad-slot";
+    slot.className = "adslot";
+    slot.style.cssText = "min-height:90px;display:flex;justify-content:center;overflow:hidden";
+
+    box.appendChild(tag);
+    box.appendChild(slot);
+
+    var main = document.querySelector("main");
+    if (main) main.insertBefore(box, main.firstChild);
+    else {
+      var bar = document.querySelector(".sitebar") || document.querySelector("header");
+      if (bar && bar.parentNode) bar.parentNode.insertBefore(box, bar.nextSibling);
+      else document.body.insertBefore(box, document.body.firstChild);
+    }
+    return true;
+  }
+
+  function fill() {
+    if (!mount()) return false;
+    var slot = document.getElementById("ad-slot");
+    if (!slot) return false;
+    if (slot.getAttribute("data-ad") === "on") return true;
+    slot.setAttribute("data-ad", "on");
+
+    /* The ad sits above the content, right under the header, so a visitor
+       sees it without scrolling. Boxes built by common.js land at the end
+       of the main block, so lift them to the top. */
+    Array.prototype.forEach.call(document.querySelectorAll(".adbox"), function (b) {
+      var host = b.parentNode;
+      if (host && host.tagName === "MAIN" && host.firstElementChild !== b) {
+        host.insertBefore(b, host.firstElementChild);
+      }
+    });
+
+    var zone = adZoneFor(window.innerWidth);
+    slot.style.minHeight = zone.height + "px";
+
+    /* The Adsterra tag goes straight into the page, inside the slot:
+       Adsterra's terms do not allow their tag inside an iframe we build. */
+    var conf = document.createElement("script");
+    conf.type = "text/javascript";
+    conf.text = "atOptions = {'key':'" + zone.key + "','format':'iframe','height':" + zone.height + ",'width':" + zone.width + ",'params':{}};";
+    slot.appendChild(conf);
+
+    var tag = document.createElement("script");
+    tag.type = "text/javascript";
+    tag.setAttribute("data-cfasync", "false");
+    tag.src = "https://bauval.org/22/" + zone.key;
+
+    /* Their loader may write its iframe with document.write. Catch it for
+       the length of the load so the markup lands in the slot instead of
+       replacing the page. */
+    var realWrite = document.write;
+    var realWriteln = document.writeln;
+    var restored = false;
+    function restore() {
+      if (restored) return;
+      restored = true;
+      document.write = realWrite;
+      document.writeln = realWriteln;
+    }
+    document.write = document.writeln = function (html) {
+      slot.insertAdjacentHTML("beforeend", String(html));
+    };
+    tag.onload = restore;
+    tag.onerror = restore;
+    setTimeout(restore, 5000);
+
+    slot.appendChild(tag);
+
+    /* An empty ad box looks broken, so it goes away after a while. The
+       check keeps running: on a slow phone the ad can arrive later than
+       the first look, and hiding a box that is about to fill would hide a
+       real ad. */
+    var box = slot.closest(".adbox");
+    var looks = 0;
+    var watcher = setInterval(function () {
+      var filled = !!(slot.querySelector("iframe, img, ins, object, embed"));
+      if (filled) {
+        if (box) box.style.display = "";
+        clearInterval(watcher);
+        return;
+      }
+      looks += 1;
+      if (looks === 21 && box) box.style.display = "none";
+      if (looks >= 85) clearInterval(watcher);
+    }, 700);
+
+    return true;
+  }
+
+  function start() {
+    var tries = 0;
+    var timer = setInterval(function () {
+      if (fill() || ++tries > 40) clearInterval(timer);
+    }, 100);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
