@@ -531,11 +531,39 @@ function toolPage(lang) {
 
 /* ---------- the ad page on the way ---------------------------------- */
 
-function redirectPage(lang, target, code) {
+function fileInfo(parsed) {
+  var base = parsed.pathname.split("/").pop() || parsed.hostname;
+  try { base = decodeURIComponent(base); } catch (e) {}
+  var dot = base.lastIndexOf(".");
+  var ext = dot > 0 ? base.slice(dot + 1).toLowerCase() : "";
+  var kinds = { pdf: "PDF", exe: "Windows app", docx: "Word", doc: "Word", xlsx: "Excel", xls: "Excel", pptx: "PowerPoint", zip: "ZIP archive", rar: "RAR archive", epub: "EPUB", mp3: "Audio", wav: "Audio", mp4: "Video", png: "Image", jpg: "Image", jpeg: "Image", gif: "Image" };
+  return { name: base, kind: kinds[ext] || (ext ? ext.toUpperCase() + " file" : "File") };
+}
+
+async function fileMeta(target) {
+  try {
+    var res = await fetch(target, { method: "HEAD", cf: { cacheTtl: 600 } });
+    if (!res || !res.ok) return null;
+    var len = Number(res.headers.get("content-length") || 0);
+    return { bytes: len > 0 ? len : 0 };
+  } catch (e) { return null; }
+}
+
+function prettyBytes(n) {
+  if (!n || n <= 0) return "";
+  if (n >= 1048576) return (n / 1048576).toFixed(n >= 10485760 ? 0 : 1) + " MB";
+  if (n >= 1024) return Math.round(n / 1024) + " KB";
+  return n + " B";
+}
+
+async function redirectPage(lang, target, code) {
   const ar = lang === "ar";
   const parsed = new URL(target);
   const host = parsed.hostname;
   const prettyTarget = target.length > 120 ? target.slice(0, 117) + "…" : target;
+  const file = fileInfo(parsed);
+  const meta = await fileMeta(target);
+  const fileLine = [file.kind, prettyBytes(meta && meta.bytes)].filter(Boolean).join(" · ");
   const body = `
   <main>
     ${AD_ON_REDIRECT ? `<div class="adbox" id="adbox" role="complementary" aria-label="${ar ? "إعلان" : "Advertisement"}" style="display:none">
@@ -545,14 +573,15 @@ function redirectPage(lang, target, code) {
     <h1>${ar ? "لحظة واحدة قبل ما تكمل" : "One moment before you go"}</h1>
     <p class="lead">${ar ? "اللينك ده بيوديك على:" : "This short link takes you to:"}</p>
     <div class="card" style="margin-top:6px">
-      <p style="margin:0;font-weight:600;font-size:18px" dir="ltr">${esc(host)}</p>
-      <p style="margin:8px 0 0;color:var(--muted);word-break:break-all" dir="ltr"><code>${esc(prettyTarget)}</code></p>
+      <p style="margin:0;font-weight:700;font-size:19px;word-break:break-word" dir="ltr">${esc(file.name)}</p>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:14px" dir="ltr">${esc(fileLine)}</p>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:13px" dir="ltr">${esc(host)}</p>
       <p class="lead" style="margin:14px 0 0">${ar
         ? "لو مش عارف العنوان ده، اقفل الصفحة. الصفحة دي بتعرض إعلان واحد وهو اللي مخلي الموقع مجاني."
         : "If you do not recognise that address, close this page. This page shows one ad, and that ad is what keeps this site free."}</p>
     </div>
     <div class="row" style="margin-top:18px">
-      <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer">${ar
+      <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer" style="display:block;width:100%;box-sizing:border-box;text-align:center;font-size:18px;font-weight:700;padding:16px 18px">${ar
         ? "كمّل دلوقتي" : "Continue to download"}</a>
     </div>
     <p class="lead" style="margin-top:22px;font-size:14px">${ar
@@ -607,7 +636,7 @@ function redirectPage(lang, target, code) {
       if (adBox) adBox.style.display = "";
       return;
     }
-    if (adChecks >= 12) {
+    if (adChecks >= 9) {
       clearInterval(adTimer);
       if (adBox && adBox.parentNode) adBox.parentNode.removeChild(adBox);
     }
@@ -876,10 +905,10 @@ export async function onRequest(context) {
           ).bind(new Date().toISOString(), code).run().catch(() => {});
           if (context.waitUntil) context.waitUntil(programCounted);
         } catch (e) {}
-        return htmlPage(redirectPage(lang, target, code), 200, {
+        return htmlPage(await redirectPage(lang, target, code), 200, {
           "cache-control": "no-store",
           "x-robots-tag": "noindex,nofollow,noarchive",
-          "referrer-policy": "no-referrer",
+          "referrer-policy": "strict-origin-when-cross-origin",
           "vary": "Accept-Language"
         });
       }
@@ -893,10 +922,10 @@ export async function onRequest(context) {
         "UPDATE links SET clicks = clicks + 1, last_click_at = ? WHERE code = ?"
       ).bind(new Date().toISOString(), code).run().catch(() => {});
       if (context.waitUntil) context.waitUntil(counted);
-      return htmlPage(redirectPage(lang, row.url, code), 200, {
+      return htmlPage(await redirectPage(lang, row.url, code), 200, {
         "cache-control": "no-store",
         "x-robots-tag": "noindex,nofollow,noarchive",
-        "referrer-policy": "no-referrer",
+        "referrer-policy": "strict-origin-when-cross-origin",
         "vary": "Accept-Language"
       });
     }
