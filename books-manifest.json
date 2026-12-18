@@ -740,5 +740,35 @@
     "title": "سنن الترمذي",
     "pages": 667,
     "lang": "ar"
+  },
+  {
+    "slug": "sunan-darimi",
+    "title": "سنن الدارمي",
+    "pages": 463,
+    "lang": "ar"
+  },
+  {
+    "slug": "sahih-ibn-khuzaymah",
+    "title": "صحيح ابن خزيمة",
+    "pages": 632,
+    "lang": "ar"
+  },
+  {
+    "slug": "zad-al-maad",
+    "title": "زاد المعاد في هدي خير العباد",
+    "pages": 1030,
+    "lang": "ar"
+  },
+  {
+    "slug": "ilam-al-muwaqqiin",
+    "title": "إعلام الموقعين عن رب العالمين",
+    "pages": 774,
+    "lang": "ar"
+  },
+  {
+    "slug": "ihya-ulum-al-din",
+    "title": "إحياء علوم الدين",
+    "pages": 785,
+    "lang": "ar"
   }
 ]
