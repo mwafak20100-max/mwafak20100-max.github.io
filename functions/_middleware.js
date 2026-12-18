@@ -24,6 +24,39 @@ const AD_ZONE_KEY = "fb7d16e1cf41b5620476c60b5db81935";
 const AD_ZONE_KEY_MOBILE = "21950d481f07bec2c03ace3a24223dc7";
 const AD_ON_REDIRECT = true;
 
+/* The site's own programs. The download button on a program page points
+   straight at the .exe, so each file gets a short code that resolves to it
+   and passes through the same ad page as every other download. */
+const PROGRAM_FILES = {
+  "p-clickmate": "/clickmate/ClickMate.exe",
+  "p-dupfinder": "/dupfinder/DupFinder.exe",
+  "p-jpg2pdf": "/jpg2pdf/JPG2PDF.exe",
+  "p-imagemate": "/imagemate/ImageMate.exe",
+  "p-squeezemate": "/squeezemate/SqueezeMate.exe",
+  "p-videosqueeze": "/videosqueeze/VideoSqueeze.exe",
+  "p-videotrim": "/videotrim/VideoTrim.exe",
+  "p-videogif": "/videogif/VideoGif.exe",
+  "p-dupshift": "/dupshift/DupShift.exe",
+  "p-audioshift": "/audioshift/AudioShift.exe",
+  "p-cueshift": "/cueshift/CueShift.exe",
+  "p-nameshift": "/nameshift/NameShift.exe",
+  "p-pdftoimages": "/pdftoimages/PdfToImages.exe",
+  "p-picstopdf": "/picstopdf/PicsToPdf.exe",
+  "p-pdfpages": "/pdfpages/PdfPages.exe",
+  "p-pdftarget": "/pdftarget/PdfTarget.exe",
+  "p-resizemate": "/resizemate/ResizeMate.exe",
+  "p-collagekit": "/collagekit/CollageKit.exe",
+  "p-toneclip": "/toneclip/ToneClip.exe",
+  "p-gridsplit": "/gridsplit/GridSplit.exe",
+  "p-sizefit": "/sizefit/SizeFit.exe",
+  "p-shredmate": "/shredmate/ShredMate.exe",
+  "p-pdfmate": "/pdfmate/PDFMate.exe",
+  "p-pdfslim": "/pdfslim/PdfSlim.exe",
+  "p-audiomate": "/audiomate/AudioMate.exe",
+  "p-invoicemate": "/invoicemate/InvoiceMate.exe",
+};
+const PROGRAM_CODE = /^p-[a-z0-9]{2,40}$/;
+
 const SHORTENER_HOSTS = [
   "bit.ly", "bitly.com", "tinyurl.com", "t.co", "goo.gl", "is.gd", "v.gd",
   "cutt.ly", "rb.gy", "shorturl.at", "rebrand.ly", "ow.ly", "buff.ly",
@@ -780,12 +813,14 @@ function downloadTargetKey(raw, baseUrl) {
     /^\/mwafak20100-max\/mwafak20100-max\.github\.io\/releases\/download\/library-pdfs\/[^/]+\.pdf$/i.test(path);
   const localDownload = target.hostname === SELF_HOST &&
     /^\/(?:books|templates)\/files\/[a-z0-9._-]+\.(?:pdf|docx|xlsx)$/i.test(path);
-  return bookRelease || localDownload ? target.href : null;
+  const programFile = target.hostname === SELF_HOST &&
+    /^\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(?:exe|msi|zip|apk)$/i.test(path);
+  return bookRelease || localDownload || programFile ? target.href : null;
 }
 
 async function rewriteDownloadLinks(html, baseUrl, db) {
   if (!db) return html;
-  const hasDownloads = /href\s*=\s*(["'])(?:https?:\/\/github\.com\/mwafak20100-max\/mwafak20100-max\.github\.io\/releases\/download\/library-pdfs\/[^"']+\.pdf|\/(?:books|templates)\/files\/[^"']+\.(?:pdf|docx|xlsx))["']/i.test(html);
+  const hasDownloads = /href\s*=\s*(["'])(?:https?:\/\/github\.com\/mwafak20100-max\/mwafak20100-max\.github\.io\/releases\/download\/library-pdfs\/[^"']+\.pdf|\/(?:books|templates)\/files\/[^"']+\.(?:pdf|docx|xlsx)|[^"']*\.(?:exe|msi|zip|apk))["']/i.test(html);
   if (!hasDownloads) return html;
   const result = await db.prepare("SELECT code, url FROM links").all();
   const byUrl = new Map();
@@ -794,7 +829,10 @@ async function rewriteDownloadLinks(html, baseUrl, db) {
   }
   return html.replace(/(\bhref\s*=\s*)(["'])(.*?)\2/gi, (whole, prefix, quote, raw) => {
     const key = downloadTargetKey(raw.replace(/&amp;/gi, "&"), baseUrl);
-    const code = key && byUrl.get(key);
+    if (!key) return whole;
+    const program = /^https?:\/\/mwafak-tools\.pages\.dev\/([a-z0-9-]+)\/[A-Za-z0-9._-]+\.(?:exe|msi|zip|apk)$/i.exec(key);
+    if (program) return `${prefix}${quote}https://${SELF_HOST}/s/p-${program[1].toLowerCase()}${quote}`;
+    const code = byUrl.get(key);
     return code ? `${prefix}${quote}https://${SELF_HOST}/s/${code}${quote}` : whole;
   });
 }
@@ -815,7 +853,7 @@ export async function onRequest(context) {
     if (path.startsWith("/s/")) {
       const code = path.slice(3).replace(/\/+$/, "");
       const lang = pickLang(request);
-      if (!/^[a-z0-9]{4,16}$/i.test(code)) {
+      if (!/^[a-z0-9-]{4,40}$/i.test(code)) {
         return htmlPage(missingPage(lang), 404, { "cache-control": "no-store", "x-robots-tag": "noindex" });
       }
       if (!env.DB) {
@@ -826,6 +864,26 @@ export async function onRequest(context) {
           body: `<main><h1>${lang === "ar" ? "التخزين مش جاهز" : "Storage not ready"}</h1><p class="lead">${lang === "ar" ? "قاعدة البيانات مش مربوطة لسه." : "The database binding is missing."}</p></main>`
         }), 503, { "cache-control": "no-store" });
       }
+      if (PROGRAM_CODE.test(code) && PROGRAM_FILES[code]) {
+        const target = "https://" + SELF_HOST + PROGRAM_FILES[code];
+        try {
+          await ensureSchema(env);
+          await env.DB.prepare(
+            "INSERT OR IGNORE INTO links (code, url, created_at, clicks, last_click_at) VALUES (?, ?, ?, 0, NULL)"
+          ).bind(code, target, new Date().toISOString()).run();
+          const programCounted = env.DB.prepare(
+            "UPDATE links SET clicks = clicks + 1, last_click_at = ? WHERE code = ?"
+          ).bind(new Date().toISOString(), code).run().catch(() => {});
+          if (context.waitUntil) context.waitUntil(programCounted);
+        } catch (e) {}
+        return htmlPage(redirectPage(lang, target, code), 200, {
+          "cache-control": "no-store",
+          "x-robots-tag": "noindex,nofollow,noarchive",
+          "referrer-policy": "no-referrer",
+          "vary": "Accept-Language"
+        });
+      }
+
       await ensureSchema(env);
       const row = await env.DB.prepare("SELECT url FROM links WHERE code = ?").bind(code).first();
       if (!row || !row.url) {
@@ -864,11 +922,12 @@ export async function onRequest(context) {
     const staticContentPath = /^\/(books|learn|research)\//.test(path);
     const downloadContentPath = /^\/(books|templates)\//.test(path);
     const analyticsPath = /^\/(books|learn|spin|shortener)\//.test(path);
-    if (!staticContentPath && !analyticsPath && !downloadContentPath) return response;
+    const programPath = /^\/[a-z0-9-]+\/?$/.test(path);
+    if (!staticContentPath && !analyticsPath && !downloadContentPath && !programPath) return response;
     const type = response.headers.get("content-type") || "";
     if (type.indexOf("text/html") === -1) return response;
     let patched = await response.text();
-    if (downloadContentPath && env.DB) patched = await rewriteDownloadLinks(patched, url.href, env.DB);
+    if ((downloadContentPath || programPath) && env.DB) patched = await rewriteDownloadLinks(patched, url.href, env.DB);
     if (staticContentPath && patched.indexOf('rel="canonical"') === -1) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
