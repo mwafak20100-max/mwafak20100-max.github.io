@@ -1,0 +1,161 @@
+name: sitemap
+# Keeps both sitemaps complete after any publish workflow unpacks a bundle
+# into the repo. Add-only: existing entries keep their lastmod/hreflang.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sitemap
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Ensure every page has a canonical
+        run: |
+          python3 - <<'PY'
+          import os, re
+          BASE = "https://mwafak-tools.pages.dev"
+          changed = 0
+          for root, dirs, files in os.walk("."):
+              if "/.git" in root or root.startswith("./.github") or root.startswith("./functions"):
+                  continue
+              for f in files:
+                  if not f.endswith(".html"):
+                      continue
+                  p = os.path.join(root, f)[2:]
+                  if re.match(r"^(404\.html|google|0be5)", p):
+                      continue
+                  s = open(p, encoding="utf-8", errors="ignore").read()
+                  if 'rel="canonical"' in s:
+                      continue
+                  if p == "index.html":
+                      u = "/"
+                  elif p.endswith("/index.html"):
+                      u = "/" + p[:-11] + "/"
+                  else:
+                      u = "/" + p[:-5]
+                  tag = '<link rel="canonical" href="%s%s">' % (BASE, u)
+                  if "</title>" in s:
+                      s = s.replace("</title>", "</title>\n" + tag, 1)
+                  elif "<head>" in s:
+                      s = s.replace("<head>", "<head>\n" + tag, 1)
+                  else:
+                      continue
+                  open(p, "w", encoding="utf-8").write(s)
+                  changed += 1
+          print("canonicals added:", changed)
+          PY
+      - name: Regenerate sitemaps
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          BASE = "https://mwafak-tools.pages.dev"
+          SKIP = {"/ar"}  # /ar now 301s to /
+          def read(p):
+              return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+          def blocks(x):
+              return re.findall(r"<url>.*?</url>", x, re.S)
+          def loc(b):
+              m = re.search(r"<loc>([^<]+)</loc>", b)
+              return m.group(1) if m else ""
+          have = {}
+          for f in ("sitemap.xml", "sitemap-books.xml"):
+              for b in blocks(read(f)):
+                  u = loc(b).replace(BASE, "") or "/"
+                  have[u] = b
+          have.pop("/ar", None)
+          def fix_alt(u, b):
+              if u not in ("/", "/en/"):
+                  return b
+              b = re.sub(r"\s*<xhtml:link[^>]*/>", "", b)
+              alts = ['<xhtml:link rel="alternate" hreflang="ar" href="%s/"/>' % BASE,
+                      '<xhtml:link rel="alternate" hreflang="en" href="%s/en/"/>' % BASE,
+                      '<xhtml:link rel="alternate" hreflang="x-default" href="%s/"/>' % BASE]
+              return b.replace("<lastmod>", "\n    ".join(alts) + "\n    <lastmod>", 1)
+          for u in ("/", "/en/"):
+              if u in have:
+                  have[u] = fix_alt(u, have[u])
+          pages = {}
+          for root, dirs, files in os.walk("."):
+              if "/.git" in root or root.startswith("./.github") or root.startswith("./functions"):
+                  continue
+              for f in files:
+                  if not f.endswith(".html"):
+                      continue
+                  p = os.path.join(root, f)[2:]
+                  if re.match(r"^(404\.html|google|0be5)", p):
+                      continue
+                  s = open(p, encoding="utf-8", errors="ignore").read()
+                  m = re.search(r'<link[^>]+rel="canonical"[^>]+href="([^"]+)"', s)
+                  if m and m.group(1).startswith(BASE):
+                      u = m.group(1).replace(BASE, "") or "/"
+                  elif p == "index.html":
+                      u = "/"
+                  elif p.endswith("/index.html"):
+                      u = "/" + p[:-11] + "/"
+                  else:
+                      u = "/" + p[:-5]
+                  if u in SKIP:
+                      continue
+                  if u.startswith("/books/authors/") and u.count("/") == 4:
+                      n = re.search(r"(\d+)\s*كتب", s)
+                      if n and int(n.group(1)) < 3:
+                          continue
+                  pages[u] = p
+          def lastmod(p):
+              try:
+                  r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", p],
+                                     capture_output=True, text=True).stdout.strip()
+              except Exception:
+                  r = ""
+              return r or "2026-12-18"
+          def prio(u):
+              if u == "/":
+                  return "1.0"
+              if u in ("/en/", "/books/", "/ar/game-codes/", "/ar/codes/", "/research/", "/templates/", "/learn/"):
+                  return "0.9"
+              if u.startswith("/books/authors/"):
+                  return "0.4"
+              if u.startswith("/books"):
+                  return "0.7"
+              if u.startswith("/ar/game-codes/"):
+                  return "0.8"
+              return "0.6"
+          new = 0
+          for u in sorted(pages):
+              if u in have:
+                  continue
+              have[u] = ("  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n"
+                         "    <priority>%s</priority>\n  </url>" % (BASE, u, lastmod(pages[u]), prio(u)))
+              new += 1
+          main = [b for u, b in have.items() if not u.startswith("/books")]
+          books = [b for u, b in have.items() if u.startswith("/books")]
+          head = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+                  '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
+          open("sitemap.xml", "w", encoding="utf-8").write(head + "\n".join(main) + "\n</urlset>\n")
+          open("sitemap-books.xml", "w", encoding="utf-8").write(head + "\n".join(books) + "\n</urlset>\n")
+          print("pages", len(pages), "added", new, "main", len(main), "books", len(books))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "sitemaps unchanged"
+            exit 0
+          fi
+          git commit -m "Sitemaps: refresh after publish"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            git push && break
+            sleep 5
+          done
