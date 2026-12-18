@@ -768,8 +768,17 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
 .ggrid span{display:block;font-size:13px;color:#6b7280;margin-top:2px}
 @media(max-width:640px){
  .gchero img{width:100%}
- table.gc{font-size:14px}
- table.gc td.cd code{font-size:13.5px}
+ /* phones: each code becomes its own small card instead of a 3-column table */
+ table.gc{display:block;overflow:visible;font-size:15px}
+ table.gc thead{display:none}
+ table.gc tbody,table.gc tr,table.gc td{display:block;width:auto}
+ table.gc tr{border:1px solid #e9edf3;border-radius:12px;padding:11px 13px;margin:0 0 10px;background:#fff}
+ table.gc td{border:0;padding:0 0 5px;min-width:0}
+ table.gc td.cd{white-space:normal}
+ table.gc td.cd code{font-size:15px;font-weight:700;padding:5px 9px}
+ table.gc td.ef{font-weight:600;color:#1f2328}
+ table.gc td.nt{color:#6b7280;font-size:13px}
+ table.gc td.nt:empty{display:none}
 }
 </style>
 """
