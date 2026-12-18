@@ -1,4 +1,6 @@
 
+publish 4 calculator tool pages 2026-12-18 08:05
+
 search box css fix 2026-12-18 08:00
 
 rebuild research index + nav cleanup 2026-12-18 07:58
