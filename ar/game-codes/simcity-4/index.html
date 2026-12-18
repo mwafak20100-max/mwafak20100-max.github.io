@@ -168,8 +168,10 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
  table.gc tbody,table.gc tr,table.gc td{display:block;width:auto}
  table.gc tr{border:1px solid #e9edf3;border-radius:12px;padding:11px 13px;margin:0 0 10px;background:#fff}
  table.gc td{border:0;padding:0 0 5px;min-width:0}
- table.gc td.cd{white-space:normal}
- table.gc td.cd code{font-size:15px;font-weight:700;padding:5px 9px}
+ table.gc td.cd{white-space:normal;width:auto}
+ table.gc td.cd code{display:inline-block;max-width:100%;font-size:15px;font-weight:700;padding:5px 9px;
+  white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+ .ccbtn{display:block;width:100%;margin-top:9px;text-align:center;padding:10px 12px}
  table.gc td.ef{font-weight:600;color:#1f2328}
  table.gc td.nt{color:#6b7280;font-size:13px}
  table.gc td.nt:empty{display:none}
@@ -357,8 +359,13 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
     ctx.font = '800 52px ' + fam;
     ctx.fillText(cfg.game || '', S/2, 232);
     ctx.fillStyle = 'rgba(255,255,255,.66)';
-    ctx.font = '600 30px ' + fam;
+    var enSize = 30;
     ctx.direction = 'ltr';
+    ctx.font = '600 ' + enSize + 'px ' + fam;
+    while (enSize > 18 && ctx.measureText(cfg.en || '').width > S - 260){
+      enSize -= 2;
+      ctx.font = '600 ' + enSize + 'px ' + fam;
+    }
     ctx.fillText(cfg.en || '', S/2, 288);
     ctx.direction = 'rtl';
 
