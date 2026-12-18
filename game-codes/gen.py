@@ -909,16 +909,16 @@ def game_page(g, idx):
   <main class="ar">
     <p class="crumbs"><a href="/ar">الرئيسية</a> › <a href="{SECTION}">أكواد الألعاب</a> › {esc(g['ar'])}</p>
     <div class="gchero">
-      <img src="{SECTION}img/{slug}.svg" alt="{esc(g['en'])} — أكواد ثابتة" width="640" height="400">
       <div class="hx">
         <h1>أكواد {esc(short)} — {arnum(n)} كود ثابت</h1>
-        <p class="lead" style="margin:0">{esc(g['ar'])} ({esc(g['en'])}) — كل الأكواد الثابتة في صفحة واحدة، كل كود مكتوب جنبه بيعمل إيه، ومعاه طريقة إدخاله في اللعبة.</p>
+        <p class="lead" style="margin:0">كل الأكواد الثابتة في {esc(g['ar'])} في صفحة واحدة: كل كود مكتوب جنبه بيعمل إيه، ومعاه طريقة إدخاله في اللعبة.</p>
         <div class="gmeta">
           <span><b>{arnum(n)}</b> كود</span>
           <span>المنصات: <b>{esc(g['plat'])}</b></span>
           <span>آخر تحديث: <b>{TODAY_AR}</b></span>
         </div>
       </div>
+      <img src="{SECTION}img/{slug}.svg" alt="{esc(g['en'])} — أكواد ثابتة" width="640" height="400">
     </div>
     <div class="gnote"><b>الأكواد دي ثابتة، مش برومو</b>الأكواد اللي في الصفحة دي جزء من اللعبة نفسها: مكتوبة جوّاها من يوم ما نزلت ومش بتنتهي. اللي بيتغيّر بس هو إصدار اللعبة، عشان كده كل صفحة مكتوب فيها تاريخ آخر مراجعة.</div>
     <div class="dlwrap">
