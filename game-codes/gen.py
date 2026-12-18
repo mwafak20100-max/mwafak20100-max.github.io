@@ -1778,6 +1778,55 @@ def games_page():
     return body
 
 
+def og_page(g):
+    """A 1200x630 social card, rendered to PNG by the workflow."""
+    slug = g["slug"]
+    n = count_codes(g)
+    short = SHORT.get(slug, g["en"])
+    ar_short = AR_SHORT.get(slug, g["ar"])
+    en_short = EN_SHORT.get(slug, g["en"])
+    mono = g["mono"]
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+*{{box-sizing:border-box}}
+html,body{{margin:0;padding:0;width:1200px;height:630px;overflow:hidden}}
+body{{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;
+ background:linear-gradient(135deg,{g['c1']} 0%,{g['c2']} 100%);position:relative}}
+.grid{{position:absolute;inset:0;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:54px 54px}}
+.veil{{position:absolute;inset:0;background:rgba(4,8,20,.45)}}
+.wrap{{position:relative;padding:52px 64px;height:100%;display:flex;flex-direction:column;justify-content:space-between}}
+.top{{display:flex;justify-content:space-between;align-items:center}}
+.site{{font-size:26px;font-weight:600;opacity:.9;direction:ltr}}
+.pill{{background:#ffffff26;border:1px solid #ffffff4d;border-radius:999px;padding:10px 24px;font-size:24px;font-weight:700}}
+.mid h1{{margin:0;font-size:66px;font-weight:800;line-height:1.25}}
+.mid .en{{font-size:30px;opacity:.85;margin-top:6px;direction:ltr;text-align:right}}
+.mono{{position:absolute;left:64px;bottom:96px;font-size:180px;font-weight:800;opacity:.13;direction:ltr}}
+.bot{{display:flex;justify-content:space-between;align-items:flex-end}}
+.count{{font-size:34px;font-weight:800;background:#ffffff1f;border:1px solid #ffffff40;border-radius:16px;padding:12px 26px}}
+.tag{{font-size:26px;opacity:.85}}
+</style></head>
+<body>
+<div class="grid"></div><div class="veil"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="site">mwafak-tools.pages.dev</div>
+    <div class="pill">أكواد ألعاب ثابتة</div>
+  </div>
+  <div class="mid">
+    <h1>أكواد {esc(ar_short)}</h1>
+    <div class="en">{esc(en_short)}</div>
+  </div>
+  <div class="bot">
+    <div class="count">{arnum(n)} كود بشرحه ومصدره</div>
+    <div class="tag">{esc(g['tag'])} · {esc(g['plat'].split('·')[0].strip())}</div>
+  </div>
+</div>
+<div class="mono">{esc(mono)}</div>
+</body></html>
+"""
+
+
 def pdf_font_face():
     path = os.environ.get("PDF_FONT")
     if not path or not os.path.exists(path):
@@ -1975,6 +2024,14 @@ def main():
     print("games page written:", len(GAMES_SITE))
 
     # print-ready HTML for the PDF sheets; the workflow turns each into a PDF
+    ogdir = os.environ.get("OG_SRC_DIR")
+    if ogdir:
+        os.makedirs(ogdir, exist_ok=True)
+        for g in GAMES:
+            with open(os.path.join(ogdir, g["slug"] + ".html"), "w", encoding="utf-8") as f:
+                f.write(og_page(g))
+        print("og sources written:", len(GAMES))
+
     pdfdir = os.environ.get("PDF_SRC_DIR")
     if pdfdir:
         os.makedirs(pdfdir, exist_ok=True)
