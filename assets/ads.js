@@ -87,7 +87,7 @@ var AD_ZONE = {
 
     var foot = document.querySelector("footer");
     if (foot && foot.parentNode) foot.parentNode.insertBefore(box, foot);
-    else (document.querySelector(".wrap") || document.body).appendChild(box);
+    else document.body.appendChild(box);
     return true;
   }
 
