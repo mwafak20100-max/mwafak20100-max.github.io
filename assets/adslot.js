@@ -236,7 +236,7 @@ function adZoneFor(viewWidth) {
     box.className = "adbox";
     box.setAttribute("role", "complementary");
     box.setAttribute("aria-label", ar ? "إعلان" : "Advertisement");
-    box.style.cssText = "max-width:320px;margin:30px auto;padding:0 4px;text-align:center";
+    box.style.cssText = "max-width:320px;margin:30px auto;padding:0 4px;text-align:center;height:auto;overflow:visible";
 
     var tag = document.createElement("div");
     tag.className = "adtag";
