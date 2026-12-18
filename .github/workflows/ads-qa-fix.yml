@@ -8,12 +8,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set ad script version token
+      - name: Restore ad injection rules
         run: |
-          set -e
-          sed -i -E 's#/assets/adslot\.js\?v=[0-9]+#/assets/adslot.js?v=6#g' functions/_middleware.js
-          grep -n 'adslot.js?v=' functions/_middleware.js || true
+          python3 - <<'PATCH'
+          import re
+          p='functions/_middleware.js'
+          s=open(p,encoding='utf-8').read()
+          o=s
+          # 1) templates get the ad script again
+          s2=re.sub(r'const staticContentPath = /\^\\/\(books\|learn\|research\)\\//',
+                    'const staticContentPath = /^\\\\/(books|learn|research|templates)\\\\//', s)
+          assert s2!=s, 'staticContentPath not changed'
+          s=s2
+          # 2) one copy of the ad script: normalise any version token to v6 before injecting
+          old='    if (staticContentPath && patched.indexOf("/assets/adslot.js?v=6") === -1) {'
+          new='''    patched = patched.replace(/\\/assets\\/adslot\\.js\\?v=\\d+/g, "/assets/adslot.js?v=6");
+              if (staticContentPath && patched.indexOf("/assets/adslot.js?v=6") === -1) {'''
+          assert old in s, 'inject anchor missing'
+          s=s.replace(old,new,1)
+          open(p,'w',encoding='utf-8').write(s)
+          print('patched', len(o), '->', len(s))
+          PATCH
+          node --check functions/_middleware.js
           git config user.name "ads-qa-bot"
           git config user.email "ads-qa@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "qa: pin ad script to v5 so browsers fetch the inline-ad build" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "qa: restore template ad injection and single v6 script tag" && git push; fi
