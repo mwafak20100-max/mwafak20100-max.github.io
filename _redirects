@@ -3,7 +3,8 @@
 
 # Arabic pages live as files (/ar, /heic-to-jpg/ar ...), so a trailing slash or an
 # /ar/<tool>/ path would 404. Send each one to the real Arabic page.
-/ar/index.html  /ar  301
+/ar  /  301
+/ar/index.html  /  301
 /ar/heic-to-jpg/  /heic-to-jpg/ar  301
 /ar/compress/  /compress/ar  301
 /ar/webp/  /webp/ar  301
@@ -17,7 +18,7 @@
 /ar/codes/*  /ar/codes/:splat  200
 # Game code pages are real files under /ar/game-codes/.
 /ar/game-codes/*  /ar/game-codes/:splat  200
-/ar/*  /ar  301
+/ar/*  /  301
 
 # The programs list lives on the home page; a guessed /programs/ URL should
 # land there instead of a 404.
