@@ -1,0 +1,22 @@
+name: game-codes
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/game-codes.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the game codes section
+        run: python3 game-codes/gen.py .
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the game cheat codes section (12 games)" || echo "nothing to commit"
+          git push
