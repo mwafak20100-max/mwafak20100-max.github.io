@@ -982,8 +982,8 @@ export async function onRequest(context) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
     }
-    if (staticContentPath && patched.indexOf("/assets/adslot.js?v=5") === -1) {
-      patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=5"></script>\n</body>');
+    if (staticContentPath && patched.indexOf("/assets/adslot.js?v=6") === -1) {
+      patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=6"></script>\n</body>');
     }
     if (analyticsPath) patched = addAnalyticsBeacon(patched);
     const headers = new Headers(response.headers);
