@@ -28,7 +28,7 @@ var AD_PATHS = [
 ];
 
 var AD_PREFIXES = [
-  "/research/", "/books/", "/learn/", "/ar/codes/", "/templates/"
+  "/research/", "/books/", "/learn/", "/ar/codes/"
 ];
 
 var AD_ZONE = {
@@ -85,9 +85,15 @@ var AD_ZONE = {
     box.appendChild(tag);
     box.appendChild(slot);
 
-    var foot = document.querySelector("footer");
-    if (foot && foot.parentNode) foot.parentNode.insertBefore(box, foot);
-    else (document.querySelector(".wrap") || document.body).appendChild(box);
+    /* Above the content, like the rest of the site: right before the page
+       title. The footer is only the fallback for a page with no title. */
+    var title = document.querySelector(".wrap h1") || document.querySelector("h1");
+    if (title && title.parentNode) title.parentNode.insertBefore(box, title);
+    else {
+      var foot = document.querySelector("footer");
+      if (foot && foot.parentNode) foot.parentNode.insertBefore(box, foot);
+      else (document.querySelector(".wrap") || document.body).appendChild(box);
+    }
     return true;
   }
 
