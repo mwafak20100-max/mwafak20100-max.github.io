@@ -1,0 +1,40 @@
+/* site navigation + reading comfort (2026-12-18) */
+.sitebar{position:sticky;top:0;z-index:60;margin:16px -20px 4px;padding:8px 14px;
+ background:rgba(246,247,251,.96);border-bottom:1px solid #e5e7eb}
+.sitenav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.sitenav a{display:inline-block;padding:7px 12px;border-radius:999px;text-decoration:none;
+ color:#1f2328;font-size:14.5px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.sitenav a:hover{background:#fff;border-color:#e5e7eb}
+.sitenav a[aria-current]{background:#eef4ff;color:#1d4ed8;border-color:#dbe6ff}
+.crumbs{font-size:13.5px;color:#6b7280;margin:12px 0 0;line-height:1.7}
+.crumbs a{color:#2563eb;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin:20px 0 6px}
+.sections a{display:block;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:15px 17px;
+ text-decoration:none;color:#1f2328}
+.sections a:hover{border-color:#c7d2fe;box-shadow:0 2px 10px rgba(37,99,235,.09)}
+.sections b{display:block;font-size:17px;margin-bottom:4px;line-height:1.4}
+.sections span{display:block;color:#6b7280;font-size:14px;line-height:1.65}
+.sections i{display:block;font-style:normal;color:#2563eb;font-size:13px;font-weight:600;margin-top:8px}
+.bsearch{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px 16px;margin:18px 0 8px}
+.bsearch label{display:block;font-weight:700;font-size:15.5px;margin:0 0 8px}
+.bsearch input[type=search]{width:100%;padding:11px 14px;border:1px solid #d7dbe3;border-radius:10px;
+ font:inherit;font-size:16px;background:#fbfcfe;color:#1f2328;direction:rtl;text-align:right}
+.bsearch input[type=search]:focus{outline:2px solid #c7d2fe;border-color:#93b4ff}
+.bcount{color:#6b7280;font-size:13.5px;margin-top:9px;line-height:1.6}
+.bcount a{color:#2563eb}
+.bnone{display:none;margin:10px 0 0;font-size:14.5px;color:#8a5300}
+.bnone.on{display:block}
+body.wide .wrap{max-width:1120px}
+body.reading{font-size:17px;line-height:1.8}
+body.reading .lead{font-size:17.5px;line-height:1.9}
+body.reading p,body.reading li{line-height:1.95}
+body.reading .bkd{font-size:15.5px;line-height:1.85}
+body.reading .bka,body.reading .bkm{font-size:14px}
+@media(max-width:640px){
+ .sitebar{margin:12px -16px 2px;padding:7px 10px}
+ .sitenav{gap:2px}
+ .sitenav a{padding:6px 9px;font-size:14px}
+ body.reading{font-size:16.5px}
+ body.reading p,body.reading li{line-height:1.9}
+}

@@ -41,13 +41,25 @@ h2.sec{font-size:22px;margin:34px 0 4px}
 .bklink:hover{text-decoration:underline}
 .footline{color:var(--muted);font-size:12.5px;margin-top:26px;line-height:1.7}
 </style>
+<link rel="stylesheet" href="/assets/nav.css">
 </head>
-<body>
+<body class="reading wide">
 <div class="wrap">
   <header>
     <div class="brand"><img src="/assets/img/icon-64.png" alt="">Browser Tools</div>
     <a class="langbtn" href="/">الرئيسية</a>
   </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/" aria-current="page">الكتب</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/#tools">الأدوات</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/books/">كتب PDF مجانية</a></p>
+
 
   <h1>كتب مجانية بصيغة PDF، وتفضل ملكك للأبد</h1>
   <p class="lead">596 كتاب من أعظم اللي اتعمل، عربي وإنجليزي، تحميل على طول.</p>
@@ -70,6 +82,12 @@ h2.sec{font-size:22px;margin:34px 0 4px}
     <a href="#ar">الكتب العربية (17)</a>
     <a href="#en">English classics (263)</a><a href="/books/all/">كل الكتب (518)</a>
   </div>
+<div class="bsearch">
+  <label for="bookq">ابحث في المكتبة</label>
+  <input id="bookq" type="search" placeholder="اسم الكتاب أو المؤلف" autocomplete="off" inputmode="search" aria-describedby="bookcount">
+  <div class="bcount" id="bookcount">596 كتاب في المكتبة. <a href="/books/all/">شوف القائمة الكاملة</a></div>
+  <div class="bnone" id="booknone">مفيش كتاب بالاسم ده في الصفحة دي. <a id="bookall" href="/books/all/">ابحث في كل الكتب</a></div>
+</div>
 
   <h2 class="sec" id="ar">الكتب العربية (17)</h2>
   <p class="secnote">تراث عربي كامل، كل كتاب ملف واحد جاهز للقراءة.</p>
@@ -565,5 +583,6 @@ h2.sec{font-size:22px;margin:34px 0 4px}
   <p class="footline">النصوص من Project Gutenberg وويكي مصدر، وكل كتاب هنا في الملك العام. النسبة والترخيص مكتوبين في أول صفحة من كل ملف PDF.</p>
 </div>
 <script src="/assets/ads.js"></script>
+<script src="/assets/books-search.js" defer></script>
 </body>
 </html>
