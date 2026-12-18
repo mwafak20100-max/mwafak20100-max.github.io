@@ -4,6 +4,12 @@ name: sitemap
 on:
   push:
     branches: [main]
+  # a bot push made with GITHUB_TOKEN does not fire "push", so the rebuild
+  # workflow has to wake this one up explicitly
+  workflow_run:
+    workflows: ["game-codes"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
