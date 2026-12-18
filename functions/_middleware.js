@@ -342,7 +342,7 @@ const COPY = {
     privacyTitle: "What is stored",
     privacy: "For each link: the address, when it was made, how many times it was opened and when it was last opened. No IP address, no cookie, no browser fingerprint. The visitor sees the destination before the ad, and the ad page is marked noindex.",
     stats: "Click stats",
-    note: "The ad page is the only page on this site that loads a third-party script."
+    note: "This site counts visits anonymously with Cloudflare Web Analytics. It uses no cookies and stores no personal data.",
   },
   ar: {
     title: "مختصر اللينكات — صفحة إعلان واحدة في الطريق",
@@ -368,7 +368,7 @@ const COPY = {
     privacyTitle: "بيتخزن إيه",
     privacy: "لكل لينك: العنوان، وقت إنشائه، عدد مرات الفتح، وآخر مرة اتفتح. مفيش IP ولا كوكيز ولا بصمة متصفح. اللي بيفتح بيشوف الوجهة قبل الإعلان، وصفحة الإعلان معمولها noindex.",
     stats: "إحصائيات الضغطات",
-    note: "صفحة الإعلان هي الصفحة الوحيدة على الموقع اللي بتحمّل سكريبت من دومين تاني."
+    note: "الموقع بيعدّ الزيارات بشكل مجهول باستخدام Cloudflare Web Analytics، من غير كوكيز أو تخزين بيانات شخصية.",
   }
 };
 
@@ -819,10 +819,10 @@ export async function onRequest(context) {
     if (path === "/links" || path === "/links/") return await handleStats(request, url, env);
 
     if (path === "/shortener" || path === "/shortener/" || path === "/shortener.html") {
-      return htmlPage(toolPage("en"), 200, { "cache-control": "public, max-age=0, must-revalidate" });
+      return htmlPage(addAnalyticsBeacon(toolPage("en")), 200, { "cache-control": "public, max-age=0, must-revalidate" });
     }
     if (path === "/shortener/ar" || path === "/shortener/ar/") {
-      return htmlPage(toolPage("ar"), 200, { "cache-control": "public, max-age=0, must-revalidate" });
+      return htmlPage(addAnalyticsBeacon(toolPage("ar")), 200, { "cache-control": "public, max-age=0, must-revalidate" });
     }
   } catch (error) {
     return json({ ok: false, error: "server", detail: String((error && error.message) || error).slice(0, 120) }, 500);
@@ -835,7 +835,7 @@ export async function onRequest(context) {
     if (request.method !== "GET") return response;
     if (!response || response.status !== 200) return response;
     const staticContentPath = /^\/(books|learn|research)\//.test(path);
-    const analyticsPath = /^\/(books|learn)\//.test(path);
+    const analyticsPath = /^\/(books|learn|spin|shortener)\//.test(path);
     if (!staticContentPath && !analyticsPath) return response;
     const type = response.headers.get("content-type") || "";
     if (type.indexOf("text/html") === -1) return response;
