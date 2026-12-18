@@ -17,7 +17,7 @@
 
 const SELF_HOST = "mwafak-tools.pages.dev";
 const MAX_URL_LENGTH = 2048;
-const MAX_LINKS_PER_DAY = 5000;
+const MAX_LINKS_PER_DAY = 300;
 const CODE_ALPHABET = "23456789abcdefghijkmnpqrstuvwxyz";
 const CODE_LENGTH = 7;
 const AD_ZONE_KEY = "fb7d16e1cf41b5620476c60b5db81935";
@@ -932,8 +932,8 @@ export async function onRequest(context) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
     }
-    if (staticContentPath && patched.indexOf("/assets/adslot.js?v=1") === -1) {
-      patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=1"></script>\n</body>');
+    if (staticContentPath && patched.indexOf("/assets/adslot.js?v=2") === -1) {
+      patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=2"></script>\n</body>');
     }
     if (analyticsPath) patched = addAnalyticsBeacon(patched);
     const headers = new Headers(response.headers);
@@ -942,4 +942,4 @@ export async function onRequest(context) {
   } catch (e) {
     return response;
   }
-    }
+}
