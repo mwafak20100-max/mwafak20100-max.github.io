@@ -209,3 +209,90 @@ function adZoneFor(viewWidth) {
     start();
   }
 })();
+
+/* ---- second, in-content unit ---------------------------------------- *
+ * One 300x250 banner inside the article body on book and research pages
+ * only. It sits after the second section heading, well below the top
+ * banner and away from the download button, so the page never shows two
+ * ads at once in the same view. */
+(function () {
+  var INLINE_KEY = "41f0308c6df8ce7a05c6f2a0c812e167";
+  var INLINE_W = 300;
+  var INLINE_H = 250;
+  if (!/(^|\.)pages\.dev$/.test(location.hostname)) return;
+  var path = location.pathname;
+  var allowed = path.indexOf("/books/") === 0 || path.indexOf("/research/") === 0;
+  if (!allowed) return;
+  if (window.innerWidth < 360) return;
+
+  function build() {
+    if (document.getElementById("ad-slot-inline")) return true;
+    var main = document.querySelector("main") || document.body;
+    var heads = main.querySelectorAll("h2");
+    var anchor = heads.length > 1 ? heads[1] : (heads[0] || null);
+    var ar = (document.documentElement.lang || "en").indexOf("ar") === 0;
+
+    var box = document.createElement("div");
+    box.className = "adbox";
+    box.setAttribute("role", "complementary");
+    box.setAttribute("aria-label", ar ? "إعلان" : "Advertisement");
+    box.style.cssText = "max-width:320px;margin:30px auto;padding:0 4px;text-align:center";
+
+    var tag = document.createElement("div");
+    tag.className = "adtag";
+    tag.style.cssText = "font-size:10px;letter-spacing:.12em;color:#9aa3af;margin-bottom:6px;text-transform:uppercase";
+    tag.textContent = ar ? "إعلان" : "AD";
+
+    var slot = document.createElement("div");
+    slot.id = "ad-slot-inline";
+    slot.className = "adslot";
+    slot.style.cssText = "min-height:" + INLINE_H + "px;display:flex;justify-content:center;overflow:hidden";
+
+    box.appendChild(tag);
+    box.appendChild(slot);
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
+    else main.appendChild(box);
+
+    var conf = document.createElement("script");
+    conf.type = "text/javascript";
+    conf.text = "atOptions = {'key':'" + INLINE_KEY + "','format':'iframe','height':" + INLINE_H + ",'width':" + INLINE_W + ",'params':{}};";
+    slot.appendChild(conf);
+
+    var tagScript = document.createElement("script");
+    tagScript.type = "text/javascript";
+    tagScript.setAttribute("data-cfasync", "false");
+    tagScript.src = "https://bauval.org/22/" + INLINE_KEY;
+
+    var realWrite = document.write;
+    var realWriteln = document.writeln;
+    var restored = false;
+    function restore() {
+      if (restored) return;
+      restored = true;
+      document.write = realWrite;
+      document.writeln = realWriteln;
+    }
+    document.write = document.writeln = function (html) {
+      slot.insertAdjacentHTML("beforeend", String(html));
+    };
+    tagScript.onload = restore;
+    tagScript.onerror = restore;
+    setTimeout(restore, 5000);
+    slot.appendChild(tagScript);
+
+    var looks = 0;
+    var watcher = setInterval(function () {
+      var filled = !!(slot.querySelector("iframe, img, ins, object, embed"));
+      if (filled) { box.style.display = ""; clearInterval(watcher); return; }
+      looks += 1;
+      if (looks === 9) box.style.display = "none";
+      if (looks >= 40) clearInterval(watcher);
+    }, 700);
+    return true;
+  }
+
+  var tries = 0;
+  var timer = setInterval(function () {
+    if (build() || ++tries > 40) clearInterval(timer);
+  }, 250);
+})();
