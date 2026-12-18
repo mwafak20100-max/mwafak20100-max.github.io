@@ -764,6 +764,14 @@ async function handleDelete(request, env) {
 
 /* ---------- router --------------------------------------------------- */
 
+/* Reuse the site's existing Cloudflare Web Analytics beacon only on the requested pages. */
+const analyticsBeacon = "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"b7903adb534d43debfe998e05844c17d\"}'></script><!-- End Cloudflare Web Analytics -->";
+
+function addAnalyticsBeacon(html) {
+  if (html.includes("static.cloudflareinsights.com/beacon.min.js")) return html;
+  return html.replace(/<\/body>/i, analyticsBeacon + "\n</body>");
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
@@ -820,25 +828,26 @@ export async function onRequest(context) {
     return json({ ok: false, error: "server", detail: String((error && error.message) || error).slice(0, 120) }, 500);
   }
 
-  /* Static content pages get the ad script injected here, so a new page does
-     not need the tag added by hand. Tool pages are never touched: they promise
-     that a file you pick never leaves your device, so they must load nothing
-     from another domain. Pages that already carry the tag are passed through. */
+  /* Static content pages keep their existing ad and canonical handling. The
+     requested folders also receive the site's existing analytics beacon. */
   const response = await next();
   try {
     if (request.method !== "GET") return response;
     if (!response || response.status !== 200) return response;
-    if (!/^\/(books|learn|research)\//.test(path)) return response;
+    const staticContentPath = /^\/(books|learn|research)\//.test(path);
+    const analyticsPath = /^\/(books|learn)\//.test(path);
+    if (!staticContentPath && !analyticsPath) return response;
     const type = response.headers.get("content-type") || "";
     if (type.indexOf("text/html") === -1) return response;
     let patched = await response.text();
-    if (patched.indexOf('rel="canonical"') === -1) {
+    if (staticContentPath && patched.indexOf('rel="canonical"') === -1) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
     }
-    if (patched.indexOf("/assets/ads.js") === -1) {
+    if (staticContentPath && patched.indexOf("/assets/ads.js") === -1) {
       patched = patched.replace("</body>", '<script src="/assets/ads.js"></script>\n</body>');
     }
+    if (analyticsPath) patched = addAnalyticsBeacon(patched);
     const headers = new Headers(response.headers);
     headers.delete("content-length");
     return new Response(patched, { status: response.status, headers });
