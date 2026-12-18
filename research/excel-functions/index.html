@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أهم دوال إكسل بالشرح والأمثلة</title>
+<meta name="description" content="أهم دوال إكسل الأساسية والمتقدمة بالصيغة والأمثلة: SUMIF، COUNTIF، IF، XLOOKUP، INDEX/MATCH، وأخطاء شائعة.">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/research/excel-functions/">
+<meta property="og:title" content="أهم دوال إكسل بالشرح والأمثلة">
+<meta property="og:description" content="أهم دوال إكسل الأساسية والمتقدمة بالصيغة والأمثلة: SUMIF، COUNTIF، IF، XLOOKUP، INDEX/MATCH، وأخطاء شائعة.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar">
+<style>.art h2{font-size:21px;margin:30px 0 8px;line-height:1.35}
+.art h3{font-size:17px;margin:20px 0 6px}
+.art p{margin:0 0 12px}
+.art ul,.art ol{margin:0 0 14px;padding-inline-start:22px}
+.art li{margin:0 0 6px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 0}
+.toc b{display:block;margin:0 0 8px;font-size:15px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:4px 0;font-size:15px;border-bottom:1px solid #f1f3f7}
+.toc a:last-child{border-bottom:0}
+.toc a:hover{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;margin:16px 0 0}
+.card2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card2 a.t{font-weight:700;color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.35}
+.card2 a.t:hover{color:var(--blue)}
+.card2 .d{font-size:14.5px;line-height:1.6;color:#374151}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;width:fit-content;background:#eef4ff;color:#1d4ed8}
+.tag.easy{background:#e8f5ec;color:#146c2e}
+.tag.mid{background:#fff4e5;color:#a35b00}
+.tag.hard{background:#fdecea;color:#a12a1f}
+.note{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.warn2{background:#fffaeb;border:1px solid #f0b429;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.idea{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.idea b{font-size:16px}
+.idea p{margin:6px 0 0;font-size:14.5px}
+.meta{color:var(--muted);font-size:13px;margin:8px 0 0}
+.art table{font-size:14.5px}
+.art table td,.art table th{vertical-align:top}
+.art a{color:var(--blue)}
+.crumbs{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+.crumbs a{color:var(--muted)}
+.faq2{margin:26px 0 0}
+.faq2 h2{font-size:20px;margin:0 0 10px}
+.faq2 details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 8px}
+.faq2 summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.faq2 details p{margin:10px 0 0;color:#374151;font-size:15px}
+.src{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.src b{font-size:16px}
+.src .u{font-size:12.5px;color:var(--muted);direction:ltr;unicode-bidi:isolate;display:block;margin:2px 0 6px}
+.src p{margin:0 0 8px;font-size:14.5px}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.step b{font-size:16px}
+.step p{margin:6px 0 0;font-size:14.5px}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px}
+.tbl table{margin:0;min-width:560px}
+@media (max-width:520px){.art table{font-size:13.5px}}
+</style>
+<link rel="stylesheet" href="/assets/nav.css">
+</head>
+<body class="reading"><div class="wrap">
+<header><div class="brand"><img src="/assets/img/icon-64.png" alt="">Browser Tools</div><a class="langbtn" href="/research/">قسم الأبحاث</a></header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/" aria-current="page">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/#tools">الأدوات</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/research/">أبحاث ومراجع</a> / <span>أهم دوال إكسل</span></p>
+<h1>أهم دوال إكسل بالشرح والأمثلة</h1>
+<p class="lead">القائمة دي مرتبة من الأسهل للأصعب، وكل دالة بصيغتها الحقيقية. انسخها في ملف تجربة وجربها ببياناتك.</p>
+
+<div class="toc">
+<b>محتوى الصفحة</b>
+<a href="#basic">الدوال الأساسية</a><a href="#cond">دوال الشرط</a><a href="#lookup">دوال البحث</a><a href="#text">دوال النصوص والتواريخ</a><a href="#errors">أخطاء شائعة</a><a href="#sources">المصادر</a><a href="#faq">أسئلة متكررة</a>
+</div>
+
+<div class="art">
+<h2 id="basic">الدوال الأساسية</h2>
+<div class="tbl"><table><thead><tr><th>الدالة</th><th>الصيغة</th><th>بتعمل إيه</th></tr></thead><tbody><tr><td>SUM</td><td>=SUM(A1:A10)</td><td>جمع نطاق</td></tr><tr><td>AVERAGE</td><td>=AVERAGE(B2:B50)</td><td>المتوسط</td></tr><tr><td>COUNT</td><td>=COUNT(C2:C100)</td><td>عدّ الخلايا الرقمية</td></tr><tr><td>MAX / MIN</td><td>=MAX(D2:D30)</td><td>أعلى وأقل قيمة</td></tr><tr><td>ROUND</td><td>=ROUND(E2,2)</td><td>تقريب لعدد خانات</td></tr></tbody></table></div>
+<h2 id="cond">دوال الشرط</h2>
+<ul><li><b>=IF(E2&gt;=50,"ناجح","راسب")</b> — شرط بسيط.</li><li><b>=SUMIF(B:B,"القاهرة",D:D)</b> — جمع بقيمة شرط.</li><li><b>=COUNTIF(B:B,"القاهرة")</b> — عدّ بقيمة شرط.</li><li><b>=IFS(E2&gt;=85,"امتياز",E2&gt;=75,"جيد جدًا",TRUE,"مقبول")</b> — شروط متعددة.</li><li><b>=SUMIFS(المجموع، نطاق1، شرط1، نطاق2، شرط2)</b> — شروط متعددة للجمع.</li></ul>
+<h2 id="lookup">دوال البحث</h2>
+<ul><li><b>=XLOOKUP(A2,F:F,G:G,"غير موجود")</b> — البحث الحديث والأسهل.</li><li><b>=VLOOKUP(A2,F:G,2,FALSE)</b> — النسخة القديمة، عمود البحث لازم يكون الأول.</li><li><b>=INDEX(G:G,MATCH(A2,F:F,0))</b> — مرن وبيشتغل في كل الإصدارات.</li></ul><div class="note"><b>أشهر خطأ:</b> VLOOKUP بترجع قيمة غلط لأن العمود المطلوب على شمال عمود البحث.</div>
+<h2 id="text">دوال النصوص والتواريخ</h2>
+<ul><li><b>=TRIM(A2)</b> — حذف المسافات الزائدة.</li><li><b>=TEXT(A2,"dd/mm/yyyy")</b> — تنسيق التاريخ كنص.</li><li><b>=LEFT / RIGHT / MID</b> — استخراج جزء من نص.</li><li><b>=TEXTJOIN(" - ",TRUE,A2:C2)</b> — دمج نصوص بفاصل.</li><li><b>=DATEDIF(A2,B2,"Y")</b> — فرق السنوات بين تاريخين.</li></ul>
+<h2 id="errors">أخطاء شائعة</h2>
+<ul><li>#REF! — مرجع محذوف بعد حذف صف أو عمود.</li><li>#N/A — قيمة البحث مش موجودة.</li><li>#VALUE! — نوع بيانات غلط.</li><li>#DIV/0! — قسمة على صفر.</li></ul><p>استخدم <b>=IFERROR(المعادلة,"")</b> لتغطية الأخطاء المتوقعة.</p>
+
+<h2 id="sources">المصادر</h2>
+<p class="meta">كل اللينكات دي مصادر رسمية أو مفتوحة، ومفيش محتوى محمي بحقوق منقول على الصفحة.</p>
+<div class="src"><b>دعم مايكروسوفت: كل الدوال</b><span class="u">https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188</span><p>مرجع رسمي لكل دالة.</p></div><div class="src"><b>دعم جوجل شيتس: الدوال</b><span class="u">https://support.google.com/docs/table/25273</span><p>قائمة الدوال الرسمية.</p></div><div class="src"><b>Microsoft Learn</b><span class="u">https://learn.microsoft.com/en-us/training/</span><p>تدريب مجاني رسمي.</p></div>
+<h2>صفحات مرتبطة</h2>
+<div class="grid"><div class="card2"><a class="t" href="/research/learn-excel/">تعلم الإكسل من الصفر</a><div class="d">خطة تعلم كاملة.</div></div><div class="card2"><a class="t" href="/research/data-analysis-roadmap/">تحليل البيانات: خريطة الطريق</a><div class="d">من الإكسل للبيانات.</div></div><div class="card2"><a class="t" href="/research/icdl-guide/">شهادة ICDL</a><div class="d">مهارات مكتبية معتمدة.</div></div></div>
+</div>
+
+<div class="faq2" id="faq">
+<h2>أسئلة متكررة</h2>
+<details><summary>إيه الفرق بين XLOOKUP وVLOOKUP؟</summary><p>XLOOKUP بتدور في أي اتجاه، وبتشتغل بنطاقات كاملة، وبترجع قيمة افتراضية لو مش موجودة.</p></details><details><summary>إزاي أجمع بشروط متعددة؟</summary><p>SUMIFS: =SUMIFS(المجموع، نطاق1، شرط1، نطاق2، شرط2). ونفس الشكل في COUNTIFS.</p></details><details><summary>هل الدوال دي بتشتغل في جوجل شيتس؟</summary><p>أغلبها أيوه. XLOOKUP متاحة في النسخ الحديثة.</p></details>
+</div>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mwafak-tools.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "أبحاث ومراجع", "item": "https://mwafak-tools.pages.dev/research/"}, {"@type": "ListItem", "position": 3, "name": "أهم دوال إكسل", "item": "https://mwafak-tools.pages.dev/research/excel-functions/"}]}, {"@type": "Article", "headline": "أهم دوال إكسل بالشرح والأمثلة", "description": "أهم دوال إكسل الأساسية والمتقدمة بالصيغة والأمثلة: SUMIF، COUNTIF، IF، XLOOKUP، INDEX/MATCH، وأخطاء شائعة.", "inLanguage": "ar", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Browser Tools"}, "mainEntityOfPage": "https://mwafak-tools.pages.dev/research/excel-functions/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "إيه الفرق بين XLOOKUP وVLOOKUP؟", "acceptedAnswer": {"@type": "Answer", "text": "XLOOKUP بتدور في أي اتجاه، وبتشتغل بنطاقات كاملة، وبترجع قيمة افتراضية لو مش موجودة."}}, {"@type": "Question", "name": "إزاي أجمع بشروط متعددة؟", "acceptedAnswer": {"@type": "Answer", "text": "SUMIFS: =SUMIFS(المجموع، نطاق1، شرط1، نطاق2، شرط2). ونفس الشكل في COUNTIFS."}}, {"@type": "Question", "name": "هل الدوال دي بتشتغل في جوجل شيتس؟", "acceptedAnswer": {"@type": "Answer", "text": "أغلبها أيوه. XLOOKUP متاحة في النسخ الحديثة."}}]}]}
+</script>
+
+<p class="footline">صفحات تانية على نفس الموقع: <a href="/books/">مكتبة كتب مجانية</a> · <a href="/learn/">مصادر تعليمية لكل كلية</a> · <a href="/research/">قسم الأبحاث</a>. المحتوى مكتوب عندنا، والمصادر مفتوحة أو رسمية.</p>
+<script src="/assets/ads.js?v=2" defer></script>
+</div></body></html>

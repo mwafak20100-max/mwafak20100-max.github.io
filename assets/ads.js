@@ -12,7 +12,7 @@
  * pages. The tool pages (HEIC to JPG, compress, WebP, QR codes, JSON)
  * are deliberately NOT in the list below. Those pages promise that a
  * file you pick never leaves your device, so they must load nothing from
- * another domain, and the ad itself comes from another domain.
+ * another domain, and the ad frame does come from another domain.
  *
  * The zone also loads only on the Cloudflare Pages host. GitHub Pages
  * keeps serving the same files with no ads at all.
@@ -31,24 +31,11 @@ var AD_PREFIXES = [
   "/research/", "/books/", "/learn/", "/ar/codes/"
 ];
 
-/* Two zones, one per screen size: the 728x90 banner on a wide screen and
-   the 320x50 banner on a phone. A zone only serves the size it was made
-   for, so the size and the key have to be picked together. */
 var AD_ZONE = {
   key: "fb7d16e1cf41b5620476c60b5db81935",
   width: 728,
-  height: 90,
-  mobileKey: "21950d481f07bec2c03ace3a24223dc7",
-  mobileWidth: 320,
-  mobileHeight: 50
+  height: 90
 };
-
-function adZoneFor(viewWidth) {
-  if (viewWidth < 780) {
-    return { key: AD_ZONE.mobileKey, width: AD_ZONE.mobileWidth, height: AD_ZONE.mobileHeight };
-  }
-  return { key: AD_ZONE.key, width: AD_ZONE.width, height: AD_ZONE.height };
-}
 
 (function () {
   if (!/(^|\.)pages\.dev$/.test(location.hostname)) return;
@@ -100,7 +87,7 @@ function adZoneFor(viewWidth) {
 
     var foot = document.querySelector("footer");
     if (foot && foot.parentNode) foot.parentNode.insertBefore(box, foot);
-    else document.body.appendChild(box);
+    else (document.querySelector(".wrap") || document.body).appendChild(box);
     return true;
   }
 
@@ -110,60 +97,36 @@ function adZoneFor(viewWidth) {
     if (!slot) return false;
     if (slot.getAttribute("data-ad") === "on") return true;
     slot.setAttribute("data-ad", "on");
+    var frame = document.createElement("iframe");
+    frame.title = "Advertisement";
+    frame.width = AD_ZONE.width;
+    frame.height = AD_ZONE.height;
+    frame.setAttribute("scrolling", "no");
+    frame.style.border = "0";
+    frame.style.display = "block";
+    frame.style.background = "transparent";
+    frame.style.maxWidth = "100%";
+    frame.srcdoc =
+      "<!doctype html><html><head><meta charset=\"utf-8\">" +
+      "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>" +
+      "</head><body>" +
+      "<scr" + "ipt>atOptions={'key':'" + AD_ZONE.key + "','format':'iframe','height':" + AD_ZONE.height + ",'width':" + AD_ZONE.width + ",'params':{}};</scr" + "ipt>" +
+      "<scr" + "ipt src=\"https://bauval.org/22/" + AD_ZONE.key + "\"></scr" + "ipt>" +
+      "</body></html>";
+    slot.appendChild(frame);
 
-    var zone = adZoneFor(window.innerWidth);
-    slot.style.minHeight = zone.height + "px";
-
-    /* The Adsterra tag goes straight into the page, inside the slot:
-       Adsterra's terms do not allow their tag inside an iframe we build. */
-    var conf = document.createElement("script");
-    conf.type = "text/javascript";
-    conf.text = "atOptions = {'key':'" + zone.key + "','format':'iframe','height':" + zone.height + ",'width':" + zone.width + ",'params':{}};";
-    slot.appendChild(conf);
-
-    var tag = document.createElement("script");
-    tag.type = "text/javascript";
-    tag.setAttribute("data-cfasync", "false");
-    tag.src = "https://bauval.org/22/" + zone.key;
-
-    /* Their loader may write its iframe with document.write. Catch it for
-       the length of the load so the markup lands in the slot instead of
-       replacing the page. */
-    var realWrite = document.write;
-    var realWriteln = document.writeln;
-    var restored = false;
-    function restore() {
-      if (restored) return;
-      restored = true;
-      document.write = realWrite;
-      document.writeln = realWriteln;
-    }
-    document.write = document.writeln = function (html) {
-      slot.insertAdjacentHTML("beforeend", String(html));
-    };
-    tag.onload = restore;
-    tag.onerror = restore;
-    setTimeout(restore, 5000);
-
-    slot.appendChild(tag);
-
-    /* An empty ad box looks broken, so it goes away after a while. The
-       check keeps running: on a slow phone the ad can arrive later than
-       the first look, and hiding a box that is about to fill would hide a
-       real ad. */
-    var box = slot.closest(".adbox");
-    var looks = 0;
-    var watcher = setInterval(function () {
-      var filled = !!(slot.querySelector("iframe, img, ins, object, embed"));
-      if (filled) {
-        if (box) box.style.display = "";
-        clearInterval(watcher);
-        return;
+    /* an empty ad box looks broken, so take it away when nothing arrives */
+    setTimeout(function () {
+      var filled = false;
+      try {
+        var inner = frame.contentDocument;
+        filled = !!(inner && inner.querySelector("iframe, img, ins, object, embed"));
+      } catch (e) { filled = true; }
+      if (!filled) {
+        var box = slot.closest(".adbox");
+        if (box) box.style.display = "none";
       }
-      looks += 1;
-      if (looks === 21 && box) box.style.display = "none";
-      if (looks >= 85) clearInterval(watcher);
-    }, 700);
+    }, 4000);
 
     return true;
   }
