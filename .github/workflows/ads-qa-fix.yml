@@ -11,23 +11,15 @@ jobs:
       - name: Apply fixes
         run: |
           set -e
-          echo "== remove legacy /assets/ads.js tag"
+          echo "== bump middleware ad script version to v=3"
+          sed -i 's#/assets/adslot\.js?v=2#/assets/adslot.js?v=3#g' functions/_middleware.js
+          grep -n 'adslot.js?v=' functions/_middleware.js || true
+          echo "== remove legacy /assets/ads.js tag from static html"
           grep -rl 'assets/ads.js' --include='*.html' . > /tmp/hits.txt || true
           echo "files hit: $(wc -l < /tmp/hits.txt)"
           xargs -r sed -i -E 's#[[:space:]]*<script src="/assets/ads\.js[^"]*"[^>]*></script>##g' < /tmp/hits.txt
-          echo "== dedupe adslot.js includes"
-          for f in $(grep -rl 'assets/adslot.js' --include='*.html' .); do
-            perl -0pi -e 'my $first=""; s{(<script src="/assets/adslot\.js[^"]*"[^>]*></script>)}{ if($first eq ""){ $first=$1; $1 } else { "" } }ge' "$f"
-          done
-          echo "== bump adslot.js version to v=3"
-          grep -rl 'assets/adslot.js' --include='*.html' . | xargs -r sed -i -E 's#/assets/adslot\.js(\?v=[0-9]+)?"#/assets/adslot.js?v=3"#g'
-          echo "v3 refs: $(grep -rl 'assets/adslot.js?v=3' --include='*.html' . | wc -l)"
-          echo "== fix swapped related links on calculator pages"
-          for f in bmi-calculator/index.html age-calculator/index.html percentage-calculator/index.html pregnancy-calculator/index.html; do
-            [ -f "$f" ] && perl -pi -e 's{<a class="t" href="([^"/#][^"]*)">(/[^<]*)</a>}{<a class="t" href="$2">$1</a>}g' "$f" || true
-          done
           echo "== commit"
           git config user.name "ads-qa-bot"
           git config user.email "ads-qa@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "qa: bump adslot to v3 (calculator allowlist, 6s empty-box hide)" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "qa: serve adslot.js v3 from middleware (calculators + 6s empty-box hide)" && git push; fi
