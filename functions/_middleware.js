@@ -538,6 +538,10 @@ function redirectPage(lang, target, code) {
   const prettyTarget = target.length > 120 ? target.slice(0, 117) + "…" : target;
   const body = `
   <main>
+    ${AD_ON_REDIRECT ? `<div class="adbox" id="adbox" role="complementary" aria-label="${ar ? "إعلان" : "Advertisement"}" style="display:none">
+      <div class="adtag">${ar ? "إعلان" : "AD"}</div>
+      <div class="adslot" id="ad-slot"></div>
+    </div>` : ""}
     <h1>${ar ? "لحظة واحدة قبل ما تكمل" : "One moment before you go"}</h1>
     <p class="lead">${ar ? "اللينك ده بيوديك على:" : "This short link takes you to:"}</p>
     <div class="card" style="margin-top:6px">
@@ -547,10 +551,6 @@ function redirectPage(lang, target, code) {
         ? "لو مش عارف العنوان ده، اقفل الصفحة. الصفحة دي بتعرض إعلان واحد وهو اللي مخلي الموقع مجاني."
         : "If you do not recognise that address, close this page. This page shows one ad, and that ad is what keeps this site free."}</p>
     </div>
-    ${AD_ON_REDIRECT ? `<div class="adbox" id="adbox" role="complementary" aria-label="${ar ? "إعلان" : "Advertisement"}" style="display:none">
-      <div class="adtag">${ar ? "إعلان" : "AD"}</div>
-      <div class="adslot" id="ad-slot"></div>
-    </div>` : ""}
     <div class="row" style="margin-top:18px">
       <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer">${ar
         ? "كمّل دلوقتي" : "Continue to download"}</a>
@@ -932,8 +932,8 @@ export async function onRequest(context) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
     }
-    if (staticContentPath && patched.indexOf("/assets/ads.js?v=4") === -1) {
-      patched = patched.replace("</body>", '<script src="/assets/ads.js?v=4"></script>\n</body>');
+    if (staticContentPath && patched.indexOf("/assets/ads.js?v=5") === -1) {
+      patched = patched.replace("</body>", '<script src="/assets/ads.js?v=5"></script>\n</body>');
     }
     if (analyticsPath) patched = addAnalyticsBeacon(patched);
     const headers = new Headers(response.headers);
