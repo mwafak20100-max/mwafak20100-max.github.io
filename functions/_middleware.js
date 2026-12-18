@@ -57,6 +57,25 @@ const PROGRAM_FILES = {
 };
 const PROGRAM_CODE = /^p-[a-z0-9]{2,40}$/;
 
+/* Game cheat-code sheets: fixed codes, so every download button goes
+   through the same ad page as the rest of the site. */
+const GAME_FILES = {
+  "g-gta-san-andreas": "/ar/game-codes/files/gta-san-andreas.txt",
+  "g-gta-vice-city": "/ar/game-codes/files/gta-vice-city.txt",
+  "g-gta-5": "/ar/game-codes/files/gta-5.txt",
+  "g-gta-4": "/ar/game-codes/files/gta-4.txt",
+  "g-minecraft": "/ar/game-codes/files/minecraft.txt",
+  "g-the-sims-4": "/ar/game-codes/files/the-sims-4.txt",
+  "g-age-of-empires-2": "/ar/game-codes/files/age-of-empires-2.txt",
+  "g-doom": "/ar/game-codes/files/doom.txt",
+  "g-warcraft-3": "/ar/game-codes/files/warcraft-3.txt",
+  "g-counter-strike-2": "/ar/game-codes/files/counter-strike-2.txt",
+  "g-heroes-3": "/ar/game-codes/files/heroes-3.txt",
+  "g-skyrim": "/ar/game-codes/files/skyrim.txt",
+};
+const GAME_CODE = /^g-[a-z0-9-]{2,40}$/;
+
+
 const SHORTENER_HOSTS = [
   "bit.ly", "bitly.com", "tinyurl.com", "t.co", "goo.gl", "is.gd", "v.gd",
   "cutt.ly", "rb.gy", "shorturl.at", "rebrand.ly", "ow.ly", "buff.ly",
@@ -893,8 +912,10 @@ export async function onRequest(context) {
           body: `<main><h1>${lang === "ar" ? "التخزين مش جاهز" : "Storage not ready"}</h1><p class="lead">${lang === "ar" ? "قاعدة البيانات مش مربوطة لسه." : "The database binding is missing."}</p></main>`
         }), 503, { "cache-control": "no-store" });
       }
-      if (PROGRAM_CODE.test(code) && PROGRAM_FILES[code]) {
-        const target = "https://" + SELF_HOST + PROGRAM_FILES[code];
+      if ((PROGRAM_CODE.test(code) && PROGRAM_FILES[code]) ||
+          (GAME_CODE.test(code) && GAME_FILES[code])) {
+        const target = "https://" + SELF_HOST +
+          (PROGRAM_FILES[code] || GAME_FILES[code]);
         try {
           await ensureSchema(env);
           await env.DB.prepare(

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="The Sims 4 cheat codes">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#123c69"/><stop offset="1" stop-color="#7ec8e3"/>
+</linearGradient>
+<pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse">
+<path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+</pattern>
+</defs>
+<rect width="640" height="400" fill="url(#g)"/>
+<rect width="640" height="400" fill="url(#p)"/>
+<text x="600" y="330" text-anchor="end" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="200" font-weight="800" fill="#ffffff" fill-opacity="0.16">S4</text>
+<text x="44" y="70" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="20" font-weight="700" fill="#ffffff" fill-opacity="0.72" letter-spacing="3">CHEAT CODES</text>
+<text x="44" y="316" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="34" font-weight="800" fill="#ffffff">The Sims 4</text>
+<text x="44" y="352" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="17" fill="#ffffff" fill-opacity="0.8">محاكاة حياة · mwafak-tools.pages.dev</text>
+</svg>

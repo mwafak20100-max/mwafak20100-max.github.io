@@ -9,3 +9,7 @@
   Cache-Control: public, max-age=0, must-revalidate
 /clickmate/*
   Cache-Control: public, max-age=0, must-revalidate
+
+/ar/game-codes/files/*
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
