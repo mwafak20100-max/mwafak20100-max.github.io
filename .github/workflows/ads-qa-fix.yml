@@ -11,7 +11,7 @@ jobs:
       - name: Bump ad script to v7
         run: |
           set -e
-          sed -i -E 's#/assets/adslot\.js\?v=[0-9]+#/assets/adslot.js?v=7#g' functions/_middleware.js
+          sed -i -E 's#/assets/adslot\.js\?v=[0-9]+#/assets/adslot.js?v=8#g' functions/_middleware.js
           grep -n 'adslot.js?v=' functions/_middleware.js || true
           git config user.name "ads-qa-bot"
           git config user.email "ads-qa@users.noreply.github.com"
