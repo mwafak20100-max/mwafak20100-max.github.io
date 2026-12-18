@@ -532,28 +532,37 @@ function redirectPage(lang, target, code) {
   var width = narrow ? 320 : 728;
   var height = narrow ? 50 : 90;
   var slot = document.getElementById("ad-slot");
-  var frame = document.createElement("iframe");
-  frame.title = "Advertisement";
-  frame.width = width;
-  frame.height = height;
-  frame.setAttribute("scrolling", "no");
-  frame.style.border = "0";
-  frame.style.display = "block";
-  frame.style.maxWidth = "100%";
-  frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8">' +
-    '<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>' +
-    '<scr' + 'ipt>atOptions={"key":"' + zoneKey + '","format":"iframe","height":' + height + ',"width":' + width + ',"params":{}};</scr' + 'ipt>' +
-    '<scr' + 'ipt src="https://bauval.org/22/' + zoneKey + '"></scr' + 'ipt>' +
-    '</body></html>';
-  slot.appendChild(frame);
+  var conf = document.createElement("script");
+  conf.type = "text/javascript";
+  conf.text = 'atOptions = {"key":"' + zoneKey + '","format":"iframe","height":' + height + ',"width":' + width + ',"params":{}};';
+  slot.appendChild(conf);
+
+  var tag = document.createElement("script");
+  tag.type = "text/javascript";
+  tag.setAttribute("data-cfasync", "false");
+  tag.src = "https://bauval.org/22/" + zoneKey;
+
+  var realWrite = document.write;
+  var realWriteln = document.writeln;
+  var writeRestored = false;
+  function restoreWrite() {
+    if (writeRestored) return;
+    writeRestored = true;
+    document.write = realWrite;
+    document.writeln = realWriteln;
+  }
+  document.write = document.writeln = function (html) {
+    slot.insertAdjacentHTML("beforeend", String(html));
+  };
+  tag.onload = restoreWrite;
+  tag.onerror = restoreWrite;
+  setTimeout(restoreWrite, 5000);
+  slot.appendChild(tag);
+
   function adLanded() {
-    try {
-      var inner = frame.contentDocument;
-      if (!inner) return true;
-      var nested = inner.querySelector("iframe");
-      if (nested && nested.getBoundingClientRect().height > 10) return true;
-      return !!(inner.querySelector("img, ins, object, embed"));
-    } catch (e) { return true; }
+    var nested = slot.querySelector("iframe");
+    if (nested && nested.getBoundingClientRect().height > 10) return true;
+    return !!(slot.querySelector("img, ins, object, embed"));
   }
   var adBox = document.getElementById("adbox");
   var adChecks = 0;
@@ -564,7 +573,7 @@ function redirectPage(lang, target, code) {
       if (adBox) adBox.style.display = "";
       return;
     }
-    if (adChecks >= 6) {
+    if (adChecks >= 12) {
       clearInterval(adTimer);
       if (adBox && adBox.parentNode) adBox.parentNode.removeChild(adBox);
     }
