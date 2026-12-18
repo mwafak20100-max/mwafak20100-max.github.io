@@ -704,7 +704,12 @@ TODAY_AR = "١٨ ديسمبر ٢٠٢٦"
 TODAY_ISO = "2026-12-18"
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
-GAMES = GAMES_A + GAMES_B + GAMES_C
+try:
+    from games_new import GAMES_NEW, SHORT_NEW, AR_SHORT_NEW, RELATED_NEW
+except Exception:
+    GAMES_NEW, SHORT_NEW, AR_SHORT_NEW, RELATED_NEW = [], {}, {}, {}
+
+GAMES = GAMES_A + GAMES_B + GAMES_C + GAMES_NEW
 
 # short, search-friendly name used in titles and headings
 SHORT = {
@@ -754,6 +759,10 @@ RELATED = {
     "heroes-3": ["age-of-empires-2", "warcraft-3", "skyrim"],
     "skyrim": ["minecraft", "the-sims-4", "doom"],
 }
+
+SHORT.update(SHORT_NEW)
+AR_SHORT.update(AR_SHORT_NEW)
+RELATED.update(RELATED_NEW)
 
 
 def arnum(n):
@@ -1112,8 +1121,9 @@ def index_page():
     url = f"{SITE}{SECTION}"
     total = sum(count_codes(g) for g in GAMES)
     title = f"أكواد ألعاب ثابتة ({arnum(len(GAMES))} لعبة) — كل الأكواد بشرحها وطريقة إدخالها"
-    desc = (f"{arnum(total)} كود ثابت لـ{arnum(len(GAMES))} لعبة: جاتا سان أندرياس وفايس سيتي وV وIV، ماينكرافت، "
-            f"سيمز ٤، إيج أوف إمبايرز ٢، دوم، ووركرافت ٣، كاونتر سترايك ٢، هيروز ٣، سكايريم. كل كود بشرحه ومصدره.")
+    desc = (f"{arnum(total)} كود ثابت لـ{arnum(len(GAMES))} لعبة: "
+            + "، ".join(g["ar"].split("—")[0].strip() for g in GAMES[:6])
+            + " وغيرها. كل كود بشرحه ومصدره.")
     ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1153,7 +1163,7 @@ def index_page():
         for g in GAMES
     )
     return head(title, desc, url, ld, SECTION + "img/og/section.png",
-                "أكواد ألعاب ثابتة — ١٢ لعبة و٢٩٧ كود بشرحها") + f"""
+                f"أكواد ألعاب ثابتة — {arnum(len(GAMES))} لعبة و{arnum(total)} كود بشرحها") + f"""
   <main class="ar">
     <p class="crumbs"><a href="/ar">الرئيسية</a> › أكواد الألعاب</p>
     <h1>أكواد ألعاب ثابتة: {arnum(total)} كود لـ{arnum(len(GAMES))} لعبة</h1>
