@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Games part A: GTA family
-import os, sys
+import base64, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     from platforms import PLATS
@@ -764,6 +764,90 @@ SHORT.update(SHORT_NEW)
 AR_SHORT.update(AR_SHORT_NEW)
 RELATED.update(RELATED_NEW)
 
+# ---------------------------------------------------------------------------
+# His own games, played in the browser on the /ar/games/ page.
+# Every link was opened and checked before it was written here.
+GAMES_SITE = [
+    {
+        "slug": "flag-rush",
+        "en": "Flag Rush",
+        "ar": "فلاج راش",
+        "icon": "🚩",
+        "c1": "#0b2540", "c2": "#2f9cf4",
+        "line": "لودو ضد ٣ دول: خد قطعهم وارفع علمك.",
+        "desc": "لودو بأربع فرق: أنت ضد ٣ دول. اتحرّك بالزهر، خد قطع الخصم، وأول واحد يوصّل كل قطعه ويرفع علمه يكسب. ٦ مستويات من السهل للصعب.",
+        "tags": ["لودو", "ضد الكمبيوتر", "جولات قصيرة"],
+        "url": "https://mwafak20100-max.github.io/flag-rush/web/",
+    },
+    {
+        "slug": "prism-pop",
+        "en": "Prism Pop",
+        "ar": "بريزم بوب",
+        "icon": "🧩",
+        "c1": "#2b1055", "c2": "#f472b6",
+        "line": "بلوك بازل: نزّل القطع وامسح الصفوف.",
+        "desc": "لعبة بلوكات: نزّل القطع على الشبكة، كمّل صفوف وأعمدة كاملة عشان تمسحها، وخد بالك الشبكة متتملاش. ٣٠ مستوى بنجوم وتحدي يومي.",
+        "tags": ["بلوك بازل", "٣٠ مستوى", "تحدي يومي"],
+        "url": "https://mwafak20100-max.github.io/prism-pop/web/",
+    },
+    {
+        "slug": "ember-sudoku",
+        "en": "Ember Sudoku",
+        "ar": "إمبر سودوكو",
+        "icon": "🧠",
+        "c1": "#3b1d0e", "c2": "#f59e0b",
+        "line": "سودوكو بموضوع الكابيبارا، والتلميح بيعلّمك.",
+        "desc": "سودوكو عادي بقواعد بسيطة، بس التلميح مش بيحطلك الرقم: بيقولك اسم التقنية اللي فاتتك (زوج مخفي، خط واحد، وهكذا) عشان تتعلمها.",
+        "tags": ["سودوكو", "تلميحات تعلّم", "للموبايل"],
+        "url": "https://mwafak20100-max.github.io/ember-sudoku/web/",
+    },
+    {
+        "slug": "jetbolt-arena",
+        "en": "Jetbolt Arena",
+        "ar": "جتبولت أرينا",
+        "icon": "🚀",
+        "c1": "#111827", "c2": "#ef4444",
+        "line": "طيران بالجت باك وقتال بالأسلحة فوق السطوح.",
+        "desc": "ماتش ضد بوتات: اطير بالجت باك، لمّ أسلحة في الهوا، واشتبك. فيه Deathmatch وCapture the Flag وتدريب ومهام. أحسن في الوضع الأفقي.",
+        "tags": ["أكشن", "ضد بوتات", "وضع أفقي"],
+        "url": "https://mwafak20100-max.github.io/jetbolt-arena/",
+    },
+    {
+        "slug": "subway-rush",
+        "en": "Subway Rush",
+        "ar": "صب واي راش",
+        "icon": "🚇",
+        "c1": "#052e2b", "c2": "#22d3ee",
+        "line": "عدّاء لا نهائي بلمسة واحدة.",
+        "desc": "عدّاء لا نهائي: دوسة واحدة تنقلك، اتجنّب العوائق، اجمع العملات، وشوف هتوصل لفين. الجولات قصيرة والريتري فوري.",
+        "tags": ["عدّاء", "لمسة واحدة", "جولات قصيرة"],
+        "url": "https://mwafak20100-max.github.io/subway-rush/",
+    },
+    {
+        "slug": "shadowstep",
+        "en": "Shadowstep",
+        "ar": "شادو ستيب",
+        "icon": "🥷",
+        "c1": "#1e1b4b", "c2": "#7c3aed",
+        "line": "تسلّل: امشي من ورا الحراس وافتح الصندوق.",
+        "desc": "تسلّل ثلاثي الأبعاد: اسحب على الشاشة تمشي، ابعد عن مخاريط نظر الحراس، اضرب واحد من ورا وافتح الصندوق. ٣ نجوم لو خلصت المستوى من غير إنذار.",
+        "tags": ["تسلّل", "٣ نجوم", "للموبايل"],
+        "url": "https://mwafak20100-max.github.io/shadowstep/",
+    },
+    {
+        "slug": "bumble-bolt",
+        "en": "Bumble Bolt",
+        "ar": "بامبل بولت",
+        "icon": "🐝",
+        "c1": "#3f2d05", "c2": "#facc15",
+        "line": "اقفز واجري واقضي على الحشرات واوصل للعلم.",
+        "desc": "منصات خفيفة: اجري واقفز، اقضي على الحشرات، واوصل للعلم. مستويات قصيرة وريتري سريع، وتتحكم باللمس على الموبايل وبالكيبورد على الكمبيوتر.",
+        "tags": ["منصات", "مستويات قصيرة", "لمس"],
+        "url": "https://mwafak20100-max.github.io/bumble-bolt/preview/",
+    },
+]
+GAMES_URL = "/ar/games/"
+
 
 def arnum(n):
     return str(n).translate(AR_DIGITS)
@@ -834,6 +918,35 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
  table.gc td.ef{font-weight:600;color:#1f2328}
  table.gc td.nt{color:#6b7280;font-size:13px}
  table.gc td.nt:empty{display:none}
+}
+.ccbtn{display:inline-block;margin-top:9px;background:#fff;border:1px solid #c7d2fe;color:#1d4ed8;
+ font:inherit;font-size:13px;font-weight:700;padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.ccbtn:hover{background:#eef4ff;border-color:#93b4fd}
+.ccbtn:active{background:#e0eaff}
+.ccm{position:fixed;inset:0;z-index:9999;background:rgba(8,12,24,.84);display:flex;align-items:center;
+ justify-content:center;padding:14px;overflow:auto}
+.ccm-box{background:#fff;border-radius:18px;padding:14px;max-width:470px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.4);margin:auto}
+.ccm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.ccm-head b{font-size:16px}
+.ccm-x{border:0;background:#f1f3f7;width:38px;height:38px;border-radius:50%;font-size:21px;line-height:1;
+ cursor:pointer;color:#374151}
+.ccm canvas{width:100%;height:auto;display:block;border-radius:12px;background:#0f172a}
+.ccm-act{display:flex;gap:8px;margin-top:12px}
+.ccm-act a,.ccm-act button{flex:1;text-align:center;border:0;border-radius:11px;padding:14px 10px;
+ font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.ccm-dl{background:#1d4ed8;color:#fff}
+.ccm-sh{background:#0f172a;color:#fff}
+.ccm-hint{margin:10px 0 0;font-size:12.5px;color:#6b7280;text-align:center;line-height:1.7}
+.gplay{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.gplay a{flex:1;min-width:200px;text-align:center;border-radius:12px;padding:13px 14px;font-weight:700;
+ font-size:15.5px;text-decoration:none}
+.gplay .p1{background:#1d4ed8;color:#fff}
+.gplay .p1:hover{background:#1a44bd}
+.gplay .p2{background:#fff;color:#1f2328;border:1px solid #e5e7eb}
+@media(max-width:640px){
+ .ccm{padding:8px}
+ .ccm-box{max-width:none;border-radius:14px;padding:12px}
+ .ccm-act a,.ccm-act button{padding:15px 10px}
 }
 </style>
 """
@@ -932,6 +1045,209 @@ def cover_svg(g):
 """
 
 
+# ---------------------------------------------------------------------------
+# Share card (1080x1080) drawn in the visitor's browser with canvas.
+# One button sits under every code; it never leaves the page.
+CARD_JS = r"""<script>
+(function(){
+  var cfg = window.GC_PAGE || {};
+  var overlay = null, cv = null, dlLink = null, shBtn = null, hint = null, busy = false;
+
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapLines(ctx, text, maxW, maxLines){
+    var words = String(text || '').split(/\s+/), lines = [], line = '';
+    for (var i = 0; i < words.length; i++){
+      var t = line ? line + ' ' + words[i] : words[i];
+      if (line && ctx.measureText(t).width > maxW){ lines.push(line); line = words[i]; }
+      else line = t;
+    }
+    if (line) lines.push(line);
+    if (maxLines && lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines-1];
+      while (last.length > 4 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines-1] = last + '…';
+    }
+    return lines;
+  }
+
+  function drawCard(code, effect, note){
+    var S = 1080;
+    cv.width = S; cv.height = S;
+    var ctx = cv.getContext('2d');
+    ctx.direction = 'rtl';
+
+    var g = ctx.createLinearGradient(0, 0, S, S);
+    g.addColorStop(0, cfg.c1 || '#0f172a');
+    g.addColorStop(1, cfg.c2 || '#1d4ed8');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+
+    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 2;
+    for (var i = 0; i <= S; i += 54){
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, S); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(S, i); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(4,8,20,.52)'; ctx.fillRect(0, 0, S, S);
+
+    var fam = '"Segoe UI", Tahoma, Arial, sans-serif';
+
+    /* top: site on the left, section pill on the right */
+    ctx.textBaseline = 'middle';
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'left';
+    ctx.font = '600 30px ' + fam;
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.fillText('mwafak-tools.pages.dev', 72, 84);
+
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'right';
+    ctx.font = '700 27px ' + fam;
+    var pill = 'أكواد ألعاب ثابتة';
+    var pw = ctx.measureText(pill).width + 52;
+    ctx.fillStyle = 'rgba(255,255,255,.16)';
+    roundRect(ctx, S - 72 - pw, 58, pw, 54, 27); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    ctx.fillText(pill, S - 72 - 26, 86);
+
+    /* game name */
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,.97)';
+    ctx.font = '800 52px ' + fam;
+    ctx.fillText(cfg.game || '', S/2, 232);
+    ctx.fillStyle = 'rgba(255,255,255,.66)';
+    ctx.font = '600 30px ' + fam;
+    ctx.direction = 'ltr';
+    ctx.fillText(cfg.en || '', S/2, 288);
+    ctx.direction = 'rtl';
+
+    /* the code */
+    var boxY = 352, boxH = 236;
+    ctx.fillStyle = 'rgba(255,255,255,.17)';
+    roundRect(ctx, 96, boxY, S - 192, boxH, 42); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 3; ctx.stroke();
+
+    var size = 128;
+    if (code.length > 8) size = 104;
+    if (code.length > 12) size = 84;
+    if (code.length > 17) size = 64;
+    if (code.length > 24) size = 50;
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'center';
+    ctx.font = '800 ' + size + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(code, S/2, boxY + boxH/2 + 4);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    /* what the code does */
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'center';
+    ctx.font = '700 46px ' + fam;
+    ctx.fillStyle = '#ffffff';
+    var lines = wrapLines(ctx, effect, S - 200, 3);
+    var y = 680;
+    for (var j = 0; j < lines.length; j++){
+      ctx.fillText(lines[j], S/2, y);
+      y += 64;
+    }
+
+    if (note){
+      ctx.font = '400 29px ' + fam;
+      ctx.fillStyle = 'rgba(255,255,255,.76)';
+      var nl = wrapLines(ctx, note, S - 240, 2);
+      y += 6;
+      for (var k = 0; k < nl.length; k++){
+        ctx.fillText(nl[k], S/2, y);
+        y += 40;
+      }
+    }
+
+    /* footer */
+    ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(96, 966); ctx.lineTo(S - 96, 966); ctx.stroke();
+    ctx.font = '600 27px ' + fam;
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    ctx.fillText('بدون تسجيل ولا تحميل — الكود مكتوب في اللعبة', S/2, 1012);
+  }
+
+  function build(){
+    overlay = document.createElement('div');
+    overlay.className = 'ccm';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'كارت الكود');
+    overlay.innerHTML = '<div class="ccm-box">'
+      + '<div class="ccm-head"><b>كارت الكود</b><button class="ccm-x" type="button" aria-label="إغلاق">×</button></div>'
+      + '<canvas></canvas>'
+      + '<div class="ccm-act"><a class="ccm-dl" download="card.png">تحميل الصورة</a>'
+      + '<button class="ccm-sh" type="button" hidden>مشاركة</button></div>'
+      + '<p class="ccm-hint">مقاس ١٠٨٠×١٠٨٠ — ابعتها واتساب أو فيسبوك، أو احفظها في الصور.</p>'
+      + '</div>';
+    document.body.appendChild(overlay);
+    cv = overlay.querySelector('canvas');
+    dlLink = overlay.querySelector('.ccm-dl');
+    shBtn = overlay.querySelector('.ccm-sh');
+    overlay.querySelector('.ccm-x').addEventListener('click', close);
+    overlay.addEventListener('click', function(e){ if (e.target === overlay) close(); });
+  }
+
+  function close(){
+    if (overlay) overlay.parentNode.removeChild(overlay);
+    overlay = null; cv = null; dlLink = null; shBtn = null;
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay) close(); });
+
+  function open(code, effect, note, slug){
+    if (busy) return;
+    busy = true;
+    if (!overlay) build();
+    drawCard(code, effect, note);
+    var name = 'mwafak-tools-' + (slug || 'code') + '-' + code.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png';
+    dlLink.setAttribute('download', name);
+    if (cv.toBlob){
+      cv.toBlob(function(blob){
+        if (!blob) return;
+        var url = URL.createObjectURL(blob);
+        dlLink.href = url;
+        try {
+          var file = new File([blob], name, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })){
+            shBtn.hidden = false;
+            shBtn.onclick = function(){ navigator.share({ files: [file], title: code }).catch(function(){}); };
+          }
+        } catch (e) {}
+      }, 'image/png');
+    }
+    document.body.style.overflow = 'hidden';
+    busy = false;
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.ccbtn') : null;
+    if (!b) return;
+    e.preventDefault();
+    open(b.getAttribute('data-code') || '', b.getAttribute('data-effect') || '',
+         b.getAttribute('data-note') || '', cfg.slug || '');
+  });
+})();
+</script>"""
+
+
+def card_button(code, effect, note):
+    return (f'<button class="ccbtn" type="button" data-code="{esc(code)}" '
+            f'data-effect="{esc(effect)}" data-note="{esc(note or "")}">اعمل كارت</button>')
+
+
 def game_page(g, idx):
     slug = g["slug"]
     url = f"{SITE}{SECTION}{slug}/"
@@ -1017,8 +1333,16 @@ def game_page(g, idx):
     </div>
     <div class="gnote"><b>الأكواد دي ثابتة، مش برومو</b>الأكواد اللي في الصفحة دي جزء من اللعبة نفسها: مكتوبة جوّاها من يوم ما نزلت ومش بتنتهي. اللي بيتغيّر بس هو إصدار اللعبة، عشان كده كل صفحة مكتوب فيها تاريخ آخر مراجعة.</div>
     <div class="dlwrap">
-      <a class="dlbtn" href="/s/g-{slug}" rel="nofollow">تحميل كل الأكواد (ملف TXT)</a>
-      <p>الملف فيه نفس الأكواد + شرح كل كود + طريقة الإدخال. آخر تحديث: {TODAY_AR}.</p>
+      <a class="dlbtn" href="/s/g-{slug}" rel="nofollow">تحميل كل الأكواد (ملف PDF)</a>
+      <p>الملف فيه نفس الأكواد + شرح كل كود + طريقة الإدخال + المصدر. آخر تحديث: {TODAY_AR}.</p>
+      <p style="margin-top:12px">عايز كارت صورة للكود؟ دوس <b>«اعمل كارت»</b> جنب أي كود تحت، والصورة تتعمل في المتصفح وتحمّلها أو تشاركها.</p>
+    </div>
+    <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <div style="flex:1;min-width:210px">
+        <h2 style="font-size:18px;margin:0 0 4px">جرّب لعبة مجانية في المتصفح</h2>
+        <p style="margin:0;color:#6b7280;font-size:14.5px">٧ ألعاب من صنعنا، تلعبها دلوقتي من غير تحميل ولا تسجيل.</p>
+      </div>
+      <a class="dlbtn" style="font-size:15.5px;padding:12px 20px" href="{GAMES_URL}">جرّب لعبة مجانية</a>
     </div>
     <div class="card"><h2 style="font-size:19px;margin:0 0 8px">إزاي تدخل الكود في {esc(g['ar'].split('—')[0].strip())}{' (كمبيوتر)' if _plats else ''}</h2>
       <ol class="steps">{''.join(f'<li>{esc(s)}</li>' for s in g['how'])}</ol>
@@ -1032,7 +1356,7 @@ def game_page(g, idx):
         rows = []
         for code, effect, note in gr["c"]:
             rows.append(
-                f'<tr><td class="cd"><code>{esc(code)}</code></td>'
+                f'<tr><td class="cd"><code>{esc(code)}</code>{card_button(code, effect, note)}</td>'
                 f'<td class="ef">{esc(effect)}</td>'
                 f'<td class="nt">{esc(note)}</td></tr>'
             )
@@ -1055,7 +1379,7 @@ def game_page(g, idx):
                 prows = []
                 for code, effect, note in gr["c"]:
                     prows.append(
-                        f'<tr><td class="cd" dir="ltr"><code>{esc(code)}</code></td>'
+                        f'<tr><td class="cd" dir="ltr"><code>{esc(code)}</code>{card_button(code, effect, note)}</td>'
                         f'<td class="ef">{esc(effect)}</td>'
                         f'<td class="nt">{esc(note)}</td></tr>'
                     )
@@ -1113,6 +1437,15 @@ def game_page(g, idx):
     <p style="margin:18px 0 0;font-size:13.5px;color:#6b7280">ملاحظة: إحنا مش بنبيع أكواد ولا بنطلب منك تسجّل دخول. كل الأكواد مكتوبة هنا، والملف تحميله مجاني.</p>
   </main>
 """)
+    parts.append(
+        '<script>window.GC_PAGE=' + json.dumps({
+            "slug": slug,
+            "game": AR_SHORT.get(slug, g["ar"].split("—")[0].strip()),
+            "en": EN_SHORT.get(slug, g["en"]),
+            "c1": g["c1"],
+            "c2": g["c2"],
+        }, ensure_ascii=False) + ';</script>')
+    parts.append(CARD_JS)
     parts.append(FOOT)
     return "".join(parts)
 
@@ -1175,9 +1508,16 @@ def index_page():
     </div>
     <div class="gnote"><b>إزاي بتتأكد من كود؟</b>كل كود بنطابقه على مصدر مرجعي (ويكي اللعبة أو صفحة الدعم الرسمية)، وبنكتب المصدر في آخر كل صفحة. الكود اللي مش متأكدين منه مش بنكتبه، واللعبة اللي مفيهاش أكواد حقيقية مش بنعملها صفحة.</div>
     <h2 style="font-size:20px;margin:26px 0 6px">إيه اللي في كل صفحة</h2>
-    <p>كل لعبة ليها صفحة لوحدها فيها: جدول أكواد مقسّم بفئات (صحة وفلوس، أسلحة، مركبات، تحكّم في المباراة، وهكذا)، وكل كود مكتوب جنبه بيعمل إيه بالعربي، وملاحظات التحذير (زي الأكواد اللي بتفشّل مهمة في جاتا)، وطريقة إدخال الكود في اللعبة خطوة بخطوة حسب المنصة، ومصدر كل كود في آخر الصفحة. وفي آخر كل صفحة ملف TXT فيه القائمة كاملة + طريقة الإدخال تقدر تحمّله وتفتحه من غير نت.</p>
+    <p>كل لعبة ليها صفحة لوحدها فيها: جدول أكواد مقسّم بفئات (صحة وفلوس، أسلحة، مركبات، تحكّم في المباراة، وهكذا)، وكل كود مكتوب جنبه بيعمل إيه بالعربي، وملاحظات التحذير (زي الأكواد اللي بتفشّل مهمة في جاتا)، وطريقة إدخال الكود في اللعبة خطوة بخطوة حسب المنصة، ومصدر كل كود في آخر الصفحة. وفي آخر كل صفحة ملف PDF فيه القائمة كاملة + طريقة الإدخال تقدر تحمّله وتفتحه من غير نت، وكارت صورة لكل كود تقدر تحمّله وتشاركه.</p>
     <h2 style="font-size:20px;margin:26px 0 6px">اختار اللعبة</h2>
     <div class="ggrid">{cards}</div>
+    <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:18px">
+      <div style="flex:1;min-width:210px">
+        <h2 style="font-size:18px;margin:0 0 4px">جرّب لعبة مجانية في المتصفح</h2>
+        <p style="margin:0;color:#6b7280;font-size:14.5px">٧ ألعاب من صنعنا تلعبها دلوقتي من غير تحميل ولا تسجيل.</p>
+      </div>
+      <a class="dlbtn" style="font-size:15.5px;padding:12px 20px" href="{GAMES_URL}">جرّب لعبة مجانية</a>
+    </div>
     <div class="card" style="margin-top:22px"><h2 style="font-size:19px;margin:0 0 8px">الفرق بين «كود ثابت» و«كود برومو»</h2>
       <p style="margin:0 0 10px">كود ثابت (زي <code>HESOYAM</code> في سان أندرياس أو <code>iddqd</code> في دوم) مكتوب جوّه اللعبة ومش بيتغير ولا بيخلص. كود البرومو (زي أكواد الهدايا في الألعاب الأونلاين) بيتنشر في حدث أو بث، وبيتقفل بعد فترة أو بعد عدد استخدامات، وده مش اللي في الصفحة دي.</p>
       <p style="margin:0">لو بتدور على أكواد المشغلين في مصر (فودافون واتصالات وأورنج وWE)، دي في <a href="/ar/codes/">قسم أكواد المشغلين</a>.</p>
@@ -1189,6 +1529,366 @@ def index_page():
     </div>
   </main>
 """ + FOOT
+
+
+GAMES_STYLE = """<style>
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px;margin:16px 0 0}
+.gcard{background:#fff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.gcard>img{width:100%;height:auto;display:block}
+.gcard .gb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gcard h2{margin:0;font-size:18.5px;line-height:1.4}
+.gcard p{margin:0;font-size:14.5px;color:#4b5563;line-height:1.8}
+.gtags{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 0;padding:0;list-style:none}
+.gtags li{background:#f1f5f9;border-radius:999px;padding:4px 10px;font-size:12.5px;color:#475569}
+.gcard .gbtns{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.gcard .gbtns button,.gcard .gbtns a{flex:1;text-align:center;border-radius:10px;padding:12px 8px;font:inherit;
+ font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none}
+.gplaybtn{background:#1d4ed8;color:#fff;border:0}
+.gplaybtn:hover{background:#1a44bd}
+.gopenbtn{background:#fff;color:#1f2328;border:1px solid #e5e7eb}
+#gplayer{margin:18px 0 0}
+#gplayer[hidden]{display:none}
+.gplayer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.gplayer-head b{font-size:17px}
+.gplayer-btns{display:flex;gap:8px;flex-wrap:wrap}
+.gplayer-btns a,.gplayer-btns button{border:1px solid #e5e7eb;background:#fff;color:#1f2328;border-radius:9px;
+ padding:9px 13px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none}
+.gplayer-frame{position:relative;width:100%;height:min(74vh,660px);background:#0b1020;border-radius:14px;overflow:hidden;
+ border:1px solid #d9dee7}
+.gplayer-frame iframe{width:100%;height:100%;border:0;display:block;background:#0b1020}
+.gload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#c7d2fe;
+ font-size:15px;background:#0b1020}
+.gload[hidden]{display:none}
+.gtip{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin:16px 0 0;
+ font-size:14px;color:#374151;line-height:1.85}
+@media(max-width:640px){
+ .gcards{grid-template-columns:1fr}
+ .gplayer-frame{height:66vh;border-radius:12px}
+}
+</style>"""
+
+GAMES_JS = """<script>
+(function(){
+  var box = document.getElementById('gplayer');
+  if (!box) return;
+  var frame = document.getElementById('gplayer-iframe');
+  var titleEl = document.getElementById('gplayer-title');
+  var openEl = document.getElementById('gplayer-open');
+  var load = document.getElementById('gload');
+  var current = null;
+  var urls = {};
+  var names = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.gplaybtn'), function(b){
+    urls[b.getAttribute('data-slug')] = b.getAttribute('data-url');
+    names[b.getAttribute('data-slug')] = b.getAttribute('data-name');
+    b.addEventListener('click', function(){
+      var slug = b.getAttribute('data-slug');
+      titleEl.textContent = names[slug] || '';
+      openEl.href = urls[slug];
+      frame.title = names[slug] || '';
+      if (current !== slug){
+        load.hidden = false;
+        frame.src = urls[slug];
+        current = slug;
+      }
+      box.hidden = false;
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  frame.addEventListener('load', function(){ if (frame.src && frame.src !== 'about:blank') load.hidden = true; });
+  document.getElementById('gplayer-close').addEventListener('click', function(){
+    frame.src = 'about:blank'; current = null; box.hidden = true;
+    document.getElementById('games').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('gplayer-full').addEventListener('click', function(){
+    var el = document.getElementById('gplayer-frame');
+    if (document.fullscreenElement){ document.exitFullscreen(); return; }
+    if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  });
+})();
+</script>"""
+
+
+def games_cover_svg(g):
+    c1, c2 = g["c1"], g["c2"]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="{esc(g['en'])} — لعبة مجانية في المتصفح">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/>
+</linearGradient>
+<pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse">
+<path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+</pattern>
+</defs>
+<rect width="640" height="400" fill="url(#g)"/>
+<rect width="640" height="400" fill="url(#p)"/>
+<rect x="498" y="42" width="98" height="98" rx="28" fill="#ffffff" fill-opacity="0.15"/>
+<rect x="498" y="42" width="98" height="98" rx="28" fill="none" stroke="#ffffff" stroke-opacity="0.35"/>
+<text x="547" y="106" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="38" font-weight="800" fill="#ffffff" fill-opacity="0.95">{''.join(w[0] for w in g['en'].split()[:2]).upper()}</text>
+<text x="44" y="64" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="19" font-weight="700" fill="#ffffff" fill-opacity="0.75" letter-spacing="3">FREE BROWSER GAME</text>
+<text x="44" y="292" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="40" font-weight="800" fill="#ffffff">{esc(g['en'])}</text>
+<text x="596" y="344" text-anchor="end" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.92">{esc(g['ar'])}</text>
+<text x="44" y="376" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" fill="#ffffff" fill-opacity="0.72">mwafak-tools.pages.dev</text>
+</svg>
+"""
+
+
+def games_page():
+    url = f"{SITE}{GAMES_URL}"
+    n = len(GAMES_SITE)
+    title = f"ألعاب مجانية تلعبها في المتصفح ({arnum(n)} ألعاب) — من غير تحميل ولا تسجيل"
+    desc = ("ألعاب من صنعنا تلعبها مباشرة في المتصفح: لودو، بلوك بازل، سودوكو، أكشن بالجت باك، "
+            "عدّاء، تسلّل، ومنصات. من غير تحميل ولا حساب، وعلى الموبايل كمان.")
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": url + "#page",
+                "url": url,
+                "name": "ألعاب مجانية في المتصفح",
+                "description": desc,
+                "inLanguage": "ar",
+                "isPartOf": {"@id": SITE + "/#website"},
+            },
+            {
+                "@type": "ItemList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1,
+                     "item": {"@type": "VideoGame", "name": g["en"], "alternateName": g["ar"],
+                              "url": url + "#" + g["slug"], "genre": g["tags"][0],
+                              "applicationCategory": "Game", "operatingSystem": "Web browser"}}
+                    for i, g in enumerate(GAMES_SITE)
+                ],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE + "/ar"},
+                    {"@type": "ListItem", "position": 2, "name": "ألعاب مجانية", "item": url},
+                ],
+            },
+        ],
+    }
+    cards = []
+    for g in GAMES_SITE:
+        tags = "".join(f"<li>{esc(t)}</li>" for t in g["tags"])
+        cards.append(f"""
+      <article class="gcard" id="{g['slug']}">
+        <img src="{GAMES_URL}img/{g['slug']}.svg" alt="{esc(g['en'])} — {esc(g['ar'])}" width="640" height="400" loading="lazy" decoding="async">
+        <div class="gb">
+          <h2>{esc(g['ar'])} <span style="color:#9ca3af;font-weight:600;font-size:15px">({esc(g['en'])})</span></h2>
+          <p>{esc(g['desc'])}</p>
+          <ul class="gtags">{tags}</ul>
+          <div class="gbtns">
+            <button class="gplaybtn" type="button" data-slug="{g['slug']}" data-url="{esc(g['url'])}" data-name="{esc(g['ar'])}">العب دلوقتي</button>
+            <a class="gopenbtn" href="{esc(g['url'])}" target="_blank" rel="noopener">فتح في صفحة</a>
+          </div>
+        </div>
+      </article>""")
+    body = f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/nav.css">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="ar" href="{url}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/ar/game-codes/img/og/section.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=1)}
+</script>
+{GAMES_STYLE}</head>
+<body class="reading">
+<div class="wrap">
+  <header>
+    <a class="brand" href="/ar" style="text-decoration:none;color:inherit"><img src="/assets/img/icon-64.png" alt="Browser Tools">Browser Tools</a>
+    <a class="langbtn" href="/ar/game-codes/">أكواد الألعاب</a>
+  </header>
+{NAV}
+  <main class="ar">
+    <p class="crumbs"><a href="/ar">الرئيسية</a> › ألعاب مجانية</p>
+    <h1>ألعاب مجانية تلعبها في المتصفح: {arnum(n)} ألعاب</h1>
+    <p class="lead">مفيش تحميل ومفيش تسجيل: دوس «العب دلوقتي» واللعبة تفتح هنا. كلها تشتغل على الموبايل، وبعضها أحسن في الوضع الأفقي.</p>
+
+    <section id="gplayer" hidden>
+      <div class="gplayer-head">
+        <b id="gplayer-title">اللعبة</b>
+        <div class="gplayer-btns">
+          <button id="gplayer-full" type="button">ملء الشاشة</button>
+          <a id="gplayer-open" href="#" target="_blank" rel="noopener">فتح في تاب جديد</a>
+          <button id="gplayer-close" type="button">إغلاق</button>
+        </div>
+      </div>
+      <div class="gplayer-frame" id="gplayer-frame">
+        <iframe id="gplayer-iframe" src="about:blank" title="" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope"></iframe>
+        <div class="gload" id="gload">اللعبة بتتحمّل…</div>
+      </div>
+    </section>
+
+    <h2 style="font-size:20px;margin:26px 0 6px" id="games">اختار لعبة</h2>
+    <div class="gcards">{''.join(cards)}
+    </div>
+
+    <div class="gtip"><b>قبل ما تبدأ:</b> اللعبة بتفتح من نفس الصفحة، ولو عايزها أكبر دوس «ملء الشاشة». الصوت شغّله من جوه اللعبة، والبعض (زي جتبولت أرينا) محتاج تلفّ الموبايل بالعرض. لو لعبة مفتحتش، جرّب «فتح في تاب جديد».</div>
+
+    <div class="card" style="margin-top:18px">
+      <h2 style="font-size:19px;margin:0 0 8px">عايز أكواد ألعاب تانية؟</h2>
+      <p style="margin:0">في قسم <a href="/ar/game-codes/">أكواد الألعاب الثابتة</a> أكواد GTA وماينكرافت وسيمز ودوم وغيرها، وكل كود مكتوب جنبه بيعمل إيه ومصدره، ومعه كارت صورة تقدر تحمّله وتشاركه.</p>
+    </div>
+
+    <div class="card faq"><h2>أسئلة بتتكرر</h2>
+      <h3 style="font-size:17px;margin:16px 0 4px">الألعاب دي مجانية فعلاً؟</h3><p style="margin:0">أيوة. كل الألعاب هنا مجانية بالكامل، ومفيش تحميل ولا حساب ولا دفع.</p>
+      <h3 style="font-size:17px;margin:16px 0 4px">بتشتغل على الموبايل؟</h3><p style="margin:0">أيوة، كلها ليها تحكم باللمس. جتبولت أرينا أحسن في الوضع الأفقي.</p>
+      <h3 style="font-size:17px;margin:16px 0 4px">محتاجة نت قوي؟</h3><p style="margin:0">لأ، أي نت عادي يكفي. أول تحميل للعبة بياخد ثانية أو اتنين.</p>
+    </div>
+  </main>
+  <footer>
+    <span class="ar">ألعاب مجانية في المتصفح — من غير تحميل ولا تسجيل. <a href="/ar">كل الأدوات</a> · <a href="/privacy-ar">الخصوصية</a></span>
+  </footer>
+</div>
+<script src="/assets/common.js"></script>
+{GAMES_JS}
+</body>
+</html>
+"""
+    return body
+
+
+def pdf_font_face():
+    path = os.environ.get("PDF_FONT")
+    if not path or not os.path.exists(path):
+        return ""
+    try:
+        with open(path, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode("ascii")
+    except Exception:
+        return ""
+    return ('@font-face{font-family:"NotoNaskh";font-style:normal;font-weight:400 700;'
+            'src:url(data:font/ttf;base64,' + b64 + ') format("truetype");}')
+
+
+def pdf_page(g):
+    slug = g["slug"]
+    n = count_codes(g)
+    short = SHORT.get(slug, g["ar"])
+    ar_short = AR_SHORT.get(slug, g["ar"])
+    en_short = EN_SHORT.get(slug, g["en"])
+    face = pdf_font_face()
+    fam = '"NotoNaskh", "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif'
+
+    how = "".join(f"<li>{esc(s)}</li>" for s in g["how"])
+    blocks = []
+    for gr in g["groups"]:
+        rows = "".join(
+            f'<tr><td class="cd"><code>{esc(code)}</code></td>'
+            f'<td class="ef">{esc(effect)}</td>'
+            f'<td class="nt">{esc(note)}</td></tr>'
+            for code, effect, note in gr["c"]
+        )
+        blocks.append(f'<h2>{esc(gr["t"])}</h2>'
+                      f'<table><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>'
+                      f'<tbody>{rows}</tbody></table>')
+    plats = PLATS.get(slug) or []
+    for pl in plats:
+        prows = []
+        for gr in pl["groups"]:
+            rows = "".join(
+                f'<tr><td class="cd" dir="ltr"><code>{esc(code)}</code></td>'
+                f'<td class="ef">{esc(effect)}</td>'
+                f'<td class="nt">{esc(note)}</td></tr>'
+                for code, effect, note in gr["c"]
+            )
+            prows.append(f'<h3>{esc(gr["t"])}</h3>'
+                         f'<table><thead><tr><th>{"الرقم" if pl["key"] == "phone" else "الأزرار"}</th>'
+                         f'<th>بيعمل إيه</th><th>ملاحظات</th></tr></thead><tbody>{rows}</tbody></table>')
+        blocks.append(f'<h2>أكواد {esc(pl["label"])}</h2><p class="note">{esc(pl["note"])}</p>'
+                      + "".join(prows)
+                      + f'<p class="src">مصدر أكواد {esc(pl["label"])}: {esc(pl["src"][0])} — {esc(pl["src"][1])}</p>')
+    srcs = "".join(f"<li>{esc(t)} — {esc(u)}</li>" for t, u in g["src"])
+
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أكواد {esc(ar_short)} — {esc(en_short)}</title>
+<style>
+{face}
+@page{{size:A4;margin:12mm 11mm}}
+*{{box-sizing:border-box}}
+body{{margin:0;font-family:{fam};color:#111827;font-size:10.5pt;line-height:1.85}}
+.top{{border-bottom:2px solid #1d4ed8;padding-bottom:6px;margin-bottom:12px;display:flex;
+ justify-content:space-between;align-items:flex-end;gap:10px}}
+.top .site{{font-size:9pt;color:#6b7280}}
+h1{{font-size:19pt;margin:0 0 4px;line-height:1.35}}
+.sub{{color:#4b5563;font-size:10pt;margin:0 0 10px}}
+.meta{{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;font-size:9pt;color:#374151}}
+.meta span{{border:1px solid #e5e7eb;border-radius:99px;padding:2px 9px}}
+h2{{font-size:12.5pt;margin:14px 0 5px;color:#1d4ed8;break-after:avoid}}
+h3{{font-size:11pt;margin:10px 0 4px;break-after:avoid}}
+.how{{border:1px solid #e5e7eb;border-radius:8px;padding:8px 12px 8px 14px;margin:0 0 6px;background:#f8fafc}}
+.how ol{{margin:4px 0 0;padding-inline-start:18px}}
+.how li{{margin:0 0 4px}}
+.note{{color:#6b4e00;background:#fff8e6;border:1px solid #f4d58d;border-radius:8px;padding:7px 11px;
+ font-size:9.5pt;margin:0 0 10px}}
+table{{width:100%;border-collapse:collapse;margin:0 0 8px}}
+th{{text-align:right;font-size:9pt;color:#6b7280;border-bottom:1px solid #d1d5db;padding:4px 5px}}
+td{{padding:4px 5px;border-bottom:1px solid #eef0f4;vertical-align:top}}
+tr{{break-inside:avoid}}
+td.cd{{white-space:nowrap;width:1%}}
+td.cd code{{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-weight:700;font-size:9.5pt;
+ background:#eef4ff;color:#1d4ed8;padding:1px 6px;border-radius:4px}}
+td.ef{{font-weight:600;min-width:28%}}
+td.nt{{color:#6b7280;font-size:9pt}}
+.src{{font-size:8.5pt;color:#6b7280}}
+.foot{{border-top:1px solid #e5e7eb;margin-top:14px;padding-top:7px;font-size:9pt;color:#6b7280}}
+.foot a{{color:#1d4ed8;text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>أكواد {esc(ar_short)}</h1>
+    <p class="sub">{esc(en_short)} — كل الأكواد الثابتة في ملف واحد</p>
+  </div>
+  <div class="site">mwafak-tools.pages.dev</div>
+</div>
+<div class="meta">
+  <span>{arnum(n)} كود</span>
+  <span>المنصات: {esc(g['plat'])}</span>
+  <span>آخر مراجعة: {TODAY_AR}</span>
+</div>
+<div class="how">
+  <b>إزاي تدخل الكود</b>
+  <ol>{how}</ol>
+  <p class="src" style="margin:6px 0 0">{esc(g['hownote'])}</p>
+</div>
+{''.join(blocks)}
+<h2>المصادر</h2>
+<ul style="margin:0;padding-inline-start:18px">{srcs}</ul>
+<div class="foot">
+  الصفحة الكاملة: <a href="{SITE}{SECTION}{slug}/">{SITE}{SECTION}{slug}/</a><br>
+  الأكواد دي جزء من اللعبة نفسها ومش بتنتهي. الملف ده تحميله مجاني ومن غير تسجيل.<br>
+  أكواد ألعاب تانية: {SITE}{SECTION} — ألعاب مجانية تلعبها في المتصفح: {SITE}{GAMES_URL}
+</div>
+</body>
+</html>
+"""
 
 
 def txt_for(g):
@@ -1260,10 +1960,32 @@ def main():
     write(os.path.join(ROOT, "ar/game-codes/index.html"), index_page())
     print("pages written:", len(GAMES) + 1)
 
+    # his own games: one section page + a cover per game
+    write(os.path.join(ROOT, "ar/games/index.html"), games_page())
+    for gs in GAMES_SITE:
+        write(os.path.join(ROOT, "ar/games/img", gs["slug"] + ".svg"), games_cover_svg(gs))
+    print("games page written:", len(GAMES_SITE))
+
+    # print-ready HTML for the PDF sheets; the workflow turns each into a PDF
+    pdfdir = os.environ.get("PDF_SRC_DIR")
+    if pdfdir:
+        os.makedirs(pdfdir, exist_ok=True)
+        for g in GAMES:
+            with open(os.path.join(pdfdir, g["slug"] + ".html"), "w", encoding="utf-8") as f:
+                f.write(pdf_page(g))
+        print("pdf sources written:", len(GAMES))
+
     # sitemap
     sp = os.path.join(ROOT, "sitemap.xml")
     with open(sp, encoding="utf-8") as f:
         sm = f.read()
+    if GAMES_URL + "</loc>" not in sm:
+        sm = sm.replace("</urlset>",
+                        f"  <url>\n    <loc>{SITE}{GAMES_URL}</loc>\n    <lastmod>{TODAY_ISO}</lastmod>\n"
+                        "    <priority>0.8</priority>\n  </url>\n</urlset>", 1)
+        with open(sp, "w", encoding="utf-8") as f:
+            f.write(sm)
+        print("sitemap: games page added")
     if SECTION + "</loc>" not in sm:
         urls = [SECTION] + [f"{SECTION}{g['slug']}/" for g in GAMES]
         block = "".join(
@@ -1276,15 +1998,24 @@ def main():
             f.write(sm)
         print("sitemap: added", len(urls), "urls")
 
-    # _redirects: keep the catch-all from swallowing /ar/game-codes/*
-    patch(os.path.join(ROOT, "_redirects"),
-          "/ar/*  /ar  301",
-          "# Game code pages are real files under /ar/game-codes/.\n"
-          "/ar/game-codes/*  /ar/game-codes/:splat  200\n"
-          "/ar/*  /ar  301",
-          "/ar/game-codes/*  /ar/game-codes/:splat  200")
+    # _redirects: keep the catch-all from swallowing /ar/game-codes/* and /ar/games/*
+    rp = os.path.join(ROOT, "_redirects")
+    with open(rp, encoding="utf-8") as f:
+        rd = f.read()
+    add = []
+    if "/ar/game-codes/*  /ar/game-codes/:splat  200" not in rd:
+        add.append("# Game code pages are real files under /ar/game-codes/.\n"
+                   "/ar/game-codes/*  /ar/game-codes/:splat  200")
+    if "/ar/games/*  /ar/games/:splat  200" not in rd:
+        add.append("# The games section is a real page too.\n"
+                   "/ar/games/*  /ar/games/:splat  200")
+    if add and "/ar/*  /  301" in rd:
+        rd = rd.replace("/ar/*  /  301", "\n".join(add) + "\n/ar/*  /  301", 1)
+        with open(rp, "w", encoding="utf-8") as f:
+            f.write(rd)
+        print("_redirects: real /ar pages kept")
 
-    # _headers: TXT downloads must be served as UTF-8
+    # _headers: TXT downloads must be served as UTF-8, PDF sheets as PDF
     hp = os.path.join(ROOT, "_headers")
     with open(hp, encoding="utf-8") as f:
         hd = f.read()
@@ -1292,9 +2023,13 @@ def main():
         hd += ("\n/ar/game-codes/files/*\n"
                "  Content-Type: text/plain; charset=utf-8\n"
                "  Cache-Control: public, max-age=3600\n")
-        with open(hp, "w", encoding="utf-8") as f:
-            f.write(hd)
-        print("_headers: txt charset added")
+    if "/ar/game-codes/pdf/*" not in hd:
+        hd += ("\n/ar/game-codes/pdf/*\n"
+               "  Content-Type: application/pdf\n"
+               "  Cache-Control: public, max-age=3600\n")
+    with open(hp, "w", encoding="utf-8") as f:
+        f.write(hd)
+    print("_headers: txt charset + pdf type ready")
 
     # home page: nav link + section cards
     patch(os.path.join(ROOT, "index.html"),
@@ -1321,11 +2056,34 @@ def main():
           section_html + '    <h2 style="font-size:20px;margin:26px 0 8px">بيشتغل إزاي</h2>',
           'id="gamecodes"')
 
+    patch(os.path.join(ROOT, "index.html"),
+          '<a href="/ar/game-codes/">أكواد الألعاب</a>\n<a href="/#tools">الأدوات</a>',
+          '<a href="/ar/game-codes/">أكواد الألعاب</a>\n<a href="/ar/games/">ألعاب مجانية</a>\n<a href="/#tools">الأدوات</a>',
+          '<a href="/ar/games/">ألعاب مجانية</a>')
+
+    patch(os.path.join(ROOT, "index.html"),
+          '<a href="/ar/codes/"><b>أكواد المشغلين</b><span>فودافون واتصالات وأورنج وWE بمصادرها.</span></a>',
+          '<a href="/ar/codes/"><b>أكواد المشغلين</b><span>فودافون واتصالات وأورنج وWE بمصادرها.</span></a>\n'
+          '<a href="/ar/games/"><b>ألعاب مجانية</b><span>٧ ألعاب تلعبها في المتصفح من غير تحميل ولا تسجيل.</span></a>',
+          'ألعاب مجانية</b><span>')
+
+    games_section = f"""    <h2 id="freegames" style="font-size:20px;margin:26px 0 8px">ألعاب مجانية تلعبها هنا</h2>
+    <div class="card">
+      <h2 style="font-size:19px;margin:0 0 6px"><a href="{GAMES_URL}">ألعاب مجانية في المتصفح: {arnum(len(GAMES_SITE))} ألعاب</a></h2>
+      <p style="margin:0">لودو ضد ٣ دول، بلوك بازل، سودوكو، أكشن بالجت باك، عدّاء، تسلّل، ومنصات. دوس واللعبة تفتح في الصفحة، من غير تحميل ولا تسجيل.</p>
+    </div>
+
+"""
+    patch(os.path.join(ROOT, "index.html"),
+          '    <h2 style="font-size:20px;margin:26px 0 8px">بيشتغل إزاي</h2>',
+          games_section + '    <h2 style="font-size:20px;margin:26px 0 8px">بيشتغل إزاي</h2>',
+          'id="freegames"')
+
     # operator-codes index: add the new section to its nav too
     patch(os.path.join(ROOT, "ar/codes/index.html"),
           '<a href="/ar/codes/" aria-current="page">أكواد المشغلين</a>',
-          '<a href="/ar/codes/" aria-current="page">أكواد المشغلين</a>\n<a href="/ar/game-codes/">أكواد الألعاب</a>',
-          '<a href="/ar/game-codes/">أكواد الألعاب</a>')
+          '<a href="/ar/codes/" aria-current="page">أكواد المشغلين</a>\n<a href="/ar/game-codes/">أكواد الألعاب</a>\n<a href="/ar/games/">ألعاب مجانية</a>',
+          '<a href="/ar/games/">ألعاب مجانية</a>')
 
     # middleware: fixed short codes for the TXT downloads
     mp = os.path.join(ROOT, "functions/_middleware.js")
@@ -1360,6 +2118,26 @@ def main():
         print("middleware: game codes added")
     else:
         print("  already patched: middleware")
+
+    # middleware: every game short code now opens the PDF sheet
+    mp = os.path.join(ROOT, "functions/_middleware.js")
+    with open(mp, encoding="utf-8") as f:
+        mw = f.read()
+    block = ("const GAME_FILES = {\n"
+             + "".join(f'  "g-{g["slug"]}": "{SECTION}pdf/{g["slug"]}.pdf",\n' for g in GAMES)
+             + "};")
+    if "const GAME_FILES" in mw:
+        mw2 = re.sub(r'const GAME_FILES = \{.*?\n\};', block, mw, count=1, flags=re.S)
+        if mw2 != mw:
+            with open(mp, "w", encoding="utf-8") as f:
+                f.write(mw2)
+            print("middleware: game short codes now open the PDFs")
+        else:
+            print("  already patched: middleware PDFs")
+
+    cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "__pycache__")
+    if os.path.isdir(cache):
+        shutil.rmtree(cache, ignore_errors=True)
 
     print("done")
 
