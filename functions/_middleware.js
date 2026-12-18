@@ -20,7 +20,6 @@ const MAX_URL_LENGTH = 2048;
 const MAX_LINKS_PER_DAY = 300;
 const CODE_ALPHABET = "23456789abcdefghijkmnpqrstuvwxyz";
 const CODE_LENGTH = 7;
-const REDIRECT_SECONDS = 6;
 const AD_ZONE_KEY = "fb7d16e1cf41b5620476c60b5db81935";
 const AD_ON_REDIRECT = true;
 
@@ -514,31 +513,18 @@ function redirectPage(lang, target, code) {
         ? "لو مش عارف العنوان ده، اقفل الصفحة. الصفحة دي بتعرض إعلان واحد وهو اللي مخلي الموقع مجاني."
         : "If you do not recognise that address, close this page. This page shows one ad, and that ad is what keeps this site free."}</p>
     </div>
-    <div class="row" style="margin-top:18px">
-      <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer">${ar
-        ? "كمّل دلوقتي" : "Continue now"} (${REDIRECT_SECONDS})</a>
-    </div>
     ${AD_ON_REDIRECT ? `<div class="adbox" id="adbox" role="complementary" aria-label="${ar ? "إعلان" : "Advertisement"}" style="display:none">
       <div class="adtag">${ar ? "إعلان" : "AD"}</div>
       <div class="adslot" id="ad-slot"></div>
     </div>` : ""}
+    <div class="row" style="margin-top:18px">
+      <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer">${ar
+        ? "كمّل دلوقتي" : "Continue to download"}</a>
+    </div>
     <p class="lead" style="margin-top:22px;font-size:14px">${ar
       ? `لينك قصير <code>${esc(code)}</code> على mwafak-tools.pages.dev`
       : `Short link <code>${esc(code)}</code> on mwafak-tools.pages.dev`}</p>
   </main>`;
-
-  const countdown = `
-  var link = document.getElementById("continue");
-  var label = ${JSON.stringify(ar ? "كمّل دلوقتي" : "Continue now")};
-  var deadline = Date.now() + ${REDIRECT_SECONDS} * 1000;
-  function tick() {
-    var left = Math.ceil((deadline - Date.now()) / 1000);
-    if (left <= 0) { location.replace(link.href); return; }
-    link.textContent = label + " (" + left + ")";
-  }
-  tick();
-  setInterval(tick, 250);
-  document.addEventListener("visibilitychange", tick);`;
 
   const adBlock = AD_ON_REDIRECT ? `
   var zoneKey = ${JSON.stringify(AD_ZONE_KEY)};
@@ -589,7 +575,6 @@ function redirectPage(lang, target, code) {
 <script>
 (function () {
 ${adBlock}
-${countdown}
 })();
 </script>`;
 
@@ -772,6 +757,38 @@ function addAnalyticsBeacon(html) {
   return html.replace(/<\/body>/i, analyticsBeacon + "\n</body>");
 }
 
+function downloadTargetKey(raw, baseUrl) {
+  let target;
+  try {
+    target = new URL(raw, baseUrl);
+  } catch (e) {
+    return null;
+  }
+  if (target.username || target.password || target.search || target.hash) return null;
+  const path = target.pathname;
+  const bookRelease = target.hostname === "github.com" &&
+    /^\/mwafak20100-max\/mwafak20100-max\.github\.io\/releases\/download\/library-pdfs\/[^/]+\.pdf$/i.test(path);
+  const localDownload = target.hostname === SELF_HOST &&
+    /^\/(?:books|templates)\/files\/[a-z0-9._-]+\.(?:pdf|docx|xlsx)$/i.test(path);
+  return bookRelease || localDownload ? target.href : null;
+}
+
+async function rewriteDownloadLinks(html, baseUrl, db) {
+  if (!db) return html;
+  const hasDownloads = /href\s*=\s*(["'])(?:https?:\/\/github\.com\/mwafak20100-max\/mwafak20100-max\.github\.io\/releases\/download\/library-pdfs\/[^"']+\.pdf|\/(?:books|templates)\/files\/[^"']+\.(?:pdf|docx|xlsx))["']/i.test(html);
+  if (!hasDownloads) return html;
+  const result = await db.prepare("SELECT code, url FROM links").all();
+  const byUrl = new Map();
+  for (const row of (result && result.results) || []) {
+    if (row && row.code && row.url && !byUrl.has(row.url)) byUrl.set(row.url, row.code);
+  }
+  return html.replace(/(\bhref\s*=\s*)(["'])(.*?)\2/gi, (whole, prefix, quote, raw) => {
+    const key = downloadTargetKey(raw.replace(/&amp;/gi, "&"), baseUrl);
+    const code = key && byUrl.get(key);
+    return code ? `${prefix}${quote}https://${SELF_HOST}/s/${code}${quote}` : whole;
+  });
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
@@ -835,11 +852,13 @@ export async function onRequest(context) {
     if (request.method !== "GET") return response;
     if (!response || response.status !== 200) return response;
     const staticContentPath = /^\/(books|learn|research)\//.test(path);
+    const downloadContentPath = /^\/(books|templates)\//.test(path);
     const analyticsPath = /^\/(books|learn|spin|shortener)\//.test(path);
-    if (!staticContentPath && !analyticsPath) return response;
+    if (!staticContentPath && !analyticsPath && !downloadContentPath) return response;
     const type = response.headers.get("content-type") || "";
     if (type.indexOf("text/html") === -1) return response;
     let patched = await response.text();
+    if (downloadContentPath && env.DB) patched = await rewriteDownloadLinks(patched, url.href, env.DB);
     if (staticContentPath && patched.indexOf('rel="canonical"') === -1) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
@@ -854,4 +873,4 @@ export async function onRequest(context) {
   } catch (e) {
     return response;
   }
-}
+    }
