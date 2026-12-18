@@ -8,12 +8,92 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Bump ad script to v7
+      - name: Add bottom ad unit on the download page
         run: |
-          set -e
-          sed -i -E 's#/assets/adslot\.js\?v=[0-9]+#/assets/adslot.js?v=8#g' functions/_middleware.js
-          grep -n 'adslot.js?v=' functions/_middleware.js || true
+          python3 - <<'PATCH'
+          p='functions/_middleware.js'
+          s=open(p,encoding='utf-8').read()
+
+          # 1) a second ad box under the download button
+          old_btn_end = '''        ? "كمّل دلوقتي" : "Continue to download"}</a>
+              </div>'''
+          new_btn_end = '''        ? "كمّل دلوقتي" : "Continue to download"}</a>
+              </div>
+              ${AD_ON_REDIRECT ? `<div class="adbox" id="adbox2" role="complementary" aria-label="${ar ? "إعلان" : "Advertisement"}" style="display:none;margin-top:24px">
+                <div class="adtag">${ar ? "إعلان" : "AD"}</div>
+                <div class="adslot" id="ad-slot2"></div>
+              </div>` : ""}'''
+          assert old_btn_end in s, 'button block anchor missing'
+          s = s.replace(old_btn_end, new_btn_end, 1)
+
+          # 2) mount both slots through one helper
+          start = s.index('  const adBlock = AD_ON_REDIRECT ? `')
+          end = s.index('` : "";', start)
+          new_block = '''  const adBlock = AD_ON_REDIRECT ? `
+            var narrow = window.innerWidth < 780;
+            var realWrite = document.write;
+            var realWriteln = document.writeln;
+            var activeSlot = null;
+            document.write = document.writeln = function (html) {
+              if (activeSlot) activeSlot.insertAdjacentHTML("beforeend", String(html));
+            };
+            function restoreWrite() {
+              document.write = realWrite;
+              document.writeln = realWriteln;
+            }
+            function mountAd(slotId, boxId, zoneKey, width, height) {
+              var slot = document.getElementById(slotId);
+              var adBox = document.getElementById(boxId);
+              if (!slot || !adBox) return;
+              activeSlot = slot;
+              var conf = document.createElement("script");
+              conf.type = "text/javascript";
+              conf.text = 'atOptions = {"key":"' + zoneKey + '","format":"iframe","height":' + height + ',"width":' + width + ',"params":{}};';
+              slot.appendChild(conf);
+              var tag = document.createElement("script");
+              tag.type = "text/javascript";
+              tag.setAttribute("data-cfasync", "false");
+              tag.src = "https://bauval.org/22/" + zoneKey;
+              slot.appendChild(tag);
+              function landed() {
+                var nested = slot.querySelector("iframe");
+                if (nested && nested.getBoundingClientRect().height > 10) return true;
+                return !!(slot.querySelector("img, ins, object, embed"));
+              }
+              var checks = 0;
+              var timer = setInterval(function () {
+                checks += 1;
+                if (landed()) {
+                  clearInterval(timer);
+                  adBox.style.display = "";
+                  return;
+                }
+                if (checks >= 9) {
+                  clearInterval(timer);
+                  if (adBox.parentNode) adBox.parentNode.removeChild(adBox);
+                }
+              }, 700);
+            }
+            mountAd("ad-slot", "adbox", narrow ? ${JSON.stringify(AD_ZONE_KEY_MOBILE)} : ${JSON.stringify(AD_ZONE_KEY)}, narrow ? 320 : 728, narrow ? 50 : 90);
+            setTimeout(function () {
+              restoreWrite();
+              mountAd("ad-slot2", "adbox2", narrow ? ${JSON.stringify(AD_ZONE_KEY_MOBILE)} : ${JSON.stringify(AD_ZONE_KEY_BOTTOM)}, narrow ? 320 : 468, narrow ? 50 : 60);
+              setTimeout(restoreWrite, 5000);
+            }, 1500);
+          '''
+          s = s[:start] + new_block + s[end:]
+
+          # 3) the bottom zone constant
+          old_const = 'const AD_ZONE_KEY_MOBILE = "21950d481f07bec2c03ace3a24223dc7";'
+          new_const = old_const + '\nconst AD_ZONE_KEY_BOTTOM = "97fa7f49a6c265852e165461c9ca6adb";'
+          assert old_const in s, 'mobile key anchor missing'
+          s = s.replace(old_const, new_const, 1)
+
+          open(p,'w',encoding='utf-8').write(s)
+          print('patched ok', len(s))
+          PATCH
+          node --check functions/_middleware.js
           git config user.name "ads-qa-bot"
           git config user.email "ads-qa@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "qa: ad script v7 (inline unit only inside article bodies)" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "s-page: second 468x60 unit under the download button" && git push; fi
