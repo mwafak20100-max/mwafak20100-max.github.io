@@ -22,6 +22,7 @@ const CODE_ALPHABET = "23456789abcdefghijkmnpqrstuvwxyz";
 const CODE_LENGTH = 7;
 const AD_ZONE_KEY = "fb7d16e1cf41b5620476c60b5db81935";
 const AD_ZONE_KEY_MOBILE = "21950d481f07bec2c03ace3a24223dc7";
+const AD_ZONE_KEY_BOTTOM = "97fa7f49a6c265852e165461c9ca6adb";
 const AD_ON_REDIRECT = true;
 
 /* The site's own programs. The download button on a program page points
@@ -611,6 +612,10 @@ async function redirectPage(lang, target, code) {
       <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer" style="display:block;width:100%;box-sizing:border-box;text-align:center;font-size:18px;font-weight:700;padding:16px 18px">${ar
         ? "كمّل دلوقتي" : "Continue to download"}</a>
     </div>
+    ${AD_ON_REDIRECT ? `<div class="adbox" id="adbox2" role="complementary" aria-label="${ar ? "إعلان" : "Advertisement"}" style="display:none;margin-top:24px">
+      <div class="adtag">${ar ? "إعلان" : "AD"}</div>
+      <div class="adslot" id="ad-slot2"></div>
+    </div>` : ""}
     <p class="lead" style="margin-top:22px;font-size:14px">${ar
       ? `لينك قصير <code>${esc(code)}</code> على mwafak-tools.pages.dev`
       : `Short link <code>${esc(code)}</code> on mwafak-tools.pages.dev`}</p>
@@ -618,56 +623,55 @@ async function redirectPage(lang, target, code) {
 
   const adBlock = AD_ON_REDIRECT ? `
   var narrow = window.innerWidth < 780;
-  var zoneKey = narrow ? ${JSON.stringify(AD_ZONE_KEY_MOBILE)} : ${JSON.stringify(AD_ZONE_KEY)};
-  var width = narrow ? 320 : 728;
-  var height = narrow ? 50 : 90;
-  var slot = document.getElementById("ad-slot");
-  var conf = document.createElement("script");
-  conf.type = "text/javascript";
-  conf.text = 'atOptions = {"key":"' + zoneKey + '","format":"iframe","height":' + height + ',"width":' + width + ',"params":{}};';
-  slot.appendChild(conf);
-
-  var tag = document.createElement("script");
-  tag.type = "text/javascript";
-  tag.setAttribute("data-cfasync", "false");
-  tag.src = "https://bauval.org/22/" + zoneKey;
-
   var realWrite = document.write;
   var realWriteln = document.writeln;
-  var writeRestored = false;
+  var activeSlot = null;
+  document.write = document.writeln = function (html) {
+    if (activeSlot) activeSlot.insertAdjacentHTML("beforeend", String(html));
+  };
   function restoreWrite() {
-    if (writeRestored) return;
-    writeRestored = true;
     document.write = realWrite;
     document.writeln = realWriteln;
   }
-  document.write = document.writeln = function (html) {
-    slot.insertAdjacentHTML("beforeend", String(html));
-  };
-  tag.onload = restoreWrite;
-  tag.onerror = restoreWrite;
-  setTimeout(restoreWrite, 5000);
-  slot.appendChild(tag);
-
-  function adLanded() {
-    var nested = slot.querySelector("iframe");
-    if (nested && nested.getBoundingClientRect().height > 10) return true;
-    return !!(slot.querySelector("img, ins, object, embed"));
+  function mountAd(slotId, boxId, zoneKey, width, height) {
+    var slot = document.getElementById(slotId);
+    var adBox = document.getElementById(boxId);
+    if (!slot || !adBox) return;
+    activeSlot = slot;
+    var conf = document.createElement("script");
+    conf.type = "text/javascript";
+    conf.text = 'atOptions = {"key":"' + zoneKey + '","format":"iframe","height":' + height + ',"width":' + width + ',"params":{}};';
+    slot.appendChild(conf);
+    var tag = document.createElement("script");
+    tag.type = "text/javascript";
+    tag.setAttribute("data-cfasync", "false");
+    tag.src = "https://bauval.org/22/" + zoneKey;
+    slot.appendChild(tag);
+    function landed() {
+      var nested = slot.querySelector("iframe");
+      if (nested && nested.getBoundingClientRect().height > 10) return true;
+      return !!(slot.querySelector("img, ins, object, embed"));
+    }
+    var checks = 0;
+    var timer = setInterval(function () {
+      checks += 1;
+      if (landed()) {
+        clearInterval(timer);
+        adBox.style.display = "";
+        return;
+      }
+      if (checks >= 9) {
+        clearInterval(timer);
+        if (adBox.parentNode) adBox.parentNode.removeChild(adBox);
+      }
+    }, 700);
   }
-  var adBox = document.getElementById("adbox");
-  var adChecks = 0;
-  var adTimer = setInterval(function () {
-    adChecks += 1;
-    if (adLanded()) {
-      clearInterval(adTimer);
-      if (adBox) adBox.style.display = "";
-      return;
-    }
-    if (adChecks >= 9) {
-      clearInterval(adTimer);
-      if (adBox && adBox.parentNode) adBox.parentNode.removeChild(adBox);
-    }
-  }, 700);
+  mountAd("ad-slot", "adbox", narrow ? ${JSON.stringify(AD_ZONE_KEY_MOBILE)} : ${JSON.stringify(AD_ZONE_KEY)}, narrow ? 320 : 728, narrow ? 50 : 90);
+  setTimeout(function () {
+    restoreWrite();
+    mountAd("ad-slot2", "adbox2", narrow ? ${JSON.stringify(AD_ZONE_KEY_MOBILE)} : ${JSON.stringify(AD_ZONE_KEY_BOTTOM)}, narrow ? 320 : 468, narrow ? 50 : 60);
+    setTimeout(restoreWrite, 5000);
+  }, 1500);
 ` : "";
 
   const scripts = `
