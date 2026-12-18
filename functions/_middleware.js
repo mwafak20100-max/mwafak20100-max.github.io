@@ -17,7 +17,7 @@
 
 const SELF_HOST = "mwafak-tools.pages.dev";
 const MAX_URL_LENGTH = 2048;
-const MAX_LINKS_PER_DAY = 300;
+const MAX_LINKS_PER_DAY = 5000;
 const CODE_ALPHABET = "23456789abcdefghijkmnpqrstuvwxyz";
 const CODE_LENGTH = 7;
 const AD_ZONE_KEY = "fb7d16e1cf41b5620476c60b5db81935";
