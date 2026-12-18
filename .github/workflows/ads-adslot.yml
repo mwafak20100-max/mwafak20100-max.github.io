@@ -1,0 +1,45 @@
+name: ads-adslot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ads-adslot.yml'
+permissions:
+  contents: write
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point every page at assets/adslot.js
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+
+          pat = re.compile(r'assets/ads\.js(\?v=\d+)?')
+
+          mw = pathlib.Path('functions/_middleware.js')
+          s = mw.read_text(encoding='utf-8')
+          s2, n = pat.subn('assets/adslot.js?v=1', s)
+          mw.write_text(s2, encoding='utf-8')
+          print('middleware refs:', n)
+
+          changed = 0
+          for f in sorted(pathlib.Path('.').rglob('*.html')):
+              if '.git' in f.parts:
+                  continue
+              t = f.read_text(encoding='utf-8')
+              out, k = pat.subn('assets/adslot.js?v=1', t)
+              if out != t:
+                  f.write_text(out, encoding='utf-8')
+                  changed += 1
+          print('html files changed:', changed)
+          PY
+      - name: Check the middleware parses
+        run: node --check functions/_middleware.js
+      - name: Commit and push
+        run: |
+          git config user.name "mwafak20100-max"
+          git config user.email "mwafak20100-max@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Load the ad script from assets/adslot.js" && git push; fi
