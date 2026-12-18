@@ -31,11 +31,24 @@ var AD_PREFIXES = [
   "/research/", "/books/", "/learn/", "/ar/codes/"
 ];
 
+/* Two zones, one per screen size: the 728x90 banner on a wide screen and
+   the 320x50 banner on a phone. A zone only serves the size it was made
+   for, so the size and the key have to be picked together. */
 var AD_ZONE = {
   key: "fb7d16e1cf41b5620476c60b5db81935",
   width: 728,
-  height: 90
+  height: 90,
+  mobileKey: "21950d481f07bec2c03ace3a24223dc7",
+  mobileWidth: 320,
+  mobileHeight: 50
 };
+
+function adZoneFor(viewWidth) {
+  if (viewWidth < 780) {
+    return { key: AD_ZONE.mobileKey, width: AD_ZONE.mobileWidth, height: AD_ZONE.mobileHeight };
+  }
+  return { key: AD_ZONE.key, width: AD_ZONE.width, height: AD_ZONE.height };
+}
 
 (function () {
   if (!/(^|\.)pages\.dev$/.test(location.hostname)) return;
@@ -98,17 +111,20 @@ var AD_ZONE = {
     if (slot.getAttribute("data-ad") === "on") return true;
     slot.setAttribute("data-ad", "on");
 
+    var zone = adZoneFor(window.innerWidth);
+    slot.style.minHeight = zone.height + "px";
+
     /* The Adsterra tag goes straight into the page, inside the slot:
        Adsterra's terms do not allow their tag inside an iframe we build. */
     var conf = document.createElement("script");
     conf.type = "text/javascript";
-    conf.text = "atOptions = {'key':'" + AD_ZONE.key + "','format':'iframe','height':" + AD_ZONE.height + ",'width':" + AD_ZONE.width + ",'params':{}};";
+    conf.text = "atOptions = {'key':'" + zone.key + "','format':'iframe','height':" + zone.height + ",'width':" + zone.width + ",'params':{}};";
     slot.appendChild(conf);
 
     var tag = document.createElement("script");
     tag.type = "text/javascript";
     tag.setAttribute("data-cfasync", "false");
-    tag.src = "https://bauval.org/22/" + AD_ZONE.key;
+    tag.src = "https://bauval.org/22/" + zone.key;
 
     /* Their loader may write its iframe with document.write. Catch it for
        the length of the load so the markup lands in the slot instead of
