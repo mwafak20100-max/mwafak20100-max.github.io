@@ -180,6 +180,35 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
  table.gc td.nt{color:#6b7280;font-size:13px}
  table.gc td.nt:empty{display:none}
 }
+.ccbtn{display:inline-block;margin-top:9px;background:#fff;border:1px solid #c7d2fe;color:#1d4ed8;
+ font:inherit;font-size:13px;font-weight:700;padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.ccbtn:hover{background:#eef4ff;border-color:#93b4fd}
+.ccbtn:active{background:#e0eaff}
+.ccm{position:fixed;inset:0;z-index:9999;background:rgba(8,12,24,.84);display:flex;align-items:center;
+ justify-content:center;padding:14px;overflow:auto}
+.ccm-box{background:#fff;border-radius:18px;padding:14px;max-width:470px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.4);margin:auto}
+.ccm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.ccm-head b{font-size:16px}
+.ccm-x{border:0;background:#f1f3f7;width:38px;height:38px;border-radius:50%;font-size:21px;line-height:1;
+ cursor:pointer;color:#374151}
+.ccm canvas{width:100%;height:auto;display:block;border-radius:12px;background:#0f172a}
+.ccm-act{display:flex;gap:8px;margin-top:12px}
+.ccm-act a,.ccm-act button{flex:1;text-align:center;border:0;border-radius:11px;padding:14px 10px;
+ font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.ccm-dl{background:#1d4ed8;color:#fff}
+.ccm-sh{background:#0f172a;color:#fff}
+.ccm-hint{margin:10px 0 0;font-size:12.5px;color:#6b7280;text-align:center;line-height:1.7}
+.gplay{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.gplay a{flex:1;min-width:200px;text-align:center;border-radius:12px;padding:13px 14px;font-weight:700;
+ font-size:15.5px;text-decoration:none}
+.gplay .p1{background:#1d4ed8;color:#fff}
+.gplay .p1:hover{background:#1a44bd}
+.gplay .p2{background:#fff;color:#1f2328;border:1px solid #e5e7eb}
+@media(max-width:640px){
+ .ccm{padding:8px}
+ .ccm-box{max-width:none;border-radius:14px;padding:12px}
+ .ccm-act a,.ccm-act button{padding:15px 10px}
+}
 </style>
 </head>
 <body class="reading">
@@ -215,8 +244,16 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
     </div>
     <div class="gnote"><b>الأكواد دي ثابتة، مش برومو</b>الأكواد اللي في الصفحة دي جزء من اللعبة نفسها: مكتوبة جوّاها من يوم ما نزلت ومش بتنتهي. اللي بيتغيّر بس هو إصدار اللعبة، عشان كده كل صفحة مكتوب فيها تاريخ آخر مراجعة.</div>
     <div class="dlwrap">
-      <a class="dlbtn" href="/s/g-counter-strike-2" rel="nofollow">تحميل كل الأكواد (ملف TXT)</a>
-      <p>الملف فيه نفس الأكواد + شرح كل كود + طريقة الإدخال. آخر تحديث: ١٨ ديسمبر ٢٠٢٦.</p>
+      <a class="dlbtn" href="/s/g-counter-strike-2" rel="nofollow">تحميل كل الأكواد (ملف PDF)</a>
+      <p>الملف فيه نفس الأكواد + شرح كل كود + طريقة الإدخال + المصدر. آخر تحديث: ١٨ ديسمبر ٢٠٢٦.</p>
+      <p style="margin-top:12px">عايز كارت صورة للكود؟ دوس <b>«اعمل كارت»</b> جنب أي كود تحت، والصورة تتعمل في المتصفح وتحمّلها أو تشاركها.</p>
+    </div>
+    <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <div style="flex:1;min-width:210px">
+        <h2 style="font-size:18px;margin:0 0 4px">جرّب لعبة مجانية في المتصفح</h2>
+        <p style="margin:0;color:#6b7280;font-size:14.5px">٧ ألعاب من صنعنا، تلعبها دلوقتي من غير تحميل ولا تسجيل.</p>
+      </div>
+      <a class="dlbtn" style="font-size:15.5px;padding:12px 20px" href="/ar/games/">جرّب لعبة مجانية</a>
     </div>
     <div class="card"><h2 style="font-size:19px;margin:0 0 8px">إزاي تدخل الكود في Counter-Strike 2</h2>
       <ol class="steps"><li>من الإعدادات ← Game ← Enable Developer Console = Yes.</li><li>دوس ~ أو ` عشان تفتح الكونسول، اكتب الأمر، وبعدين Enter.</li><li>أوامر الغش (noclip و god و give) محتاجة sv_cheats 1، ودي بتشتغل في سيرفر محلي مع نفسك بس (Bot Match / Offline).</li><li>أوامر العرض زي الكروس هير وFPS بتشتغل في أي وقت، ومن غير sv_cheats.</li></ol>
@@ -228,15 +265,15 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
 
     <div class="card" id="counter-strike-2-0"><h2 style="font-size:19px;margin:0 0 10px">أوامر التدريب والغش</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
-      <tbody><tr><td class="cd"><code>sv_cheats 1</code></td><td class="ef">تفعيل أوامر الغش في السيرفر المحلي</td><td class="nt">لازم تكون أنت صاحب السيرفر (Bot Match).</td></tr><tr><td class="cd"><code>noclip</code></td><td class="ef">الطيران والمشي عبر الحيطان</td><td class="nt">محتاج sv_cheats 1.</td></tr><tr><td class="cd"><code>god</code></td><td class="ef">مناعة من كل ضرر</td><td class="nt">محتاج sv_cheats 1.</td></tr><tr><td class="cd"><code>give weapon_ak47</code></td><td class="ef">إعطاء سلاح معيّن</td><td class="nt">بدّل الاسم: weapon_awp أو weapon_deagle.</td></tr><tr><td class="cd"><code>sv_infinite_ammo 1</code></td><td class="ef">ذخيرة لا نهائية من غير إعادة تعبئة</td><td class="nt">القيمة 2 معناها ذخيرة لا نهائية في المخزن بس.</td></tr><tr><td class="cd"><code>sv_grenade_trajectory 1</code></td><td class="ef">رسم مسار القنبلة وانت بترميها</td><td class="nt">محتاج sv_cheats 1.</td></tr><tr><td class="cd"><code>sv_showimpacts 1</code></td><td class="ef">إظهار مكان إصابة الرصاص</td><td class="nt">مفيد لتدريب التصويب.</td></tr></tbody></table>
+      <tbody><tr><td class="cd"><code>sv_cheats 1</code><button class="ccbtn" type="button" data-code="sv_cheats 1" data-effect="تفعيل أوامر الغش في السيرفر المحلي" data-note="لازم تكون أنت صاحب السيرفر (Bot Match).">اعمل كارت</button></td><td class="ef">تفعيل أوامر الغش في السيرفر المحلي</td><td class="nt">لازم تكون أنت صاحب السيرفر (Bot Match).</td></tr><tr><td class="cd"><code>noclip</code><button class="ccbtn" type="button" data-code="noclip" data-effect="الطيران والمشي عبر الحيطان" data-note="محتاج sv_cheats 1.">اعمل كارت</button></td><td class="ef">الطيران والمشي عبر الحيطان</td><td class="nt">محتاج sv_cheats 1.</td></tr><tr><td class="cd"><code>god</code><button class="ccbtn" type="button" data-code="god" data-effect="مناعة من كل ضرر" data-note="محتاج sv_cheats 1.">اعمل كارت</button></td><td class="ef">مناعة من كل ضرر</td><td class="nt">محتاج sv_cheats 1.</td></tr><tr><td class="cd"><code>give weapon_ak47</code><button class="ccbtn" type="button" data-code="give weapon_ak47" data-effect="إعطاء سلاح معيّن" data-note="بدّل الاسم: weapon_awp أو weapon_deagle.">اعمل كارت</button></td><td class="ef">إعطاء سلاح معيّن</td><td class="nt">بدّل الاسم: weapon_awp أو weapon_deagle.</td></tr><tr><td class="cd"><code>sv_infinite_ammo 1</code><button class="ccbtn" type="button" data-code="sv_infinite_ammo 1" data-effect="ذخيرة لا نهائية من غير إعادة تعبئة" data-note="القيمة 2 معناها ذخيرة لا نهائية في المخزن بس.">اعمل كارت</button></td><td class="ef">ذخيرة لا نهائية من غير إعادة تعبئة</td><td class="nt">القيمة 2 معناها ذخيرة لا نهائية في المخزن بس.</td></tr><tr><td class="cd"><code>sv_grenade_trajectory 1</code><button class="ccbtn" type="button" data-code="sv_grenade_trajectory 1" data-effect="رسم مسار القنبلة وانت بترميها" data-note="محتاج sv_cheats 1.">اعمل كارت</button></td><td class="ef">رسم مسار القنبلة وانت بترميها</td><td class="nt">محتاج sv_cheats 1.</td></tr><tr><td class="cd"><code>sv_showimpacts 1</code><button class="ccbtn" type="button" data-code="sv_showimpacts 1" data-effect="إظهار مكان إصابة الرصاص" data-note="مفيد لتدريب التصويب.">اعمل كارت</button></td><td class="ef">إظهار مكان إصابة الرصاص</td><td class="nt">مفيد لتدريب التصويب.</td></tr></tbody></table>
     </div>
     <div class="card" id="counter-strike-2-1"><h2 style="font-size:19px;margin:0 0 10px">إعدادات الماتش</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
-      <tbody><tr><td class="cd"><code>mp_roundtime 60</code></td><td class="ef">مدة الجولة ٦٠ دقيقة</td><td class="nt">الأقصى في الماتشات الرسمية ١.٩٢ دقيقة، ده للسيرفر المحلي.</td></tr><tr><td class="cd"><code>mp_freezetime 0</code></td><td class="ef">إلغاء وقت التجميد في أول الجولة</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_buytime 30</code></td><td class="ef">وقت الشراء ٣٠ ثانية</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_startmoney 16000</code></td><td class="ef">فلوس البداية ١٦٠٠٠</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_limitteams 0</code></td><td class="ef">إلغاء حد الفريقين</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_autoteambalance 0</code></td><td class="ef">إلغاء الموازنة التلقائية للفرق</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_ignore_round_win_conditions 1</code></td><td class="ef">إلغاء شروط نهاية الجولة (الجولة مش بتخلص)</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_restartgame 1</code></td><td class="ef">إعادة تشغيل الماتش بعد ثانية</td><td class="nt"></td></tr><tr><td class="cd"><code>bot_add</code></td><td class="ef">إضافة بوت</td><td class="nt">bot_add_ct أو bot_add_t لتحديد الفريق.</td></tr><tr><td class="cd"><code>bot_kick</code></td><td class="ef">طرد كل البوتات</td><td class="nt"></td></tr><tr><td class="cd"><code>bot_stop 1</code></td><td class="ef">تجميد البوتات مكانها</td><td class="nt"></td></tr></tbody></table>
+      <tbody><tr><td class="cd"><code>mp_roundtime 60</code><button class="ccbtn" type="button" data-code="mp_roundtime 60" data-effect="مدة الجولة ٦٠ دقيقة" data-note="الأقصى في الماتشات الرسمية ١.٩٢ دقيقة، ده للسيرفر المحلي.">اعمل كارت</button></td><td class="ef">مدة الجولة ٦٠ دقيقة</td><td class="nt">الأقصى في الماتشات الرسمية ١.٩٢ دقيقة، ده للسيرفر المحلي.</td></tr><tr><td class="cd"><code>mp_freezetime 0</code><button class="ccbtn" type="button" data-code="mp_freezetime 0" data-effect="إلغاء وقت التجميد في أول الجولة" data-note="">اعمل كارت</button></td><td class="ef">إلغاء وقت التجميد في أول الجولة</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_buytime 30</code><button class="ccbtn" type="button" data-code="mp_buytime 30" data-effect="وقت الشراء ٣٠ ثانية" data-note="">اعمل كارت</button></td><td class="ef">وقت الشراء ٣٠ ثانية</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_startmoney 16000</code><button class="ccbtn" type="button" data-code="mp_startmoney 16000" data-effect="فلوس البداية ١٦٠٠٠" data-note="">اعمل كارت</button></td><td class="ef">فلوس البداية ١٦٠٠٠</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_limitteams 0</code><button class="ccbtn" type="button" data-code="mp_limitteams 0" data-effect="إلغاء حد الفريقين" data-note="">اعمل كارت</button></td><td class="ef">إلغاء حد الفريقين</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_autoteambalance 0</code><button class="ccbtn" type="button" data-code="mp_autoteambalance 0" data-effect="إلغاء الموازنة التلقائية للفرق" data-note="">اعمل كارت</button></td><td class="ef">إلغاء الموازنة التلقائية للفرق</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_ignore_round_win_conditions 1</code><button class="ccbtn" type="button" data-code="mp_ignore_round_win_conditions 1" data-effect="إلغاء شروط نهاية الجولة (الجولة مش بتخلص)" data-note="">اعمل كارت</button></td><td class="ef">إلغاء شروط نهاية الجولة (الجولة مش بتخلص)</td><td class="nt"></td></tr><tr><td class="cd"><code>mp_restartgame 1</code><button class="ccbtn" type="button" data-code="mp_restartgame 1" data-effect="إعادة تشغيل الماتش بعد ثانية" data-note="">اعمل كارت</button></td><td class="ef">إعادة تشغيل الماتش بعد ثانية</td><td class="nt"></td></tr><tr><td class="cd"><code>bot_add</code><button class="ccbtn" type="button" data-code="bot_add" data-effect="إضافة بوت" data-note="bot_add_ct أو bot_add_t لتحديد الفريق.">اعمل كارت</button></td><td class="ef">إضافة بوت</td><td class="nt">bot_add_ct أو bot_add_t لتحديد الفريق.</td></tr><tr><td class="cd"><code>bot_kick</code><button class="ccbtn" type="button" data-code="bot_kick" data-effect="طرد كل البوتات" data-note="">اعمل كارت</button></td><td class="ef">طرد كل البوتات</td><td class="nt"></td></tr><tr><td class="cd"><code>bot_stop 1</code><button class="ccbtn" type="button" data-code="bot_stop 1" data-effect="تجميد البوتات مكانها" data-note="">اعمل كارت</button></td><td class="ef">تجميد البوتات مكانها</td><td class="nt"></td></tr></tbody></table>
     </div>
     <div class="card" id="counter-strike-2-2"><h2 style="font-size:19px;margin:0 0 10px">عرض وكروس هير</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
-      <tbody><tr><td class="cd"><code>cl_crosshairsize 2</code></td><td class="ef">حجم الكروس هير</td><td class="nt"></td></tr><tr><td class="cd"><code>cl_crosshairgap -2</code></td><td class="ef">المسافة في نص الكروس هير</td><td class="nt"></td></tr><tr><td class="cd"><code>cl_crosshairthickness 0.5</code></td><td class="ef">تخانة خطوط الكروس هير</td><td class="nt"></td></tr><tr><td class="cd"><code>cl_crosshaircolor 5</code></td><td class="ef">لون الكروس هير (٥ = لون مخصص)</td><td class="nt"></td></tr><tr><td class="cd"><code>viewmodel_fov 68</code></td><td class="ef">زاوية رؤية السلاح</td><td class="nt">القيمة الافتراضية ٦٠.</td></tr><tr><td class="cd"><code>cl_showfps 1</code></td><td class="ef">عرض عدد الفريمات في التانية</td><td class="nt"></td></tr><tr><td class="cd"><code>sensitivity 2</code></td><td class="ef">حساسية الماوس</td><td class="nt"></td></tr><tr><td class="cd"><code>cl_radar_scale 0.3</code></td><td class="ef">تصغير الرادار عشان تشوف الخريطة كلها</td><td class="nt"></td></tr></tbody></table>
+      <tbody><tr><td class="cd"><code>cl_crosshairsize 2</code><button class="ccbtn" type="button" data-code="cl_crosshairsize 2" data-effect="حجم الكروس هير" data-note="">اعمل كارت</button></td><td class="ef">حجم الكروس هير</td><td class="nt"></td></tr><tr><td class="cd"><code>cl_crosshairgap -2</code><button class="ccbtn" type="button" data-code="cl_crosshairgap -2" data-effect="المسافة في نص الكروس هير" data-note="">اعمل كارت</button></td><td class="ef">المسافة في نص الكروس هير</td><td class="nt"></td></tr><tr><td class="cd"><code>cl_crosshairthickness 0.5</code><button class="ccbtn" type="button" data-code="cl_crosshairthickness 0.5" data-effect="تخانة خطوط الكروس هير" data-note="">اعمل كارت</button></td><td class="ef">تخانة خطوط الكروس هير</td><td class="nt"></td></tr><tr><td class="cd"><code>cl_crosshaircolor 5</code><button class="ccbtn" type="button" data-code="cl_crosshaircolor 5" data-effect="لون الكروس هير (٥ = لون مخصص)" data-note="">اعمل كارت</button></td><td class="ef">لون الكروس هير (٥ = لون مخصص)</td><td class="nt"></td></tr><tr><td class="cd"><code>viewmodel_fov 68</code><button class="ccbtn" type="button" data-code="viewmodel_fov 68" data-effect="زاوية رؤية السلاح" data-note="القيمة الافتراضية ٦٠.">اعمل كارت</button></td><td class="ef">زاوية رؤية السلاح</td><td class="nt">القيمة الافتراضية ٦٠.</td></tr><tr><td class="cd"><code>cl_showfps 1</code><button class="ccbtn" type="button" data-code="cl_showfps 1" data-effect="عرض عدد الفريمات في التانية" data-note="">اعمل كارت</button></td><td class="ef">عرض عدد الفريمات في التانية</td><td class="nt"></td></tr><tr><td class="cd"><code>sensitivity 2</code><button class="ccbtn" type="button" data-code="sensitivity 2" data-effect="حساسية الماوس" data-note="">اعمل كارت</button></td><td class="ef">حساسية الماوس</td><td class="nt"></td></tr><tr><td class="cd"><code>cl_radar_scale 0.3</code><button class="ccbtn" type="button" data-code="cl_radar_scale 0.3" data-effect="تصغير الرادار عشان تشوف الخريطة كلها" data-note="">اعمل كارت</button></td><td class="ef">تصغير الرادار عشان تشوف الخريطة كلها</td><td class="nt"></td></tr></tbody></table>
     </div>
     <div class="card"><h2 style="font-size:19px;margin:0 0 8px">المصدر</h2>
       <p style="margin:0 0 8px;color:#6b7280;font-size:14px">كل كود في الصفحة دي اتطابق مع المصدر اللي تحت، وده اللي بنراجعه كل مرة.</p>
@@ -250,7 +287,199 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
     <div class="ggrid"><a href="/ar/game-codes/gta-san-andreas/"><img src="/ar/game-codes/img/gta-san-andreas.svg" alt="أكواد سان أندرياس (GTA San Andreas)" loading="lazy" decoding="async" width="640" height="400"><b>GTA: San Andreas</b><span>٤٢ كود</span></a><a href="/ar/game-codes/gta-vice-city/"><img src="/ar/game-codes/img/gta-vice-city.svg" alt="أكواد فايس سيتي (GTA Vice City)" loading="lazy" decoding="async" width="640" height="400"><b>GTA: Vice City</b><span>٣٨ كود</span></a><a href="/ar/game-codes/gta-5/"><img src="/ar/game-codes/img/gta-5.svg" alt="أكواد جراند ثفت أوتو ٥ (GTA V)" loading="lazy" decoding="async" width="640" height="400"><b>GTA V</b><span>٢٩ كود</span></a><a href="/ar/game-codes/gta-4/"><img src="/ar/game-codes/img/gta-4.svg" alt="أكواد جراند ثفت أوتو ٤ (GTA IV)" loading="lazy" decoding="async" width="640" height="400"><b>GTA IV</b><span>١٦ كود</span></a><a href="/ar/game-codes/minecraft/"><img src="/ar/game-codes/img/minecraft.svg" alt="أكواد ماينكرافت (ماينكرافت)" loading="lazy" decoding="async" width="640" height="400"><b>ماينكرافت</b><span>٢٤ كود</span></a><a href="/ar/game-codes/the-sims-4/"><img src="/ar/game-codes/img/the-sims-4.svg" alt="أكواد سيمز ٤ (The Sims 4)" loading="lazy" decoding="async" width="640" height="400"><b>The Sims 4</b><span>١٦ كود</span></a><a href="/ar/game-codes/age-of-empires-2/"><img src="/ar/game-codes/img/age-of-empires-2.svg" alt="أكواد إيج أوف إمبايرز ٢ (Age of Empires II)" loading="lazy" decoding="async" width="640" height="400"><b>Age of Empires II</b><span>٣٢ كود</span></a><a href="/ar/game-codes/doom/"><img src="/ar/game-codes/img/doom.svg" alt="أكواد دوم (Doom)" loading="lazy" decoding="async" width="640" height="400"><b>Doom</b><span>١٣ كود</span></a><a href="/ar/game-codes/warcraft-3/"><img src="/ar/game-codes/img/warcraft-3.svg" alt="أكواد ووركرافت ٣ (Warcraft III)" loading="lazy" decoding="async" width="640" height="400"><b>Warcraft III</b><span>٢٢ كود</span></a><a href="/ar/game-codes/heroes-3/"><img src="/ar/game-codes/img/heroes-3.svg" alt="أكواد هيروز ٣ (Heroes of Might and Magic III)" loading="lazy" decoding="async" width="640" height="400"><b>Heroes of Might and Magic III</b><span>١٧ كود</span></a><a href="/ar/game-codes/skyrim/"><img src="/ar/game-codes/img/skyrim.svg" alt="أكواد سكايرم (Skyrim)" loading="lazy" decoding="async" width="640" height="400"><b>Skyrim</b><span>٢٢ كود</span></a><a href="/ar/game-codes/gta-3/"><img src="/ar/game-codes/img/gta-3.svg" alt="أكواد جراند ثفت أوتو ٣ (GTA III)" loading="lazy" decoding="async" width="640" height="400"><b>GTA III</b><span>٢٣ كود</span></a><a href="/ar/game-codes/age-of-mythology/"><img src="/ar/game-codes/img/age-of-mythology.svg" alt="أكواد إيج أوف ميثولوجي (Age of Mythology)" loading="lazy" decoding="async" width="640" height="400"><b>Age of Mythology</b><span>١٦ كود</span></a><a href="/ar/game-codes/age-of-empires-1/"><img src="/ar/game-codes/img/age-of-empires-1.svg" alt="أكواد إيج أوف إمبايرز (Age of Empires)" loading="lazy" decoding="async" width="640" height="400"><b>Age of Empires</b><span>١٨ كود</span></a><a href="/ar/game-codes/starcraft/"><img src="/ar/game-codes/img/starcraft.svg" alt="أكواد ستار كرافت (StarCraft)" loading="lazy" decoding="async" width="640" height="400"><b>StarCraft</b><span>١٦ كود</span></a><a href="/ar/game-codes/warcraft-2/"><img src="/ar/game-codes/img/warcraft-2.svg" alt="أكواد ووركرافت ٢ (Warcraft II)" loading="lazy" decoding="async" width="640" height="400"><b>Warcraft II</b><span>١٨ كود</span></a><a href="/ar/game-codes/warcraft-1/"><img src="/ar/game-codes/img/warcraft-1.svg" alt="أكواد ووركرافت ١ (Warcraft: Orcs &amp; Humans)" loading="lazy" decoding="async" width="640" height="400"><b>Warcraft: Orcs &amp; Humans</b><span>١١ كود</span></a><a href="/ar/game-codes/simcity-4/"><img src="/ar/game-codes/img/simcity-4.svg" alt="أكواد سيم سيتي ٤ (SimCity 4)" loading="lazy" decoding="async" width="640" height="400"><b>SimCity 4</b><span>١٦ كود</span></a><a href="/ar/game-codes/the-sims-3/"><img src="/ar/game-codes/img/the-sims-3.svg" alt="أكواد سيمز ٣ (The Sims 3)" loading="lazy" decoding="async" width="640" height="400"><b>The Sims 3</b><span>١٠ كود</span></a></div>
     <p style="margin:18px 0 0;font-size:13.5px;color:#6b7280">ملاحظة: إحنا مش بنبيع أكواد ولا بنطلب منك تسجّل دخول. كل الأكواد مكتوبة هنا، والملف تحميله مجاني.</p>
   </main>
+<script>window.GC_PAGE={"slug": "counter-strike-2", "game": "كاونتر سترايك ٢", "en": "Counter-Strike 2", "c1": "#1a1a1a", "c2": "#f0a500"};</script><script>
+(function(){
+  var cfg = window.GC_PAGE || {};
+  var overlay = null, cv = null, dlLink = null, shBtn = null, hint = null, busy = false;
 
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapLines(ctx, text, maxW, maxLines){
+    var words = String(text || '').split(/\s+/), lines = [], line = '';
+    for (var i = 0; i < words.length; i++){
+      var t = line ? line + ' ' + words[i] : words[i];
+      if (line && ctx.measureText(t).width > maxW){ lines.push(line); line = words[i]; }
+      else line = t;
+    }
+    if (line) lines.push(line);
+    if (maxLines && lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines-1];
+      while (last.length > 4 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines-1] = last + '…';
+    }
+    return lines;
+  }
+
+  function drawCard(code, effect, note){
+    var S = 1080;
+    cv.width = S; cv.height = S;
+    var ctx = cv.getContext('2d');
+    ctx.direction = 'rtl';
+
+    var g = ctx.createLinearGradient(0, 0, S, S);
+    g.addColorStop(0, cfg.c1 || '#0f172a');
+    g.addColorStop(1, cfg.c2 || '#1d4ed8');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+
+    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 2;
+    for (var i = 0; i <= S; i += 54){
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, S); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(S, i); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(4,8,20,.52)'; ctx.fillRect(0, 0, S, S);
+
+    var fam = '"Segoe UI", Tahoma, Arial, sans-serif';
+
+    /* top: site on the left, section pill on the right */
+    ctx.textBaseline = 'middle';
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'left';
+    ctx.font = '600 30px ' + fam;
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.fillText('mwafak-tools.pages.dev', 72, 84);
+
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'right';
+    ctx.font = '700 27px ' + fam;
+    var pill = 'أكواد ألعاب ثابتة';
+    var pw = ctx.measureText(pill).width + 52;
+    ctx.fillStyle = 'rgba(255,255,255,.16)';
+    roundRect(ctx, S - 72 - pw, 58, pw, 54, 27); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    ctx.fillText(pill, S - 72 - 26, 86);
+
+    /* game name */
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,.97)';
+    ctx.font = '800 52px ' + fam;
+    ctx.fillText(cfg.game || '', S/2, 232);
+    ctx.fillStyle = 'rgba(255,255,255,.66)';
+    ctx.font = '600 30px ' + fam;
+    ctx.direction = 'ltr';
+    ctx.fillText(cfg.en || '', S/2, 288);
+    ctx.direction = 'rtl';
+
+    /* the code */
+    var boxY = 352, boxH = 236;
+    ctx.fillStyle = 'rgba(255,255,255,.17)';
+    roundRect(ctx, 96, boxY, S - 192, boxH, 42); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 3; ctx.stroke();
+
+    var size = 128;
+    if (code.length > 8) size = 104;
+    if (code.length > 12) size = 84;
+    if (code.length > 17) size = 64;
+    if (code.length > 24) size = 50;
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'center';
+    ctx.font = '800 ' + size + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(code, S/2, boxY + boxH/2 + 4);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    /* what the code does */
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'center';
+    ctx.font = '700 46px ' + fam;
+    ctx.fillStyle = '#ffffff';
+    var lines = wrapLines(ctx, effect, S - 200, 3);
+    var y = 680;
+    for (var j = 0; j < lines.length; j++){
+      ctx.fillText(lines[j], S/2, y);
+      y += 64;
+    }
+
+    if (note){
+      ctx.font = '400 29px ' + fam;
+      ctx.fillStyle = 'rgba(255,255,255,.76)';
+      var nl = wrapLines(ctx, note, S - 240, 2);
+      y += 6;
+      for (var k = 0; k < nl.length; k++){
+        ctx.fillText(nl[k], S/2, y);
+        y += 40;
+      }
+    }
+
+    /* footer */
+    ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(96, 966); ctx.lineTo(S - 96, 966); ctx.stroke();
+    ctx.font = '600 27px ' + fam;
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    ctx.fillText('بدون تسجيل ولا تحميل — الكود مكتوب في اللعبة', S/2, 1012);
+  }
+
+  function build(){
+    overlay = document.createElement('div');
+    overlay.className = 'ccm';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'كارت الكود');
+    overlay.innerHTML = '<div class="ccm-box">'
+      + '<div class="ccm-head"><b>كارت الكود</b><button class="ccm-x" type="button" aria-label="إغلاق">×</button></div>'
+      + '<canvas></canvas>'
+      + '<div class="ccm-act"><a class="ccm-dl" download="card.png">تحميل الصورة</a>'
+      + '<button class="ccm-sh" type="button" hidden>مشاركة</button></div>'
+      + '<p class="ccm-hint">مقاس ١٠٨٠×١٠٨٠ — ابعتها واتساب أو فيسبوك، أو احفظها في الصور.</p>'
+      + '</div>';
+    document.body.appendChild(overlay);
+    cv = overlay.querySelector('canvas');
+    dlLink = overlay.querySelector('.ccm-dl');
+    shBtn = overlay.querySelector('.ccm-sh');
+    overlay.querySelector('.ccm-x').addEventListener('click', close);
+    overlay.addEventListener('click', function(e){ if (e.target === overlay) close(); });
+  }
+
+  function close(){
+    if (overlay) overlay.parentNode.removeChild(overlay);
+    overlay = null; cv = null; dlLink = null; shBtn = null;
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay) close(); });
+
+  function open(code, effect, note, slug){
+    if (busy) return;
+    busy = true;
+    if (!overlay) build();
+    drawCard(code, effect, note);
+    var name = 'mwafak-tools-' + (slug || 'code') + '-' + code.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png';
+    dlLink.setAttribute('download', name);
+    if (cv.toBlob){
+      cv.toBlob(function(blob){
+        if (!blob) return;
+        var url = URL.createObjectURL(blob);
+        dlLink.href = url;
+        try {
+          var file = new File([blob], name, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })){
+            shBtn.hidden = false;
+            shBtn.onclick = function(){ navigator.share({ files: [file], title: code }).catch(function(){}); };
+          }
+        } catch (e) {}
+      }, 'image/png');
+    }
+    document.body.style.overflow = 'hidden';
+    busy = false;
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.ccbtn') : null;
+    if (!b) return;
+    e.preventDefault();
+    open(b.getAttribute('data-code') || '', b.getAttribute('data-effect') || '',
+         b.getAttribute('data-note') || '', cfg.slug || '');
+  });
+})();
+</script>
   <footer>
     <span class="ar">أكواد الألعاب — كل كود مكتوب بمصدره وتاريخ التحقق. <a href="/ar">كل الأدوات</a> · <a href="/privacy-ar">الخصوصية</a></span>
   </footer>

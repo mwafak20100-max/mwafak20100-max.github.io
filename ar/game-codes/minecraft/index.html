@@ -182,6 +182,35 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
  table.gc td.nt{color:#6b7280;font-size:13px}
  table.gc td.nt:empty{display:none}
 }
+.ccbtn{display:inline-block;margin-top:9px;background:#fff;border:1px solid #c7d2fe;color:#1d4ed8;
+ font:inherit;font-size:13px;font-weight:700;padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.ccbtn:hover{background:#eef4ff;border-color:#93b4fd}
+.ccbtn:active{background:#e0eaff}
+.ccm{position:fixed;inset:0;z-index:9999;background:rgba(8,12,24,.84);display:flex;align-items:center;
+ justify-content:center;padding:14px;overflow:auto}
+.ccm-box{background:#fff;border-radius:18px;padding:14px;max-width:470px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.4);margin:auto}
+.ccm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.ccm-head b{font-size:16px}
+.ccm-x{border:0;background:#f1f3f7;width:38px;height:38px;border-radius:50%;font-size:21px;line-height:1;
+ cursor:pointer;color:#374151}
+.ccm canvas{width:100%;height:auto;display:block;border-radius:12px;background:#0f172a}
+.ccm-act{display:flex;gap:8px;margin-top:12px}
+.ccm-act a,.ccm-act button{flex:1;text-align:center;border:0;border-radius:11px;padding:14px 10px;
+ font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.ccm-dl{background:#1d4ed8;color:#fff}
+.ccm-sh{background:#0f172a;color:#fff}
+.ccm-hint{margin:10px 0 0;font-size:12.5px;color:#6b7280;text-align:center;line-height:1.7}
+.gplay{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.gplay a{flex:1;min-width:200px;text-align:center;border-radius:12px;padding:13px 14px;font-weight:700;
+ font-size:15.5px;text-decoration:none}
+.gplay .p1{background:#1d4ed8;color:#fff}
+.gplay .p1:hover{background:#1a44bd}
+.gplay .p2{background:#fff;color:#1f2328;border:1px solid #e5e7eb}
+@media(max-width:640px){
+ .ccm{padding:8px}
+ .ccm-box{max-width:none;border-radius:14px;padding:12px}
+ .ccm-act a,.ccm-act button{padding:15px 10px}
+}
 </style>
 </head>
 <body class="reading">
@@ -217,8 +246,16 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
     </div>
     <div class="gnote"><b>الأكواد دي ثابتة، مش برومو</b>الأكواد اللي في الصفحة دي جزء من اللعبة نفسها: مكتوبة جوّاها من يوم ما نزلت ومش بتنتهي. اللي بيتغيّر بس هو إصدار اللعبة، عشان كده كل صفحة مكتوب فيها تاريخ آخر مراجعة.</div>
     <div class="dlwrap">
-      <a class="dlbtn" href="/s/g-minecraft" rel="nofollow">تحميل كل الأكواد (ملف TXT)</a>
-      <p>الملف فيه نفس الأكواد + شرح كل كود + طريقة الإدخال. آخر تحديث: ١٨ ديسمبر ٢٠٢٦.</p>
+      <a class="dlbtn" href="/s/g-minecraft" rel="nofollow">تحميل كل الأكواد (ملف PDF)</a>
+      <p>الملف فيه نفس الأكواد + شرح كل كود + طريقة الإدخال + المصدر. آخر تحديث: ١٨ ديسمبر ٢٠٢٦.</p>
+      <p style="margin-top:12px">عايز كارت صورة للكود؟ دوس <b>«اعمل كارت»</b> جنب أي كود تحت، والصورة تتعمل في المتصفح وتحمّلها أو تشاركها.</p>
+    </div>
+    <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <div style="flex:1;min-width:210px">
+        <h2 style="font-size:18px;margin:0 0 4px">جرّب لعبة مجانية في المتصفح</h2>
+        <p style="margin:0;color:#6b7280;font-size:14.5px">٧ ألعاب من صنعنا، تلعبها دلوقتي من غير تحميل ولا تسجيل.</p>
+      </div>
+      <a class="dlbtn" style="font-size:15.5px;padding:12px 20px" href="/ar/games/">جرّب لعبة مجانية</a>
     </div>
     <div class="card"><h2 style="font-size:19px;margin:0 0 8px">إزاي تدخل الكود في ماينكرافت (كمبيوتر)</h2>
       <ol class="steps"><li>الأوامر بتشتغل لما الأوامر (Cheats) تكون مفعّلة في العالم. لو العالم قديم ومفيهاش أوامر، مفيش طريقة تفعّلها عليه.</li><li>دوس T أو / عشان تفتح الشات، واكتب الأمر، وبعدين Enter.</li><li>لو الأمر محتاج مستوى صلاحيات، اكتب /op &lt;اسمك&gt; وانت في سيرفر، أو فعّل الأوامر من إعدادات العالم في اللعب الفردي.</li><li>@p معناها «أقرب لاعب ليك». بدّلها باسم اللاعب لو بتلعب مع حد.</li><li>في نسخة Bedrock الأوامر زيها تقريبًا، والاختلاف في أسماء قليلة (زي /effect و /enchant بتاخد صيغة مختلفة شوية).</li></ol>
@@ -230,26 +267,26 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
 
     <div class="card" id="minecraft-0"><h2 style="font-size:19px;margin:0 0 10px">وضع اللعب والقدرات</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
-      <tbody><tr><td class="cd"><code>/gamemode creative</code></td><td class="ef">وضع الإبداع: طيران، وكل البلوكات متاحة</td><td class="nt">بدّلها بـ survival أو adventure أو spectator.</td></tr><tr><td class="cd"><code>/effect give @p speed 999 4</code></td><td class="ef">سرعة قصوى لمدة طويلة</td><td class="nt">الرقم الأخير هو قوة التأثير (٤ = سرعة عالية جدًا).</td></tr><tr><td class="cd"><code>/effect give @p night_vision 999</code></td><td class="ef">رؤية ليلية دائمة</td><td class="nt"></td></tr><tr><td class="cd"><code>/effect give @p water_breathing 999</code></td><td class="ef">نفس تحت المية</td><td class="nt"></td></tr><tr><td class="cd"><code>/effect clear @p</code></td><td class="ef">إزالة كل التأثيرات</td><td class="nt"></td></tr></tbody></table>
+      <tbody><tr><td class="cd"><code>/gamemode creative</code><button class="ccbtn" type="button" data-code="/gamemode creative" data-effect="وضع الإبداع: طيران، وكل البلوكات متاحة" data-note="بدّلها بـ survival أو adventure أو spectator.">اعمل كارت</button></td><td class="ef">وضع الإبداع: طيران، وكل البلوكات متاحة</td><td class="nt">بدّلها بـ survival أو adventure أو spectator.</td></tr><tr><td class="cd"><code>/effect give @p speed 999 4</code><button class="ccbtn" type="button" data-code="/effect give @p speed 999 4" data-effect="سرعة قصوى لمدة طويلة" data-note="الرقم الأخير هو قوة التأثير (٤ = سرعة عالية جدًا).">اعمل كارت</button></td><td class="ef">سرعة قصوى لمدة طويلة</td><td class="nt">الرقم الأخير هو قوة التأثير (٤ = سرعة عالية جدًا).</td></tr><tr><td class="cd"><code>/effect give @p night_vision 999</code><button class="ccbtn" type="button" data-code="/effect give @p night_vision 999" data-effect="رؤية ليلية دائمة" data-note="">اعمل كارت</button></td><td class="ef">رؤية ليلية دائمة</td><td class="nt"></td></tr><tr><td class="cd"><code>/effect give @p water_breathing 999</code><button class="ccbtn" type="button" data-code="/effect give @p water_breathing 999" data-effect="نفس تحت المية" data-note="">اعمل كارت</button></td><td class="ef">نفس تحت المية</td><td class="nt"></td></tr><tr><td class="cd"><code>/effect clear @p</code><button class="ccbtn" type="button" data-code="/effect clear @p" data-effect="إزالة كل التأثيرات" data-note="">اعمل كارت</button></td><td class="ef">إزالة كل التأثيرات</td><td class="nt"></td></tr></tbody></table>
     </div>
     <div class="card" id="minecraft-1"><h2 style="font-size:19px;margin:0 0 10px">فلوس وموارد وأدوات</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
-      <tbody><tr><td class="cd"><code>/give @p diamond 64</code></td><td class="ef">٦٤ ألماسة</td><td class="nt">غيّر diamond لأي عنصر: netherite_ingot أو golden_apple.</td></tr><tr><td class="cd"><code>/give @p elytra 1</code></td><td class="ef">أجنحة Elytra للطيران</td><td class="nt"></td></tr><tr><td class="cd"><code>/give @p netherite_pickaxe 1</code></td><td class="ef">فأس نتيرايت</td><td class="nt"></td></tr><tr><td class="cd"><code>/xp add @p 30 levels</code></td><td class="ef">٣٠ مستوى خبرة</td><td class="nt"></td></tr><tr><td class="cd"><code>/enchant sharpness 5</code></td><td class="ef">حدّة ٥ على الأداة اللي في إيدك</td><td class="nt">لازم تكون ماسك الأداة.</td></tr><tr><td class="cd"><code>/clear @p</code></td><td class="ef">تفريغ الحقيبة</td><td class="nt"></td></tr></tbody></table>
+      <tbody><tr><td class="cd"><code>/give @p diamond 64</code><button class="ccbtn" type="button" data-code="/give @p diamond 64" data-effect="٦٤ ألماسة" data-note="غيّر diamond لأي عنصر: netherite_ingot أو golden_apple.">اعمل كارت</button></td><td class="ef">٦٤ ألماسة</td><td class="nt">غيّر diamond لأي عنصر: netherite_ingot أو golden_apple.</td></tr><tr><td class="cd"><code>/give @p elytra 1</code><button class="ccbtn" type="button" data-code="/give @p elytra 1" data-effect="أجنحة Elytra للطيران" data-note="">اعمل كارت</button></td><td class="ef">أجنحة Elytra للطيران</td><td class="nt"></td></tr><tr><td class="cd"><code>/give @p netherite_pickaxe 1</code><button class="ccbtn" type="button" data-code="/give @p netherite_pickaxe 1" data-effect="فأس نتيرايت" data-note="">اعمل كارت</button></td><td class="ef">فأس نتيرايت</td><td class="nt"></td></tr><tr><td class="cd"><code>/xp add @p 30 levels</code><button class="ccbtn" type="button" data-code="/xp add @p 30 levels" data-effect="٣٠ مستوى خبرة" data-note="">اعمل كارت</button></td><td class="ef">٣٠ مستوى خبرة</td><td class="nt"></td></tr><tr><td class="cd"><code>/enchant sharpness 5</code><button class="ccbtn" type="button" data-code="/enchant sharpness 5" data-effect="حدّة ٥ على الأداة اللي في إيدك" data-note="لازم تكون ماسك الأداة.">اعمل كارت</button></td><td class="ef">حدّة ٥ على الأداة اللي في إيدك</td><td class="nt">لازم تكون ماسك الأداة.</td></tr><tr><td class="cd"><code>/clear @p</code><button class="ccbtn" type="button" data-code="/clear @p" data-effect="تفريغ الحقيبة" data-note="">اعمل كارت</button></td><td class="ef">تفريغ الحقيبة</td><td class="nt"></td></tr></tbody></table>
     </div>
     <div class="card" id="minecraft-2"><h2 style="font-size:19px;margin:0 0 10px">عالم وزمن وجو</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
-      <tbody><tr><td class="cd"><code>/time set day</code></td><td class="ef">تخلي الوقت نهار</td><td class="nt">كمان: night أو noon أو midnight.</td></tr><tr><td class="cd"><code>/weather clear</code></td><td class="ef">الجو صافي</td><td class="nt">كمان: rain أو thunder.</td></tr><tr><td class="cd"><code>/difficulty peaceful</code></td><td class="ef">صعوبة هادية (مفيش وحوش)</td><td class="nt">كمان: easy أو normal أو hard.</td></tr><tr><td class="cd"><code>/gamerule keepInventory true</code></td><td class="ef">مش بتخسر حاجتك لما تموت</td><td class="nt"></td></tr><tr><td class="cd"><code>/gamerule doDaylightCycle false</code></td><td class="ef">توقف تغيّر الوقت</td><td class="nt"></td></tr><tr><td class="cd"><code>/seed</code></td><td class="ef">يعرض سيد العالم</td><td class="nt">بيفيدك لو عايز تعيد نفس العالم.</td></tr></tbody></table>
+      <tbody><tr><td class="cd"><code>/time set day</code><button class="ccbtn" type="button" data-code="/time set day" data-effect="تخلي الوقت نهار" data-note="كمان: night أو noon أو midnight.">اعمل كارت</button></td><td class="ef">تخلي الوقت نهار</td><td class="nt">كمان: night أو noon أو midnight.</td></tr><tr><td class="cd"><code>/weather clear</code><button class="ccbtn" type="button" data-code="/weather clear" data-effect="الجو صافي" data-note="كمان: rain أو thunder.">اعمل كارت</button></td><td class="ef">الجو صافي</td><td class="nt">كمان: rain أو thunder.</td></tr><tr><td class="cd"><code>/difficulty peaceful</code><button class="ccbtn" type="button" data-code="/difficulty peaceful" data-effect="صعوبة هادية (مفيش وحوش)" data-note="كمان: easy أو normal أو hard.">اعمل كارت</button></td><td class="ef">صعوبة هادية (مفيش وحوش)</td><td class="nt">كمان: easy أو normal أو hard.</td></tr><tr><td class="cd"><code>/gamerule keepInventory true</code><button class="ccbtn" type="button" data-code="/gamerule keepInventory true" data-effect="مش بتخسر حاجتك لما تموت" data-note="">اعمل كارت</button></td><td class="ef">مش بتخسر حاجتك لما تموت</td><td class="nt"></td></tr><tr><td class="cd"><code>/gamerule doDaylightCycle false</code><button class="ccbtn" type="button" data-code="/gamerule doDaylightCycle false" data-effect="توقف تغيّر الوقت" data-note="">اعمل كارت</button></td><td class="ef">توقف تغيّر الوقت</td><td class="nt"></td></tr><tr><td class="cd"><code>/seed</code><button class="ccbtn" type="button" data-code="/seed" data-effect="يعرض سيد العالم" data-note="بيفيدك لو عايز تعيد نفس العالم.">اعمل كارت</button></td><td class="ef">يعرض سيد العالم</td><td class="nt">بيفيدك لو عايز تعيد نفس العالم.</td></tr></tbody></table>
     </div>
     <div class="card" id="minecraft-3"><h2 style="font-size:19px;margin:0 0 10px">تنقّل وتحكّم في العالم</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
-      <tbody><tr><td class="cd"><code>/tp @p 0 100 0</code></td><td class="ef">تنقّل لإحداثيات محددة</td><td class="nt">الترتيب: X ثم Y (الارتفاع) ثم Z.</td></tr><tr><td class="cd"><code>/spawnpoint @p</code></td><td class="ef">تحديد نقطة الرجوع مكانك</td><td class="nt"></td></tr><tr><td class="cd"><code>/locate structure village</code></td><td class="ef">يدلّك على أقرب قرية</td><td class="nt">كمان: fortress أو stronghold أو ancient_city.</td></tr><tr><td class="cd"><code>/summon lightning_bolt</code></td><td class="ef">تنزيل صاعقة مكانك</td><td class="nt"></td></tr><tr><td class="cd"><code>/fill ~ ~ ~ ~10 ~5 ~10 stone</code></td><td class="ef">بناء مكعّب حجر ١٠×٥×١٠</td><td class="nt">أقصى حجم ٣٢٧٦٨ بلوك في المرة.</td></tr><tr><td class="cd"><code>/setblock ~ ~-1 ~ gold_block</code></td><td class="ef">تحويل البلوك اللي تحتك لبلوك دهب</td><td class="nt"></td></tr><tr><td class="cd"><code>/kill @e[type=zombie]</code></td><td class="ef">قتل كل الزومبي اللي حواليك</td><td class="nt">/kill @p بيموّتك انت.</td></tr></tbody></table>
+      <tbody><tr><td class="cd"><code>/tp @p 0 100 0</code><button class="ccbtn" type="button" data-code="/tp @p 0 100 0" data-effect="تنقّل لإحداثيات محددة" data-note="الترتيب: X ثم Y (الارتفاع) ثم Z.">اعمل كارت</button></td><td class="ef">تنقّل لإحداثيات محددة</td><td class="nt">الترتيب: X ثم Y (الارتفاع) ثم Z.</td></tr><tr><td class="cd"><code>/spawnpoint @p</code><button class="ccbtn" type="button" data-code="/spawnpoint @p" data-effect="تحديد نقطة الرجوع مكانك" data-note="">اعمل كارت</button></td><td class="ef">تحديد نقطة الرجوع مكانك</td><td class="nt"></td></tr><tr><td class="cd"><code>/locate structure village</code><button class="ccbtn" type="button" data-code="/locate structure village" data-effect="يدلّك على أقرب قرية" data-note="كمان: fortress أو stronghold أو ancient_city.">اعمل كارت</button></td><td class="ef">يدلّك على أقرب قرية</td><td class="nt">كمان: fortress أو stronghold أو ancient_city.</td></tr><tr><td class="cd"><code>/summon lightning_bolt</code><button class="ccbtn" type="button" data-code="/summon lightning_bolt" data-effect="تنزيل صاعقة مكانك" data-note="">اعمل كارت</button></td><td class="ef">تنزيل صاعقة مكانك</td><td class="nt"></td></tr><tr><td class="cd"><code>/fill ~ ~ ~ ~10 ~5 ~10 stone</code><button class="ccbtn" type="button" data-code="/fill ~ ~ ~ ~10 ~5 ~10 stone" data-effect="بناء مكعّب حجر ١٠×٥×١٠" data-note="أقصى حجم ٣٢٧٦٨ بلوك في المرة.">اعمل كارت</button></td><td class="ef">بناء مكعّب حجر ١٠×٥×١٠</td><td class="nt">أقصى حجم ٣٢٧٦٨ بلوك في المرة.</td></tr><tr><td class="cd"><code>/setblock ~ ~-1 ~ gold_block</code><button class="ccbtn" type="button" data-code="/setblock ~ ~-1 ~ gold_block" data-effect="تحويل البلوك اللي تحتك لبلوك دهب" data-note="">اعمل كارت</button></td><td class="ef">تحويل البلوك اللي تحتك لبلوك دهب</td><td class="nt"></td></tr><tr><td class="cd"><code>/kill @e[type=zombie]</code><button class="ccbtn" type="button" data-code="/kill @e[type=zombie]" data-effect="قتل كل الزومبي اللي حواليك" data-note="/kill @p بيموّتك انت.">اعمل كارت</button></td><td class="ef">قتل كل الزومبي اللي حواليك</td><td class="nt">/kill @p بيموّتك انت.</td></tr></tbody></table>
     </div></section>
     <section class="platset" data-plat="bedrock" id="plat-bedrock" hidden>
       <div class="plnote">الفرق مش في الأوامر نفسها، الفرق في الصيغة: بيدروك مش بتقبل خصائص (NBT) جوه الأمر، وأسماء قواعد اللعب مختلفة.</div>
       <nav class="gtoc" aria-label="أقسام أكواد بيدروك (Bedrock)"><a href="#plat-bedrock-0">أوامر بتتكتب بشكل مختلف</a></nav>
       <div class="card" id="plat-bedrock-0"><h2 style="font-size:19px;margin:0 0 10px">أوامر بتتكتب بشكل مختلف</h2>
         <table class="gc"><thead><tr><th>الأزرار</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
-        <tbody><tr><td class="cd" dir="ltr"><code>/give @p diamond_sword 1</code></td><td class="ef">إعطاء أداة</td><td class="nt">في الجافا ينفع تضيف تعويذة جوه الأمر، في بيدروك لأ: بتدي الأداة الأول وبعدين /enchant.</td></tr><tr><td class="cd" dir="ltr"><code>/enchant @p sharpness 5</code></td><td class="ef">تعويذة للأداة اللي في إيدك</td><td class="nt">لازم تكون ماسك الأداة.</td></tr><tr><td class="cd" dir="ltr"><code>/summon zombie</code></td><td class="ef">استدعاء مخلوق</td><td class="nt">من غير خصائص (اسم أو عتاد) في بيدروك.</td></tr><tr><td class="cd" dir="ltr"><code>/gamerule keepinventory true</code></td><td class="ef">الاحتفاظ بالأغراض بعد الموت</td><td class="nt">في الجافا الاسم keep_inventory بشرطة سفلية.</td></tr><tr><td class="cd" dir="ltr"><code>/gamerule dodaylightcycle false</code></td><td class="ef">تثبيت النهار والليل</td><td class="nt">في الجافا الاسم advance_time.</td></tr><tr><td class="cd" dir="ltr"><code>/gamerule doweathercycle false</code></td><td class="ef">تثبيت الجو</td><td class="nt">في الجافا الاسم advance_weather.</td></tr></tbody></table>
+        <tbody><tr><td class="cd" dir="ltr"><code>/give @p diamond_sword 1</code><button class="ccbtn" type="button" data-code="/give @p diamond_sword 1" data-effect="إعطاء أداة" data-note="في الجافا ينفع تضيف تعويذة جوه الأمر، في بيدروك لأ: بتدي الأداة الأول وبعدين /enchant.">اعمل كارت</button></td><td class="ef">إعطاء أداة</td><td class="nt">في الجافا ينفع تضيف تعويذة جوه الأمر، في بيدروك لأ: بتدي الأداة الأول وبعدين /enchant.</td></tr><tr><td class="cd" dir="ltr"><code>/enchant @p sharpness 5</code><button class="ccbtn" type="button" data-code="/enchant @p sharpness 5" data-effect="تعويذة للأداة اللي في إيدك" data-note="لازم تكون ماسك الأداة.">اعمل كارت</button></td><td class="ef">تعويذة للأداة اللي في إيدك</td><td class="nt">لازم تكون ماسك الأداة.</td></tr><tr><td class="cd" dir="ltr"><code>/summon zombie</code><button class="ccbtn" type="button" data-code="/summon zombie" data-effect="استدعاء مخلوق" data-note="من غير خصائص (اسم أو عتاد) في بيدروك.">اعمل كارت</button></td><td class="ef">استدعاء مخلوق</td><td class="nt">من غير خصائص (اسم أو عتاد) في بيدروك.</td></tr><tr><td class="cd" dir="ltr"><code>/gamerule keepinventory true</code><button class="ccbtn" type="button" data-code="/gamerule keepinventory true" data-effect="الاحتفاظ بالأغراض بعد الموت" data-note="في الجافا الاسم keep_inventory بشرطة سفلية.">اعمل كارت</button></td><td class="ef">الاحتفاظ بالأغراض بعد الموت</td><td class="nt">في الجافا الاسم keep_inventory بشرطة سفلية.</td></tr><tr><td class="cd" dir="ltr"><code>/gamerule dodaylightcycle false</code><button class="ccbtn" type="button" data-code="/gamerule dodaylightcycle false" data-effect="تثبيت النهار والليل" data-note="في الجافا الاسم advance_time.">اعمل كارت</button></td><td class="ef">تثبيت النهار والليل</td><td class="nt">في الجافا الاسم advance_time.</td></tr><tr><td class="cd" dir="ltr"><code>/gamerule doweathercycle false</code><button class="ccbtn" type="button" data-code="/gamerule doweathercycle false" data-effect="تثبيت الجو" data-note="في الجافا الاسم advance_weather.">اعمل كارت</button></td><td class="ef">تثبيت الجو</td><td class="nt">في الجافا الاسم advance_weather.</td></tr></tbody></table>
       </div>
       <p style="margin:12px 0 0;font-size:13.5px;color:#6b7280">مصدر أكواد بيدروك (Bedrock): <a href="https://www.craftcmd.com/guides/java-vs-bedrock-minecraft-commands" rel="nofollow noopener" target="_blank">CraftCMD — Java vs Bedrock command differences</a></p>
     </section>
@@ -279,7 +316,199 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
     <div class="ggrid"><a href="/ar/game-codes/gta-san-andreas/"><img src="/ar/game-codes/img/gta-san-andreas.svg" alt="أكواد سان أندرياس (GTA San Andreas)" loading="lazy" decoding="async" width="640" height="400"><b>GTA: San Andreas</b><span>٤٢ كود</span></a><a href="/ar/game-codes/gta-vice-city/"><img src="/ar/game-codes/img/gta-vice-city.svg" alt="أكواد فايس سيتي (GTA Vice City)" loading="lazy" decoding="async" width="640" height="400"><b>GTA: Vice City</b><span>٣٨ كود</span></a><a href="/ar/game-codes/gta-5/"><img src="/ar/game-codes/img/gta-5.svg" alt="أكواد جراند ثفت أوتو ٥ (GTA V)" loading="lazy" decoding="async" width="640" height="400"><b>GTA V</b><span>٢٩ كود</span></a><a href="/ar/game-codes/gta-4/"><img src="/ar/game-codes/img/gta-4.svg" alt="أكواد جراند ثفت أوتو ٤ (GTA IV)" loading="lazy" decoding="async" width="640" height="400"><b>GTA IV</b><span>١٦ كود</span></a><a href="/ar/game-codes/the-sims-4/"><img src="/ar/game-codes/img/the-sims-4.svg" alt="أكواد سيمز ٤ (The Sims 4)" loading="lazy" decoding="async" width="640" height="400"><b>The Sims 4</b><span>١٦ كود</span></a><a href="/ar/game-codes/age-of-empires-2/"><img src="/ar/game-codes/img/age-of-empires-2.svg" alt="أكواد إيج أوف إمبايرز ٢ (Age of Empires II)" loading="lazy" decoding="async" width="640" height="400"><b>Age of Empires II</b><span>٣٢ كود</span></a><a href="/ar/game-codes/doom/"><img src="/ar/game-codes/img/doom.svg" alt="أكواد دوم (Doom)" loading="lazy" decoding="async" width="640" height="400"><b>Doom</b><span>١٣ كود</span></a><a href="/ar/game-codes/warcraft-3/"><img src="/ar/game-codes/img/warcraft-3.svg" alt="أكواد ووركرافت ٣ (Warcraft III)" loading="lazy" decoding="async" width="640" height="400"><b>Warcraft III</b><span>٢٢ كود</span></a><a href="/ar/game-codes/counter-strike-2/"><img src="/ar/game-codes/img/counter-strike-2.svg" alt="أكواد كاونتر سترايك ٢ (Counter-Strike 2)" loading="lazy" decoding="async" width="640" height="400"><b>Counter-Strike 2</b><span>٢٦ كود</span></a><a href="/ar/game-codes/heroes-3/"><img src="/ar/game-codes/img/heroes-3.svg" alt="أكواد هيروز ٣ (Heroes of Might and Magic III)" loading="lazy" decoding="async" width="640" height="400"><b>Heroes of Might and Magic III</b><span>١٧ كود</span></a><a href="/ar/game-codes/skyrim/"><img src="/ar/game-codes/img/skyrim.svg" alt="أكواد سكايرم (Skyrim)" loading="lazy" decoding="async" width="640" height="400"><b>Skyrim</b><span>٢٢ كود</span></a><a href="/ar/game-codes/gta-3/"><img src="/ar/game-codes/img/gta-3.svg" alt="أكواد جراند ثفت أوتو ٣ (GTA III)" loading="lazy" decoding="async" width="640" height="400"><b>GTA III</b><span>٢٣ كود</span></a><a href="/ar/game-codes/age-of-mythology/"><img src="/ar/game-codes/img/age-of-mythology.svg" alt="أكواد إيج أوف ميثولوجي (Age of Mythology)" loading="lazy" decoding="async" width="640" height="400"><b>Age of Mythology</b><span>١٦ كود</span></a><a href="/ar/game-codes/age-of-empires-1/"><img src="/ar/game-codes/img/age-of-empires-1.svg" alt="أكواد إيج أوف إمبايرز (Age of Empires)" loading="lazy" decoding="async" width="640" height="400"><b>Age of Empires</b><span>١٨ كود</span></a><a href="/ar/game-codes/starcraft/"><img src="/ar/game-codes/img/starcraft.svg" alt="أكواد ستار كرافت (StarCraft)" loading="lazy" decoding="async" width="640" height="400"><b>StarCraft</b><span>١٦ كود</span></a><a href="/ar/game-codes/warcraft-2/"><img src="/ar/game-codes/img/warcraft-2.svg" alt="أكواد ووركرافت ٢ (Warcraft II)" loading="lazy" decoding="async" width="640" height="400"><b>Warcraft II</b><span>١٨ كود</span></a><a href="/ar/game-codes/warcraft-1/"><img src="/ar/game-codes/img/warcraft-1.svg" alt="أكواد ووركرافت ١ (Warcraft: Orcs &amp; Humans)" loading="lazy" decoding="async" width="640" height="400"><b>Warcraft: Orcs &amp; Humans</b><span>١١ كود</span></a><a href="/ar/game-codes/simcity-4/"><img src="/ar/game-codes/img/simcity-4.svg" alt="أكواد سيم سيتي ٤ (SimCity 4)" loading="lazy" decoding="async" width="640" height="400"><b>SimCity 4</b><span>١٦ كود</span></a><a href="/ar/game-codes/the-sims-3/"><img src="/ar/game-codes/img/the-sims-3.svg" alt="أكواد سيمز ٣ (The Sims 3)" loading="lazy" decoding="async" width="640" height="400"><b>The Sims 3</b><span>١٠ كود</span></a></div>
     <p style="margin:18px 0 0;font-size:13.5px;color:#6b7280">ملاحظة: إحنا مش بنبيع أكواد ولا بنطلب منك تسجّل دخول. كل الأكواد مكتوبة هنا، والملف تحميله مجاني.</p>
   </main>
+<script>window.GC_PAGE={"slug": "minecraft", "game": "ماينكرافت", "en": "ماينكرافت", "c1": "#2b2118", "c2": "#8bc34a"};</script><script>
+(function(){
+  var cfg = window.GC_PAGE || {};
+  var overlay = null, cv = null, dlLink = null, shBtn = null, hint = null, busy = false;
 
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapLines(ctx, text, maxW, maxLines){
+    var words = String(text || '').split(/\s+/), lines = [], line = '';
+    for (var i = 0; i < words.length; i++){
+      var t = line ? line + ' ' + words[i] : words[i];
+      if (line && ctx.measureText(t).width > maxW){ lines.push(line); line = words[i]; }
+      else line = t;
+    }
+    if (line) lines.push(line);
+    if (maxLines && lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines-1];
+      while (last.length > 4 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines-1] = last + '…';
+    }
+    return lines;
+  }
+
+  function drawCard(code, effect, note){
+    var S = 1080;
+    cv.width = S; cv.height = S;
+    var ctx = cv.getContext('2d');
+    ctx.direction = 'rtl';
+
+    var g = ctx.createLinearGradient(0, 0, S, S);
+    g.addColorStop(0, cfg.c1 || '#0f172a');
+    g.addColorStop(1, cfg.c2 || '#1d4ed8');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+
+    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 2;
+    for (var i = 0; i <= S; i += 54){
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, S); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(S, i); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(4,8,20,.52)'; ctx.fillRect(0, 0, S, S);
+
+    var fam = '"Segoe UI", Tahoma, Arial, sans-serif';
+
+    /* top: site on the left, section pill on the right */
+    ctx.textBaseline = 'middle';
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'left';
+    ctx.font = '600 30px ' + fam;
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.fillText('mwafak-tools.pages.dev', 72, 84);
+
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'right';
+    ctx.font = '700 27px ' + fam;
+    var pill = 'أكواد ألعاب ثابتة';
+    var pw = ctx.measureText(pill).width + 52;
+    ctx.fillStyle = 'rgba(255,255,255,.16)';
+    roundRect(ctx, S - 72 - pw, 58, pw, 54, 27); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    ctx.fillText(pill, S - 72 - 26, 86);
+
+    /* game name */
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,.97)';
+    ctx.font = '800 52px ' + fam;
+    ctx.fillText(cfg.game || '', S/2, 232);
+    ctx.fillStyle = 'rgba(255,255,255,.66)';
+    ctx.font = '600 30px ' + fam;
+    ctx.direction = 'ltr';
+    ctx.fillText(cfg.en || '', S/2, 288);
+    ctx.direction = 'rtl';
+
+    /* the code */
+    var boxY = 352, boxH = 236;
+    ctx.fillStyle = 'rgba(255,255,255,.17)';
+    roundRect(ctx, 96, boxY, S - 192, boxH, 42); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 3; ctx.stroke();
+
+    var size = 128;
+    if (code.length > 8) size = 104;
+    if (code.length > 12) size = 84;
+    if (code.length > 17) size = 64;
+    if (code.length > 24) size = 50;
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'center';
+    ctx.font = '800 ' + size + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(code, S/2, boxY + boxH/2 + 4);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    /* what the code does */
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'center';
+    ctx.font = '700 46px ' + fam;
+    ctx.fillStyle = '#ffffff';
+    var lines = wrapLines(ctx, effect, S - 200, 3);
+    var y = 680;
+    for (var j = 0; j < lines.length; j++){
+      ctx.fillText(lines[j], S/2, y);
+      y += 64;
+    }
+
+    if (note){
+      ctx.font = '400 29px ' + fam;
+      ctx.fillStyle = 'rgba(255,255,255,.76)';
+      var nl = wrapLines(ctx, note, S - 240, 2);
+      y += 6;
+      for (var k = 0; k < nl.length; k++){
+        ctx.fillText(nl[k], S/2, y);
+        y += 40;
+      }
+    }
+
+    /* footer */
+    ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(96, 966); ctx.lineTo(S - 96, 966); ctx.stroke();
+    ctx.font = '600 27px ' + fam;
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    ctx.fillText('بدون تسجيل ولا تحميل — الكود مكتوب في اللعبة', S/2, 1012);
+  }
+
+  function build(){
+    overlay = document.createElement('div');
+    overlay.className = 'ccm';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'كارت الكود');
+    overlay.innerHTML = '<div class="ccm-box">'
+      + '<div class="ccm-head"><b>كارت الكود</b><button class="ccm-x" type="button" aria-label="إغلاق">×</button></div>'
+      + '<canvas></canvas>'
+      + '<div class="ccm-act"><a class="ccm-dl" download="card.png">تحميل الصورة</a>'
+      + '<button class="ccm-sh" type="button" hidden>مشاركة</button></div>'
+      + '<p class="ccm-hint">مقاس ١٠٨٠×١٠٨٠ — ابعتها واتساب أو فيسبوك، أو احفظها في الصور.</p>'
+      + '</div>';
+    document.body.appendChild(overlay);
+    cv = overlay.querySelector('canvas');
+    dlLink = overlay.querySelector('.ccm-dl');
+    shBtn = overlay.querySelector('.ccm-sh');
+    overlay.querySelector('.ccm-x').addEventListener('click', close);
+    overlay.addEventListener('click', function(e){ if (e.target === overlay) close(); });
+  }
+
+  function close(){
+    if (overlay) overlay.parentNode.removeChild(overlay);
+    overlay = null; cv = null; dlLink = null; shBtn = null;
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay) close(); });
+
+  function open(code, effect, note, slug){
+    if (busy) return;
+    busy = true;
+    if (!overlay) build();
+    drawCard(code, effect, note);
+    var name = 'mwafak-tools-' + (slug || 'code') + '-' + code.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png';
+    dlLink.setAttribute('download', name);
+    if (cv.toBlob){
+      cv.toBlob(function(blob){
+        if (!blob) return;
+        var url = URL.createObjectURL(blob);
+        dlLink.href = url;
+        try {
+          var file = new File([blob], name, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })){
+            shBtn.hidden = false;
+            shBtn.onclick = function(){ navigator.share({ files: [file], title: code }).catch(function(){}); };
+          }
+        } catch (e) {}
+      }, 'image/png');
+    }
+    document.body.style.overflow = 'hidden';
+    busy = false;
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.ccbtn') : null;
+    if (!b) return;
+    e.preventDefault();
+    open(b.getAttribute('data-code') || '', b.getAttribute('data-effect') || '',
+         b.getAttribute('data-note') || '', cfg.slug || '');
+  });
+})();
+</script>
   <footer>
     <span class="ar">أكواد الألعاب — كل كود مكتوب بمصدره وتاريخ التحقق. <a href="/ar">كل الأدوات</a> · <a href="/privacy-ar">الخصوصية</a></span>
   </footer>

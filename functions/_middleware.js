@@ -60,18 +60,26 @@ const PROGRAM_CODE = /^p-[a-z0-9]{2,40}$/;
 /* Game cheat-code sheets: fixed codes, so every download button goes
    through the same ad page as the rest of the site. */
 const GAME_FILES = {
-  "g-gta-san-andreas": "/ar/game-codes/files/gta-san-andreas.txt",
-  "g-gta-vice-city": "/ar/game-codes/files/gta-vice-city.txt",
-  "g-gta-5": "/ar/game-codes/files/gta-5.txt",
-  "g-gta-4": "/ar/game-codes/files/gta-4.txt",
-  "g-minecraft": "/ar/game-codes/files/minecraft.txt",
-  "g-the-sims-4": "/ar/game-codes/files/the-sims-4.txt",
-  "g-age-of-empires-2": "/ar/game-codes/files/age-of-empires-2.txt",
-  "g-doom": "/ar/game-codes/files/doom.txt",
-  "g-warcraft-3": "/ar/game-codes/files/warcraft-3.txt",
-  "g-counter-strike-2": "/ar/game-codes/files/counter-strike-2.txt",
-  "g-heroes-3": "/ar/game-codes/files/heroes-3.txt",
-  "g-skyrim": "/ar/game-codes/files/skyrim.txt",
+  "g-gta-san-andreas": "/ar/game-codes/pdf/gta-san-andreas.pdf",
+  "g-gta-vice-city": "/ar/game-codes/pdf/gta-vice-city.pdf",
+  "g-gta-5": "/ar/game-codes/pdf/gta-5.pdf",
+  "g-gta-4": "/ar/game-codes/pdf/gta-4.pdf",
+  "g-minecraft": "/ar/game-codes/pdf/minecraft.pdf",
+  "g-the-sims-4": "/ar/game-codes/pdf/the-sims-4.pdf",
+  "g-age-of-empires-2": "/ar/game-codes/pdf/age-of-empires-2.pdf",
+  "g-doom": "/ar/game-codes/pdf/doom.pdf",
+  "g-warcraft-3": "/ar/game-codes/pdf/warcraft-3.pdf",
+  "g-counter-strike-2": "/ar/game-codes/pdf/counter-strike-2.pdf",
+  "g-heroes-3": "/ar/game-codes/pdf/heroes-3.pdf",
+  "g-skyrim": "/ar/game-codes/pdf/skyrim.pdf",
+  "g-gta-3": "/ar/game-codes/pdf/gta-3.pdf",
+  "g-age-of-mythology": "/ar/game-codes/pdf/age-of-mythology.pdf",
+  "g-age-of-empires-1": "/ar/game-codes/pdf/age-of-empires-1.pdf",
+  "g-starcraft": "/ar/game-codes/pdf/starcraft.pdf",
+  "g-warcraft-2": "/ar/game-codes/pdf/warcraft-2.pdf",
+  "g-warcraft-1": "/ar/game-codes/pdf/warcraft-1.pdf",
+  "g-simcity-4": "/ar/game-codes/pdf/simcity-4.pdf",
+  "g-the-sims-3": "/ar/game-codes/pdf/the-sims-3.pdf",
 };
 const GAME_CODE = /^g-[a-z0-9-]{2,40}$/;
 

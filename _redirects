@@ -18,6 +18,8 @@
 /ar/codes/*  /ar/codes/:splat  200
 # Game code pages are real files under /ar/game-codes/.
 /ar/game-codes/*  /ar/game-codes/:splat  200
+# The games section is a real page too.
+/ar/games/*  /ar/games/:splat  200
 /ar/*  /  301
 
 # The programs list lives on the home page; a guessed /programs/ URL should

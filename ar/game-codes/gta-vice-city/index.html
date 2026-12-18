@@ -183,6 +183,35 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
  table.gc td.nt{color:#6b7280;font-size:13px}
  table.gc td.nt:empty{display:none}
 }
+.ccbtn{display:inline-block;margin-top:9px;background:#fff;border:1px solid #c7d2fe;color:#1d4ed8;
+ font:inherit;font-size:13px;font-weight:700;padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.ccbtn:hover{background:#eef4ff;border-color:#93b4fd}
+.ccbtn:active{background:#e0eaff}
+.ccm{position:fixed;inset:0;z-index:9999;background:rgba(8,12,24,.84);display:flex;align-items:center;
+ justify-content:center;padding:14px;overflow:auto}
+.ccm-box{background:#fff;border-radius:18px;padding:14px;max-width:470px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.4);margin:auto}
+.ccm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.ccm-head b{font-size:16px}
+.ccm-x{border:0;background:#f1f3f7;width:38px;height:38px;border-radius:50%;font-size:21px;line-height:1;
+ cursor:pointer;color:#374151}
+.ccm canvas{width:100%;height:auto;display:block;border-radius:12px;background:#0f172a}
+.ccm-act{display:flex;gap:8px;margin-top:12px}
+.ccm-act a,.ccm-act button{flex:1;text-align:center;border:0;border-radius:11px;padding:14px 10px;
+ font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.ccm-dl{background:#1d4ed8;color:#fff}
+.ccm-sh{background:#0f172a;color:#fff}
+.ccm-hint{margin:10px 0 0;font-size:12.5px;color:#6b7280;text-align:center;line-height:1.7}
+.gplay{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.gplay a{flex:1;min-width:200px;text-align:center;border-radius:12px;padding:13px 14px;font-weight:700;
+ font-size:15.5px;text-decoration:none}
+.gplay .p1{background:#1d4ed8;color:#fff}
+.gplay .p1:hover{background:#1a44bd}
+.gplay .p2{background:#fff;color:#1f2328;border:1px solid #e5e7eb}
+@media(max-width:640px){
+ .ccm{padding:8px}
+ .ccm-box{max-width:none;border-radius:14px;padding:12px}
+ .ccm-act a,.ccm-act button{padding:15px 10px}
+}
 </style>
 </head>
 <body class="reading">
@@ -218,8 +247,16 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
     </div>
     <div class="gnote"><b>الأكواد دي ثابتة، مش برومو</b>الأكواد اللي في الصفحة دي جزء من اللعبة نفسها: مكتوبة جوّاها من يوم ما نزلت ومش بتنتهي. اللي بيتغيّر بس هو إصدار اللعبة، عشان كده كل صفحة مكتوب فيها تاريخ آخر مراجعة.</div>
     <div class="dlwrap">
-      <a class="dlbtn" href="/s/g-gta-vice-city" rel="nofollow">تحميل كل الأكواد (ملف TXT)</a>
-      <p>الملف فيه نفس الأكواد + شرح كل كود + طريقة الإدخال. آخر تحديث: ١٨ ديسمبر ٢٠٢٦.</p>
+      <a class="dlbtn" href="/s/g-gta-vice-city" rel="nofollow">تحميل كل الأكواد (ملف PDF)</a>
+      <p>الملف فيه نفس الأكواد + شرح كل كود + طريقة الإدخال + المصدر. آخر تحديث: ١٨ ديسمبر ٢٠٢٦.</p>
+      <p style="margin-top:12px">عايز كارت صورة للكود؟ دوس <b>«اعمل كارت»</b> جنب أي كود تحت، والصورة تتعمل في المتصفح وتحمّلها أو تشاركها.</p>
+    </div>
+    <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <div style="flex:1;min-width:210px">
+        <h2 style="font-size:18px;margin:0 0 4px">جرّب لعبة مجانية في المتصفح</h2>
+        <p style="margin:0;color:#6b7280;font-size:14.5px">٧ ألعاب من صنعنا، تلعبها دلوقتي من غير تحميل ولا تسجيل.</p>
+      </div>
+      <a class="dlbtn" style="font-size:15.5px;padding:12px 20px" href="/ar/games/">جرّب لعبة مجانية</a>
     </div>
     <div class="card"><h2 style="font-size:19px;margin:0 0 8px">إزاي تدخل الكود في GTA: Vice City</h2>
       <ol class="steps"><li>ادخل اللعبة، واقف في أي مكان في المدينة (مش في مهمة).</li><li>اكتب الكود بالحروف على الكيبورد واللعبة شغالة، من غير أي خانة كتابة.</li><li>لو اتقبل، هتلاقي رسالة تأكيد فوق الشاشة أو التأثير حصل على طول.</li><li>خزّن قبل ما تجرب أكواد بتغيّر الشارع (زي الهياج أو تفجير العربيات).</li></ol>
@@ -231,15 +268,15 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
 
     <div class="card" id="gta-vice-city-0"><h2 style="font-size:19px;margin:0 0 10px">صحة ودرع وأسلحة</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
-      <tbody><tr><td class="cd"><code>ASPIRINE</code></td><td class="ef">صحة كاملة، ولو راكب عربية بتتصلح كمان</td><td class="nt"></td></tr><tr><td class="cd"><code>PRECIOUSPROTECTION</code></td><td class="ef">درع كامل</td><td class="nt"></td></tr><tr><td class="cd"><code>THUGSTOOLS</code></td><td class="ef">طقم أسلحة أساسي (بيسبول، مسدس، مولوتوف، شوزن، TEC 9، Ruger، قناصة، قاذف لهب)</td><td class="nt">لو كررته بتوصل لذخيرة لا نهائية.</td></tr><tr><td class="cd"><code>PROFESSIONALTOOLS</code></td><td class="ef">طقم أسلحة متوسط (كاتانا، قنابل، .357، شوزن قصير، Mac 10، M4، قناصة، آر بي جي)</td><td class="nt"></td></tr><tr><td class="cd"><code>NUTTERTOOLS</code></td><td class="ef">طقم أسلحة متقدم (منشار، قنابل، SPAS 12، SMG، M4، ميني جن، قناصة)</td><td class="nt"></td></tr><tr><td class="cd"><code>ICANTTAKEITANYMORE</code></td><td class="ef">انتحار فوري (أو خسارة صحة كبيرة)</td><td class="nt"></td></tr></tbody></table>
+      <tbody><tr><td class="cd"><code>ASPIRINE</code><button class="ccbtn" type="button" data-code="ASPIRINE" data-effect="صحة كاملة، ولو راكب عربية بتتصلح كمان" data-note="">اعمل كارت</button></td><td class="ef">صحة كاملة، ولو راكب عربية بتتصلح كمان</td><td class="nt"></td></tr><tr><td class="cd"><code>PRECIOUSPROTECTION</code><button class="ccbtn" type="button" data-code="PRECIOUSPROTECTION" data-effect="درع كامل" data-note="">اعمل كارت</button></td><td class="ef">درع كامل</td><td class="nt"></td></tr><tr><td class="cd"><code>THUGSTOOLS</code><button class="ccbtn" type="button" data-code="THUGSTOOLS" data-effect="طقم أسلحة أساسي (بيسبول، مسدس، مولوتوف، شوزن، TEC 9، Ruger، قناصة، قاذف لهب)" data-note="لو كررته بتوصل لذخيرة لا نهائية.">اعمل كارت</button></td><td class="ef">طقم أسلحة أساسي (بيسبول، مسدس، مولوتوف، شوزن، TEC 9، Ruger، قناصة، قاذف لهب)</td><td class="nt">لو كررته بتوصل لذخيرة لا نهائية.</td></tr><tr><td class="cd"><code>PROFESSIONALTOOLS</code><button class="ccbtn" type="button" data-code="PROFESSIONALTOOLS" data-effect="طقم أسلحة متوسط (كاتانا، قنابل، .357، شوزن قصير، Mac 10، M4، قناصة، آر بي جي)" data-note="">اعمل كارت</button></td><td class="ef">طقم أسلحة متوسط (كاتانا، قنابل، .357، شوزن قصير، Mac 10، M4، قناصة، آر بي جي)</td><td class="nt"></td></tr><tr><td class="cd"><code>NUTTERTOOLS</code><button class="ccbtn" type="button" data-code="NUTTERTOOLS" data-effect="طقم أسلحة متقدم (منشار، قنابل، SPAS 12، SMG، M4، ميني جن، قناصة)" data-note="">اعمل كارت</button></td><td class="ef">طقم أسلحة متقدم (منشار، قنابل، SPAS 12، SMG، M4، ميني جن، قناصة)</td><td class="nt"></td></tr><tr><td class="cd"><code>ICANTTAKEITANYMORE</code><button class="ccbtn" type="button" data-code="ICANTTAKEITANYMORE" data-effect="انتحار فوري (أو خسارة صحة كبيرة)" data-note="">اعمل كارت</button></td><td class="ef">انتحار فوري (أو خسارة صحة كبيرة)</td><td class="nt"></td></tr></tbody></table>
     </div>
     <div class="card" id="gta-vice-city-1"><h2 style="font-size:19px;margin:0 0 10px">عربيات</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
-      <tbody><tr><td class="cd"><code>GETTHEREFAST</code></td><td class="ef">عربية Sabre Turbo</td><td class="nt"></td></tr><tr><td class="cd"><code>BETTERTHANWALKING</code></td><td class="ef">عربية Caddy (عربة جولف)</td><td class="nt"></td></tr><tr><td class="cd"><code>THELASTRIDE</code></td><td class="ef">عربية Romero اللي بتشيل الموتى</td><td class="nt"></td></tr><tr><td class="cd"><code>RUBBISHCAR</code></td><td class="ef">عربية Trashmaster (زبالة)</td><td class="nt"></td></tr><tr><td class="cd"><code>ROCKANDROLLCAR</code></td><td class="ef">ليموزين Love Fist</td><td class="nt"></td></tr><tr><td class="cd"><code>PANZER</code></td><td class="ef">دبابة Rhino</td><td class="nt"></td></tr><tr><td class="cd"><code>GETTHEREAMAZINGLYFAST</code></td><td class="ef">Hotring Racer</td><td class="nt"></td></tr><tr><td class="cd"><code>GETTHEREVERYFASTINDEED</code></td><td class="ef">Hotring Racer (نسخة تانية)</td><td class="nt"></td></tr><tr><td class="cd"><code>GETTHEREQUICKLY</code></td><td class="ef">Bloodring Banger</td><td class="nt"></td></tr><tr><td class="cd"><code>TRAVELINSTYLE</code></td><td class="ef">Bloodring Banger (نسخة تانية)</td><td class="nt"></td></tr><tr><td class="cd"><code>COMEFLYWITHME</code></td><td class="ef">جاذبية منخفضة للعربيات (تطير)</td><td class="nt"></td></tr><tr><td class="cd"><code>SEAWAYS</code></td><td class="ef">العربيات بتمشي على المية</td><td class="nt"></td></tr><tr><td class="cd"><code>AIRSHIP</code></td><td class="ef">المراكب تطير</td><td class="nt"></td></tr><tr><td class="cd"><code>WHEELSAREALLINEED</code></td><td class="ef">العربيات تبقى عجل بس</td><td class="nt"></td></tr><tr><td class="cd"><code>LOADSOFLITTLETHINGS</code></td><td class="ef">تعديل عشوائي في حجم العجل والسرعة والتحكم</td><td class="nt"></td></tr><tr><td class="cd"><code>GRIPISEVERYTHING</code></td><td class="ef">تماسك أعلى وطيران أعلى للعربيات</td><td class="nt"></td></tr><tr><td class="cd"><code>BIGBANG</code></td><td class="ef">تفجير كل العربيات في الشارع</td><td class="nt">هليكوبتر الشرطة وطيّارة Dodo مش بيتأثروا.</td></tr></tbody></table>
+      <tbody><tr><td class="cd"><code>GETTHEREFAST</code><button class="ccbtn" type="button" data-code="GETTHEREFAST" data-effect="عربية Sabre Turbo" data-note="">اعمل كارت</button></td><td class="ef">عربية Sabre Turbo</td><td class="nt"></td></tr><tr><td class="cd"><code>BETTERTHANWALKING</code><button class="ccbtn" type="button" data-code="BETTERTHANWALKING" data-effect="عربية Caddy (عربة جولف)" data-note="">اعمل كارت</button></td><td class="ef">عربية Caddy (عربة جولف)</td><td class="nt"></td></tr><tr><td class="cd"><code>THELASTRIDE</code><button class="ccbtn" type="button" data-code="THELASTRIDE" data-effect="عربية Romero اللي بتشيل الموتى" data-note="">اعمل كارت</button></td><td class="ef">عربية Romero اللي بتشيل الموتى</td><td class="nt"></td></tr><tr><td class="cd"><code>RUBBISHCAR</code><button class="ccbtn" type="button" data-code="RUBBISHCAR" data-effect="عربية Trashmaster (زبالة)" data-note="">اعمل كارت</button></td><td class="ef">عربية Trashmaster (زبالة)</td><td class="nt"></td></tr><tr><td class="cd"><code>ROCKANDROLLCAR</code><button class="ccbtn" type="button" data-code="ROCKANDROLLCAR" data-effect="ليموزين Love Fist" data-note="">اعمل كارت</button></td><td class="ef">ليموزين Love Fist</td><td class="nt"></td></tr><tr><td class="cd"><code>PANZER</code><button class="ccbtn" type="button" data-code="PANZER" data-effect="دبابة Rhino" data-note="">اعمل كارت</button></td><td class="ef">دبابة Rhino</td><td class="nt"></td></tr><tr><td class="cd"><code>GETTHEREAMAZINGLYFAST</code><button class="ccbtn" type="button" data-code="GETTHEREAMAZINGLYFAST" data-effect="Hotring Racer" data-note="">اعمل كارت</button></td><td class="ef">Hotring Racer</td><td class="nt"></td></tr><tr><td class="cd"><code>GETTHEREVERYFASTINDEED</code><button class="ccbtn" type="button" data-code="GETTHEREVERYFASTINDEED" data-effect="Hotring Racer (نسخة تانية)" data-note="">اعمل كارت</button></td><td class="ef">Hotring Racer (نسخة تانية)</td><td class="nt"></td></tr><tr><td class="cd"><code>GETTHEREQUICKLY</code><button class="ccbtn" type="button" data-code="GETTHEREQUICKLY" data-effect="Bloodring Banger" data-note="">اعمل كارت</button></td><td class="ef">Bloodring Banger</td><td class="nt"></td></tr><tr><td class="cd"><code>TRAVELINSTYLE</code><button class="ccbtn" type="button" data-code="TRAVELINSTYLE" data-effect="Bloodring Banger (نسخة تانية)" data-note="">اعمل كارت</button></td><td class="ef">Bloodring Banger (نسخة تانية)</td><td class="nt"></td></tr><tr><td class="cd"><code>COMEFLYWITHME</code><button class="ccbtn" type="button" data-code="COMEFLYWITHME" data-effect="جاذبية منخفضة للعربيات (تطير)" data-note="">اعمل كارت</button></td><td class="ef">جاذبية منخفضة للعربيات (تطير)</td><td class="nt"></td></tr><tr><td class="cd"><code>SEAWAYS</code><button class="ccbtn" type="button" data-code="SEAWAYS" data-effect="العربيات بتمشي على المية" data-note="">اعمل كارت</button></td><td class="ef">العربيات بتمشي على المية</td><td class="nt"></td></tr><tr><td class="cd"><code>AIRSHIP</code><button class="ccbtn" type="button" data-code="AIRSHIP" data-effect="المراكب تطير" data-note="">اعمل كارت</button></td><td class="ef">المراكب تطير</td><td class="nt"></td></tr><tr><td class="cd"><code>WHEELSAREALLINEED</code><button class="ccbtn" type="button" data-code="WHEELSAREALLINEED" data-effect="العربيات تبقى عجل بس" data-note="">اعمل كارت</button></td><td class="ef">العربيات تبقى عجل بس</td><td class="nt"></td></tr><tr><td class="cd"><code>LOADSOFLITTLETHINGS</code><button class="ccbtn" type="button" data-code="LOADSOFLITTLETHINGS" data-effect="تعديل عشوائي في حجم العجل والسرعة والتحكم" data-note="">اعمل كارت</button></td><td class="ef">تعديل عشوائي في حجم العجل والسرعة والتحكم</td><td class="nt"></td></tr><tr><td class="cd"><code>GRIPISEVERYTHING</code><button class="ccbtn" type="button" data-code="GRIPISEVERYTHING" data-effect="تماسك أعلى وطيران أعلى للعربيات" data-note="">اعمل كارت</button></td><td class="ef">تماسك أعلى وطيران أعلى للعربيات</td><td class="nt"></td></tr><tr><td class="cd"><code>BIGBANG</code><button class="ccbtn" type="button" data-code="BIGBANG" data-effect="تفجير كل العربيات في الشارع" data-note="هليكوبتر الشرطة وطيّارة Dodo مش بيتأثروا.">اعمل كارت</button></td><td class="ef">تفجير كل العربيات في الشارع</td><td class="nt">هليكوبتر الشرطة وطيّارة Dodo مش بيتأثروا.</td></tr></tbody></table>
     </div>
     <div class="card" id="gta-vice-city-2"><h2 style="font-size:19px;margin:0 0 10px">الشرطة والشارع والجو</h2>
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
-      <tbody><tr><td class="cd"><code>LEAVEMEALONE</code></td><td class="ef">إزالة كل النجوم</td><td class="nt">على أندرويد بينزّل نجمتين بس.</td></tr><tr><td class="cd"><code>YOUWONTTAKEMEALIVE</code></td><td class="ef">زيادة نجمتين مطاردة</td><td class="nt"></td></tr><tr><td class="cd"><code>MIAMITRAFFIC</code></td><td class="ef">سواقين عدوانيين</td><td class="nt"></td></tr><tr><td class="cd"><code>IWANTITPAINTEDBLACK</code></td><td class="ef">كل عربيات الشارع سودا</td><td class="nt"></td></tr><tr><td class="cd"><code>AHAIRDRESSERSCAR</code></td><td class="ef">كل عربيات الشارع بمبي</td><td class="nt"></td></tr><tr><td class="cd"><code>GREENLIGHT</code></td><td class="ef">إشارات المرور خضرا دايمًا</td><td class="nt"></td></tr><tr><td class="cd"><code>ALOVELYDAY</code></td><td class="ef">جو مشمس صافي</td><td class="nt"></td></tr><tr><td class="cd"><code>APLEASANTDAY</code></td><td class="ef">سحاب خفيف</td><td class="nt"></td></tr><tr><td class="cd"><code>CATSANDDOGS</code></td><td class="ef">مطر وعاصفة</td><td class="nt"></td></tr><tr><td class="cd"><code>CANTSEEATHING</code></td><td class="ef">شبورة</td><td class="nt"></td></tr><tr><td class="cd"><code>ABITDRIEG</code></td><td class="ef">جو غايم</td><td class="nt"></td></tr><tr><td class="cd"><code>CHICKSWITHGUNS</code></td><td class="ef">بنات البيكيني بيمسكوا M4</td><td class="nt"></td></tr><tr><td class="cd"><code>FANNYMAGNET</code></td><td class="ef">البنات بتتبعك في الشارع</td><td class="nt"></td></tr><tr><td class="cd"><code>PROGRAMMER</code></td><td class="ef">جسم تومي يبقى رفيع</td><td class="nt"></td></tr><tr><td class="cd"><code>DEEPFRIEDMARSBARS</code></td><td class="ef">جسم تومي يبقى تخين</td><td class="nt"></td></tr></tbody></table>
+      <tbody><tr><td class="cd"><code>LEAVEMEALONE</code><button class="ccbtn" type="button" data-code="LEAVEMEALONE" data-effect="إزالة كل النجوم" data-note="على أندرويد بينزّل نجمتين بس.">اعمل كارت</button></td><td class="ef">إزالة كل النجوم</td><td class="nt">على أندرويد بينزّل نجمتين بس.</td></tr><tr><td class="cd"><code>YOUWONTTAKEMEALIVE</code><button class="ccbtn" type="button" data-code="YOUWONTTAKEMEALIVE" data-effect="زيادة نجمتين مطاردة" data-note="">اعمل كارت</button></td><td class="ef">زيادة نجمتين مطاردة</td><td class="nt"></td></tr><tr><td class="cd"><code>MIAMITRAFFIC</code><button class="ccbtn" type="button" data-code="MIAMITRAFFIC" data-effect="سواقين عدوانيين" data-note="">اعمل كارت</button></td><td class="ef">سواقين عدوانيين</td><td class="nt"></td></tr><tr><td class="cd"><code>IWANTITPAINTEDBLACK</code><button class="ccbtn" type="button" data-code="IWANTITPAINTEDBLACK" data-effect="كل عربيات الشارع سودا" data-note="">اعمل كارت</button></td><td class="ef">كل عربيات الشارع سودا</td><td class="nt"></td></tr><tr><td class="cd"><code>AHAIRDRESSERSCAR</code><button class="ccbtn" type="button" data-code="AHAIRDRESSERSCAR" data-effect="كل عربيات الشارع بمبي" data-note="">اعمل كارت</button></td><td class="ef">كل عربيات الشارع بمبي</td><td class="nt"></td></tr><tr><td class="cd"><code>GREENLIGHT</code><button class="ccbtn" type="button" data-code="GREENLIGHT" data-effect="إشارات المرور خضرا دايمًا" data-note="">اعمل كارت</button></td><td class="ef">إشارات المرور خضرا دايمًا</td><td class="nt"></td></tr><tr><td class="cd"><code>ALOVELYDAY</code><button class="ccbtn" type="button" data-code="ALOVELYDAY" data-effect="جو مشمس صافي" data-note="">اعمل كارت</button></td><td class="ef">جو مشمس صافي</td><td class="nt"></td></tr><tr><td class="cd"><code>APLEASANTDAY</code><button class="ccbtn" type="button" data-code="APLEASANTDAY" data-effect="سحاب خفيف" data-note="">اعمل كارت</button></td><td class="ef">سحاب خفيف</td><td class="nt"></td></tr><tr><td class="cd"><code>CATSANDDOGS</code><button class="ccbtn" type="button" data-code="CATSANDDOGS" data-effect="مطر وعاصفة" data-note="">اعمل كارت</button></td><td class="ef">مطر وعاصفة</td><td class="nt"></td></tr><tr><td class="cd"><code>CANTSEEATHING</code><button class="ccbtn" type="button" data-code="CANTSEEATHING" data-effect="شبورة" data-note="">اعمل كارت</button></td><td class="ef">شبورة</td><td class="nt"></td></tr><tr><td class="cd"><code>ABITDRIEG</code><button class="ccbtn" type="button" data-code="ABITDRIEG" data-effect="جو غايم" data-note="">اعمل كارت</button></td><td class="ef">جو غايم</td><td class="nt"></td></tr><tr><td class="cd"><code>CHICKSWITHGUNS</code><button class="ccbtn" type="button" data-code="CHICKSWITHGUNS" data-effect="بنات البيكيني بيمسكوا M4" data-note="">اعمل كارت</button></td><td class="ef">بنات البيكيني بيمسكوا M4</td><td class="nt"></td></tr><tr><td class="cd"><code>FANNYMAGNET</code><button class="ccbtn" type="button" data-code="FANNYMAGNET" data-effect="البنات بتتبعك في الشارع" data-note="">اعمل كارت</button></td><td class="ef">البنات بتتبعك في الشارع</td><td class="nt"></td></tr><tr><td class="cd"><code>PROGRAMMER</code><button class="ccbtn" type="button" data-code="PROGRAMMER" data-effect="جسم تومي يبقى رفيع" data-note="">اعمل كارت</button></td><td class="ef">جسم تومي يبقى رفيع</td><td class="nt"></td></tr><tr><td class="cd"><code>DEEPFRIEDMARSBARS</code><button class="ccbtn" type="button" data-code="DEEPFRIEDMARSBARS" data-effect="جسم تومي يبقى تخين" data-note="">اعمل كارت</button></td><td class="ef">جسم تومي يبقى تخين</td><td class="nt"></td></tr></tbody></table>
     </div>
     <div class="card"><h2 style="font-size:19px;margin:0 0 8px">المصدر</h2>
       <p style="margin:0 0 8px;color:#6b7280;font-size:14px">كل كود في الصفحة دي اتطابق مع المصدر اللي تحت، وده اللي بنراجعه كل مرة.</p>
@@ -253,7 +290,199 @@ table.gc td.nt{color:#6b7280;font-size:13.5px}
     <div class="ggrid"><a href="/ar/game-codes/gta-san-andreas/"><img src="/ar/game-codes/img/gta-san-andreas.svg" alt="أكواد سان أندرياس (GTA San Andreas)" loading="lazy" decoding="async" width="640" height="400"><b>GTA: San Andreas</b><span>٤٢ كود</span></a><a href="/ar/game-codes/gta-5/"><img src="/ar/game-codes/img/gta-5.svg" alt="أكواد جراند ثفت أوتو ٥ (GTA V)" loading="lazy" decoding="async" width="640" height="400"><b>GTA V</b><span>٢٩ كود</span></a><a href="/ar/game-codes/gta-4/"><img src="/ar/game-codes/img/gta-4.svg" alt="أكواد جراند ثفت أوتو ٤ (GTA IV)" loading="lazy" decoding="async" width="640" height="400"><b>GTA IV</b><span>١٦ كود</span></a><a href="/ar/game-codes/minecraft/"><img src="/ar/game-codes/img/minecraft.svg" alt="أكواد ماينكرافت (ماينكرافت)" loading="lazy" decoding="async" width="640" height="400"><b>ماينكرافت</b><span>٢٤ كود</span></a><a href="/ar/game-codes/the-sims-4/"><img src="/ar/game-codes/img/the-sims-4.svg" alt="أكواد سيمز ٤ (The Sims 4)" loading="lazy" decoding="async" width="640" height="400"><b>The Sims 4</b><span>١٦ كود</span></a><a href="/ar/game-codes/age-of-empires-2/"><img src="/ar/game-codes/img/age-of-empires-2.svg" alt="أكواد إيج أوف إمبايرز ٢ (Age of Empires II)" loading="lazy" decoding="async" width="640" height="400"><b>Age of Empires II</b><span>٣٢ كود</span></a><a href="/ar/game-codes/doom/"><img src="/ar/game-codes/img/doom.svg" alt="أكواد دوم (Doom)" loading="lazy" decoding="async" width="640" height="400"><b>Doom</b><span>١٣ كود</span></a><a href="/ar/game-codes/warcraft-3/"><img src="/ar/game-codes/img/warcraft-3.svg" alt="أكواد ووركرافت ٣ (Warcraft III)" loading="lazy" decoding="async" width="640" height="400"><b>Warcraft III</b><span>٢٢ كود</span></a><a href="/ar/game-codes/counter-strike-2/"><img src="/ar/game-codes/img/counter-strike-2.svg" alt="أكواد كاونتر سترايك ٢ (Counter-Strike 2)" loading="lazy" decoding="async" width="640" height="400"><b>Counter-Strike 2</b><span>٢٦ كود</span></a><a href="/ar/game-codes/heroes-3/"><img src="/ar/game-codes/img/heroes-3.svg" alt="أكواد هيروز ٣ (Heroes of Might and Magic III)" loading="lazy" decoding="async" width="640" height="400"><b>Heroes of Might and Magic III</b><span>١٧ كود</span></a><a href="/ar/game-codes/skyrim/"><img src="/ar/game-codes/img/skyrim.svg" alt="أكواد سكايرم (Skyrim)" loading="lazy" decoding="async" width="640" height="400"><b>Skyrim</b><span>٢٢ كود</span></a><a href="/ar/game-codes/gta-3/"><img src="/ar/game-codes/img/gta-3.svg" alt="أكواد جراند ثفت أوتو ٣ (GTA III)" loading="lazy" decoding="async" width="640" height="400"><b>GTA III</b><span>٢٣ كود</span></a><a href="/ar/game-codes/age-of-mythology/"><img src="/ar/game-codes/img/age-of-mythology.svg" alt="أكواد إيج أوف ميثولوجي (Age of Mythology)" loading="lazy" decoding="async" width="640" height="400"><b>Age of Mythology</b><span>١٦ كود</span></a><a href="/ar/game-codes/age-of-empires-1/"><img src="/ar/game-codes/img/age-of-empires-1.svg" alt="أكواد إيج أوف إمبايرز (Age of Empires)" loading="lazy" decoding="async" width="640" height="400"><b>Age of Empires</b><span>١٨ كود</span></a><a href="/ar/game-codes/starcraft/"><img src="/ar/game-codes/img/starcraft.svg" alt="أكواد ستار كرافت (StarCraft)" loading="lazy" decoding="async" width="640" height="400"><b>StarCraft</b><span>١٦ كود</span></a><a href="/ar/game-codes/warcraft-2/"><img src="/ar/game-codes/img/warcraft-2.svg" alt="أكواد ووركرافت ٢ (Warcraft II)" loading="lazy" decoding="async" width="640" height="400"><b>Warcraft II</b><span>١٨ كود</span></a><a href="/ar/game-codes/warcraft-1/"><img src="/ar/game-codes/img/warcraft-1.svg" alt="أكواد ووركرافت ١ (Warcraft: Orcs &amp; Humans)" loading="lazy" decoding="async" width="640" height="400"><b>Warcraft: Orcs &amp; Humans</b><span>١١ كود</span></a><a href="/ar/game-codes/simcity-4/"><img src="/ar/game-codes/img/simcity-4.svg" alt="أكواد سيم سيتي ٤ (SimCity 4)" loading="lazy" decoding="async" width="640" height="400"><b>SimCity 4</b><span>١٦ كود</span></a><a href="/ar/game-codes/the-sims-3/"><img src="/ar/game-codes/img/the-sims-3.svg" alt="أكواد سيمز ٣ (The Sims 3)" loading="lazy" decoding="async" width="640" height="400"><b>The Sims 3</b><span>١٠ كود</span></a></div>
     <p style="margin:18px 0 0;font-size:13.5px;color:#6b7280">ملاحظة: إحنا مش بنبيع أكواد ولا بنطلب منك تسجّل دخول. كل الأكواد مكتوبة هنا، والملف تحميله مجاني.</p>
   </main>
+<script>window.GC_PAGE={"slug": "gta-vice-city", "game": "فايس سيتي", "en": "GTA Vice City", "c1": "#3b1f4d", "c2": "#ff9ecb"};</script><script>
+(function(){
+  var cfg = window.GC_PAGE || {};
+  var overlay = null, cv = null, dlLink = null, shBtn = null, hint = null, busy = false;
 
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapLines(ctx, text, maxW, maxLines){
+    var words = String(text || '').split(/\s+/), lines = [], line = '';
+    for (var i = 0; i < words.length; i++){
+      var t = line ? line + ' ' + words[i] : words[i];
+      if (line && ctx.measureText(t).width > maxW){ lines.push(line); line = words[i]; }
+      else line = t;
+    }
+    if (line) lines.push(line);
+    if (maxLines && lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines-1];
+      while (last.length > 4 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines-1] = last + '…';
+    }
+    return lines;
+  }
+
+  function drawCard(code, effect, note){
+    var S = 1080;
+    cv.width = S; cv.height = S;
+    var ctx = cv.getContext('2d');
+    ctx.direction = 'rtl';
+
+    var g = ctx.createLinearGradient(0, 0, S, S);
+    g.addColorStop(0, cfg.c1 || '#0f172a');
+    g.addColorStop(1, cfg.c2 || '#1d4ed8');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+
+    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 2;
+    for (var i = 0; i <= S; i += 54){
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, S); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(S, i); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(4,8,20,.52)'; ctx.fillRect(0, 0, S, S);
+
+    var fam = '"Segoe UI", Tahoma, Arial, sans-serif';
+
+    /* top: site on the left, section pill on the right */
+    ctx.textBaseline = 'middle';
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'left';
+    ctx.font = '600 30px ' + fam;
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.fillText('mwafak-tools.pages.dev', 72, 84);
+
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'right';
+    ctx.font = '700 27px ' + fam;
+    var pill = 'أكواد ألعاب ثابتة';
+    var pw = ctx.measureText(pill).width + 52;
+    ctx.fillStyle = 'rgba(255,255,255,.16)';
+    roundRect(ctx, S - 72 - pw, 58, pw, 54, 27); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    ctx.fillText(pill, S - 72 - 26, 86);
+
+    /* game name */
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,.97)';
+    ctx.font = '800 52px ' + fam;
+    ctx.fillText(cfg.game || '', S/2, 232);
+    ctx.fillStyle = 'rgba(255,255,255,.66)';
+    ctx.font = '600 30px ' + fam;
+    ctx.direction = 'ltr';
+    ctx.fillText(cfg.en || '', S/2, 288);
+    ctx.direction = 'rtl';
+
+    /* the code */
+    var boxY = 352, boxH = 236;
+    ctx.fillStyle = 'rgba(255,255,255,.17)';
+    roundRect(ctx, 96, boxY, S - 192, boxH, 42); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 3; ctx.stroke();
+
+    var size = 128;
+    if (code.length > 8) size = 104;
+    if (code.length > 12) size = 84;
+    if (code.length > 17) size = 64;
+    if (code.length > 24) size = 50;
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'center';
+    ctx.font = '800 ' + size + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(code, S/2, boxY + boxH/2 + 4);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    /* what the code does */
+    ctx.direction = 'rtl';
+    ctx.textAlign = 'center';
+    ctx.font = '700 46px ' + fam;
+    ctx.fillStyle = '#ffffff';
+    var lines = wrapLines(ctx, effect, S - 200, 3);
+    var y = 680;
+    for (var j = 0; j < lines.length; j++){
+      ctx.fillText(lines[j], S/2, y);
+      y += 64;
+    }
+
+    if (note){
+      ctx.font = '400 29px ' + fam;
+      ctx.fillStyle = 'rgba(255,255,255,.76)';
+      var nl = wrapLines(ctx, note, S - 240, 2);
+      y += 6;
+      for (var k = 0; k < nl.length; k++){
+        ctx.fillText(nl[k], S/2, y);
+        y += 40;
+      }
+    }
+
+    /* footer */
+    ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(96, 966); ctx.lineTo(S - 96, 966); ctx.stroke();
+    ctx.font = '600 27px ' + fam;
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    ctx.fillText('بدون تسجيل ولا تحميل — الكود مكتوب في اللعبة', S/2, 1012);
+  }
+
+  function build(){
+    overlay = document.createElement('div');
+    overlay.className = 'ccm';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'كارت الكود');
+    overlay.innerHTML = '<div class="ccm-box">'
+      + '<div class="ccm-head"><b>كارت الكود</b><button class="ccm-x" type="button" aria-label="إغلاق">×</button></div>'
+      + '<canvas></canvas>'
+      + '<div class="ccm-act"><a class="ccm-dl" download="card.png">تحميل الصورة</a>'
+      + '<button class="ccm-sh" type="button" hidden>مشاركة</button></div>'
+      + '<p class="ccm-hint">مقاس ١٠٨٠×١٠٨٠ — ابعتها واتساب أو فيسبوك، أو احفظها في الصور.</p>'
+      + '</div>';
+    document.body.appendChild(overlay);
+    cv = overlay.querySelector('canvas');
+    dlLink = overlay.querySelector('.ccm-dl');
+    shBtn = overlay.querySelector('.ccm-sh');
+    overlay.querySelector('.ccm-x').addEventListener('click', close);
+    overlay.addEventListener('click', function(e){ if (e.target === overlay) close(); });
+  }
+
+  function close(){
+    if (overlay) overlay.parentNode.removeChild(overlay);
+    overlay = null; cv = null; dlLink = null; shBtn = null;
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay) close(); });
+
+  function open(code, effect, note, slug){
+    if (busy) return;
+    busy = true;
+    if (!overlay) build();
+    drawCard(code, effect, note);
+    var name = 'mwafak-tools-' + (slug || 'code') + '-' + code.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png';
+    dlLink.setAttribute('download', name);
+    if (cv.toBlob){
+      cv.toBlob(function(blob){
+        if (!blob) return;
+        var url = URL.createObjectURL(blob);
+        dlLink.href = url;
+        try {
+          var file = new File([blob], name, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })){
+            shBtn.hidden = false;
+            shBtn.onclick = function(){ navigator.share({ files: [file], title: code }).catch(function(){}); };
+          }
+        } catch (e) {}
+      }, 'image/png');
+    }
+    document.body.style.overflow = 'hidden';
+    busy = false;
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.ccbtn') : null;
+    if (!b) return;
+    e.preventDefault();
+    open(b.getAttribute('data-code') || '', b.getAttribute('data-effect') || '',
+         b.getAttribute('data-note') || '', cfg.slug || '');
+  });
+})();
+</script>
   <footer>
     <span class="ar">أكواد الألعاب — كل كود مكتوب بمصدره وتاريخ التحقق. <a href="/ar">كل الأدوات</a> · <a href="/privacy-ar">الخصوصية</a></span>
   </footer>
