@@ -969,7 +969,7 @@ export async function onRequest(context) {
   try {
     if (request.method !== "GET") return response;
     if (!response || response.status !== 200) return response;
-    const staticContentPath = /^\/(books|learn|research)\//.test(path);
+    const staticContentPath = /^\/(books|learn|research|templates)\//.test(path);
     const downloadContentPath = /^\/(books|templates)\//.test(path);
     const analyticsPath = /^\/(books|learn|spin|shortener)\//.test(path);
     const programPath = /^\/[a-z0-9-]+\/?$/.test(path);
@@ -982,6 +982,7 @@ export async function onRequest(context) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
     }
+    patched = patched.replace(/\/assets\/adslot\.js\?v=\d+/g, "/assets/adslot.js?v=6");
     if (staticContentPath && patched.indexOf("/assets/adslot.js?v=6") === -1) {
       patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=6"></script>\n</body>');
     }
