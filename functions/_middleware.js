@@ -934,9 +934,9 @@ export async function onRequest(context) {
     }
     /* One copy of the ad script per page: pages that already carry a
        versioned tag get it upgraded, never added a second time. */
-    patched = patched.replace(/\/assets\/adslot\.js\?v=\d+/g, "/assets/adslot.js?v=2");
-    if (staticContentPath && patched.indexOf("/assets/adslot.js?v=2") === -1) {
-      patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=2"></script>\n</body>');
+    patched = patched.replace(/\/assets\/adslot\.js\?v=\d+/g, "/assets/adslot.js?v=3");
+    if (staticContentPath && patched.indexOf("/assets/adslot.js?v=3") === -1) {
+      patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=3"></script>\n</body>');
     }
     if (analyticsPath) patched = addAnalyticsBeacon(patched);
     const headers = new Headers(response.headers);
