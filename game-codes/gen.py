@@ -1,5 +1,11 @@
 # -*- coding: utf-8 -*-
 # Games part A: GTA family
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from platforms import PLATS
+except Exception:
+    PLATS = {}
 GAMES_A = [
 {
  "slug": "gta-san-andreas",
@@ -779,6 +785,13 @@ STYLE = """
 .dlbtn:hover{background:#1a44bd}
 .dlwrap{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px;margin:18px 0;text-align:center}
 .dlwrap p{margin:10px 0 0;font-size:13.5px;color:#6b7280}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.ptab{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:9px 15px;font-size:14.5px;
+ font-family:inherit;color:#1f2328;cursor:pointer}
+.ptab.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff;font-weight:700}
+.ptab:hover{border-color:#c7d2fe}
+.platset[hidden]{display:none}
+.plnote{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin:10px 0 14px;font-size:14.5px;color:#374151}
 .gtoc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .gtoc a{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:7px 13px;font-size:14px;
  color:#1f2328;text-decoration:none}
@@ -969,6 +982,14 @@ def game_page(g, idx):
             },
         ],
     }
+    _plats = PLATS.get(slug) or []
+    tabbar = ""
+    open_pc = ""
+    if _plats:
+        _tabs = ['<button class="ptab on" type="button" data-plat="pc">الكمبيوتر (PC)</button>']
+        _tabs += ['<button class="ptab" type="button" data-plat="%s">%s</button>' % (esc(x["key"]), esc(x["label"])) for x in _plats]
+        tabbar = '<div class="ptabs" role="tablist" aria-label="المنصات">' + "".join(_tabs) + "</div>"
+        open_pc = '<section class="platset" data-plat="pc">'
     parts = [head(title, desc, url, ld, ogimg, ogalt)]
     parts.append(f"""
   <main class="ar">
@@ -994,6 +1015,8 @@ def game_page(g, idx):
       <ol class="steps">{''.join(f'<li>{esc(s)}</li>' for s in g['how'])}</ol>
       <p style="margin:10px 0 0;color:#6b7280;font-size:14px">{esc(g['hownote'])}</p>
     </div>
+    {tabbar}
+    {open_pc}
     <nav class="gtoc" aria-label="أقسام الأكواد">{''.join(f'<a href="#{slug}-{i}">{esc(gr["t"])}</a>' for i, gr in enumerate(g["groups"]))}</nav>
 """)
     for i, gr in enumerate(g["groups"]):
@@ -1009,6 +1032,47 @@ def game_page(g, idx):
       <table class="gc"><thead><tr><th>الكود</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
       <tbody>{''.join(rows)}</tbody></table>
     </div>""")
+    if _plats:
+        parts.append("</section>")
+        for pi, pl in enumerate(_plats):
+            ptab_id = "plat-" + pl["key"]
+            pnav = "".join(f'<a href="#{ptab_id}-{j}">{esc(gr["t"])}</a>' for j, gr in enumerate(pl["groups"]))
+            parts.append(f"""
+    <section class="platset" data-plat="{esc(pl['key'])}" id="{ptab_id}" hidden>
+      <div class="plnote">{esc(pl['note'])}</div>
+      <nav class="gtoc" aria-label="أقسام أكواد {esc(pl['label'])}">{pnav}</nav>""")
+            col = "الرقم" if pl["key"] == "phone" else "الأزرار"
+            for j, gr in enumerate(pl["groups"]):
+                prows = []
+                for code, effect, note in gr["c"]:
+                    prows.append(
+                        f'<tr><td class="cd"><code>{esc(code)}</code></td>'
+                        f'<td class="ef">{esc(effect)}</td>'
+                        f'<td class="nt">{esc(note)}</td></tr>'
+                    )
+                parts.append(f"""
+      <div class="card" id="{ptab_id}-{j}"><h2 style="font-size:19px;margin:0 0 10px">{esc(gr['t'])}</h2>
+        <table class="gc"><thead><tr><th>{col}</th><th>بيعمل إيه</th><th>ملاحظات</th></tr></thead>
+        <tbody>{''.join(prows)}</tbody></table>
+      </div>""")
+            parts.append(f"""
+      <p style="margin:12px 0 0;font-size:13.5px;color:#6b7280">مصدر أكواد {esc(pl['label'])}: <a href="{esc(pl['src'][1])}" rel="nofollow noopener" target="_blank">{esc(pl['src'][0])}</a></p>
+    </section>""")
+        parts.append("""
+    <script>
+    (function(){
+      var tabs = document.querySelectorAll('.ptab');
+      var sets = document.querySelectorAll('.platset');
+      if (!tabs.length) return;
+      function show(k){
+        for (var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-plat')===k);
+        for (var j=0;j<sets.length;j++) sets[j].hidden = sets[j].getAttribute('data-plat')!==k;
+      }
+      for (var i=0;i<tabs.length;i++){
+        tabs[i].addEventListener('click', function(){ show(this.getAttribute('data-plat')); });
+      }
+    })();
+    </script>""")
     srcs = "".join(
         f'<li><a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(t)}</a></li>' for t, u in g["src"]
     )
