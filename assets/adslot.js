@@ -21,7 +21,7 @@ var AD_ENABLED = false;
 var AD_PRO_BUTTON = false;
 
 var AD_PATHS = [
-  "/", "/ar",
+  "/", "/ar", "/en",
   "/qr-wifi/", "/json-errors/", "/compress-photo/", "/webp-vs-jpg/",
   "/auto-clicker/", "/duplicate-files/", "/photos-to-pdf/", "/heic-windows/",
   "/clickmate/", "/dupfinder/", "/jpg2pdf/"
@@ -120,9 +120,17 @@ function adZoneFor(viewWidth) {
        of the main block, so lift them to the top. */
     Array.prototype.forEach.call(document.querySelectorAll(".adbox"), function (b) {
       var host = b.parentNode;
-      if (host && host.tagName === "MAIN" && host.firstElementChild !== b) {
+      if (!host || host.firstElementChild === b) return;
+      if (host.tagName === "MAIN") {
         host.insertBefore(b, host.firstElementChild);
+        return;
       }
+      /* The guide pages (the research section) have no <main>, so the box
+         built by common.js lands at the end of .wrap: below the whole
+         article. Lift it above the page title, so the banner still sits
+         above the content. */
+      var title = host.querySelector ? host.querySelector("h1") : null;
+      if (title && title.parentNode === host) host.insertBefore(b, title);
     });
 
     var zone = adZoneFor(window.innerWidth);
