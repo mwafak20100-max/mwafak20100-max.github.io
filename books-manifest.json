@@ -710,5 +710,35 @@
     "title": "Winnie-the-Pooh",
     "pages": 40,
     "lang": "en"
+  },
+  {
+    "slug": "sunan-abu-dawud",
+    "title": "سنن أبي داود",
+    "pages": 758,
+    "lang": "ar"
+  },
+  {
+    "slug": "al-adab-al-mufrad",
+    "title": "الأدب المفرد",
+    "pages": 150,
+    "lang": "ar"
+  },
+  {
+    "slug": "mukhtasar-sahih-muslim",
+    "title": "مختصر صحيح مسلم",
+    "pages": 300,
+    "lang": "ar"
+  },
+  {
+    "slug": "sahih-ibn-hibban",
+    "title": "صحيح ابن حبان",
+    "pages": 225,
+    "lang": "ar"
+  },
+  {
+    "slug": "sunan-al-tirmidhi",
+    "title": "سنن الترمذي",
+    "pages": 667,
+    "lang": "ar"
   }
 ]
