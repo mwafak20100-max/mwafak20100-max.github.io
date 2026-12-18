@@ -15,11 +15,11 @@ jobs:
           fetch-depth: 0
       - name: Build the game codes section and the PDF sheets
         run: |
-          mkdir -p /tmp/pdfsrc ar/game-codes/pdf
+          mkdir -p /tmp/pdfsrc /tmp/ogsrc ar/game-codes/pdf ar/game-codes/img/og
           curl -sSL --retry 3 -o /tmp/NotoNaskhArabic.ttf \
             "https://github.com/google/fonts/raw/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf" || true
           if [ -s /tmp/NotoNaskhArabic.ttf ]; then FONT=/tmp/NotoNaskhArabic.ttf; else FONT=""; fi
-          PDF_SRC_DIR=/tmp/pdfsrc PDF_FONT="$FONT" python3 game-codes/gen.py .
+          PDF_SRC_DIR=/tmp/pdfsrc OG_SRC_DIR=/tmp/ogsrc PDF_FONT="$FONT" python3 game-codes/gen.py .
 
           LOG=ar/game-codes/pdf-build.log
           : > "$LOG"
@@ -43,7 +43,18 @@ jobs:
               echo "FAILED $slug" >> "$LOG"
             fi
           done
+          for f in /tmp/ogsrc/*.html; do
+            slug=$(basename "$f" .html)
+            if "$CHROME" --headless --no-sandbox --disable-gpu --hide-scrollbars \
+                 --window-size=1200,630 \
+                 --screenshot="ar/game-codes/img/og/$slug.png" "file://$f" >>"$LOG" 2>&1; then
+              echo "og ok $slug" >> "$LOG"
+            else
+              echo "og FAILED $slug" >> "$LOG"
+            fi
+          done
           echo "pdf files: $(ls ar/game-codes/pdf/*.pdf 2>/dev/null | wc -l)" >> "$LOG"
+          echo "og files: $(ls ar/game-codes/img/og/*.png 2>/dev/null | wc -l)" >> "$LOG"
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
