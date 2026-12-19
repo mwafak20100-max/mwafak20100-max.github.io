@@ -1,4 +1,6 @@
 
+author pages rebuilt with fixed mapping 2026-12-19 03:54
+
 fix author mapping in books-catalog 2026-12-19 03:46
 
 arabic books batch2 publish 2026-12-18 15:28
