@@ -11,16 +11,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install the one-box ad script from the release asset
+      - name: Install the files carried on the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p /tmp/a
           gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'adslot.js' -D /tmp/a --clobber
+          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'middleware.js' -D /tmp/a --clobber
+          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'pages.zip' -D /tmp/a --clobber
           cp /tmp/a/adslot.js assets/adslot.js
-          wc -c assets/adslot.js
+          cp /tmp/a/middleware.js functions/_middleware.js
+          unzip -o -q /tmp/a/pages.zip -d .
+          wc -c assets/adslot.js functions/_middleware.js
           node --check assets/adslot.js
-      - name: Point every page and the middleware at the new version
+          node --check functions/_middleware.js
+      - name: Point every page and the middleware at the current version
         run: |
           python3 - <<'PY'
           import pathlib, re
@@ -46,11 +51,9 @@ jobs:
                   mw.write_text(s2, encoding='utf-8')
               print('middleware refs:', n2)
           PY
-      - name: Check the middleware still parses
-        run: node --check functions/_middleware.js
       - name: Commit
         run: |
           git config user.name "mwafak20100-max"
           git config user.email "mwafak20100-max@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Serve adslot v11 from the middleware too" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Gate page: one ad and no ad talk; honest footer on the three program pages" && git push; fi
