@@ -633,9 +633,10 @@ async function redirectPage(lang, target, code, kind) {
       <div class="adtag">${ar ? "إعلان" : "AD"}</div>
       <div class="adslot" id="ad-slot2"></div>
     </div>` : ""}
-    <p class="lead" style="margin-top:22px;font-size:14px">${ar
-      ? `لينك قصير <code>${esc(code)}</code> على mwafak-tools.pages.dev`
-      : `Short link <code>${esc(code)}</code> on mwafak-tools.pages.dev`}</p>
+    <p class="lead" style="margin-top:22px;font-size:14px">${isTool
+      ? (ar ? "صفحة التحميل على mwafak-tools.pages.dev" : "Download page on mwafak-tools.pages.dev")
+      : (ar ? `لينك قصير <code>${esc(code)}</code> على mwafak-tools.pages.dev`
+            : `Short link <code>${esc(code)}</code> on mwafak-tools.pages.dev`)}</p>
   </main>`;
 
   const adBlock = AD_ON_REDIRECT ? `
