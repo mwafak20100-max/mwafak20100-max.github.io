@@ -1,0 +1,88 @@
+name: quran-home-banner
+# يخلّي المصحف باين في أول الصفحة الرئيسية: بانر كبير فوق الأقسام،
+# ويوحّد كارت المصحف في قائمة الأدوات مع العنوان الجديد.
+# إعادة التشغيل آمنة: لو البانر موجود مايعملش حاجة.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/quran-home-banner.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Put the Quran banner on the home page
+        run: |
+          python3 - <<'PY'
+          import pathlib
+
+          p = pathlib.Path('index.html')
+          t = p.read_text(encoding='utf-8')
+          if 'quran-hero' in t:
+              print('banner already there, nothing to do')
+              raise SystemExit(0)
+
+          css = """
+          /* بانر المصحف في أول الصفحة الرئيسية */
+          .quran-hero{display:block;position:relative;overflow:hidden;margin:18px 0 4px;padding:20px 18px;border-radius:18px;
+           background:linear-gradient(135deg,#0f5132,#1b7a4b 55%,#2e9e63);color:#fff;text-decoration:none;
+           box-shadow:0 10px 26px rgba(15,81,50,.22);border:1px solid rgba(255,255,255,.18)}
+          .quran-hero:hover{color:#fff;text-decoration:none}
+          .quran-hero:before{content:"";position:absolute;left:-40px;bottom:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+          .quran-hero .qh-kicker{display:inline-block;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.18);padding:4px 11px;border-radius:99px}
+          .quran-hero .qh-title{display:block;font-size:24px;line-height:1.35;margin:10px 0 6px;font-weight:800}
+          .quran-hero .qh-sub{display:block;font-size:15px;line-height:1.7;color:#e9f7ef;max-width:48ch}
+          .quran-hero .qh-cta{display:inline-block;margin-top:13px;background:#fff;color:#0f5132;font-weight:800;padding:11px 20px;border-radius:12px;font-size:15px}
+          @media(max-width:520px){.quran-hero{padding:16px 14px;border-radius:16px}.quran-hero .qh-title{font-size:21px}.quran-hero .qh-sub{font-size:14px}}
+          """
+
+          if '</style>' in t:
+              i = t.index('</style>')
+              t = t[:i] + css + t[i:]
+          else:
+              t = t.replace('</head>', '<style>' + css + '</style>\n</head>', 1)
+
+          anchor = '<nav class="sections" aria-label="أقسام الموقع">'
+          if anchor not in t:
+              raise SystemExit('anchor missing: the sections nav was not found in index.html')
+          hero = """<a class="quran-hero" href="/quran/">
+                <span class="qh-kicker">المصحف الشريف</span>
+                <strong class="qh-title">المصحف الكامل بدون إنترنت</strong>
+                <span class="qh-sub">٦٠٤ صفحة من مصحف المدينة النبوية بالصور، مع التلاوة آية آية من ٣٠ قارئًا، والصفحة تتقلب لوحدها مع الصوت. تحمّل الصفحات مرة واحدة وتقرأ في أي وقت بدون نت.</span>
+                <span class="qh-cta">افتح المصحف ←</span>
+              </a>
+
+              """
+          t = t.replace(anchor, hero + anchor, 1)
+
+          old = '<a href="/quran/">المصحف كامل بالصور والتلاوة</a>'
+          if old in t:
+              t = t.replace(old, '<a href="/quran/">المصحف الكامل بدون إنترنت</a>', 1)
+          old2 = 'مع تلاوة آية آية والصفحة تتقلب لوحدها مع الصوت، وبيشتغل من غير إنترنت بعد التحميل.'
+          if old2 in t:
+              t = t.replace(old2, 'مع تلاوة آية آية من ٣٠ قارئًا والصفحة تتقلب لوحدها مع الصوت، وبيشتغل بدون إنترنت بعد التحميل.', 1)
+
+          p.write_text(t, encoding='utf-8')
+          print('home page patched')
+          PY
+
+      - name: Drop the stray upload
+        run: |
+          git rm -f --ignore-unmatch "index (2).html" || true
+          ls -1 | grep -i '^index' || true
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Home: Quran hero banner at the top, drop the stray upload" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "push failed"; exit 1
