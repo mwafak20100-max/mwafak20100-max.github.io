@@ -10,409 +10,9 @@
     <priority>1.0</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/heic-to-jpg/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/heic-to-jpg/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/heic-to-jpg/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/heic-to-jpg/"/>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://mwafak-tools.pages.dev/age-calculator/</loc>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/heic-to-jpg/ar</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/heic-to-jpg/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/heic-to-jpg/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/heic-to-jpg/"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/webp/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/webp/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/webp/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/webp/"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/webp/ar</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/webp/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/webp/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/webp/"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/compress/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/compress/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/compress/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/compress/"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/compress/ar</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/compress/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/compress/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/compress/"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/qr-code-generator/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/qr-code-generator/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/qr-code-generator/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/qr-code-generator/"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/qr-code-generator/ar</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/qr-code-generator/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/qr-code-generator/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/qr-code-generator/"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/json-formatter/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/json-formatter/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/json-formatter/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/json-formatter/"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/json-formatter/ar</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/json-formatter/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/json-formatter/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/json-formatter/"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/privacy-ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/privacy"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/privacy-ar</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/privacy-ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/privacy"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/clickmate/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/clickmate/privacy</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.3</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/dupfinder/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/jpg2pdf/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/heic-windows/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/qr-wifi/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/json-errors/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/compress-photo/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/webp-vs-jpg/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/auto-clicker/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/duplicate-files/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/photos-to-pdf/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/imagemate/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/squeezemate/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/videotrim/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/videosqueeze/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/videogif/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/image-convert/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/images-to-pdf/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/images-to-pdf/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/images-to-pdf/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/images-to-pdf/"/>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/pdf-pages/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/pdf-text/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/pdf-sign/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/pdf-number/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/image-compress/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/image-crop/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/pdf-to-images/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/split-pdf/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/split-pdf/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/split-pdf/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/split-pdf/"/>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/merge-pdf/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/merge-pdf/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/dupshift/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/cueshift/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/nameshift/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/audioshift/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/pdftoimages/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/picstopdf/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/pdfpages/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/pdftarget/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/resizemate/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/toneclip/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/collagekit/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/gridsplit/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/shredmate/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/sizefit/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/pdfmate/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/pdfslim/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/invoicemate/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/audiomate/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/shortener</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/shortener"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/shortener/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/shortener"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/shortener/ar</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/shortener"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/shortener/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/shortener"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/learn/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/learn/medicine/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/learn/engineering/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/learn/pharmacy/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/learn/accounting/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/learn/cs/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/learn/licenses/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/ar/codes/</loc>
@@ -513,522 +113,6 @@
     <loc>https://mwafak-tools.pages.dev/ar/codes/we/services/</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/study-abroad/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/free-research-sites/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/graduation-projects-engineering/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/graduation-projects-cs/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/research-topics/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/research-proposal/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/how-to-write-research/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/law-research-topics/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/nursing-research-topics/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-turkey/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-germany/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-saudi/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-italy/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-gulf/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/projects-mechanical/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/projects-civil/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/projects-communications/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/projects-architecture/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/projects-electrical/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/ready-made-projects/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/accounting-research-topics/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/cv-arabic/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/cover-letter/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/receipt/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/resignation/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/recommendation/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/cv-english/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/cover-letter-english/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/receipt-english/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/cv-french/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/cover-letter-french/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/receipt-french/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/receipt-book/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/resignation-french/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/resignation-english/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/recommendation-english/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/recommendation-french/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/rental-contract/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/power-of-attorney/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/declaration/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/templates/invoice/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/spin/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/bahth-talawwuth/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/bahth-tanammur/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/bahth-harb-oktober/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/bahth-taghayyurat-munakhiya/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/bahth-tanmiya-mustadama/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/icdl-guide/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/ai-tools-for-study/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/study-techniques/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/free-course-sites/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/learn-sql/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/learn-english-plan/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/ielts-or-toefl/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/toefl-guide/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/cover-letter-guide/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/bahth-amn-siberani/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/bahth-fann-islami/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/bahth-tadkhin/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/bahth-tawasul-ijtimai/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/bahth-dhakaa-istinaai/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-chevening/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-fulbright/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-daad/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-erasmus-mundus/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-hungary/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-russia/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-china/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-japan/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-canada/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/learn-programming-roadmap/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/learn-python/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/learn-excel/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/excel-functions/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/data-analysis-roadmap/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/interview-questions-accountant/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/interview-questions-civil-engineer/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/interview-questions-general/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/freelance-beginners/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/work-from-home-jobs/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/first-aid-guide/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/h-pylori/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/mental-health-when-to-seek/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/diabetes-guide/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/egypt-passport/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/egypt-social-insurance/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/scholarships-iti/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/feasibility-study-guide/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/small-projects-egypt/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/research-methods-types/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/apa-citation/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/plagiarism-types/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/read-scientific-paper/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/masters-thesis-guide/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/predatory-journals/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/thesis-defense/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/summary-atomic-habits/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/summary-subtle-art/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/summary-rich-dad/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/research/canva-guide/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/bmi-calculator/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/age-calculator/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/percentage-calculator/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/pregnancy-calculator/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.8</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/ar/game-codes/</loc>
@@ -1141,152 +225,46 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/en/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/"/>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/kg/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/kg/kg-1/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/kg/kg-2/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/preparatory/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/preparatory/prep-1/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/preparatory/prep-2/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/preparatory/prep-3/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/primary/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/primary/grade-1/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/primary/grade-2/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/primary/grade-3/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/primary/grade-4/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/primary/grade-5/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/primary/grade-6/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/secondary/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/secondary/sec-1/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/secondary/sec-2/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/secondary/sec-3/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/results/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/results/eg/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/results/sa/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/school/sa/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/yandex_7f51d16a3631d5fa</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/merge-pdf/ar</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/merge-pdf/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://mwafak-tools.pages.dev/audiomate/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/split-pdf/ar</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/split-pdf/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/split-pdf/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/split-pdf/"/>
+    <loc>https://mwafak-tools.pages.dev/audioshift/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/auto-clicker/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/bmi-calculator/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/clickmate/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/clickmate/privacy</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.3</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/collagekit/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/compress-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/compress-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/compress-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/compress-pdf/"/>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1301,6 +279,115 @@
     <priority>0.8</priority>
   </url>
 <url>
+    <loc>https://mwafak-tools.pages.dev/compress-photo/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/compress/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/compress/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/compress/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/compress/"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/compress/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/compress/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/compress/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/compress/"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/cueshift/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/dupfinder/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/duplicate-files/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/dupshift/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/"/>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/gridsplit/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/heic-to-jpg/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/heic-to-jpg/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/heic-to-jpg/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/heic-to-jpg/"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/heic-to-jpg/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/heic-to-jpg/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/heic-to-jpg/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/heic-to-jpg/"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/heic-windows/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/image-compress/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/image-convert/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/image-crop/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/imagemate/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/images-to-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/images-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/images-to-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/images-to-pdf/"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
     <loc>https://mwafak-tools.pages.dev/images-to-pdf/ar</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/images-to-pdf/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/images-to-pdf/ar"/>
@@ -1310,23 +397,9 @@
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/compress-pdf/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/compress-pdf/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/compress-pdf/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/compress-pdf/"/>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://mwafak-tools.pages.dev/invoicemate/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/prayer-times/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/quran/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/islamic-books/</loc>
@@ -1334,37 +407,7 @@
     <priority>0.9</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/sahih-al-bukhari/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/sahih-muslim/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/riyad-al-salihin/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/siyar-alam-al-nubala/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/al-sira-al-nabawiyya/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/tafsir-ibn-kathir/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/musnad-ahmad/</loc>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/al-aqida-al-wasitiyya/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
@@ -1374,52 +417,22 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/tafsir-al-tabari/</loc>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/al-bidaya-wa-al-nihaya/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/al-fawaid/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/al-itqan/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/islamic-books/al-kamil-fi-al-tarikh/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/sunan-abi-dawud/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/fath-al-bari/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/al-aqida-al-wasitiyya/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/hisn-al-muslim/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/tafsir-al-sadi/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/umdat-al-ahkam/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/tafsir-al-jalalayn/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/tafsir-al-qurtubi/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
@@ -1434,37 +447,7 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/al-wabil-al-sayyib/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/sayd-al-khatir/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/sunan-ibn-majah/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/bidayat-al-mujtahid/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/al-itqan/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/al-fawaid/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/majmu-al-fatawa/</loc>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/al-sira-al-nabawiyya/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
@@ -1474,12 +457,97 @@
     <priority>0.7</priority>
   </url>
 <url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/al-wabil-al-sayyib/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/bidayat-al-mujtahid/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/fath-al-bari/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/hisn-al-muslim/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/majmu-al-fatawa/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/musnad-ahmad/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/riyad-al-salihin/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/sahih-al-bukhari/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/sahih-muslim/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/sayd-al-khatir/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/siyar-alam-al-nubala/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/sunan-abi-dawud/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
     <loc>https://mwafak-tools.pages.dev/islamic-books/sunan-al-nasai/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/islamic-books/al-bidaya-wa-al-nihaya/</loc>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/sunan-ibn-majah/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/tafsir-al-jalalayn/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/tafsir-al-qurtubi/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/tafsir-al-sadi/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/tafsir-al-tabari/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/tafsir-ibn-kathir/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
@@ -1489,19 +557,784 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/word-counter/</loc>
+    <loc>https://mwafak-tools.pages.dev/islamic-books/umdat-al-ahkam/</loc>
     <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/jpg2pdf/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/json-errors/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/json-formatter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/json-formatter/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/json-formatter/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/json-formatter/"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/json-formatter/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/json-formatter/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/json-formatter/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/json-formatter/"/>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/word-counter/ar</loc>
+    <loc>https://mwafak-tools.pages.dev/learn/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/learn/accounting/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/learn/cs/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/learn/engineering/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/learn/licenses/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/learn/medicine/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/learn/pharmacy/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/merge-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/merge-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
     <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/merge-pdf/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/merge-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/nameshift/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/password-generator/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/password-generator/ar</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/pdf-number/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/pdf-pages/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/pdf-sign/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/pdf-text/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/pdf-to-images/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/pdfmate/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/pdfpages/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/pdfslim/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/pdftarget/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/pdftoimages/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/percentage-calculator/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/photos-to-pdf/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/picstopdf/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/prayer-times/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/pregnancy-calculator/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/privacy-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/privacy"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/privacy-ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/privacy-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/privacy"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/qr-code-generator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/qr-code-generator/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/qr-code-generator/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/qr-code-generator/"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/qr-code-generator/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/qr-code-generator/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/qr-code-generator/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/qr-code-generator/"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/qr-wifi/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/quran/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/accounting-research-topics/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/ai-tools-for-study/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/apa-citation/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/bahth-amn-siberani/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/bahth-dhakaa-istinaai/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/bahth-fann-islami/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/bahth-harb-oktober/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/bahth-tadkhin/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/bahth-taghayyurat-munakhiya/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/bahth-talawwuth/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/bahth-tanammur/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/bahth-tanmiya-mustadama/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/bahth-tawasul-ijtimai/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/canva-guide/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/cover-letter-guide/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/data-analysis-roadmap/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/diabetes-guide/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/egypt-passport/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/egypt-social-insurance/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/excel-functions/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/feasibility-study-guide/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/first-aid-guide/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/free-course-sites/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/free-research-sites/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/freelance-beginners/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/graduation-projects-cs/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/graduation-projects-engineering/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/h-pylori/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/how-to-write-research/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/icdl-guide/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/ielts-or-toefl/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/interview-questions-accountant/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/interview-questions-civil-engineer/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/interview-questions-general/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/law-research-topics/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/learn-english-plan/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/learn-excel/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/learn-programming-roadmap/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/learn-python/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/learn-sql/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/masters-thesis-guide/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/mental-health-when-to-seek/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/nursing-research-topics/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/plagiarism-types/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/predatory-journals/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/projects-architecture/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/projects-civil/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/projects-communications/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/projects-electrical/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/projects-mechanical/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/read-scientific-paper/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/ready-made-projects/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/research-methods-types/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/research-proposal/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/research-topics/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-canada/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-chevening/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-china/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-daad/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-erasmus-mundus/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-fulbright/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-germany/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-gulf/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-hungary/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-italy/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-iti/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-japan/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-russia/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-saudi/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships-turkey/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/scholarships/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/small-projects-egypt/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/study-abroad/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/study-techniques/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/summary-atomic-habits/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/summary-rich-dad/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/summary-subtle-art/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/thesis-defense/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/toefl-guide/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/research/work-from-home-jobs/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/resizemate/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/shortener</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/shortener"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/shortener/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/shortener"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/shortener/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/shortener"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/shortener/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/shortener"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/shredmate/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/sizefit/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/spin/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/split-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/split-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/split-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/split-pdf/"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/split-pdf/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/split-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/split-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/split-pdf/"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/squeezemate/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/cover-letter-english/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/cover-letter-french/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/cover-letter/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/cv-arabic/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/cv-english/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/cv-french/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/declaration/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/invoice/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/power-of-attorney/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/receipt-book/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/receipt-english/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/receipt-french/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/receipt/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/recommendation-english/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/recommendation-french/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/recommendation/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/rental-contract/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/resignation-english/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/resignation-french/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/templates/resignation/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/toneclip/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/unit-converter/</loc>
@@ -1514,7 +1347,54 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/password-generator/ar</loc>
+    <loc>https://mwafak-tools.pages.dev/videogif/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/videosqueeze/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/videotrim/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/webp-vs-jpg/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/webp/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/webp/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/webp/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/webp/"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/webp/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/webp/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/webp/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/webp/"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/word-counter/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/word-counter/ar</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/yandex_7f51d16a3631d5fa</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
   </url>

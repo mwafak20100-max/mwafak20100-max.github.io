@@ -2,369 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/lewis-carroll/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/john-locke/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/william-shakespeare/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/john-stuart-mill/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/havelock-ellis/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/unknown/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/marcus-tullius-cicero/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/charles-darwin/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/arthur-conan-doyle/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/christopher-marlowe/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/robert-louis-stevenson/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/charles-dickens/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/mark-twain/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/henrik-ibsen/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/oscar-wilde/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/jules-verne/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/frances-hodgson-burnett/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/edgar-rice-burroughs/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/epictetus/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/jonathan-swift/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/george-berkeley/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/david-hume/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/george-eliot/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/virgil/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/henry-ernest-dudeney/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/henry-james/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/h-c-hans-christian-andersen/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/leo-graf-tolstoy/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/l-m-lucy-maud-montgomery/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/benjamin-franklin/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/jack-london/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/friedrich-wilhelm-nietzsche/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/gustave-flaubert/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/edith-wharton/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/joseph-sheridan-le-fanu/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/geoffrey-chaucer/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/fyodor-dostoyevsky/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/john-dewey/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/rene-descartes/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/dante-alighieri/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/george-gordon-byron-baron-byron/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/miguel-de-cervantes-saavedra/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/kenneth-grahame/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/james-joyce/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/johann-wolfgang-von-goethe/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/jean-jacques-rousseau/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/ralph-waldo-emerson/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/michel-de-montaigne/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/thomas-hardy/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/mary-wollstonecraft-shelley/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/immanuel-kant/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/francois-rabelais/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/jacob-grimm/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/walter-scott/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/joseph-conrad/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/g-k-gilbert-keith-chesterton/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/henry-fielding/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/charlotte-bronte/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/rudyard-kipling/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/john-keats/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/john-milton/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/carlo-collodi/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/victor-hugo/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/pedro-calderon-de-la-barca/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/louisa-may-alcott/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/william-wordsworth/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/stephen-crane/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/bernard-shaw/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/jane-austen/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/emperor-of-rome-marcus-aurelius/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/herman-melville/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/charles-dalton/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/francis-bacon/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/henry-david-thoreau/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/plato/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/algernon-charles-swinburne/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/aristotle/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/james-slough-zerbe/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/b-g-benjamin-grant-jefferis/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/nathaniel-hawthorne/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/nikolai-vasilevich-gogol/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/t-tobias-smollett/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/anonymous/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/aristophanes/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/andrew-lang/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/henry-wadsworth-longfellow/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/percy-bysshe-shelley/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/the-elder-pliny/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/alexandre-dumas/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/honore-de-balzac/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/l-frank-lyman-frank-baum/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/daniel-defoe/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/homer/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/h-g-herbert-george-wells/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/ovid/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/maria-montessori/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/wilkie-collins/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/james-fenimore-cooper/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/john-bunyan/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/william-james/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/bertrand-russell/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/e-edith-nesbit/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/edgar-allan-poe/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/richard-henry-dana/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/friedrich-schiller/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/ar-64e2e852/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/ar-ba20f863/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/ar-ee62a851/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/james-j-walsh/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/richard-bagwell/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
     <loc>https://mwafak-tools.pages.dev/books/</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.9</priority>
@@ -375,9 +12,24 @@
     <priority>0.9</priority>
   </url>
 <url>
+    <loc>https://mwafak-tools.pages.dev/books/a-room-with-a-view/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
     <loc>https://mwafak-tools.pages.dev/books/a-tale-of-two-cities/</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/aesop-s-fables/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/al-adab-al-mufrad/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/books/alice-in-wonderland/</loc>
@@ -385,14 +37,402 @@
     <priority>0.9</priority>
   </url>
 <url>
+    <loc>https://mwafak-tools.pages.dev/books/all/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/alexandre-dumas/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/algernon-charles-swinburne/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/andrew-lang/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/anonymous/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/aquinas-saint-thomas/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/ar-64e2e852/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/ar-ba20f863/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/ar-ee62a851/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/aristophanes/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/aristotle/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/arthur-conan-doyle/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/b-g-benjamin-grant-jefferis/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/benjamin-franklin/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/bernard-shaw/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/bertrand-russell/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/carlo-collodi/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/charles-dalton/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/charles-darwin/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/charles-dickens/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/charlotte-bronte/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/christopher-marlowe/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/daniel-defoe/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/dante-alighieri/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/david-hume/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/e-edith-nesbit/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/e-nesbit/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/edgar-allan-poe/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/edgar-rice-burroughs/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/edith-wharton/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/emperor-of-rome-marcus-aurelius/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/epictetus/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/frances-hodgson-burnett/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/francis-bacon/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/francois-rabelais/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/friedrich-schiller/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/friedrich-wilhelm-nietzsche/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/fyodor-dostoyevsky/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/g-k-gilbert-keith-chesterton/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/geoffrey-chaucer/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/george-berkeley/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/george-eliot/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/george-gordon-byron-baron-byron/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/gustave-flaubert/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/h-c-hans-christian-andersen/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/h-g-herbert-george-wells/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/havelock-ellis/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/henrik-ibsen/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/henry-david-thoreau/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/henry-ernest-dudeney/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/henry-fielding/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/henry-james/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/henry-wadsworth-longfellow/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/herman-melville/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/homer/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/honore-de-balzac/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/immanuel-kant/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/jack-london/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/jacob-grimm/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/james-fenimore-cooper/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/james-j-walsh/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/james-joyce/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/james-slough-zerbe/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/jane-austen/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/jean-jacques-rousseau/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/johann-wolfgang-von-goethe/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/john-bunyan/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/john-dewey/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/john-keats/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/john-locke/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/john-milton/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/john-stuart-mill/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/jonathan-swift/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/joseph-conrad/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/joseph-sheridan-le-fanu/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/jules-verne/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/kenneth-grahame/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/l-frank-lyman-frank-baum/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/l-m-lucy-maud-montgomery/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/leo-graf-tolstoy/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/lewis-carroll/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/louisa-may-alcott/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/marcus-tullius-cicero/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/maria-montessori/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/mark-twain/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/mary-wollstonecraft-shelley/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/michel-de-montaigne/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/miguel-de-cervantes-saavedra/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/nathaniel-hawthorne/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/nikolai-vasilevich-gogol/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/oscar-wilde/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/ovid/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/pedro-calderon-de-la-barca/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/percy-bysshe-shelley/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/plato/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/ralph-waldo-emerson/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/rene-descartes/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/richard-bagwell/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/richard-henry-dana/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/robert-louis-stevenson/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/rudyard-kipling/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/stephen-crane/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/t-tobias-smollett/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/the-elder-pliny/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/thomas-hardy/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/unknown/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/victor-hugo/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/virgil/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/walter-scott/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/wilkie-collins/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://mwafak-tools.pages.dev/books/authors/william-james/</loc><lastmod>2026-12-18</lastmod></url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/william-shakespeare/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/authors/william-wordsworth/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.4</priority>
+  </url>
+<url>
     <loc>https://mwafak-tools.pages.dev/books/crime-and-punishment/</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.9</priority>
   </url>
 <url>
+    <loc>https://mwafak-tools.pages.dev/books/dead-souls/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
     <loc>https://mwafak-tools.pages.dev/books/dracula/</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/emma/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/father-goriot/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/books/frankenstein/</loc>
@@ -405,9 +445,29 @@
     <priority>0.9</priority>
   </url>
 <url>
+    <loc>https://mwafak-tools.pages.dev/books/hard-times/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/ihya-ulum-al-din/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/ilam-al-muwaqqiin/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
     <loc>https://mwafak-tools.pages.dev/books/jane-eyre/</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/jude-the-obscure/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/books/little-women/</loc>
@@ -425,9 +485,44 @@
     <priority>0.9</priority>
   </url>
 <url>
+    <loc>https://mwafak-tools.pages.dev/books/mukhtasar-sahih-muslim/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/oliver-twist/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/persuasion/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
     <loc>https://mwafak-tools.pages.dev/books/pride-and-prejudice/</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/resurrection/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/sahih-ibn-hibban/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/sahih-ibn-khuzaymah/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/sense-and-sensibility/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/books/sherlock-holmes/</loc>
@@ -435,82 +530,7 @@
     <priority>0.9</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/books/the-count-of-monte-cristo/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/the-great-gatsby/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/the-metamorphosis/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/the-picture-of-dorian-gray/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/the-prince/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/treasure-island/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/war-and-peace/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <priority>0.9</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/all/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/lafcadio-hearn/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/aquinas-saint-thomas/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/emma-helen-blair/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/emily-bronte/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/stendhal/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/titus-lucretius-carus/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/hjalmar-hjorth-boyesen/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/mary-mapes-dodge/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/stewart-edward-white/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/oliver-wendell-holmes/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/john-c-john-caldwell-calhoun/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url><loc>https://mwafak-tools.pages.dev/books/authors/edward-gibbon/</loc><lastmod>2026-12-18</lastmod></url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/william-dean-howells/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
     <loc>https://mwafak-tools.pages.dev/books/sunan-abu-dawud/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/al-adab-al-mufrad/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/mukhtasar-sahih-muslim/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/sahih-ibn-hibban/</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
@@ -525,59 +545,19 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/books/sahih-ibn-khuzaymah/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/zad-al-maad/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/ilam-al-muwaqqiin/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/ihya-ulum-al-din/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/authors/e-nesbit/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.4</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/sense-and-sensibility/</loc>
+    <loc>https://mwafak-tools.pages.dev/books/the-communist-manifesto/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/books/emma/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
+    <loc>https://mwafak-tools.pages.dev/books/the-count-of-monte-cristo/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/books/persuasion/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/oliver-twist/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/the-mysterious-island/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/resurrection/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
+    <loc>https://mwafak-tools.pages.dev/books/the-great-gatsby/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/books/the-importance-of-being-earnest/</loc>
@@ -590,47 +570,27 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/books/father-goriot/</loc>
+    <loc>https://mwafak-tools.pages.dev/books/the-metamorphosis/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/the-mysterious-island/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/the-picture-of-dorian-gray/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/the-prince/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/books/the-red-and-the-black/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/dead-souls/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/the-communist-manifesto/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/aesop-s-fables/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/the-thirty-nine-steps/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/a-room-with-a-view/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/the-woman-in-white/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://mwafak-tools.pages.dev/books/hard-times/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.7</priority>
   </url>
@@ -640,8 +600,28 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/books/jude-the-obscure/</loc>
+    <loc>https://mwafak-tools.pages.dev/books/the-thirty-nine-steps/</loc>
     <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/the-woman-in-white/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/treasure-island/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/war-and-peace/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/books/zad-al-maad/</loc>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>
