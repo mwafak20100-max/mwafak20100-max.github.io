@@ -35,10 +35,10 @@
 .pt-tbl tr.now{background:#eef4ff}
 .pt-tbl tr.now .nm,.pt-tbl tr.now .tm{color:#1d4ed8}
 .pt-sub{font-size:14px;color:var(--muted);margin:10px 0 0}
-.pt-week table{font-size:15px;min-width:430px}
-.pt-week th,.pt-week td{white-space:nowrap}
-.pt-week th,.pt-week td{padding:8px 6px}
-.pt-week td{font-variant-numeric:tabular-nums}
+.wk-row{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.wk-row:last-child{border-bottom:0}
+.wk-row b{min-width:104px;font-size:15px}
+.wk-row span{color:#374151;font-size:15px;font-variant-numeric:tabular-nums}
 .pt-zikr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .pt-zikr .zt{font-size:16.5px;line-height:1.8}
 .pt-zikr .zs{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
@@ -115,13 +115,8 @@
 </div>
 
 <div class="pt-card pt-week">
-  <h2 style="font-size:19px;margin:0 0 10px">مواقيت الأيام الجاية</h2>
-  <div class="tbl-wrap">
-  <table id="week">
-    <thead><tr><th>اليوم</th><th>الفجر</th><th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th></tr></thead>
-    <tbody></tbody>
-  </table>
-  </div>
+  <h2 style="font-size:19px;margin:0 0 4px">مواقيت الأيام الجاية</h2>
+  <div id="week"></div>
   <p class="pt-sub">نفس المدينة ونفس طريقة الحساب اللي فوق، وبتتحدّث لوحدها لما تغيّرهم.</p>
 </div>
 
@@ -405,22 +400,23 @@ function render(){
 }
 
 function renderWeek(c,mk,asrF,ymd){
-  var body=document.querySelector('#week tbody');
-  if(!body) return;
-  body.innerHTML='';
+  var host=document.getElementById('week');
+  if(!host) return;
+  host.innerHTML='';
   var base=Date.UTC(ymd[0],ymd[1]-1,ymd[2]);
   for(var j=0;j<7;j++){
     var dd=new Date(base+j*864e5);
     var yy=dd.getUTCFullYear(), mm=dd.getUTCMonth()+1, dz=dd.getUTCDate();
     var tt=timesOn(yy,mm,dz,c,mk,asrF);
-    var tr=document.createElement('tr');
-    var cells=[dayShort(new Date(Date.UTC(yy,mm-1,dz,12)),c.tz),hhmm(tt.fajr,c.tz),hhmm(tt.dhuhr,c.tz),hhmm(tt.asr,c.tz),hhmm(tt.maghrib,c.tz),hhmm(tt.isha,c.tz)];
-    cells.forEach(function(v,ix){
-      var td=document.createElement(ix?'td':'th');
-      td.textContent=v;
-      tr.appendChild(td);
-    });
-    body.appendChild(tr);
+    var row=document.createElement('div');
+    row.className='wk-row';
+    var b=document.createElement('b');
+    b.textContent=dayShort(new Date(Date.UTC(yy,mm-1,dz,12)),c.tz);
+    var sp=document.createElement('span');
+    sp.textContent='الفجر '+hhmm(tt.fajr,c.tz)+' · الظهر '+hhmm(tt.dhuhr,c.tz)+' · العصر '+hhmm(tt.asr,c.tz)+
+      ' · المغرب '+hhmm(tt.maghrib,c.tz)+' · العشاء '+hhmm(tt.isha,c.tz);
+    row.appendChild(b); row.appendChild(sp);
+    host.appendChild(row);
   }
 }
 
