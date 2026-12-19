@@ -87,25 +87,32 @@
     if (!pending) return;
     status.textContent = t('Reading ' + pending + ' picture' + (pending === 1 ? '' : 's') + '...',
                            'بيقرا ' + pending + ' صورة...');
-    files.forEach(function (f) {
+    /* Each picture keeps the place it was chosen in: a small file decodes
+       faster than a big one, and finishing first must not move it up. */
+    var slots = new Array(files.length);
+    var flush = function () {
+      slots.forEach(function (s) { if (s) items.push(s); });
+      finishAdd(skipped);
+    };
+    files.forEach(function (f, idx) {
       f.arrayBuffer().then(function (buf) {
         var bytes = new Uint8Array(buf);
         var kind = kindOf(bytes);
         var done = function (b, k) {
-          items.push({ name: f.name, bytes: b, kind: k });
+          slots[idx] = { name: f.name, bytes: b, kind: k };
           pending--;
-          if (pending === 0) finishAdd(skipped);
+          if (pending === 0) flush();
         };
         if (kind === 'other') {
           toPng(bytes, f.type || 'image/png').then(function (png) { done(png, 'png'); })
-            .catch(function () { skipped.push(f.name); pending--; if (pending === 0) finishAdd(skipped); });
+            .catch(function () { skipped.push(f.name); pending--; if (pending === 0) flush(); });
         } else {
           done(bytes, kind);
         }
       }).catch(function () {
         skipped.push(f.name);
         pending--;
-        if (pending === 0) finishAdd(skipped);
+        if (pending === 0) flush();
       });
     });
   }

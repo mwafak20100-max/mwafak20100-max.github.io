@@ -199,7 +199,10 @@
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/images-to-pdf/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/images-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/images-to-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/images-to-pdf/"/>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -247,13 +250,19 @@
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/split-pdf/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/split-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/split-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/split-pdf/"/>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/merge-pdf/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/merge-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1263,5 +1272,40 @@
     <loc>https://mwafak-tools.pages.dev/yandex_7f51d16a3631d5fa</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/merge-pdf/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/merge-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/merge-pdf/"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/split-pdf/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/split-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/split-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/split-pdf/"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/compress-pdf/ar</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/compress-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/compress-pdf/ar"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/images-to-pdf/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/images-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/images-to-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/images-to-pdf/"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

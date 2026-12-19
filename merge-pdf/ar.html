@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دمج ملفات PDF في ملف واحد — من غير رفع ولا حساب</title>
+<meta name="description" content="اجمع كذا ملف PDF في ملف واحد بالترتيب اللي تحبه، والملفات مش بتترفع على أي سيرفر. الأداة بتشتغل جوه المتصفح على جهازك، من غير تثبيت ولا حساب.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+.row .name{flex:1;font-size:15px;word-break:break-all}
+.row .size{color:var(--muted);font-size:14px;white-space:nowrap}
+button.mini{border:1px solid var(--line);background:#f8fafc;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;line-height:1}
+button.mini:disabled{opacity:.35;cursor:default}
+#drop{border:2px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;background:#fbfcfe;margin:6px 0 10px}
+#drop.over{border-color:var(--brand);background:#eef4ff}
+#drop p{margin:0 0 10px;color:var(--muted)}
+.empty{color:var(--muted);margin:10px 0}
+button.btn{border:0;font:inherit;cursor:pointer}
+button.btn:disabled{opacity:.5;cursor:default}
+#result .btn{display:inline-block;margin-top:12px}
+html[dir="rtl"] .en-i{display:none}
+html:not([dir="rtl"]) .ar-i{display:none}
+.en-i,.ar-i{display:inline}
+
+  .f{display:block;font-size:15px;color:var(--ink)}
+  .f select,.f input[type=text],.f input[type=number]{display:block;margin-top:6px;padding:10px 12px;
+       border:1px solid var(--line);border-radius:8px;font:inherit;min-width:240px;background:#fff;color:var(--ink)}
+  .f input[type=range]{display:block;margin-top:8px;width:100%;max-width:320px}
+  .saved{color:var(--green);font-weight:600}
+  .toolrow{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
+  .rel a{display:inline-block;margin:4px 0 4px 0}
+  .rel li{margin:8px 0}
+</style>
+<link rel="canonical" href="https://mwafak-tools.pages.dev/merge-pdf/ar">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/merge-pdf/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/merge-pdf/ar">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/merge-pdf/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="دمج ملفات PDF في ملف واحد — من غير رفع ولا حساب">
+<meta property="og:description" content="اجمع كذا ملف PDF في ملف واحد بالترتيب اللي تحبه، والملفات مش بتترفع على أي سيرفر. الأداة بتشتغل جوه المتصفح على جهازك، من غير تثبيت ولا حساب.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/merge-pdf/ar">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/merge-pdf-ar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دمج ملفات PDF في ملف واحد — من غير رفع ولا حساب">
+<meta name="twitter:description" content="اجمع كذا ملف PDF في ملف واحد بالترتيب اللي تحبه، والملفات مش بتترفع على أي سيرفر. الأداة بتشتغل جوه المتصفح على جهازك، من غير تثبيت ولا حساب.">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/merge-pdf-ar.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/merge-pdf/ar#app",
+   "name": "دمج PDF",
+   "url": "https://mwafak-tools.pages.dev/merge-pdf/ar",
+   "description": "اجمع كذا ملف PDF في ملف واحد بالترتيب اللي تحبه، والملفات مش بتترفع على أي سيرفر. الأداة بتشتغل جوه المتصفح على جهازك، من غير تثبيت ولا حساب.",
+   "applicationCategory": "UtilitiesApplication",
+   "applicationSubCategory": "PDF tools",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Needs JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "ar",
+   "datePublished": "2026-12-19",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "isPartOf": {
+    "@id": "https://mwafak-tools.pages.dev/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Browser Tools",
+    "url": "https://mwafak-tools.pages.dev/"
+   },
+   "featureList": [
+    "يعمل على جهازك",
+    "بدون رفع",
+    "بدون تثبيت"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/merge-pdf/ar#faq",
+   "inLanguage": "ar",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ملفاتي بتترفع على سيرفر؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ. الصفحة بتقرا وتكتب الـPDF على جهازك. مفيش سيرفر بيستقبل الملف، والأداة مفيهاش كود يبعت حاجة."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بتفتح ملف محمي بكلمة سر؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ. بتقولك أنهي ملف محمي وتقف. افتح الملف ده في برنامج بيشيل كلمة السر الأول."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أقصى حجم أو عدد ملفات إيه؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "مفيش حد ثابت، الحد هو ذاكرة التاب. كام مية صفحة تمام على الموبايل، وكام ألف أحسن على كمبيوتر."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بيشتغل على الموبايل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه، في المتصفح على أندرويد وiOS، والناتج بيروح للتحميلات."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://mwafak-tools.pages.dev/merge-pdf/ar#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://mwafak-tools.pages.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "الأدوات",
+     "item": "https://mwafak-tools.pages.dev/#tools"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "دمج PDF",
+     "item": "https://mwafak-tools.pages.dev/merge-pdf/ar"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-64.png" alt="">
+    <span class="brand">دمج PDF</span>
+    <a class="langbtn" href="/#tools" style="text-decoration:none;margin-inline-start:auto">كل الأدوات</a>
+    <a class="langbtn" href="/merge-pdf/" hreflang="en" lang="en">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/#tools">الأدوات</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>اجمع كذا PDF في ملف واحد.</span></p>
+
+  <main>
+    <h1>دمج ملفات PDF في ملف واحد، من هنا.</h1>
+    <p class="lead">تحط الملفات، ترتبها بالترتيب اللي عايزه، وتدوس اجمع. الملف بيتبني على جهازك انت: مفيش رفع، ومفيش حاجة تتثبت.</p>
+
+  <div class="card" id="tool">
+    <div id="drop">
+      <p><b>اسحب ملفات PDF هنا</b> أو اختارهم من الزرار. ينفع تضيف كمان في أي وقت.</p>
+      <label class="btn" style="display:inline-block;cursor:pointer">اختار ملفات PDF
+        <input type="file" id="file" accept="application/pdf,.pdf" multiple style="display:none">
+      </label>
+    </div>
+
+    <div id="list"></div>
+
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="merge" type="button" disabled>اجمعهم في ملف واحد</button>
+      <button class="btn alt" id="clear" type="button">فضّي اللستة</button>
+    </div>
+
+    <p class="meta" id="status" style="margin-top:14px">مفيش ملفات لسه.</p>
+    <div id="result"></div>
+  </div>
+
+    
+  <h2>بيشتغل إزاي</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حط ملفات الـPDF.</b> اسحبهم على الصندوق أو استخدم الزرار. كل ملف بيظهر في اللستة بحجمه.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>رتّبهم.</b> الأسهم بتحرّك الملف فوق أو تحت، والـ× بيشيله.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>دوس اجمع.</b> الصفحة بتنقل كل صفحة في مستند جديد وتديك ملف للتحميل.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>اتأكد من العدد.</b> السطر اللي تحت الزرار بيقول كام ملف وكام صفحة دخلوا.</div></div>
+    </div>
+
+    <h2>بيحافظ على إيه ومش بيحافظ على إيه</h2>
+    <div class="card">
+      <ul>
+        <li>كل صفحة بتتنقل زي ما هي، بمقاسها ودورانها ونصها.</li>
+        <li>الفهارس وحقول الفورم والتعليقات والمرفقات والتوقيعات الرقمية بتاعة الملفات الأصلية، ومش بتنتقل للملف الجديد.</li>
+        <li>ملف محمي بكلمة سر بيترفض برسالة واضحة بدل ما يطلع ملف بايظ.</li>
+        <li>الملف الناتج PDF عادي بيفتح في أي مكان، والملفات الأصلية مش بتتلمس.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>ملفاتي بتترفع على سيرفر؟</h3>
+      <p>لأ. الصفحة بتقرا وتكتب الـPDF على جهازك. مفيش سيرفر بيستقبل الملف، والأداة مفيهاش كود يبعت حاجة.</p>
+      <h3>بتفتح ملف محمي بكلمة سر؟</h3>
+      <p>لأ. بتقولك أنهي ملف محمي وتقف. افتح الملف ده في برنامج بيشيل كلمة السر الأول.</p>
+      <h3>أقصى حجم أو عدد ملفات إيه؟</h3>
+      <p>مفيش حد ثابت، الحد هو ذاكرة التاب. كام مية صفحة تمام على الموبايل، وكام ألف أحسن على كمبيوتر.</p>
+      <h3>بيشتغل على الموبايل؟</h3>
+      <p>أيوه، في المتصفح على أندرويد وiOS، والناتج بيروح للتحميلات.</p>
+    </div>
+
+    <h2>أدوات PDF التانية</h2>
+    <div class="card rel">
+      <ul>
+        <li><a href="/split-pdf/ar">تقسيم PDF لملفات</a></li>
+        <li><a href="/compress-pdf/ar">ضغط PDF وتقليل حجمه</a></li>
+        <li><a href="/images-to-pdf/ar">تحويل الصور إلى PDF</a></li>
+        <li><a href="/#tools">كل أدوات الموقع</a></li>
+      </ul>
+      <p class="meta" style="margin:10px 0 0">كل الأدوات بتشتغل جوه المتصفح، والملفات مش بتترفع على أي سيرفر.</p>
+    </div>
+  </main>
+
+  <footer>
+    دمج PDF &middot; <a href="/privacy-ar">الخصوصية</a> &middot; الملف مش بيسيب جهازك.
+  </footer>
+</div>
+
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script src="../assets/pdf-merge.js"></script>
+<script src="/assets/adslot.js?v=1"></script>
+</body>
+</html>

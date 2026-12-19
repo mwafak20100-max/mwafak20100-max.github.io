@@ -25,7 +25,9 @@ var AD_PATHS = [
   "/bmi-calculator/", "/age-calculator/", "/percentage-calculator/", "/pregnancy-calculator/",
   "/qr-wifi/", "/json-errors/", "/compress-photo/", "/webp-vs-jpg/",
   "/auto-clicker/", "/duplicate-files/", "/photos-to-pdf/", "/heic-windows/",
-  "/clickmate/", "/dupfinder/", "/jpg2pdf/"
+  "/clickmate/", "/dupfinder/", "/jpg2pdf/",
+  /* The Arabic PDF tool pages: one banner each, under the title. */
+  "/merge-pdf/ar", "/split-pdf/ar", "/compress-pdf/ar", "/images-to-pdf/ar"
 ];
 
 var AD_PREFIXES = [

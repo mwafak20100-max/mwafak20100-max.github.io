@@ -10,6 +10,10 @@
 /ar/webp/  /webp/ar  301
 /ar/qr-code-generator/  /qr-code-generator/ar  301
 /ar/json-formatter/  /json-formatter/ar  301
+/ar/merge-pdf/  /merge-pdf/ar  301
+/ar/split-pdf/  /split-pdf/ar  301
+/ar/compress-pdf/  /compress-pdf/ar  301
+/ar/images-to-pdf/  /images-to-pdf/ar  301
 /ar/clickmate/  /clickmate/  301
 /ar/dupfinder/  /dupfinder/  301
 /ar/jpg2pdf/  /jpg2pdf/  301

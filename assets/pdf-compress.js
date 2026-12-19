@@ -1,0 +1,229 @@
+/* Make a PDF smaller, entirely in the browser. No upload.
+ *
+ * The pages are drawn by pdf.js onto a canvas and written back into a new
+ * PDF as JPEG pictures. That is a real compression for scanned files and
+ * picture-heavy files; for a text-only PDF it can come out no smaller, so
+ * the page compares the two sizes and says so before the download. */
+(function () {
+  var file = null;
+  var input = document.getElementById('file');
+  var info = document.getElementById('info');
+  var status = document.getElementById('status');
+  var result = document.getElementById('result');
+  var levelSel = document.getElementById('quality');
+  var btn = document.getElementById('go');
+  var drop = document.getElementById('drop');
+
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = '../assets/vendor/pdfjs/pdf.worker.min.js';
+  }
+
+  /* dpi: how many pixels per inch the page is drawn at.
+     q:   JPEG quality for the picture that goes into the new PDF. */
+  var LEVELS = {
+    high:   { dpi: 150, q: 0.82 },
+    medium: { dpi: 110, q: 0.72 },
+    small:  { dpi: 80,  q: 0.60 }
+  };
+
+  function t(en, ar) {
+    return document.documentElement.getAttribute('dir') === 'rtl' ? ar : en;
+  }
+  function fmt(n) {
+    if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + ' MB';
+    if (n >= 1024) return (n / 1024).toFixed(0) + ' KB';
+    return n + ' bytes';
+  }
+  function looksLikePdf(b) {
+    return b.length > 4 && b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46;
+  }
+  function baseName(n) { return n.replace(/\.pdf$/i, ''); }
+  function pct(before, after) {
+    if (!before) return '';
+    return Math.round(100 - after * 100 / before);
+  }
+
+  function fail(msg) {
+    status.textContent = msg;
+    btn.disabled = !file;
+  }
+
+  function addFile(list) {
+    var f = list && list[0];
+    if (!f) return;
+    result.innerHTML = '';
+    info.textContent = t('Reading the file...', 'بيقرا الملف...');
+    btn.disabled = true;
+    f.arrayBuffer().then(function (buf) {
+      var bytes = new Uint8Array(buf);
+      if (!looksLikePdf(bytes)) {
+        info.textContent = '';
+        fail(t('"' + f.name + '" is not a PDF file.', '"' + f.name + '" مش ملف PDF.'));
+        return;
+      }
+      file = { name: f.name, bytes: bytes, size: f.size || bytes.length };
+      window.pdfjsLib.getDocument({ data: bytes.slice(0) }).promise.then(function (doc) {
+        info.textContent = t(f.name + ' - ' + doc.numPages + ' pages, ' + fmt(file.size) + '.',
+                             f.name + ' - ' + doc.numPages + ' صفحة، ' + fmt(file.size) + '.');
+        status.textContent = t('Ready. Pick a level, then press Compress.',
+                               'جاهز. اختار المستوى وبعدين دوس اضغط.');
+        btn.disabled = false;
+      }).catch(function (e) {
+        file = null;
+        info.textContent = '';
+        var msg = String((e && e.message) || e);
+        fail(/password/i.test(msg)
+          ? t('That PDF is password protected. This tool cannot open an encrypted file.',
+              'الملف ده محمي بكلمة سر. الأداة دي مش بتفتح ملفات مشفّرة.')
+          : t('Could not read that file: ' + msg, 'مقدرتش أقرا الملف: ' + msg));
+      });
+    }).catch(function () {
+      info.textContent = '';
+      fail(t('Could not read "' + f.name + '".', 'مقدرتش أقرا "' + f.name + '".'));
+    });
+  }
+
+  /* One page: draw it, turn it into a JPEG, keep its size in points. */
+  function pageToJpeg(doc, pageNo, level) {
+    return doc.getPage(pageNo).then(function (page) {
+      var base = page.getViewport({ scale: 1 });          /* size in points */
+      var viewport = page.getViewport({ scale: level.dpi / 72 });
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.floor(viewport.width));
+      canvas.height = Math.max(1, Math.floor(viewport.height));
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+        return new Promise(function (resolve, reject) {
+          canvas.toBlob(function (blob) {
+            if (!blob) { reject(new Error('canvas produced no picture')); return; }
+            blob.arrayBuffer().then(function (b) {
+              canvas.width = canvas.height = 0;           /* free the memory */
+              page.cleanup();
+              resolve({ jpeg: new Uint8Array(b), w: base.width, h: base.height });
+            }).catch(reject);
+          }, 'image/jpeg', level.q);
+        });
+      });
+    });
+  }
+
+  function compress() {
+    if (!file) return;
+    var level = LEVELS[levelSel.value] || LEVELS.medium;
+    btn.disabled = true;
+    result.innerHTML = '';
+    status.textContent = t('Opening the PDF...', 'بيفتح الملف...');
+
+    window.pdfjsLib.getDocument({ data: file.bytes.slice(0) }).promise.then(function (doc) {
+      var total = doc.numPages;
+      var pages = [];
+      var chain = Promise.resolve();
+      for (var p = 1; p <= total; p++) {
+        (function (pageNo) {
+          chain = chain.then(function () {
+            return pageToJpeg(doc, pageNo, level).then(function (pg) {
+              pages.push(pg);
+              status.textContent = t('Page ' + pageNo + ' of ' + total + ' drawn...',
+                                     'الصفحة ' + pageNo + ' من ' + total + '...');
+            });
+          });
+        })(p);
+      }
+      return chain.then(function () {
+        status.textContent = t('Building the new PDF...', 'بيجمّع الملف الجديد...');
+        var PDFLib = window.PDFLib;
+        if (!PDFLib) throw new Error('PDF library did not load');
+        return PDFLib.PDFDocument.create().then(function (out) {
+          var add = Promise.resolve();
+          pages.forEach(function (pg) {
+            add = add.then(function () {
+              return out.embedJpg(pg.jpeg).then(function (img) {
+                var page = out.addPage([pg.w, pg.h]);
+                page.drawImage(img, { x: 0, y: 0, width: pg.w, height: pg.h });
+              });
+            });
+          });
+          return add.then(function () {
+            return out.save({ useObjectStreams: true });
+          });
+        });
+      }).then(function (saved) {
+        var blob = new Blob([saved], { type: 'application/pdf' });
+        show(blob, total);
+        btn.disabled = false;
+      });
+    }).catch(function (e) {
+      var msg = String((e && e.message) || e);
+      status.textContent = /password/i.test(msg)
+        ? t('That PDF is password protected, so it cannot be compressed here.',
+            'الملف محمي بكلمة سر، فمش هينفع يتضغط هنا.')
+        : t('Could not compress the file: ' + msg, 'مقدرتش أضغط الملف: ' + msg);
+      btn.disabled = false;
+    });
+  }
+
+  function show(blob, total) {
+    var before = file.size;
+    var after = blob.size;
+    var saved = pct(before, after);
+    var smaller = after < before;
+
+    var row = document.createElement('div');
+    row.className = 'row';
+
+    var a = document.createElement('a');
+    a.className = 'btn';
+    a.href = URL.createObjectURL(blob);
+    a.download = baseName(file.name) + '-smaller.pdf';
+    a.textContent = t('Download the smaller PDF', 'نزّل الملف الأصغر');
+    row.appendChild(a);
+
+    var meta = document.createElement('span');
+    meta.className = 'size';
+    meta.textContent = smaller
+      ? t(fmt(before) + ' became ' + fmt(after) + ' (' + saved + '% less)',
+          fmt(before) + ' بقت ' + fmt(after) + ' (وفّرت ' + saved + '٪)')
+      : t(fmt(before) + ' became ' + fmt(after) + ', which is not smaller',
+          fmt(before) + ' بقت ' + fmt(after) + '، يعني مش أصغر');
+    row.appendChild(meta);
+    result.appendChild(row);
+
+    var note = document.createElement('p');
+    note.className = 'meta';
+    note.style.margin = '10px 0 0';
+    if (smaller) {
+      note.innerHTML = t('Done: ' + total + ' pages, built on your device.',
+                         'خلص: ' + total + ' صفحة، اتعملت على جهازك.');
+    } else {
+      note.innerHTML = t('This file was already tighter than a picture of its pages. ' +
+                         'Keep the original, or try a lower level. The download above is ' +
+                         'the version that was just made, and the original was not touched.',
+                         'الملف ده أصغر أصلاً من إن صفحاته تتحول صور. سيبك من الأصل، ' +
+                         'أو جرّب مستوى أقل. اللينك اللي فوق هو النسخة اللي اتعملت دلوقتي، ' +
+                         'والملف الأصلي زي ما هو.');
+    }
+    result.appendChild(note);
+
+    status.textContent = smaller
+      ? t('Done. ' + saved + '% smaller.', 'خلص. أصغر بنسبة ' + saved + '٪.')
+      : t('Done, but this file is not smaller this way.',
+          'خلص، بس الملف مش أصغر بالطريقة دي.');
+  }
+
+  input.addEventListener('change', function () { addFile(input.files); input.value = ''; });
+  btn.addEventListener('click', compress);
+  if (drop) {
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+    });
+    drop.addEventListener('drop', function (e) {
+      if (e.dataTransfer && e.dataTransfer.files) addFile(e.dataTransfer.files);
+    });
+  }
+  status.textContent = t('Choose a PDF to begin.', 'اختار ملف PDF للبداية.');
+})();
