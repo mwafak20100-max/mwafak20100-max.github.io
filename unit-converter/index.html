@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit converter: length, weight, temperature and more</title>
+<meta name="description" content="Convert length, weight, temperature, area, volume, speed, time and data units in your browser. Type a number and the answer updates as you type, with no upload and no account.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/unit-converter/">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/unit-converter/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/unit-converter/ar">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/unit-converter/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="Unit converter: length, weight, temperature and more">
+<meta property="og:description" content="Convert length, weight, temperature, area, volume, speed, time and data units in your browser.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/unit-converter/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Unit converter in your browser">
+<meta name="twitter:description" content="Length, weight, temperature, area, volume, speed, time and data units, converted on your device.">
+<style>
+.uc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin:16px 0 0}
+.uc-grid label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.uc-grid select,.uc-grid input{width:100%;padding:11px 12px;border:1px solid #d7dbe3;border-radius:10px;
+  font:inherit;font-size:16px;background:#fbfcfe;color:var(--ink)}
+.uc-swap{grid-column:1 / -1;justify-self:start}
+.uc-res{margin:16px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fbfcfe}
+.uc-res .n{font:700 28px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;direction:ltr;text-align:start}
+html[dir="rtl"] .uc-res .n{text-align:right}
+.uc-res .u{color:var(--muted);font-size:14.5px;margin-top:4px}
+.uc-line{color:var(--muted);font-size:14.5px;margin:10px 0 0;word-break:break-word}
+@media (max-width:600px){
+  .uc-grid{grid-template-columns:1fr}
+  .uc-res .n{font-size:23px}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/unit-converter/#app",
+   "name": "Unit converter",
+   "url": "https://mwafak-tools.pages.dev/unit-converter/",
+   "description": "Convert length, weight, temperature, area, volume, speed, time and data units in the browser.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "isPartOf": {"@id": "https://mwafak-tools.pages.dev/#website"},
+   "publisher": {"@type": "Organization", "name": "Browser Tools", "url": "https://mwafak-tools.pages.dev/"}
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/unit-converter/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {"@type": "Question", "name": "How exact are the conversions?", "acceptedAnswer": {"@type": "Answer", "text": "The factors are the international definitions: an inch is exactly 25.4 millimetres, a pound is exactly 0.45359237 kilograms, and a US gallon is 3.785411784 litres. Results are shown to nine significant digits, which is more than any everyday use needs."}},
+    {"@type": "Question", "name": "Why is a kilobyte 1000 bytes here and 1024 elsewhere?", "acceptedAnswer": {"@type": "Answer", "text": "Disk makers and the SI system use 1000, so a kilobyte is 1000 bytes and a kibibyte (KiB) is 1024 bytes. Windows shows file sizes in 1024 steps but labels them KB, which is why a 500 GB drive shows as about 465 GB. Both lists are in the converter."}},
+    {"@type": "Question", "name": "Does it convert Arabic numerals?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Arabic-Indic digits such as ١٢٣ and a comma used as a decimal separator are read correctly, so a number copied from an Arabic document converts without retyping."}},
+    {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All the factors are inside the page, so once it has loaded it needs no connection."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="ar" hreflang="ar" lang="ar">العربية</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="Site sections">
+<a href="/books/">Books</a>
+<a href="/school/">School books</a>
+<a href="/learn/">Learning</a>
+<a href="/research/">Research</a>
+<a href="/templates/">Templates</a>
+<a href="/ar/codes/">Operator codes</a>
+<a href="/#tools">Tools</a>
+<a href="/#programs">Programs</a>
+</nav></div>
+<p class="crumbs"><a href="/">Home</a> / <a href="/#tools">Tools</a> / <span>Unit converter</span></p>
+
+<main class="en">
+  <h1>Convert units without leaving the page.</h1>
+  <p class="lead">Length, weight, temperature, area, volume, speed, time and data. Pick the category, type a
+  number, and the answer updates as you type. Everything is calculated on your device.</p>
+
+  <div class="card" id="tool">
+    <label class="f" for="cat" style="margin-bottom:10px">What are you converting?</label>
+    <select id="cat" style="width:100%;padding:11px 12px;border:1px solid #d7dbe3;border-radius:10px;font:inherit;font-size:16px;background:#fbfcfe;color:var(--ink)"></select>
+
+    <div class="uc-grid">
+      <label>Amount
+        <input type="text" id="val" value="1" inputmode="decimal" autocomplete="off" aria-label="Value to convert">
+      </label>
+      <label>From
+        <select id="from" aria-label="Convert from"></select>
+      </label>
+      <label>To
+        <select id="to" aria-label="Convert to"></select>
+      </label>
+      <button class="btn ghost uc-swap" id="swap" type="button" aria-label="Swap the two units">⇄ Swap the two units</button>
+    </div>
+
+    <div class="uc-res" aria-live="polite">
+      <div class="n" id="uc-out">—</div>
+      <div class="u" id="uc-unit"></div>
+    </div>
+    <p class="uc-line" id="uc-line"></p>
+  </div>
+
+  <div class="adbox" data-fixed="1" role="complementary" aria-label="Advertisement" style="max-width:760px;margin:26px auto 0;padding:0 4px;text-align:center">
+    <div class="adtag" style="font-size:10px;letter-spacing:.12em;color:#9aa3af;margin-bottom:6px;text-transform:uppercase">AD</div>
+    <div class="adslot" id="ad-slot" style="display:flex;justify-content:center"></div>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">How the conversion works</h2>
+  <p>Every unit in a category is stored as a number of the category's base unit: the metre for length, the
+  kilogram for weight, the litre for volume, the second for time and the byte for data. Converting is then two
+  multiplications, from the unit you have into the base and from the base into the unit you want, which keeps
+  the factors exact and the rounding to one step.</p>
+  <p>Temperature is the exception, because the scales do not start at zero in the same place. Celsius to
+  Fahrenheit is <code>°F = °C × 9/5 + 32</code>, and Kelvin is Celsius shifted by 273.15, so that one is
+  calculated with a formula rather than a factor.</p>
+  <p>The factors are the legal definitions, not approximations: 1 inch = 25.4 mm exactly, 1 pound =
+  0.45359237 kg exactly, 1 US gallon = 3.785411784 l, 1 nautical mile = 1852 m. Results are rounded to nine
+  significant digits for reading, which is far more precision than a recipe, a shipping label or a school
+  answer needs.</p>
+
+  <div class="faq">
+    <h2>Questions people ask</h2>
+    <details><summary>Why is a kilobyte 1000 bytes here and 1024 in Windows?</summary><p>Disk makers and the
+    SI system use 1000, so a kilobyte is 1000 bytes and a kibibyte (KiB) is 1024. Windows divides by 1024 but
+    still writes "KB", which is why a 500 GB drive shows as about 465 GB. The converter has both lists.</p></details>
+    <details><summary>Does it read Arabic-Indic digits?</summary><p>Yes. Digits such as ١٢٣ and a comma used as
+    a decimal separator are read correctly, so a number copied from an Arabic document converts without
+    retyping.</p></details>
+    <details><summary>Is anything sent to a server?</summary><p>No. The page has no server side, no analytics
+    and no cookies; all the numbers are calculated in your browser.</p></details>
+    <details><summary>Why does a "month" say 30 days?</summary><p>Months have no fixed length, so the converter
+    uses the average month of 30.44 days for time and 30 days in the label for reading. For exact dates use a
+    date calculator instead.</p></details>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">Other tools on the site</h2>
+  <div class="card">
+    <p style="margin:0"><a href="/word-counter/">Word counter</a> ·
+    <a href="/password-generator/">Password generator</a> ·
+    <a href="/bmi-calculator/">BMI calculator</a> ·
+    <a href="/percentage-calculator/">Percentage calculator</a> ·
+    <a href="/#tools">All the tools</a></p>
+  </div>
+
+  <footer>
+    <span class="en">Free tools. The numbers are calculated on your device. <a href="/privacy">Privacy</a></span>
+  </footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var CATS = [
+    { id:'length', name:'Length', base:'metre', units:[
+      ['mm','Millimetre (mm)',0.001], ['cm','Centimetre (cm)',0.01], ['m','Metre (m)',1],
+      ['km','Kilometre (km)',1000], ['in','Inch (in)',0.0254], ['ft','Foot (ft)',0.3048],
+      ['yd','Yard (yd)',0.9144], ['mi','Mile (mi)',1609.344], ['nmi','Nautical mile (nmi)',1852]
+    ]},
+    { id:'weight', name:'Weight', base:'kilogram', units:[
+      ['mg','Milligram (mg)',1e-6], ['g','Gram (g)',0.001], ['kg','Kilogram (kg)',1],
+      ['t','Tonne (t)',1000], ['oz','Ounce (oz)',0.028349523125], ['lb','Pound (lb)',0.45359237],
+      ['st','Stone (st)',6.35029318]
+    ]},
+    { id:'temp', name:'Temperature', base:'celsius', temp:true, units:[
+      ['c','Celsius (°C)',0], ['f','Fahrenheit (°F)',0], ['k','Kelvin (K)',0]
+    ]},
+    { id:'area', name:'Area', base:'square metre', units:[
+      ['cm2','Square centimetre (cm²)',0.0001], ['m2','Square metre (m²)',1], ['km2','Square kilometre (km²)',1e6],
+      ['ha','Hectare (ha)',10000], ['acre','Acre',4046.8564224], ['in2','Square inch (in²)',0.00064516],
+      ['ft2','Square foot (ft²)',0.09290304], ['yd2','Square yard (yd²)',0.83612736]
+    ]},
+    { id:'volume', name:'Volume', base:'litre', units:[
+      ['ml','Millilitre (ml)',0.001], ['l','Litre (l)',1], ['m3','Cubic metre (m³)',1000],
+      ['tsp','Teaspoon, US (tsp)',0.00492892159375], ['tbsp','Tablespoon, US (tbsp)',0.01478676478125],
+      ['floz','Fluid ounce, US (fl oz)',0.0295735295625], ['cup','Cup, US',0.2365882365],
+      ['pt','Pint, US (pt)',0.473176473], ['qt','Quart, US (qt)',0.946352946], ['gal','Gallon, US (gal)',3.785411784]
+    ]},
+    { id:'speed', name:'Speed', base:'metre per second', units:[
+      ['mps','Metre per second (m/s)',1], ['kmh','Kilometre per hour (km/h)',0.2777777777777778],
+      ['mph','Mile per hour (mph)',0.44704], ['knot','Knot (kn)',0.5144444444444445],
+      ['fps','Foot per second (ft/s)',0.3048]
+    ]},
+    { id:'time', name:'Time', base:'second', units:[
+      ['ms','Millisecond (ms)',0.001], ['s','Second (s)',1], ['min','Minute (min)',60], ['h','Hour (h)',3600],
+      ['day','Day',86400], ['week','Week',604800], ['month','Month (average, 30.44 days)',2629746],
+      ['year','Year (365.25 days)',31557600]
+    ]},
+    { id:'data', name:'Data', base:'byte', units:[
+      ['B','Byte (B)',1], ['KB','Kilobyte (KB, 1000 B)',1000], ['MB','Megabyte (MB)',1e6],
+      ['GB','Gigabyte (GB)',1e9], ['TB','Terabyte (TB)',1e12],
+      ['KiB','Kibibyte (KiB, 1024 B)',1024], ['MiB','Mebibyte (MiB)',1048576],
+      ['GiB','Gibibyte (GiB)',1073741824], ['TiB','Tebibyte (TiB)',1099511627776]
+    ]}
+  ];
+
+  var cat = document.getElementById('cat'), from = document.getElementById('from'), to = document.getElementById('to');
+  var val = document.getElementById('val'), out = document.getElementById('uc-out'), unitEl = document.getElementById('uc-unit'), line = document.getElementById('uc-line');
+
+  for (var i = 0; i < CATS.length; i++) {
+    var o = document.createElement('option');
+    o.value = CATS[i].id; o.textContent = CATS[i].name;
+    cat.appendChild(o);
+  }
+
+  function current(){ for (var i = 0; i < CATS.length; i++) if (CATS[i].id === cat.value) return CATS[i]; return CATS[0]; }
+
+  function fillUnits(keepFrom, keepTo){
+    var c = current();
+    from.innerHTML = ''; to.innerHTML = '';
+    for (var i = 0; i < c.units.length; i++) {
+      var a = document.createElement('option');
+      a.value = c.units[i][0]; a.textContent = c.units[i][1];
+      from.appendChild(a);
+      var b = document.createElement('option');
+      b.value = c.units[i][0]; b.textContent = c.units[i][1];
+      to.appendChild(b);
+    }
+    from.value = keepFrom && c.units.some(function(u){ return u[0] === keepFrom; }) ? keepFrom : c.units[0][0];
+    to.value = keepTo && c.units.some(function(u){ return u[0] === keepTo; }) ? keepTo : c.units[1][0];
+  }
+
+  function factor(c, id){
+    for (var i = 0; i < c.units.length; i++) if (c.units[i][0] === id) return c.units[i][2];
+    return 1;
+  }
+  function label(c, id){
+    for (var i = 0; i < c.units.length; i++) if (c.units[i][0] === id) return c.units[i][1];
+    return id;
+  }
+  function symbol(c, id){
+    var l = label(c, id), m = l.match(/\(([^)]+)\)/);
+    return m ? m[1] : id;
+  }
+
+  function parseNum(s){
+    if (!s) return NaN;
+    s = String(s).replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+                 .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
+                 .replace(/[\s\u00A0]/g, '')
+                 .replace(/,/g, '.');
+    var m = s.match(/^-?\d*\.?\d+(e[+-]?\d+)?$/i);
+    return m ? parseFloat(s) : NaN;
+  }
+
+  function fmt(x){
+    if (!isFinite(x)) return '—';
+    if (x === 0) return '0';
+    var a = Math.abs(x);
+    if (a >= 1e15 || a < 1e-9) return x.toExponential(6).replace(/\.?0+e/, 'e');
+    var s = x.toPrecision(9);
+    if (s.indexOf('.') > -1) s = s.replace(/\.?0+$/, '');
+    return s;
+  }
+
+  function convert(c, v, a, b){
+    if (c.temp) {
+      var cels = a === 'c' ? v : (a === 'f' ? (v - 32) * 5 / 9 : v - 273.15);
+      if (b === 'c') return cels;
+      if (b === 'f') return cels * 9 / 5 + 32;
+      return cels + 273.15;
+    }
+    var base = v * factor(c, a);
+    return base / factor(c, b);
+  }
+
+  function render(){
+    var c = current();
+    var n = parseNum(val.value);
+    if (isNaN(n)) {
+      out.textContent = '—';
+      unitEl.textContent = '';
+      line.textContent = 'Type a number to convert.';
+      return;
+    }
+    var r = convert(c, n, from.value, to.value);
+    out.textContent = fmt(r);
+    unitEl.textContent = symbol(c, to.value) + ' (' + label(c, to.value) + ')';
+    var one = convert(c, 1, from.value, to.value);
+    line.textContent = '1 ' + symbol(c, from.value) + ' = ' + fmt(one) + ' ' + symbol(c, to.value) +
+      ' · ' + fmt(n) + ' ' + symbol(c, from.value) + ' = ' + fmt(r) + ' ' + symbol(c, to.value);
+  }
+
+  cat.addEventListener('change', function(){ fillUnits(); render(); });
+  from.addEventListener('change', render);
+  to.addEventListener('change', render);
+  val.addEventListener('input', render);
+  document.getElementById('swap').addEventListener('click', function(){
+    var a = from.value; from.value = to.value; to.value = a;
+    render();
+  });
+
+  fillUnits('m', 'ft');
+  cat.value = 'length';
+  fillUnits('m', 'ft');
+  render();
+})();
+</script>
+<script src="/assets/adslot.js?v=12" defer></script>
+</body>
+</html>
