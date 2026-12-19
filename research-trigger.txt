@@ -1,4 +1,6 @@
 
+publish catalog author fix 2026-12-19 04:15
+
 publish author pages after clearing stale bundles 2026-12-19 04:06
 
 retry author pages publish 2026-12-19 03:58
