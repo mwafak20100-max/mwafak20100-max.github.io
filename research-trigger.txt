@@ -1,4 +1,6 @@
 
+publish author pages after clearing stale bundles 2026-12-19 04:06
+
 retry author pages publish 2026-12-19 03:58
 
 author pages rebuilt with fixed mapping 2026-12-19 03:54
