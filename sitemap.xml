@@ -1293,8 +1293,9 @@
   </url>
 <url>
     <loc>https://mwafak-tools.pages.dev/compress-pdf/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/compress-pdf/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/compress-pdf/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/compress-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/compress-pdf/"/>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1304,6 +1305,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/images-to-pdf/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/images-to-pdf/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/images-to-pdf/"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://mwafak-tools.pages.dev/compress-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/compress-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/compress-pdf/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/compress-pdf/"/>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
