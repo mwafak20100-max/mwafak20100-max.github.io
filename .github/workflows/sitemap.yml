@@ -72,10 +72,10 @@ jobs:
               m = re.search(r"<loc>([^<]+)</loc>", b)
               return m.group(1) if m else ""
           have = {}
-          for f in ("sitemap.xml", "sitemap-books.xml"):
+          for f in ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml"):
               for b in blocks(read(f)):
                   u = loc(b).replace(BASE, "") or "/"
-                  have[u] = b
+                  have.setdefault(u, b)
           have.pop("/ar", None)
           def fix_alt(u, b):
               if u not in ("/", "/en/"):
@@ -110,11 +110,12 @@ jobs:
                       u = "/" + p[:-5]
                   if u in SKIP:
                       continue
-                  if u.startswith("/books/authors/") and u.count("/") == 4:
-                      n = re.search(r"(\d+)\s*كتب", s)
-                      if n and int(n.group(1)) < 3:
-                          continue
                   pages[u] = p
+          # These two pages are rendered by the Cloudflare middleware, not files.
+          for u in ("/shortener", "/shortener/ar"):
+              pages.setdefault(u, None)
+          # Drop deleted pages and keep only URLs represented by a current page.
+          have = {u: b for u, b in have.items() if u in pages}
           def lastmod(p):
               try:
                   r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", p],
@@ -141,14 +142,16 @@ jobs:
               have[u] = ("  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n"
                          "    <priority>%s</priority>\n  </url>" % (BASE, u, lastmod(pages[u]), prio(u)))
               new += 1
-          main = [b for u, b in have.items() if not u.startswith("/books")]
-          books = [b for u, b in have.items() if u.startswith("/books")]
+          main = [have[u] for u in sorted(have) if not u.startswith("/books") and not u.startswith("/school")]
+          books = [have[u] for u in sorted(have) if u.startswith("/books")]
+          school = [have[u] for u in sorted(have) if u.startswith("/school")]
           head = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
                   '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
           open("sitemap.xml", "w", encoding="utf-8").write(head + "\n".join(main) + "\n</urlset>\n")
           open("sitemap-books.xml", "w", encoding="utf-8").write(head + "\n".join(books) + "\n</urlset>\n")
-          print("pages", len(pages), "added", new, "main", len(main), "books", len(books))
+          open("sitemap-school.xml", "w", encoding="utf-8").write(head + "\n".join(school) + "\n</urlset>\n")
+          print("pages", len(pages), "added", new, "main", len(main), "books", len(books), "school", len(school))
           PY
       - name: Commit
         run: |
@@ -169,7 +172,7 @@ jobs:
           import json, re, urllib.request
           key = open("indexnow_key.txt", encoding="utf-8").read().strip()
           urls = []
-          for f in ("sitemap.xml", "sitemap-books.xml"):
+          for f in ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml"):
               urls += re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
           urls = sorted(set(urls))
           payload = {"host": "mwafak-tools.pages.dev", "key": key,
