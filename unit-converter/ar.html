@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل الوحدات: الطول والوزن والحرارة وأكتر</title>
+<meta name="description" content="حوّل وحدات الطول والوزن والحرارة والمساحة والحجم والسرعة والوقت والبيانات في المتصفح. اكتب الرقم والنتيجة بتتحدّث وانت بتكتب، من غير رفع ولا حساب.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/unit-converter/ar">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/unit-converter/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/unit-converter/ar">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/unit-converter/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="محوّل الوحدات: الطول والوزن والحرارة وأكتر">
+<meta property="og:description" content="حوّل وحدات الطول والوزن والحرارة والمساحة والحجم والسرعة والوقت والبيانات في المتصفح.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/unit-converter/ar">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="محوّل الوحدات في المتصفح">
+<meta name="twitter:description" content="الطول والوزن والحرارة والمساحة والحجم والسرعة والوقت والبيانات، بتتحوّل على جهازك.">
+<style>
+.uc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin:16px 0 0}
+.uc-grid label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.uc-grid select,.uc-grid input{width:100%;padding:11px 12px;border:1px solid #d7dbe3;border-radius:10px;
+  font:inherit;font-size:16px;background:#fbfcfe;color:var(--ink)}
+.uc-swap{grid-column:1 / -1;justify-self:start}
+.uc-res{margin:16px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fbfcfe}
+.uc-res .n{font:700 28px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;direction:ltr;text-align:right}
+.uc-res .u{color:var(--muted);font-size:14.5px;margin-top:4px}
+.uc-line{color:var(--muted);font-size:14.5px;margin:10px 0 0;word-break:break-word}
+@media (max-width:600px){
+  .uc-grid{grid-template-columns:1fr}
+  .uc-res .n{font-size:23px}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/unit-converter/ar#app",
+   "name": "محوّل الوحدات",
+   "url": "https://mwafak-tools.pages.dev/unit-converter/ar",
+   "description": "حوّل وحدات الطول والوزن والحرارة والمساحة والحجم والسرعة والوقت والبيانات في المتصفح.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "ar",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"},
+   "isPartOf": {"@id": "https://mwafak-tools.pages.dev/#website"},
+   "publisher": {"@type": "Organization", "name": "Browser Tools", "url": "https://mwafak-tools.pages.dev/"}
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/unit-converter/ar#faq",
+   "inLanguage": "ar",
+   "mainEntity": [
+    {"@type": "Question", "name": "التحويل دقيق قد إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "المعاملات هي التعريفات الدولية: البوصة ٢٥٫٤ مليمتر بالظبط، والرطل ٠٫٤٥٣٥٩٢٣٧ كيلوجرام بالظبط، والجالون الأمريكي ٣٫٧٨٥٤١١٧٨٤ لتر. النتيجة بتظهر بتسع أرقام معنوية، وده أكتر من أي استخدام يومي."}},
+    {"@type": "Question", "name": "ليه الكيلوبايت هنا ١٠٠٠ بايت وفي ويندوز ١٠٢٤؟", "acceptedAnswer": {"@type": "Answer", "text": "مصنّعو الأقراص ونظام الوحدات الدولي بيستخدموا ١٠٠٠، فالكيلوبايت ١٠٠٠ بايت والكيبي بايت (KiB) ١٠٢٤. ويندوز بيقسم على ١٠٢٤ لكن بيكتب KB، وعلشان كده قرص ٥٠٠ جيجا بيظهر حوالي ٤٦٥ جيجا. اللستتين موجودين في المحوّل."}},
+    {"@type": "Question", "name": "بيقرا الأرقام العربية؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. الأرقام زي ١٢٣ والفاصلة العشرية العربية بتتقرا صح، فتقدر تلصق رقم من مستند عربي وتحوّله من غير ما تعيد كتابته."}},
+    {"@type": "Question", "name": "بيشتغل من غير نت؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. كل المعاملات جوه الصفحة، فبعد ما تتحمّل مش محتاجة اتصال."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="/unit-converter/" hreflang="en" lang="en">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/#tools">الأدوات</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>محوّل الوحدات</span></p>
+
+<main class="ar">
+  <h1>حوّل الوحدات من غير ما تسيب الصفحة.</h1>
+  <p class="lead">طول، وزن، حرارة، مساحة، حجم، سرعة، وقت، وبيانات. اختار النوع، اكتب الرقم، والنتيجة
+  بتتحدّث وانت بتكتب. كل الحساب بيتم على جهازك.</p>
+
+  <div class="card" id="tool">
+    <label class="f" for="cat" style="margin-bottom:10px">بتحوّل إيه؟</label>
+    <select id="cat" style="width:100%;padding:11px 12px;border:1px solid #d7dbe3;border-radius:10px;font:inherit;font-size:16px;background:#fbfcfe;color:var(--ink)"></select>
+
+    <div class="uc-grid">
+      <label>المقدار
+        <input type="text" id="val" value="1" inputmode="decimal" autocomplete="off" aria-label="المقدار">
+      </label>
+      <label>من
+        <select id="from" aria-label="من وحدة"></select>
+      </label>
+      <label>إلى
+        <select id="to" aria-label="إلى وحدة"></select>
+      </label>
+      <button class="btn ghost uc-swap" id="swap" type="button" aria-label="اعكس الوحدتين">⇄ اعكس الوحدتين</button>
+    </div>
+
+    <div class="uc-res" aria-live="polite">
+      <div class="n" id="uc-out">—</div>
+      <div class="u" id="uc-unit"></div>
+    </div>
+    <p class="uc-line" id="uc-line"></p>
+  </div>
+
+  <div class="adbox" data-fixed="1" role="complementary" aria-label="إعلان" style="max-width:760px;margin:26px auto 0;padding:0 4px;text-align:center">
+    <div class="adtag" style="font-size:10px;letter-spacing:.12em;color:#9aa3af;margin-bottom:6px;text-transform:uppercase">إعلان</div>
+    <div class="adslot" id="ad-slot" style="display:flex;justify-content:center"></div>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">التحويل بيتم إزاي</h2>
+  <p>كل وحدة في النوع بتتخزن كعدد من الوحدة الأساسية: المتر للطول، والكيلوجرام للوزن، واللتر للحجم،
+  والثانية للوقت، والبايت للبيانات. التحويل بعد كده ضربتين: من الوحدة اللي عندك للأساس، ومن الأساس
+  للوحدة اللي عايزها، وده بيخلي المعاملات دقيقة والتقريب خطوة واحدة.</p>
+  <p>الحرارة استثناء، لأن المقاييس مش بتبدأ من نفس الصفر: مئوية إلى فهرنهايت
+  <code>°F = °C × 9/5 + 32</code>، والكلفن هو المئوية زايد ٢٧٣٫١٥، فالحالة دي بتتحسب بمعادلة مش بمعامل.</p>
+  <p>المعاملات هي التعريفات القانونية مش تقديرات: البوصة ٢٥٫٤ مليمتر بالظبط، والرطل ٠٫٤٥٣٥٩٢٣٧ كيلوجرام
+  بالظبط، والجالون الأمريكي ٣٫٧٨٥٤١١٧٨٤ لتر، والميل البحري ١٨٥٢ متر. النتيجة بتتقرب لتسع أرقام معنوية
+  للقراءة، وده أدق بكتير من أي وصفة أو بوليصة شحن أو إجابة مدرسية.</p>
+
+  <div class="faq">
+    <h2>أسئلة متكررة</h2>
+    <details><summary>ليه الكيلوبايت هنا ١٠٠٠ بايت وفي ويندوز ١٠٢٤؟</summary><p>مصنّعو الأقراص ونظام
+    الوحدات الدولي بيستخدموا ١٠٠٠، فالكيلوبايت ١٠٠٠ بايت والكيبي بايت (KiB) ١٠٢٤. ويندوز بيقسم على ١٠٢٤
+    لكن بيكتب KB، وعلشان كده قرص ٥٠٠ جيجا بيظهر حوالي ٤٦٥ جيجا. اللستتين موجودين في المحوّل.</p></details>
+    <details><summary>بيقرا الأرقام العربية؟</summary><p>أيوه. الأرقام زي ١٢٣ والفاصلة العشرية بتتقرا صح،
+    فتقدر تلصق رقم من مستند عربي وتحوّله من غير ما تعيد كتابته.</p></details>
+    <details><summary>في أي حاجة بتتبعت لسيرفر؟</summary><p>لأ. الصفحة مفيش فيها سيرفر ولا تحليلات ولا كوكيز،
+    وكل الأرقام بتتحسب في متصفحك.</p></details>
+    <details><summary>ليه الشهر مكتوب ٣٠ يوم؟</summary><p>الشهور مش بطول ثابت، فالمحوّل بيستخدم متوسط
+    ٣٠٫٤٤ يوم في الحساب. لو محتاج تاريخ بالظبط استخدم حاسبة تواريخ.</p></details>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">أدوات تانية على الموقع</h2>
+  <div class="card">
+    <p style="margin:0"><a href="/word-counter/ar">عدّاد الكلمات</a> ·
+    <a href="/password-generator/ar">مولّد كلمات المرور</a> ·
+    <a href="/bmi-calculator/">حاسبة كتلة الجسم</a> ·
+    <a href="/percentage-calculator/">حاسبة النسبة المئوية</a> ·
+    <a href="/#tools">كل الأدوات</a></p>
+  </div>
+
+  <footer>
+    <span class="ar">أدوات مجانية. الأرقام بتتحسب على جهازك. <a href="/privacy-ar">الخصوصية</a></span>
+  </footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var CATS = [
+    { id:'length', name:'الطول', base:'metre', units:[
+      ['mm','مليمتر (mm)',0.001], ['cm','سنتيمتر (cm)',0.01], ['m','متر (m)',1],
+      ['km','كيلومتر (km)',1000], ['in','بوصة (in)',0.0254], ['ft','قدم (ft)',0.3048],
+      ['yd','ياردة (yd)',0.9144], ['mi','ميل (mi)',1609.344], ['nmi','ميل بحري (nmi)',1852]
+    ]},
+    { id:'weight', name:'الوزن', base:'kilogram', units:[
+      ['mg','مليجرام (mg)',1e-6], ['g','جرام (g)',0.001], ['kg','كيلوجرام (kg)',1],
+      ['t','طن (t)',1000], ['oz','أونصة (oz)',0.028349523125], ['lb','رطل (lb)',0.45359237],
+      ['st','ستون (st)',6.35029318]
+    ]},
+    { id:'temp', name:'الحرارة', base:'celsius', temp:true, units:[
+      ['c','مئوية (°C)',0], ['f','فهرنهايت (°F)',0], ['k','كلفن (K)',0]
+    ]},
+    { id:'area', name:'المساحة', base:'square metre', units:[
+      ['cm2','سنتيمتر مربع (cm²)',0.0001], ['m2','متر مربع (m²)',1], ['km2','كيلومتر مربع (km²)',1e6],
+      ['ha','هكتار (ha)',10000], ['acre','أكر (acre)',4046.8564224], ['in2','بوصة مربعة (in²)',0.00064516],
+      ['ft2','قدم مربع (ft²)',0.09290304], ['yd2','ياردة مربعة (yd²)',0.83612736]
+    ]},
+    { id:'volume', name:'الحجم', base:'litre', units:[
+      ['ml','مليلتر (ml)',0.001], ['l','لتر (l)',1], ['m3','متر مكعب (m³)',1000],
+      ['tsp','ملعقة صغيرة أمريكية (tsp)',0.00492892159375], ['tbsp','ملعقة كبيرة أمريكية (tbsp)',0.01478676478125],
+      ['floz','أونصة سائلة أمريكية (fl oz)',0.0295735295625], ['cup','كوب أمريكي (cup)',0.2365882365],
+      ['pt','باينت أمريكي (pt)',0.473176473], ['qt','كوارت أمريكي (qt)',0.946352946], ['gal','جالون أمريكي (gal)',3.785411784]
+    ]},
+    { id:'speed', name:'السرعة', base:'metre per second', units:[
+      ['mps','متر في الثانية (m/s)',1], ['kmh','كيلومتر في الساعة (km/h)',0.2777777777777778],
+      ['mph','ميل في الساعة (mph)',0.44704], ['knot','عقدة (kn)',0.5144444444444445],
+      ['fps','قدم في الثانية (ft/s)',0.3048]
+    ]},
+    { id:'time', name:'الوقت', base:'second', units:[
+      ['ms','ملي ثانية (ms)',0.001], ['s','ثانية (s)',1], ['min','دقيقة (min)',60], ['h','ساعة (h)',3600],
+      ['day','يوم',86400], ['week','أسبوع',604800], ['month','شهر (متوسط ٣٠٫٤٤ يوم)',2629746],
+      ['year','سنة (٣٦٥٫٢٥ يوم)',31557600]
+    ]},
+    { id:'data', name:'البيانات', base:'byte', units:[
+      ['B','بايت (B)',1], ['KB','كيلوبايت (KB، ١٠٠٠ بايت)',1000], ['MB','ميجابايت (MB)',1e6],
+      ['GB','جيجابايت (GB)',1e9], ['TB','تيرابايت (TB)',1e12],
+      ['KiB','كيبي بايت (KiB، ١٠٢٤ بايت)',1024], ['MiB','ميبي بايت (MiB)',1048576],
+      ['GiB','جيبي بايت (GiB)',1073741824], ['TiB','تيبي بايت (TiB)',1099511627776]
+    ]}
+  ];
+
+  var cat = document.getElementById('cat'), from = document.getElementById('from'), to = document.getElementById('to');
+  var val = document.getElementById('val'), out = document.getElementById('uc-out'),
+      unitEl = document.getElementById('uc-unit'), line = document.getElementById('uc-line');
+
+  for (var i = 0; i < CATS.length; i++) {
+    var o = document.createElement('option');
+    o.value = CATS[i].id; o.textContent = CATS[i].name;
+    cat.appendChild(o);
+  }
+
+  function current(){ for (var i = 0; i < CATS.length; i++) if (CATS[i].id === cat.value) return CATS[i]; return CATS[0]; }
+
+  function fillUnits(keepFrom, keepTo){
+    var c = current();
+    from.innerHTML = ''; to.innerHTML = '';
+    for (var i = 0; i < c.units.length; i++) {
+      var a = document.createElement('option');
+      a.value = c.units[i][0]; a.textContent = c.units[i][1];
+      from.appendChild(a);
+      var b = document.createElement('option');
+      b.value = c.units[i][0]; b.textContent = c.units[i][1];
+      to.appendChild(b);
+    }
+    from.value = keepFrom && c.units.some(function(u){ return u[0] === keepFrom; }) ? keepFrom : c.units[0][0];
+    to.value = keepTo && c.units.some(function(u){ return u[0] === keepTo; }) ? keepTo : c.units[1][0];
+  }
+
+  function factor(c, id){
+    for (var i = 0; i < c.units.length; i++) if (c.units[i][0] === id) return c.units[i][2];
+    return 1;
+  }
+  function label(c, id){
+    for (var i = 0; i < c.units.length; i++) if (c.units[i][0] === id) return c.units[i][1];
+    return id;
+  }
+  function symbol(c, id){
+    var l = label(c, id), m = l.match(/\(([^)]+)\)/);
+    return m ? m[1] : id;
+  }
+
+  function parseNum(s){
+    if (!s) return NaN;
+    s = String(s).replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+                 .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
+                 .replace(/[\s\u00A0]/g, '')
+                 .replace(/,/g, '.');
+    var m = s.match(/^-?\d*\.?\d+(e[+-]?\d+)?$/i);
+    return m ? parseFloat(s) : NaN;
+  }
+
+  function fmt(x){
+    if (!isFinite(x)) return '—';
+    if (x === 0) return '0';
+    var a = Math.abs(x);
+    if (a >= 1e15 || a < 1e-9) return x.toExponential(6).replace(/\.?0+e/, 'e');
+    var s = x.toPrecision(9);
+    if (s.indexOf('.') > -1) s = s.replace(/\.?0+$/, '');
+    return s;
+  }
+
+  function convert(c, v, a, b){
+    if (c.temp) {
+      var cels = a === 'c' ? v : (a === 'f' ? (v - 32) * 5 / 9 : v - 273.15);
+      if (b === 'c') return cels;
+      if (b === 'f') return cels * 9 / 5 + 32;
+      return cels + 273.15;
+    }
+    var base = v * factor(c, a);
+    return base / factor(c, b);
+  }
+
+  function render(){
+    var c = current();
+    var n = parseNum(val.value);
+    if (isNaN(n)) {
+      out.textContent = '—';
+      unitEl.textContent = '';
+      line.textContent = 'اكتب رقم عشان يحوّل.';
+      return;
+    }
+    var r = convert(c, n, from.value, to.value);
+    out.textContent = fmt(r);
+    unitEl.textContent = symbol(c, to.value) + ' — ' + label(c, to.value);
+    var one = convert(c, 1, from.value, to.value);
+    line.textContent = '١ ' + symbol(c, from.value) + ' = ' + fmt(one) + ' ' + symbol(c, to.value) +
+      ' · ' + fmt(n) + ' ' + symbol(c, from.value) + ' = ' + fmt(r) + ' ' + symbol(c, to.value);
+  }
+
+  cat.addEventListener('change', function(){ fillUnits(); render(); });
+  from.addEventListener('change', render);
+  to.addEventListener('change', render);
+  val.addEventListener('input', render);
+  document.getElementById('swap').addEventListener('click', function(){
+    var a = from.value; from.value = to.value; to.value = a;
+    render();
+  });
+
+  fillUnits('m', 'ft');
+  render();
+})();
+</script>
+<script src="/assets/adslot.js?v=12" defer></script>
+</body>
+</html>
