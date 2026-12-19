@@ -1,6 +1,9 @@
 name: publish-books
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'books-trigger.txt'
 permissions:
   contents: write
 jobs:
@@ -8,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Fetch the bundles
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -23,7 +28,6 @@ jobs:
               unzip -o -q "/tmp/b-$n.zip" -d . && echo "unpacked $u"
             fi
           done < /tmp/urls.txt
-          ls learn | head -5
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
@@ -31,7 +35,7 @@ jobs:
           git add -A
           git commit -m "Publish books and study library" || echo "nothing to commit"
           for i in 1 2 3 4 5; do
-            git pull --rebase --autostash origin main || true
-            git push && break
+            git push origin HEAD:main && break
+            git pull --rebase origin main || true
             sleep 5
           done
