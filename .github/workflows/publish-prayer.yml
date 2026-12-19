@@ -1,0 +1,64 @@
+name: publish-prayer
+# Installs the prayer-times page carried as prayer.zip on the site-bundles
+# release, then patches the ad slot list and the home page card. Re-runnable
+# and idempotent: the patch steps skip anything already there.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-prayer.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/p
+          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'prayer.zip' -D /tmp/p --clobber
+          ls -la /tmp/p
+      - name: Unpack it
+        run: |
+          unzip -o -q /tmp/p/prayer.zip -d .
+          ls -la prayer-times
+          wc -c prayer-times/index.html prayer-times/sw.js
+      - name: Ad slot path and home page card
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          a = pathlib.Path('assets/adslot.js')
+          s = a.read_text(encoding='utf-8')
+          if '"/prayer-times/"' not in s:
+              s = s.replace('var AD_PATHS = [', 'var AD_PATHS = [\n  "/prayer-times/",', 1)
+              a.write_text(s, encoding='utf-8')
+              print('adslot patched')
+          h = pathlib.Path('index.html')
+          t = h.read_text(encoding='utf-8')
+          if '/prayer-times/' not in t:
+              card = ('<div class="card">\n      <h2 style="font-size:19px;margin:0 0 6px">'
+                      '<a href="/prayer-times/">مواقيت الصلاة والتاريخ الهجري</a></h2>\n'
+                      '      <p style="margin:0">مواقيت الفجر والظهر والعصر والمغرب والعشاء في مدينتك، '
+                      'والتاريخ الهجري، محسوبة على جهازك وبتشتغل من غير إنترنت.</p>\n    </div>\n    ')
+              needle = '<h2 id="tools" style="font-size:20px;margin:26px 0 8px">أدوات المتصفح</h2>\n    '
+              if needle in t:
+                  t = t.replace(needle, needle + card, 1)
+                  h.write_text(t, encoding='utf-8')
+                  print('home card added')
+              else:
+                  print('NEEDLE MISSING')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add prayer times and Hijri date page" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "push failed"; exit 1
