@@ -1,948 +1,894 @@
 [
-  {
-    "slug": "a-christmas-carol",
-    "title": "A Christmas Carol",
-    "pages": 38,
-    "lang": "en"
-  },
-  {
-    "slug": "a-doll-s-house-a-play",
-    "title": "A Doll's House : a play",
-    "pages": 44,
-    "lang": "en"
-  },
-  {
-    "slug": "a-journey-to-the-centre-of-the-earth",
-    "title": "A Journey to the Centre of the Earth",
-    "pages": 117,
-    "lang": "en"
-  },
-  {
-    "slug": "a-princess-of-mars",
-    "title": "A princess of Mars",
-    "pages": 75,
-    "lang": "en"
-  },
-  {
-    "slug": "a-selection-from-the-discourses-of-epictetus-with-the-encheiridion",
-    "title": "A Selection from the Discourses of Epictetus with the Encheiridion",
-    "pages": 58,
-    "lang": "en"
-  },
-  {
-    "slug": "a-study-in-scarlet",
-    "title": "A Study in Scarlet",
-    "pages": 51,
-    "lang": "en"
-  },
-  {
-    "slug": "aeneidos-latin",
-    "title": "Aeneidos (Latin)",
-    "pages": 77,
-    "lang": "en"
-  },
-  {
-    "slug": "al-adab-al-mufrad",
-    "title": "الأدب المفرد",
-    "pages": 150,
-    "lang": "ar"
-  },
-  {
-    "slug": "al-bayan-wa-al-tabyin",
-    "title": "البيان والتبيين",
-    "pages": 266,
-    "lang": "ar"
-  },
-  {
-    "slug": "al-bidaya-wa-al-nihaya",
-    "title": "البداية والنهاية",
-    "pages": 935,
-    "lang": "ar"
-  },
-  {
-    "slug": "alf-layla-wa-layla",
-    "title": "ألف ليلة وليلة",
-    "pages": 335,
-    "lang": "ar"
-  },
-  {
-    "slug": "alice-s-adventures-in-wonderland",
-    "title": "Alice's Adventures in Wonderland",
-    "pages": 38,
-    "lang": "en"
-  },
-  {
-    "slug": "amusements-in-mathematics",
-    "title": "Amusements in Mathematics",
-    "pages": 223,
-    "lang": "en"
-  },
-  {
-    "slug": "at-the-back-of-the-north-wind",
-    "title": "At the Back of the North Wind",
-    "pages": 110,
-    "lang": "en"
-  },
-  {
-    "slug": "autobiography-of-a-yogi",
-    "title": "Autobiography of a Yogi",
-    "pages": 202,
-    "lang": "en"
-  },
-  {
-    "slug": "babbitt",
-    "title": "Babbitt",
-    "pages": 153,
-    "lang": "en"
-  },
-  {
-    "slug": "beasts-and-super-beasts",
-    "title": "Beasts and Super-Beasts",
-    "pages": 77,
-    "lang": "en"
-  },
-  {
-    "slug": "carmilla",
-    "title": "Carmilla",
-    "pages": 35,
-    "lang": "en"
-  },
-  {
-    "slug": "considerations-on-representative-government",
-    "title": "Considerations on Representative Government",
-    "pages": 92,
-    "lang": "en"
-  },
-  {
-    "slug": "don-juan",
-    "title": "Don Juan",
-    "pages": 146,
-    "lang": "en"
-  },
-  {
-    "slug": "dr-montessori-s-own-handbook",
-    "title": "Dr. Montessori's Own Handbook",
-    "pages": 31,
-    "lang": "en"
-  },
-  {
-    "slug": "dress-design-an-account-of-costume-for-artists-amp-dressmakers",
-    "title": "Dress design : an account of costume for artists &amp; dressmakers",
-    "pages": 56,
-    "lang": "en"
-  },
-  {
-    "slug": "electricity-for-boys",
-    "title": "Electricity for Boys",
-    "pages": 67,
-    "lang": "en"
-  },
-  {
-    "slug": "endymion-a-poetic-romance",
-    "title": "Endymion: A Poetic Romance",
-    "pages": 31,
-    "lang": "en"
-  },
-  {
-    "slug": "faust-der-tragodie-erster-teil-german",
-    "title": "Faust: Der Tragödie erster Teil (German)",
-    "pages": 48,
-    "lang": "en"
-  },
-  {
-    "slug": "faust-part-1-translated-into-english-in-the-original-metres",
-    "title": "Faust [part 1]. Translated Into English in the Original Metres",
-    "pages": 91,
-    "lang": "en"
-  },
-  {
-    "slug": "flatland-a-romance-of-many-dimensions",
-    "title": "Flatland: A Romance of Many Dimensions",
-    "pages": 39,
-    "lang": "en"
-  },
-  {
-    "slug": "frankenstein-or-the-modern-prometheus",
-    "title": "Frankenstein; or, The modern Prometheus",
-    "pages": 78,
-    "lang": "en"
-  },
-  {
-    "slug": "from-the-earth-to-the-moon-and-round-the-moon",
-    "title": "From the Earth to the moon; and, round the moon",
-    "pages": 121,
-    "lang": "en"
-  },
-  {
-    "slug": "fundamental-principles-of-the-metaphysic-of-morals",
-    "title": "Fundamental Principles of the Metaphysic of Morals",
-    "pages": 32,
-    "lang": "en"
-  },
-  {
-    "slug": "giordano-bruno",
-    "title": "Giordano Bruno",
-    "pages": 131,
-    "lang": "en"
-  },
-  {
-    "slug": "grace-abounding-to-the-chief-of-sinners",
-    "title": "Grace Abounding to the Chief of Sinners",
-    "pages": 58,
-    "lang": "en"
-  },
-  {
-    "slug": "grimms-fairy-tales",
-    "title": "Grimms' Fairy Tales",
-    "pages": 96,
-    "lang": "en"
-  },
-  {
-    "slug": "gunpowder-and-ammunition-their-origin-and-progress",
-    "title": "Gunpowder and Ammunition, Their Origin and Progress",
-    "pages": 47,
-    "lang": "en"
-  },
-  {
-    "slug": "hamlet",
-    "title": "Hamlet",
-    "pages": 52,
-    "lang": "en"
-  },
-  {
-    "slug": "handbook-of-medical-entomology",
-    "title": "Handbook of Medical Entomology",
-    "pages": 164,
-    "lang": "en"
-  },
-  {
-    "slug": "history-of-circumcision-from-the-earliest-times-to-the-present-moral-and-physica",
-    "title": "History of circumcision from the earliest times to the present : Moral and physical reasons for its performance, with a history of eunuchism, hermaphrodism, etc., and of the different operations practiced upon the prepuce",
-    "pages": 120,
-    "lang": "en"
-  },
-  {
-    "slug": "history-of-the-comstock-patent-medicine-business-and-dr-morse-s-indian-root-pill",
-    "title": "History of the Comstock Patent Medicine Business and Dr. Morse's Indian Root Pills",
-    "pages": 27,
-    "lang": "en"
-  },
-  {
-    "slug": "hopes-and-fears-for-art",
-    "title": "Hopes and Fears for Art",
-    "pages": 56,
-    "lang": "en"
-  },
-  {
-    "slug": "household-stories-by-the-brothers-grimm",
-    "title": "Household Stories by the Brothers Grimm",
-    "pages": 113,
-    "lang": "en"
-  },
-  {
-    "slug": "how-we-think",
-    "title": "How We Think",
-    "pages": 81,
-    "lang": "en"
-  },
-  {
-    "slug": "ihya-ulum-al-din",
-    "title": "إحياء علوم الدين",
-    "pages": 785,
-    "lang": "ar"
-  },
-  {
-    "slug": "ilam-al-muwaqqiin",
-    "title": "إعلام الموقعين عن رب العالمين",
-    "pages": 774,
-    "lang": "ar"
-  },
-  {
-    "slug": "incidents-in-the-life-of-a-slave-girl-written-by-herself",
-    "title": "Incidents in the Life of a Slave Girl, Written by Herself",
-    "pages": 82,
-    "lang": "en"
-  },
-  {
-    "slug": "jane-s-all-the-world-s-aircraft-1913-737",
-    "title": "Jane's All the World's Aircraft. 1913 737",
-    "pages": 163,
-    "lang": "en"
-  },
-  {
-    "slug": "just-so-stories",
-    "title": "Just so stories",
-    "pages": 36,
-    "lang": "en"
-  },
-  {
-    "slug": "kim",
-    "title": "Kim",
-    "pages": 129,
-    "lang": "en"
-  },
-  {
-    "slug": "kwaidan-stories-and-studies-of-strange-things",
-    "title": "Kwaidan: Stories and Studies of Strange Things",
-    "pages": 44,
-    "lang": "en"
-  },
-  {
-    "slug": "life-on-the-mississippi",
-    "title": "Life on the Mississippi",
-    "pages": 159,
-    "lang": "en"
-  },
-  {
-    "slug": "little-lord-fauntleroy",
-    "title": "Little Lord Fauntleroy",
-    "pages": 68,
-    "lang": "en"
-  },
-  {
-    "slug": "lyrical-ballads-with-a-few-other-poems-1798",
-    "title": "Lyrical Ballads, With a Few Other Poems (1798)",
-    "pages": 29,
-    "lang": "en"
-  },
-  {
-    "slug": "madame-bovary-french",
-    "title": "Madame Bovary (French)",
-    "pages": 152,
-    "lang": "en"
-  },
-  {
-    "slug": "mujam-al-buldan",
-    "title": "معجم البلدان",
-    "pages": 774,
-    "lang": "ar"
-  },
-  {
-    "slug": "mukhtasar-sahih-muslim",
-    "title": "مختصر صحيح مسلم",
-    "pages": 300,
-    "lang": "ar"
-  },
-  {
-    "slug": "mysticism-and-logic-and-other-essays",
-    "title": "Mysticism and Logic and Other Essays",
-    "pages": 77,
-    "lang": "en"
-  },
-  {
-    "slug": "narrative-of-the-life-of-frederick-douglass-an-american-slave",
-    "title": "Narrative of the Life of Frederick Douglass, an American Slave",
-    "pages": 40
-  },
-  {
-    "slug": "new-england-s-rarities-discovered-in-birds-beasts-fishes-serpents-and-plants-of",
-    "title": "New-England's rarities discovered : In birds, beasts, fishes, serpents, and plants of that country",
-    "pages": 65,
-    "lang": "en"
-  },
-  {
-    "slug": "northanger-abbey",
-    "title": "Northanger Abbey",
-    "pages": 85,
-    "lang": "en"
-  },
-  {
-    "slug": "notes-from-the-underground",
-    "title": "Notes from the Underground",
-    "pages": 46,
-    "lang": "en"
-  },
-  {
-    "slug": "paradise-lost",
-    "title": "Paradise Lost",
-    "pages": 73,
-    "lang": "en"
-  },
-  {
-    "slug": "philosophiae-naturalis-principia-mathematica-latin",
-    "title": "Philosophiae Naturalis Principia Mathematica (Latin)",
-    "pages": 160,
-    "lang": "en"
-  },
-  {
-    "slug": "plays-of-sophocles-oedipus-the-king-oedipus-at-colonus-antigone",
-    "title": "Plays of Sophocles: Oedipus the King; Oedipus at Colonus; Antigone",
-    "pages": 53,
-    "lang": "en"
-  },
-  {
-    "slug": "poems-by-emily-dickinson-three-series-complete",
-    "title": "Poems by Emily Dickinson, Three Series, Complete",
-    "pages": 72,
-    "lang": "en"
-  },
-  {
-    "slug": "politics-a-treatise-on-government",
-    "title": "Politics: A Treatise on Government",
-    "pages": 101,
-    "lang": "en"
-  },
-  {
-    "slug": "pollyanna",
-    "title": "Pollyanna",
-    "pages": 80,
-    "lang": "en"
-  },
-  {
-    "slug": "pride-and-prejudice",
-    "title": "Pride and Prejudice",
-    "pages": 140,
-    "lang": "en"
-  },
-  {
-    "slug": "sahih-al-bukhari",
-    "title": "صحيح البخاري",
-    "pages": 1170,
-    "lang": "ar"
-  },
-  {
-    "slug": "sahih-ibn-hibban",
-    "title": "صحيح ابن حبان",
-    "pages": 225,
-    "lang": "ar"
-  },
-  {
-    "slug": "sahih-ibn-khuzaymah",
-    "title": "صحيح ابن خزيمة",
-    "pages": 632,
-    "lang": "ar"
-  },
-  {
-    "slug": "sahih-muslim",
-    "title": "صحيح مسلم",
-    "pages": 1080,
-    "lang": "ar"
-  },
-  {
-    "slug": "selections-from-the-writings-of-kierkegaard",
-    "title": "Selections from the Writings of Kierkegaard",
-    "pages": 86,
-    "lang": "en"
-  },
-  {
-    "slug": "siddhartha",
-    "title": "Siddhartha",
-    "pages": 43,
-    "lang": "en"
-  },
-  {
-    "slug": "south-the-story-of-shackleton-s-last-expedition-1914-1917",
-    "title": "South: The Story of Shackleton's Last Expedition, 1914-1917",
-    "pages": 145,
-    "lang": "en"
-  },
-  {
-    "slug": "st-bernard-of-clairvaux-s-life-of-st-malachy-of-armagh",
-    "title": "St. Bernard of Clairvaux's Life of St. Malachy of Armagh",
-    "pages": 118,
-    "lang": "en"
-  },
-  {
-    "slug": "sunan-abu-dawud",
-    "title": "سنن أبي داود",
-    "pages": 758,
-    "lang": "ar"
-  },
-  {
-    "slug": "sunan-al-tirmidhi",
-    "title": "سنن الترمذي",
-    "pages": 667,
-    "lang": "ar"
-  },
-  {
-    "slug": "sunan-darimi",
-    "title": "سنن الدارمي",
-    "pages": 463,
-    "lang": "ar"
-  },
-  {
-    "slug": "symbolic-logic",
-    "title": "Symbolic Logic",
-    "pages": 114,
-    "lang": "en"
-  },
-  {
-    "slug": "symposium",
-    "title": "Symposium",
-    "pages": 33,
-    "lang": "en"
-  },
-  {
-    "slug": "tahafut-al-falasifa",
-    "title": "تهافت الفلاسفة",
-    "pages": 60,
-    "lang": "ar"
-  },
-  {
-    "slug": "tarikh-al-khulafa",
-    "title": "تاريخ الخلفاء",
-    "pages": 304,
-    "lang": "ar"
-  },
-  {
-    "slug": "tarikh-al-tabari",
-    "title": "تاريخ الطبري",
-    "pages": 966,
-    "lang": "ar"
-  },
-  {
-    "slug": "the-adventures-of-pinocchio",
-    "title": "The Adventures of Pinocchio",
-    "pages": 63,
-    "lang": "en"
-  },
-  {
-    "slug": "the-adventures-of-tom-sawyer-complete",
-    "title": "The Adventures of Tom Sawyer, Complete",
-    "pages": 97,
-    "lang": "en"
-  },
-  {
-    "slug": "the-american-frugal-housewife",
-    "title": "The American Frugal Housewife",
-    "pages": 53,
-    "lang": "en"
-  },
-  {
-    "slug": "the-analects-of-confucius-from-the-chinese-classics",
-    "title": "The Analects of Confucius (from the Chinese Classics)",
-    "pages": 30,
-    "lang": "en"
-  },
-  {
-    "slug": "the-anatomy-of-the-human-peritoneum-and-abdominal-cavity",
-    "title": "The Anatomy of the Human Peritoneum and Abdominal Cavity",
-    "pages": 146,
-    "lang": "en"
-  },
-  {
-    "slug": "the-arabian-nights-their-best-known-tales",
-    "title": "The Arabian Nights: Their Best-known Tales",
-    "pages": 111,
-    "lang": "en"
-  },
-  {
-    "slug": "the-book-of-dragons",
-    "title": "The Book of Dragons",
-    "pages": 52,
-    "lang": "en"
-  },
-  {
-    "slug": "the-canterbury-puzzles-and-other-curious-problems",
-    "title": "The Canterbury Puzzles, and Other Curious Problems",
-    "pages": 78,
-    "lang": "en"
-  },
-  {
-    "slug": "the-first-book-of-adam-and-eve",
-    "title": "The First Book of Adam and Eve",
-    "pages": 45,
-    "lang": "en"
-  },
-  {
-    "slug": "the-four-million",
-    "title": "The Four Million",
-    "pages": 63,
-    "lang": "en"
-  },
-  {
-    "slug": "the-garden-party-and-other-stories",
-    "title": "The Garden Party, and Other Stories",
-    "pages": 75,
-    "lang": "en"
-  },
-  {
-    "slug": "the-genealogy-of-morals",
-    "title": "The Genealogy of Morals",
-    "pages": 58,
-    "lang": "en"
-  },
-  {
-    "slug": "the-hacker-crackdown-law-and-disorder-on-the-electronic-frontier",
-    "title": "The Hacker Crackdown: Law and Disorder on the Electronic Frontier",
-    "pages": 126,
-    "lang": "en"
-  },
-  {
-    "slug": "the-innocence-of-father-brown",
-    "title": "The innocence of Father Brown",
-    "pages": 89,
-    "lang": "en"
-  },
-  {
-    "slug": "the-invisible-man-a-grotesque-romance",
-    "title": "The Invisible Man: A Grotesque Romance",
-    "pages": 61,
-    "lang": "en"
-  },
-  {
-    "slug": "the-island-of-doctor-moreau",
-    "title": "The island of Doctor Moreau",
-    "pages": 51,
-    "lang": "en"
-  },
-  {
-    "slug": "the-king-in-yellow",
-    "title": "The King in Yellow",
-    "pages": 94,
-    "lang": "en"
-  },
-  {
-    "slug": "the-lady-with-the-dog-and-other-stories",
-    "title": "The Lady with the Dog and Other Stories",
-    "pages": 86,
-    "lang": "en"
-  },
-  {
-    "slug": "the-life-and-adventures-of-robinson-crusoe",
-    "title": "The Life and Adventures of Robinson Crusoe",
-    "pages": 107,
-    "lang": "en"
-  },
-  {
-    "slug": "the-lost-world",
-    "title": "The Lost World",
-    "pages": 85,
-    "lang": "en"
-  },
-  {
-    "slug": "the-marvelous-land-of-oz",
-    "title": "The Marvelous Land of Oz",
-    "pages": 62,
-    "lang": "en"
-  },
-  {
-    "slug": "the-medicinal-plants-of-the-philippines",
-    "title": "The Medicinal Plants of the Philippines",
-    "pages": 125,
-    "lang": "en"
-  },
-  {
-    "slug": "the-metamorphoses-of-ovid-books-viii-xv",
-    "title": "The Metamorphoses of Ovid, Books VIII-XV",
-    "pages": 146,
-    "lang": "en"
-  },
-  {
-    "slug": "the-montessori-method",
-    "title": "The Montessori Method",
-    "pages": 135,
-    "lang": "en"
-  },
-  {
-    "slug": "the-online-world",
-    "title": "The Online World",
-    "pages": 89,
-    "lang": "en"
-  },
-  {
-    "slug": "the-philippine-islands-1493-1898-volume-33-1519-1522",
-    "title": "The Philippine Islands, 1493-1898, Volume 33, 1519-1522",
-    "pages": 100,
-    "lang": "en"
-  },
-  {
-    "slug": "the-philippine-islands-1493-1898-volume-51-1801-1840-821",
-    "title": "The Philippine Islands, 1493-1898, Volume 51, 1801-1840 821",
-    "pages": 92,
-    "lang": "en"
-  },
-  {
-    "slug": "the-pink-fairy-book",
-    "title": "The Pink Fairy Book",
-    "pages": 112,
-    "lang": "en"
-  },
-  {
-    "slug": "the-problems-of-philosophy",
-    "title": "The Problems of Philosophy",
-    "pages": 44,
-    "lang": "en"
-  },
-  {
-    "slug": "the-prophet",
-    "title": "The Prophet",
-    "pages": 26,
-    "lang": "en"
-  },
-  {
-    "slug": "the-railway-children",
-    "title": "The Railway Children",
-    "pages": 84,
-    "lang": "en"
-  },
-  {
-    "slug": "the-real-mother-goose-1448",
-    "title": "The Real Mother Goose 1448",
-    "pages": 32,
-    "lang": "en"
-  },
-  {
-    "slug": "the-return-of-tarzan",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-scarecrow-of-oz",
-    "title": "",
-    "pages": 160
-  },
-  {
-    "slug": "the-scarlet-letter",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-school-for-scandal",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-secret-garden",
-    "title": "The Secret Garden",
-    "pages": 100,
-    "lang": "en"
-  },
-  {
-    "slug": "the-sex-side-of-life",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-shadow-line",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-sign-of-the-four",
-    "title": "The Sign of the Four",
-    "pages": 49,
-    "lang": "en"
-  },
-  {
-    "slug": "the-snow-image-and-other-twice-told-tales",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-song-celestial",
-    "title": "",
-    "pages": 70
-  },
-  {
-    "slug": "the-song-of-hiawatha",
-    "title": "The Song of Hiawatha",
-    "pages": 41,
-    "lang": "en"
-  },
-  {
-    "slug": "the-souls-of-black-folk",
-    "title": "The Souls of Black Folk",
-    "pages": 71,
-    "lang": "en"
-  },
-  {
-    "slug": "the-stark-munro-letters-being-series-of-twelve-letters-writt",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-story-of-a-soul-l-histoire-d-une-ame-the-autobiography-of-st-therese-of-lisi",
-    "title": "The Story of a Soul (L'Histoire d'une Âme): The Autobiography of St. Thérèse of Lisieux",
-    "pages": 119,
-    "lang": "en"
-  },
-  {
-    "slug": "the-story-of-doctor-dolittle",
-    "title": "The Story of Doctor Dolittle",
-    "pages": 37,
-    "lang": "en"
-  },
-  {
-    "slug": "the-story-of-the-treasure-seekers",
-    "title": "The Story of the Treasure Seekers",
-    "pages": 63,
-    "lang": "en"
-  },
-  {
-    "slug": "the-strange-case-of-dr-jekyll-and-mr-hyde",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-time-machine",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-tragical-history-of-doctor-faustus",
-    "title": "The Tragical History of Doctor Faustus",
-    "pages": 30,
-    "lang": "en"
-  },
-  {
-    "slug": "the-tragical-history-of-doctor-faustus-from-the-quarto-of-16-2",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-troll-garden-and-selected-stories",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-turn-of-the-screw",
-    "title": "The Turn of the Screw",
-    "pages": 50,
-    "lang": "en"
-  },
-  {
-    "slug": "the-varieties-of-religious-experience",
-    "title": "",
-    "pages": 601
-  },
-  {
-    "slug": "the-virginian-a-horseman-of-the-plains",
-    "title": "The Virginian: A Horseman of the Plains",
-    "pages": 159,
-    "lang": "en"
-  },
-  {
-    "slug": "the-waterloo-roll-call",
-    "title": "The Waterloo Roll Call",
-    "pages": 222,
-    "lang": "en"
-  },
-  {
-    "slug": "the-white-company",
-    "title": "",
-    "pages": 468
-  },
-  {
-    "slug": "the-wind-in-the-willows",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-wonderful-wizard-of-oz",
-    "title": "The Wonderful Wizard of Oz",
-    "pages": 50
-  },
-  {
-    "slug": "the-works-of-edgar-allan-poe-volume-2",
-    "title": "The Works of Edgar Allan Poe — Volume 2",
-    "pages": 101,
-    "lang": "en"
-  },
-  {
-    "slug": "the-works-of-henry-fielding-vol-12",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-works-of-the-right-honourable-edmund-burke-vol-03-of-12",
-    "title": "The Works of the Right Honourable Edmund Burke, Vol. 03 (of 12)",
-    "pages": 165,
-    "lang": "en"
-  },
-  {
-    "slug": "the-works-of-william-shakespeare-cambridge-edition-vol-5-of-",
-    "title": "",
-    "pages": 0
-  },
-  {
-    "slug": "the-yellow-fairy-book",
-    "title": "The Yellow Fairy Book",
-    "pages": 120,
-    "lang": "en"
-  },
-  {
-    "slug": "the-younger-edda-also-called-snorre-s-edda-or-the-prose-edda",
-    "title": "The Younger Edda; Also called Snorre's Edda, or The Prose Edda",
-    "pages": 75,
-    "lang": "en"
-  },
-  {
-    "slug": "theaetetus",
-    "title": "Theaetetus",
-    "pages": 79,
-    "lang": "en"
-  },
-  {
-    "slug": "thoughts-of-marcus-aurelius-antoninus",
-    "title": "Thoughts of Marcus Aurelius Antoninus",
-    "pages": 82,
-    "lang": "en"
-  },
-  {
-    "slug": "three-men-in-a-boat-to-say-nothing-of-the-dog",
-    "title": "Three men in a boat (to say nothing of the dog)",
-    "pages": 79,
-    "lang": "en"
-  },
-  {
-    "slug": "through-the-looking-glass",
-    "title": "Through the Looking-Glass",
-    "pages": 41,
-    "lang": "en"
-  },
-  {
-    "slug": "treatise-on-light-in-which-are-explained-the-causes-of-that-which-occurs-in-refl",
-    "title": "Treatise on light : In which are explained the causes of that which occurs in reflexion, &amp; in refraction and particularly in the strange refraction of Iceland crystal",
-    "pages": 41,
-    "lang": "en"
-  },
-  {
-    "slug": "up-from-slavery-an-autobiography",
-    "title": "Up from Slavery: An Autobiography",
-    "pages": 76,
-    "lang": "en"
-  },
-  {
-    "slug": "utilitarianism",
-    "title": "Utilitarianism",
-    "pages": 28,
-    "lang": "en"
-  },
-  {
-    "slug": "voyage-au-centre-de-la-terre-french",
-    "title": "Voyage au Centre de la Terre (French)",
-    "pages": 101,
-    "lang": "en"
-  },
-  {
-    "slug": "we",
-    "title": "We",
-    "pages": 79,
-    "lang": "en"
-  },
-  {
-    "slug": "white-fang",
-    "title": "White Fang",
-    "pages": 79,
-    "lang": "en"
-  },
-  {
-    "slug": "white-nights-and-other-stories",
-    "title": "White nights, and other stories",
-    "pages": 128,
-    "lang": "en"
-  },
-  {
-    "slug": "winnie-the-pooh",
-    "title": "Winnie-the-Pooh",
-    "pages": 40,
-    "lang": "en"
-  },
-  {
-    "slug": "zad-al-maad",
-    "title": "زاد المعاد في هدي خير العباد",
-    "pages": 1030,
-    "lang": "ar"
-  }
+ {
+  "slug": "a-christmas-carol",
+  "title": "A Christmas Carol",
+  "pages": 38,
+  "lang": "en"
+ },
+ {
+  "slug": "a-doll-s-house-a-play",
+  "title": "A Doll's House : a play",
+  "pages": 44,
+  "lang": "en"
+ },
+ {
+  "slug": "a-journey-to-the-centre-of-the-earth",
+  "title": "A Journey to the Centre of the Earth",
+  "pages": 117,
+  "lang": "en"
+ },
+ {
+  "slug": "a-princess-of-mars",
+  "title": "A princess of Mars",
+  "pages": 75,
+  "lang": "en"
+ },
+ {
+  "slug": "a-selection-from-the-discourses-of-epictetus-with-the-encheiridion",
+  "title": "A Selection from the Discourses of Epictetus with the Encheiridion",
+  "pages": 58,
+  "lang": "en"
+ },
+ {
+  "slug": "a-study-in-scarlet",
+  "title": "A Study in Scarlet",
+  "pages": 51,
+  "lang": "en"
+ },
+ {
+  "slug": "aeneidos-latin",
+  "title": "Aeneidos (Latin)",
+  "pages": 77,
+  "lang": "en"
+ },
+ {
+  "slug": "al-bayan-wa-al-tabyin",
+  "title": "البيان والتبيين",
+  "pages": 266,
+  "lang": "ar"
+ },
+ {
+  "slug": "al-bidaya-wa-al-nihaya",
+  "title": "البداية والنهاية",
+  "pages": 935,
+  "lang": "ar"
+ },
+ {
+  "slug": "alf-layla-wa-layla",
+  "title": "ألف ليلة وليلة",
+  "pages": 335,
+  "lang": "ar"
+ },
+ {
+  "slug": "alice-s-adventures-in-wonderland",
+  "title": "Alice's Adventures in Wonderland",
+  "pages": 38,
+  "lang": "en"
+ },
+ {
+  "slug": "amusements-in-mathematics",
+  "title": "Amusements in Mathematics",
+  "pages": 223,
+  "lang": "en"
+ },
+ {
+  "slug": "autobiography-of-a-yogi",
+  "title": "Autobiography of a Yogi",
+  "pages": 202,
+  "lang": "en"
+ },
+ {
+  "slug": "babbitt",
+  "title": "Babbitt",
+  "pages": 153,
+  "lang": "en"
+ },
+ {
+  "slug": "beasts-and-super-beasts",
+  "title": "Beasts and Super-Beasts",
+  "pages": 77,
+  "lang": "en"
+ },
+ {
+  "slug": "carmilla",
+  "title": "Carmilla",
+  "pages": 35,
+  "lang": "en"
+ },
+ {
+  "slug": "considerations-on-representative-government",
+  "title": "Considerations on Representative Government",
+  "pages": 92,
+  "lang": "en"
+ },
+ {
+  "slug": "don-juan",
+  "title": "Don Juan",
+  "pages": 146,
+  "lang": "en"
+ },
+ {
+  "slug": "faust-der-tragodie-erster-teil-german",
+  "title": "Faust: Der Tragödie erster Teil (German)",
+  "pages": 48,
+  "lang": "en"
+ },
+ {
+  "slug": "faust-part-1-translated-into-english-in-the-original-metres",
+  "title": "Faust [part 1]. Translated Into English in the Original Metres",
+  "pages": 91,
+  "lang": "en"
+ },
+ {
+  "slug": "flatland-a-romance-of-many-dimensions",
+  "title": "Flatland: A Romance of Many Dimensions",
+  "pages": 39,
+  "lang": "en"
+ },
+ {
+  "slug": "frankenstein-or-the-modern-prometheus",
+  "title": "Frankenstein; or, The modern Prometheus",
+  "pages": 78,
+  "lang": "en"
+ },
+ {
+  "slug": "from-the-earth-to-the-moon-and-round-the-moon",
+  "title": "From the Earth to the moon; and, round the moon",
+  "pages": 121,
+  "lang": "en"
+ },
+ {
+  "slug": "fundamental-principles-of-the-metaphysic-of-morals",
+  "title": "Fundamental Principles of the Metaphysic of Morals",
+  "pages": 32,
+  "lang": "en"
+ },
+ {
+  "slug": "giordano-bruno",
+  "title": "Giordano Bruno",
+  "pages": 131,
+  "lang": "en"
+ },
+ {
+  "slug": "grimms-fairy-tales",
+  "title": "Grimms' Fairy Tales",
+  "pages": 96,
+  "lang": "en"
+ },
+ {
+  "slug": "gunpowder-and-ammunition-their-origin-and-progress",
+  "title": "Gunpowder and Ammunition, Their Origin and Progress",
+  "pages": 47,
+  "lang": "en"
+ },
+ {
+  "slug": "hamlet",
+  "title": "Hamlet",
+  "pages": 52,
+  "lang": "en"
+ },
+ {
+  "slug": "history-of-the-comstock-patent-medicine-business-and-dr-morse-s-indian-root-pill",
+  "title": "History of the Comstock Patent Medicine Business and Dr. Morse's Indian Root Pills",
+  "pages": 27,
+  "lang": "en"
+ },
+ {
+  "slug": "how-we-think",
+  "title": "How We Think",
+  "pages": 81,
+  "lang": "en"
+ },
+ {
+  "slug": "incidents-in-the-life-of-a-slave-girl-written-by-herself",
+  "title": "Incidents in the Life of a Slave Girl, Written by Herself",
+  "pages": 82,
+  "lang": "en"
+ },
+ {
+  "slug": "just-so-stories",
+  "title": "Just so stories",
+  "pages": 36,
+  "lang": "en"
+ },
+ {
+  "slug": "kim",
+  "title": "Kim",
+  "pages": 129,
+  "lang": "en"
+ },
+ {
+  "slug": "kwaidan-stories-and-studies-of-strange-things",
+  "title": "Kwaidan: Stories and Studies of Strange Things",
+  "pages": 44,
+  "lang": "en"
+ },
+ {
+  "slug": "life-on-the-mississippi",
+  "title": "Life on the Mississippi",
+  "pages": 159,
+  "lang": "en"
+ },
+ {
+  "slug": "lyrical-ballads-with-a-few-other-poems-1798",
+  "title": "Lyrical Ballads, With a Few Other Poems (1798)",
+  "pages": 29,
+  "lang": "en"
+ },
+ {
+  "slug": "madame-bovary-french",
+  "title": "Madame Bovary (French)",
+  "pages": 152,
+  "lang": "en"
+ },
+ {
+  "slug": "mujam-al-buldan",
+  "title": "معجم البلدان",
+  "pages": 774,
+  "lang": "ar"
+ },
+ {
+  "slug": "narrative-of-the-life-of-frederick-douglass-an-american-slave",
+  "title": "Narrative of the Life of Frederick Douglass, an American Slave",
+  "pages": 40
+ },
+ {
+  "slug": "northanger-abbey",
+  "title": "Northanger Abbey",
+  "pages": 85,
+  "lang": "en"
+ },
+ {
+  "slug": "notes-from-the-underground",
+  "title": "Notes from the Underground",
+  "pages": 46,
+  "lang": "en"
+ },
+ {
+  "slug": "paradise-lost",
+  "title": "Paradise Lost",
+  "pages": 73,
+  "lang": "en"
+ },
+ {
+  "slug": "philosophiae-naturalis-principia-mathematica-latin",
+  "title": "Philosophiae Naturalis Principia Mathematica (Latin)",
+  "pages": 160,
+  "lang": "en"
+ },
+ {
+  "slug": "plays-of-sophocles-oedipus-the-king-oedipus-at-colonus-antigone",
+  "title": "Plays of Sophocles: Oedipus the King; Oedipus at Colonus; Antigone",
+  "pages": 53,
+  "lang": "en"
+ },
+ {
+  "slug": "poems-by-emily-dickinson-three-series-complete",
+  "title": "Poems by Emily Dickinson, Three Series, Complete",
+  "pages": 72,
+  "lang": "en"
+ },
+ {
+  "slug": "politics-a-treatise-on-government",
+  "title": "Politics: A Treatise on Government",
+  "pages": 101,
+  "lang": "en"
+ },
+ {
+  "slug": "pollyanna",
+  "title": "Pollyanna",
+  "pages": 80,
+  "lang": "en"
+ },
+ {
+  "slug": "pride-and-prejudice",
+  "title": "Pride and Prejudice",
+  "pages": 140,
+  "lang": "en"
+ },
+ {
+  "slug": "sahih-al-bukhari",
+  "title": "صحيح البخاري",
+  "pages": 1170,
+  "lang": "ar"
+ },
+ {
+  "slug": "sahih-muslim",
+  "title": "صحيح مسلم",
+  "pages": 1080,
+  "lang": "ar"
+ },
+ {
+  "slug": "siddhartha",
+  "title": "Siddhartha",
+  "pages": 43,
+  "lang": "en"
+ },
+ {
+  "slug": "south-the-story-of-shackleton-s-last-expedition-1914-1917",
+  "title": "South: The Story of Shackleton's Last Expedition, 1914-1917",
+  "pages": 145,
+  "lang": "en"
+ },
+ {
+  "slug": "st-bernard-of-clairvaux-s-life-of-st-malachy-of-armagh",
+  "title": "St. Bernard of Clairvaux's Life of St. Malachy of Armagh",
+  "pages": 118,
+  "lang": "en"
+ },
+ {
+  "slug": "symbolic-logic",
+  "title": "Symbolic Logic",
+  "pages": 114,
+  "lang": "en"
+ },
+ {
+  "slug": "symposium",
+  "title": "Symposium",
+  "pages": 33,
+  "lang": "en"
+ },
+ {
+  "slug": "tahafut-al-falasifa",
+  "title": "تهافت الفلاسفة",
+  "pages": 60,
+  "lang": "ar"
+ },
+ {
+  "slug": "tarikh-al-khulafa",
+  "title": "تاريخ الخلفاء",
+  "pages": 304,
+  "lang": "ar"
+ },
+ {
+  "slug": "tarikh-al-tabari",
+  "title": "تاريخ الطبري",
+  "pages": 966,
+  "lang": "ar"
+ },
+ {
+  "slug": "the-adventures-of-pinocchio",
+  "title": "The Adventures of Pinocchio",
+  "pages": 63,
+  "lang": "en"
+ },
+ {
+  "slug": "the-adventures-of-tom-sawyer-complete",
+  "title": "The Adventures of Tom Sawyer, Complete",
+  "pages": 97,
+  "lang": "en"
+ },
+ {
+  "slug": "the-analects-of-confucius-from-the-chinese-classics",
+  "title": "The Analects of Confucius (from the Chinese Classics)",
+  "pages": 30,
+  "lang": "en"
+ },
+ {
+  "slug": "the-first-book-of-adam-and-eve",
+  "title": "The First Book of Adam and Eve",
+  "pages": 45,
+  "lang": "en"
+ },
+ {
+  "slug": "the-four-million",
+  "title": "The Four Million",
+  "pages": 63,
+  "lang": "en"
+ },
+ {
+  "slug": "the-garden-party-and-other-stories",
+  "title": "The Garden Party, and Other Stories",
+  "pages": 75,
+  "lang": "en"
+ },
+ {
+  "slug": "the-genealogy-of-morals",
+  "title": "The Genealogy of Morals",
+  "pages": 58,
+  "lang": "en"
+ },
+ {
+  "slug": "the-hacker-crackdown-law-and-disorder-on-the-electronic-frontier",
+  "title": "The Hacker Crackdown: Law and Disorder on the Electronic Frontier",
+  "pages": 126,
+  "lang": "en"
+ },
+ {
+  "slug": "the-innocence-of-father-brown",
+  "title": "The innocence of Father Brown",
+  "pages": 89,
+  "lang": "en"
+ },
+ {
+  "slug": "the-invisible-man-a-grotesque-romance",
+  "title": "The Invisible Man: A Grotesque Romance",
+  "pages": 61,
+  "lang": "en"
+ },
+ {
+  "slug": "the-island-of-doctor-moreau",
+  "title": "The island of Doctor Moreau",
+  "pages": 51,
+  "lang": "en"
+ },
+ {
+  "slug": "the-king-in-yellow",
+  "title": "The King in Yellow",
+  "pages": 94,
+  "lang": "en"
+ },
+ {
+  "slug": "the-lady-with-the-dog-and-other-stories",
+  "title": "The Lady with the Dog and Other Stories",
+  "pages": 86,
+  "lang": "en"
+ },
+ {
+  "slug": "the-life-and-adventures-of-robinson-crusoe",
+  "title": "The Life and Adventures of Robinson Crusoe",
+  "pages": 107,
+  "lang": "en"
+ },
+ {
+  "slug": "the-lost-world",
+  "title": "The Lost World",
+  "pages": 85,
+  "lang": "en"
+ },
+ {
+  "slug": "the-marvelous-land-of-oz",
+  "title": "The Marvelous Land of Oz",
+  "pages": 62,
+  "lang": "en"
+ },
+ {
+  "slug": "the-metamorphoses-of-ovid-books-viii-xv",
+  "title": "The Metamorphoses of Ovid, Books VIII-XV",
+  "pages": 146,
+  "lang": "en"
+ },
+ {
+  "slug": "the-montessori-method",
+  "title": "The Montessori Method",
+  "pages": 135,
+  "lang": "en"
+ },
+ {
+  "slug": "the-online-world",
+  "title": "The Online World",
+  "pages": 89,
+  "lang": "en"
+ },
+ {
+  "slug": "the-philippine-islands-1493-1898-volume-33-1519-1522",
+  "title": "The Philippine Islands, 1493-1898, Volume 33, 1519-1522",
+  "pages": 100,
+  "lang": "en"
+ },
+ {
+  "slug": "the-problems-of-philosophy",
+  "title": "The Problems of Philosophy",
+  "pages": 44,
+  "lang": "en"
+ },
+ {
+  "slug": "the-prophet",
+  "title": "The Prophet",
+  "pages": 26,
+  "lang": "en"
+ },
+ {
+  "slug": "the-railway-children",
+  "title": "The Railway Children",
+  "pages": 84,
+  "lang": "en"
+ },
+ {
+  "slug": "the-real-mother-goose-1448",
+  "title": "The Real Mother Goose 1448",
+  "pages": 32,
+  "lang": "en"
+ },
+ {
+  "slug": "the-return-of-tarzan",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-scarecrow-of-oz",
+  "title": "",
+  "pages": 160
+ },
+ {
+  "slug": "the-scarlet-letter",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-school-for-scandal",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-secret-garden",
+  "title": "The Secret Garden",
+  "pages": 100,
+  "lang": "en"
+ },
+ {
+  "slug": "the-sex-side-of-life",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-shadow-line",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-sign-of-the-four",
+  "title": "The Sign of the Four",
+  "pages": 49,
+  "lang": "en"
+ },
+ {
+  "slug": "the-snow-image-and-other-twice-told-tales",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-song-celestial",
+  "title": "",
+  "pages": 70
+ },
+ {
+  "slug": "the-song-of-hiawatha",
+  "title": "The Song of Hiawatha",
+  "pages": 41,
+  "lang": "en"
+ },
+ {
+  "slug": "the-souls-of-black-folk",
+  "title": "The Souls of Black Folk",
+  "pages": 71,
+  "lang": "en"
+ },
+ {
+  "slug": "the-stark-munro-letters-being-series-of-twelve-letters-writt",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-story-of-doctor-dolittle",
+  "title": "The Story of Doctor Dolittle",
+  "pages": 37,
+  "lang": "en"
+ },
+ {
+  "slug": "the-strange-case-of-dr-jekyll-and-mr-hyde",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-time-machine",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-tragical-history-of-doctor-faustus",
+  "title": "The Tragical History of Doctor Faustus",
+  "pages": 30,
+  "lang": "en"
+ },
+ {
+  "slug": "the-tragical-history-of-doctor-faustus-from-the-quarto-of-16-2",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-troll-garden-and-selected-stories",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-turn-of-the-screw",
+  "title": "The Turn of the Screw",
+  "pages": 50,
+  "lang": "en"
+ },
+ {
+  "slug": "the-varieties-of-religious-experience",
+  "title": "",
+  "pages": 601
+ },
+ {
+  "slug": "the-waterloo-roll-call",
+  "title": "The Waterloo Roll Call",
+  "pages": 222,
+  "lang": "en"
+ },
+ {
+  "slug": "the-white-company",
+  "title": "",
+  "pages": 468
+ },
+ {
+  "slug": "the-wind-in-the-willows",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-wonderful-wizard-of-oz",
+  "title": "The Wonderful Wizard of Oz",
+  "pages": 50
+ },
+ {
+  "slug": "the-works-of-edgar-allan-poe-volume-2",
+  "title": "The Works of Edgar Allan Poe — Volume 2",
+  "pages": 101,
+  "lang": "en"
+ },
+ {
+  "slug": "the-works-of-henry-fielding-vol-12",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-works-of-the-right-honourable-edmund-burke-vol-03-of-12",
+  "title": "The Works of the Right Honourable Edmund Burke, Vol. 03 (of 12)",
+  "pages": 165,
+  "lang": "en"
+ },
+ {
+  "slug": "the-works-of-william-shakespeare-cambridge-edition-vol-5-of-",
+  "title": "",
+  "pages": 0
+ },
+ {
+  "slug": "the-younger-edda-also-called-snorre-s-edda-or-the-prose-edda",
+  "title": "The Younger Edda; Also called Snorre's Edda, or The Prose Edda",
+  "pages": 75,
+  "lang": "en"
+ },
+ {
+  "slug": "theaetetus",
+  "title": "Theaetetus",
+  "pages": 79,
+  "lang": "en"
+ },
+ {
+  "slug": "thoughts-of-marcus-aurelius-antoninus",
+  "title": "Thoughts of Marcus Aurelius Antoninus",
+  "pages": 82,
+  "lang": "en"
+ },
+ {
+  "slug": "three-men-in-a-boat-to-say-nothing-of-the-dog",
+  "title": "Three men in a boat (to say nothing of the dog)",
+  "pages": 79,
+  "lang": "en"
+ },
+ {
+  "slug": "through-the-looking-glass",
+  "title": "Through the Looking-Glass",
+  "pages": 41,
+  "lang": "en"
+ },
+ {
+  "slug": "up-from-slavery-an-autobiography",
+  "title": "Up from Slavery: An Autobiography",
+  "pages": 76,
+  "lang": "en"
+ },
+ {
+  "slug": "utilitarianism",
+  "title": "Utilitarianism",
+  "pages": 28,
+  "lang": "en"
+ },
+ {
+  "slug": "we",
+  "title": "We",
+  "pages": 79,
+  "lang": "en"
+ },
+ {
+  "slug": "white-fang",
+  "title": "White Fang",
+  "pages": 79,
+  "lang": "en"
+ },
+ {
+  "slug": "white-nights-and-other-stories",
+  "title": "White nights, and other stories",
+  "pages": 128,
+  "lang": "en"
+ },
+ {
+  "slug": "winnie-the-pooh",
+  "title": "Winnie-the-Pooh",
+  "pages": 40,
+  "lang": "en"
+ },
+ {
+  "slug": "sunan-abu-dawud",
+  "title": "سنن أبي داود",
+  "pages": 758,
+  "lang": "ar"
+ },
+ {
+  "slug": "al-adab-al-mufrad",
+  "title": "الأدب المفرد",
+  "pages": 150,
+  "lang": "ar"
+ },
+ {
+  "slug": "mukhtasar-sahih-muslim",
+  "title": "مختصر صحيح مسلم",
+  "pages": 300,
+  "lang": "ar"
+ },
+ {
+  "slug": "sahih-ibn-hibban",
+  "title": "صحيح ابن حبان",
+  "pages": 225,
+  "lang": "ar"
+ },
+ {
+  "slug": "sunan-al-tirmidhi",
+  "title": "سنن الترمذي",
+  "pages": 667,
+  "lang": "ar"
+ },
+ {
+  "slug": "sunan-darimi",
+  "title": "سنن الدارمي",
+  "pages": 463,
+  "lang": "ar"
+ },
+ {
+  "slug": "sahih-ibn-khuzaymah",
+  "title": "صحيح ابن خزيمة",
+  "pages": 632,
+  "lang": "ar"
+ },
+ {
+  "slug": "zad-al-maad",
+  "title": "زاد المعاد في هدي خير العباد",
+  "pages": 1030,
+  "lang": "ar"
+ },
+ {
+  "slug": "ilam-al-muwaqqiin",
+  "title": "إعلام الموقعين عن رب العالمين",
+  "pages": 774,
+  "lang": "ar"
+ },
+ {
+  "slug": "ihya-ulum-al-din",
+  "title": "إحياء علوم الدين",
+  "pages": 785,
+  "lang": "ar"
+ },
+ {
+  "slug": "sense-and-sensibility",
+  "title": "Sense and Sensibility",
+  "pages": 397,
+  "lang": "en"
+ },
+ {
+  "slug": "emma",
+  "title": "Emma",
+  "pages": 518,
+  "lang": "en"
+ },
+ {
+  "slug": "persuasion",
+  "title": "Persuasion",
+  "pages": 268,
+  "lang": "en"
+ },
+ {
+  "slug": "oliver-twist",
+  "title": "Oliver Twist",
+  "pages": 563,
+  "lang": "en"
+ },
+ {
+  "slug": "the-mysterious-island",
+  "title": "The Mysterious Island",
+  "pages": 704,
+  "lang": "en"
+ },
+ {
+  "slug": "resurrection",
+  "title": "Resurrection",
+  "pages": 612,
+  "lang": "en"
+ },
+ {
+  "slug": "the-importance-of-being-earnest",
+  "title": "The Importance of Being Earnest: A Trivial Comedy for Serious People",
+  "pages": 88,
+  "lang": "en"
+ },
+ {
+  "slug": "the-last-of-the-mohicans",
+  "title": "The Last of the Mohicans; A narrative of 1757",
+  "pages": 495,
+  "lang": "en"
+ },
+ {
+  "slug": "father-goriot",
+  "title": "Father Goriot",
+  "pages": 340,
+  "lang": "en"
+ },
+ {
+  "slug": "the-red-and-the-black",
+  "title": "The Red and the Black: A Chronicle of 1830",
+  "pages": 656,
+  "lang": "en"
+ },
+ {
+  "slug": "dead-souls",
+  "title": "Dead Souls",
+  "pages": 469,
+  "lang": "en"
+ },
+ {
+  "slug": "the-communist-manifesto",
+  "title": "The Communist Manifesto",
+  "pages": 45,
+  "lang": "en"
+ },
+ {
+  "slug": "aesops-fables",
+  "title": "Aesop's Fables; a new translation",
+  "pages": 171,
+  "lang": "en"
+ },
+ {
+  "slug": "the-thirty-nine-steps",
+  "title": "The Thirty-Nine Steps",
+  "pages": 131,
+  "lang": "en"
+ },
+ {
+  "slug": "a-room-with-a-view",
+  "title": "A Room with a View",
+  "pages": 252,
+  "lang": "en"
+ },
+ {
+  "slug": "the-metamorphosis",
+  "title": "Metamorphosis",
+  "pages": 64,
+  "lang": "en"
+ },
+ {
+  "slug": "the-woman-in-white",
+  "title": "The Woman in White",
+  "pages": 808,
+  "lang": "en"
+ },
+ {
+  "slug": "hard-times",
+  "title": "Hard Times",
+  "pages": 356,
+  "lang": "en"
+ },
+ {
+  "slug": "the-scarlet-pimpernel",
+  "title": "The Scarlet Pimpernel",
+  "pages": 307,
+  "lang": "en"
+ },
+ {
+  "slug": "jude-the-obscure",
+  "title": "Jude the Obscure",
+  "pages": 512,
+  "lang": "en"
+ }
 ]
