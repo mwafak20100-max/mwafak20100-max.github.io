@@ -19,11 +19,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p /tmp/p
-          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'prayer.zip' -D /tmp/p --clobber
+          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'prayer*.zip' -D /tmp/p --clobber
           ls -la /tmp/p
       - name: Unpack it
         run: |
-          unzip -o -q /tmp/p/prayer.zip -d .
+          for f in $(ls /tmp/p/*.zip | sort); do unzip -o -q "$f" -d .; done
           ls -la prayer-times
           wc -c prayer-times/index.html prayer-times/sw.js
       - name: Ad slot path and home page card
