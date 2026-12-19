@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المصحف كامل: مصحف المدينة بالصور مع التلاوة</title>
+<meta name="description" content="المصحف كامل بصور صفحات مصحف المدينة النبوية، مع تلاوة آية آية والصفحة تتقلب لوحدها مع الصوت، وبعد ما تحمّل الصفحات بيشتغل من غير إنترنت.">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/quran/">
+<meta property="og:title" content="المصحف كامل — مصحف المدينة بالصور مع التلاوة">
+<meta property="og:description" content="٦٠٤ صفحة مصحف بالصور، تلاوة آية آية، والصفحة تتقلب لوحدها مع الصوت. بيشتغل من غير إنترنت بعد التحميل.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<meta name="theme-color" content="#ffffff">
+<style>
+.q-wrap{padding-bottom:40px}
+.q-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0 0}
+.q-nav{display:flex;align-items:center;gap:8px}
+.q-nav button{min-width:44px;height:44px;padding:0 14px;border-radius:12px;border:1px solid #d7dbe3;background:#fbfcfe;font:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer;color:var(--ink)}
+.q-nav button:active{background:#eef2f9}
+.q-pg{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.q-pg input{width:74px;padding:9px 8px;border:1px solid #d7dbe3;border-radius:10px;font:inherit;font-size:16px;text-align:center;background:#fbfcfe;color:var(--ink)}
+.q-nav .q-z{width:40px;min-width:40px;padding:0;height:40px;border-radius:10px;font-size:20px;font-weight:700;color:#374151}
+.q-jump{display:flex;gap:8px;flex-wrap:wrap}
+.q-jump select{max-width:220px}
+.q-stage{position:relative;margin:14px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;overflow:hidden}
+.q-stage img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#fff;margin:0 auto;touch-action:pan-y}
+.q-stage.night{background:#111;border-color:#222}
+.q-stage.night img{filter:invert(1)}
+.q-load{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.72);font-size:15px;color:#374151}
+.q-load.on{display:flex}
+.q-play{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0 0}
+.q-play .btn{min-width:150px}
+.q-play select{max-width:230px}
+.q-now{flex:1 1 100%;font-size:14.5px;color:var(--muted)}
+.q-ayah{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0 0}
+.q-ayah .ref{font-size:13.5px;color:#2563eb;font-weight:700;margin:0 0 6px}
+.q-ayah .txt{font-size:22px;line-height:2.05;margin:0;direction:rtl}
+.q-ayah .txt .bsm{color:#4b5563}
+.q-ayah.empty{display:none}
+.q-offline{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0 0}
+.q-offline h2{font-size:17px;margin:0 0 6px}
+.q-offline p{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
+.q-offline .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0}
+.q-offline .btn{min-width:170px}
+.q-bar{height:8px;background:#eef1f6;border-radius:99px;overflow:hidden;margin:12px 0 0;display:none}
+.q-bar.on{display:block}
+.q-bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.q-note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.q-credits{font-size:13.5px;color:var(--muted);margin:22px 0 0;line-height:1.9}
+.q-credits a{color:var(--muted)}
+@media (max-width:520px){
+  .q-tools{padding:10px}
+  .q-nav{width:100%;justify-content:space-between}
+  .q-jump{width:100%}
+  .q-jump select{max-width:100%;flex:1 1 120px}
+  .q-ayah .txt{font-size:20px;line-height:2}
+  .q-nav button{height:40px;padding:0 12px;font-size:14px}
+  .q-stage img{max-height:70vh}
+}
+</style>
+</head>
+<body><div class="wrap q-wrap">
+<header><div class="brand"><img src="/assets/img/icon-64.png" alt="">Browser Tools</div><a class="langbtn" href="/#tools">كل الأدوات</a></header>
+
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">أدوات</a> / <span>المصحف</span></p>
+<h1>المصحف كامل</h1>
+<p class="lead">٦٠٤ صفحة من مصحف المدينة النبوية بالصور، مع التلاوة آية آية: الصفحة تتقلب لوحدها لما الآية تبقى في صفحة تانية. بعد ما تحمّل الصفحات بتشتغل من غير إنترنت.</p>
+
+<div class="q-tools">
+  <div class="q-nav">
+    <button type="button" id="prev" aria-label="الصفحة السابقة" title="الصفحة السابقة">السابقة</button>
+    <div class="q-pg"><input id="pgnum" type="number" min="1" max="604" inputmode="numeric" value="1" aria-label="رقم الصفحة"><span>من ٦٠٤</span></div>
+    <button type="button" id="next" aria-label="الصفحة التالية" title="الصفحة التالية">التالية</button>
+  </div>
+  <div class="q-jump">
+    <select id="surah" aria-label="اختار السورة"></select>
+    <select id="juz" aria-label="اختار الجزء"></select>
+    <button type="button" id="zoomout" class="q-z" aria-label="تصغير الصفحة" title="تصغير">−</button>
+    <button type="button" id="zoomin" class="q-z" aria-label="تكبير الصفحة" title="تكبير">+</button>
+  </div>
+</div>
+
+<div class="q-stage" id="stage">
+  <img id="pimg" alt="صفحة المصحف" src="/quran/pages/1.png" width="1280" height="2071">
+  <div class="q-load" id="pload">بتحميل الصفحة…</div>
+</div>
+
+<div class="q-play">
+  <button type="button" class="btn" id="play">تشغيل التلاوة</button>
+  <select id="reciter" aria-label="اختار القارئ"></select>
+  <button type="button" class="btn ghost" id="night" aria-label="وضع ليلي">وضع ليلي</button>
+  <div class="q-now" id="now">التلاوة بتشتغل من أول آية في الصفحة، والصفحة بتتقلب لوحدها.</div>
+</div>
+
+<div class="q-ayah empty" id="ayahbar">
+  <p class="ref" id="ayahref"></p>
+  <p class="txt" id="ayahtxt"></p>
+</div>
+
+<div class="q-offline">
+  <h2>الاستخدام من غير إنترنت</h2>
+  <p id="offstat">بتحميل حالة التحميل…</p>
+  <div class="row">
+    <button type="button" class="btn ghost" id="dlall">حمّل كل الصفحات</button>
+    <button type="button" class="btn ghost" id="dlclear">امسح التحميل</button>
+  </div>
+  <div class="q-bar" id="dlbar"><i id="dlfill"></i></div>
+  <p class="q-note">التلاوة بتتحفظ لوحدها أول ما تسمعها، فبعد كده بتشتغل من غير نت.</p>
+</div>
+
+<p class="q-credits">
+  صور الصفحات: مصحف المدينة النبوية، طبعة مجمع الملك فهد لطباعة المصحف الشريف.<br>
+  النص: مشروع تنزيل للقرآن الكريم (tanzil.net)، رواية حفص عن عاصم.<br>
+  التلاوة: مشاري راشد العفاسي، ومحمود خليل الحصري، ومحمد صديق المنشاوي، وعبد الباسط عبد الصمد — من everyayah.com.
+</p>
+
+<footer>
+  <p class="footline">المصحف بيفتح من غير إنترنت بعد تحميل الصفحات. <a href="/prayer-times/">مواقيت الصلاة</a> · <a href="/books/">كتب مجانية</a> · <a href="/#tools">أدوات تانية</a>.</p>
+</footer>
+</div>
+<script src="/assets/adslot.js?v=12" defer></script>
+<script src="/quran/app.js?v=1" defer></script>
+</body>
+</html>
