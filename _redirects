@@ -26,3 +26,6 @@
 # land there instead of a 404.
 /programs/  /#programs  301
 /programs  /#programs  301
+
+# Yandex Webmaster verification file must answer 200 at its .html URL.
+/yandex_7f51d16a3631d5fa.html  /yandex_7f51d16a3631d5fa  200
