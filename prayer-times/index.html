@@ -35,7 +35,8 @@
 .pt-tbl tr.now{background:#eef4ff}
 .pt-tbl tr.now .nm,.pt-tbl tr.now .tm{color:#1d4ed8}
 .pt-sub{font-size:14px;color:var(--muted);margin:10px 0 0}
-.pt-week table{font-size:15px}
+.pt-week table{font-size:15px;min-width:430px}
+.pt-week th,.pt-week td{white-space:nowrap}
 .pt-week th,.pt-week td{padding:8px 6px}
 .pt-week td{font-variant-numeric:tabular-nums}
 .pt-zikr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;display:flex;gap:12px;align-items:center;justify-content:space-between}
@@ -391,12 +392,11 @@ function render(){
   for(k=0;k<ORDER.length;k++) seq.push({k:ORDER[k],d:t2[ORDER[k]]});
   nextRef=null;
   for(k=0;k<seq.length;k++){ if(seq[k].d>now){ nextRef=seq[k]; break; } }
-  var cur=null;
-  for(k=0;k<ORDER.length;k++){ if(t[ORDER[k]]<=now) cur=ORDER[k]; }
+  var mark=nextRef?nextRef.k:null;
   document.querySelectorAll('#tbl tr').forEach(function(tr){
-    tr.classList.toggle('now', !!cur && tr.getAttribute('data-k')===cur);
+    tr.classList.toggle('now', !!mark && tr.getAttribute('data-k')===mark);
   });
-  renderZikr((cur||'none')+'@'+ymd.join('-'));
+  renderZikr((mark||'none')+'@'+ymd.join('-'));
   tick();
   document.getElementById('methodnote').textContent='طريقة الحساب: '+METHODS[mk].name+
     (asrF===2?' · العصر على المذهب الحنفي':' · العصر على مذهب الجمهور')+
