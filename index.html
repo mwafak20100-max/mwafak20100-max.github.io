@@ -104,6 +104,19 @@
 <link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/">
 <link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/">
+<style>
+/* بانر المصحف في أول الصفحة الرئيسية */
+.quran-hero{display:block;position:relative;overflow:hidden;margin:18px 0 4px;padding:20px 18px;border-radius:18px;
+ background:linear-gradient(135deg,#0f5132,#1b7a4b 55%,#2e9e63);color:#fff;text-decoration:none;
+ box-shadow:0 10px 26px rgba(15,81,50,.22);border:1px solid rgba(255,255,255,.18)}
+.quran-hero:hover{color:#fff;text-decoration:none}
+.quran-hero:before{content:"";position:absolute;left:-40px;bottom:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.quran-hero .qh-kicker{display:inline-block;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.18);padding:4px 11px;border-radius:99px}
+.quran-hero .qh-title{display:block;font-size:24px;line-height:1.35;margin:10px 0 6px;font-weight:800}
+.quran-hero .qh-sub{display:block;font-size:15px;line-height:1.7;color:#e9f7ef;max-width:48ch}
+.quran-hero .qh-cta{display:inline-block;margin-top:13px;background:#fff;color:#0f5132;font-weight:800;padding:11px 20px;border-radius:12px;font-size:15px}
+@media(max-width:520px){.quran-hero{padding:16px 14px;border-radius:16px}.quran-hero .qh-title{font-size:21px}.quran-hero .qh-sub{font-size:14px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -126,7 +139,14 @@
     <h1>أدوات صغيرة بتشتغل في المتصفح.</h1>
     <p class="lead">الحاجات اللي الناس بتتعطّل فيها فعلاً: الصور، ورموز <span class="ltr">QR</span>، وملفات <span class="ltr">JSON</span>.
     مفيش رفع، مفيش تثبيت، ومفيش حساب.</p>
-<nav class="sections" aria-label="أقسام الموقع">
+<a class="quran-hero" href="/quran/">
+      <span class="qh-kicker">المصحف الشريف</span>
+      <strong class="qh-title">المصحف الكامل بدون إنترنت</strong>
+      <span class="qh-sub">٦٠٤ صفحة من مصحف المدينة النبوية بالصور، مع التلاوة آية آية من ٣٠ قارئًا، والصفحة تتقلب لوحدها مع الصوت. تحمّل الصفحات مرة واحدة وتقرأ في أي وقت بدون نت.</span>
+      <span class="qh-cta">افتح المصحف ←</span>
+    </a>
+
+    <nav class="sections" aria-label="أقسام الموقع">
 <a href="/books/"><b>كتب PDF مجانية</b><span>٥٩٦ كتاب عربي وإنجليزي، تحميل مباشر.</span></a>
 <a href="/learn/"><b>مصادر التعلّم</b><span>طب وهندسة وصيدلة ومحاسبة وحاسبات.</span></a>
 <a href="/research/"><b>الأبحاث والمشاريع</b><span>مواضيع وأفكار ومنح وطريقة الكتابة.</span></a>
@@ -157,8 +177,8 @@
 
 <h2 id="tools" style="font-size:20px;margin:26px 0 8px">أدوات المتصفح</h2>
     <div class="card">
-      <h2 style="font-size:19px;margin:0 0 6px"><a href="/quran/">المصحف كامل بالصور والتلاوة</a></h2>
-      <p style="margin:0">٦٠٤ صفحة من مصحف المدينة النبوية، مع تلاوة آية آية والصفحة تتقلب لوحدها مع الصوت، وبيشتغل من غير إنترنت بعد التحميل.</p>
+      <h2 style="font-size:19px;margin:0 0 6px"><a href="/quran/">المصحف الكامل بدون إنترنت</a></h2>
+      <p style="margin:0">٦٠٤ صفحة من مصحف المدينة النبوية، مع تلاوة آية آية من ٣٠ قارئًا والصفحة تتقلب لوحدها مع الصوت، وبيشتغل بدون إنترنت بعد التحميل.</p>
     </div>
     <div class="card">
       <h2 style="font-size:19px;margin:0 0 6px"><a href="/prayer-times/">مواقيت الصلاة والتاريخ الهجري</a></h2>
