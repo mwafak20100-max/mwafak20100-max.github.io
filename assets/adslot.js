@@ -16,6 +16,13 @@
  *
  * The zone also loads only on the Cloudflare Pages host. GitHub Pages
  * keeps serving the same files with no ads at all.
+ *
+ * ONE BOX PER PAGE. The site carries a single banner on a page, never two:
+ * the box under the title is the whole ad load of a content page. A second
+ * in-content unit used to run on the book, research, learning, school and
+ * code pages; it was taken out because two units on one page is what makes
+ * a free site feel like a trap, and the pages that carry the download are
+ * already covered by the one ad on the download page.
  */
 var AD_ENABLED = false;
 var AD_PRO_BUTTON = false;
@@ -221,90 +228,115 @@ function adZoneFor(viewWidth) {
   }
 })();
 
-/* ---- second, in-content unit ---------------------------------------- *
- * One 300x250 banner inside the article body on the content sections
- * (books, research, learn, school and the Arabic code pages) only. It sits after the second section heading, well below the top
- * banner and away from the download button, so the page never shows two
- * ads at once in the same view. */
+/* ---- related programs ------------------------------------------------ *
+ * A program page ends with the other programs that do the same kind of
+ * job, the way the big download sites close a page with "Similar:" or
+ * "Top downloads". Same-origin links only: a program page still loads
+ * nothing from another server.
+ *
+ * It skips itself, skips anything the page already links to, and stays
+ * quiet when the page is not a program page.
+ */
 (function () {
-  var INLINE_KEY = "41f0308c6df8ce7a05c6f2a0c812e167";
-  var INLINE_W = 300;
-  var INLINE_H = 250;
-  if (!/(^|\.)pages\.dev$/.test(location.hostname)) return;
-  var path = location.pathname;
-  var allowed = ["/books/", "/research/", "/learn/", "/school/", "/ar/codes/", "/ar/game-codes/"].some(function (p) { return path.indexOf(p) === 0; });
-  if (!allowed) return;
-  if (window.innerWidth < 360) return;
+  var GROUPS = [
+    { en: "PDF programs", ar: "برامج PDF",
+      items: [["/pdfmate/", "PDFMate"], ["/pdfslim/", "PdfSlim"], ["/pdftarget/", "PDFTarget"],
+              ["/pdfpages/", "PdfPages"], ["/pdftoimages/", "PdfToImages"], ["/picstopdf/", "PicsToPdf"],
+              ["/jpg2pdf/", "JPG2PDF"], ["/invoicemate/", "InvoiceMate"]] },
+    { en: "Image programs", ar: "برامج الصور",
+      items: [["/imagemate/", "ImageMate"], ["/resizemate/", "ResizeMate"], ["/collagekit/", "CollageKit"],
+              ["/gridsplit/", "GridSplit"], ["/sizefit/", "SizeFit"], ["/squeezemate/", "SqueezeMate"]] },
+    { en: "Audio programs", ar: "برامج الصوت",
+      items: [["/audiomate/", "AudioMate"], ["/toneclip/", "ToneClip"], ["/audioshift/", "AudioShift"],
+              ["/cueshift/", "CueShift"]] },
+    { en: "Video programs", ar: "برامج الفيديو",
+      items: [["/videosqueeze/", "VideoSqueeze"], ["/videotrim/", "VideoTrim"], ["/videogif/", "VideoGif"]] },
+    { en: "Files and duplicates", ar: "الملفات والتكرار",
+      items: [["/dupfinder/", "DupFinder"], ["/dupshift/", "DupShift"], ["/nameshift/", "NameShift"],
+              ["/shredmate/", "ShredMate"]] },
+    { en: "Auto clicking", ar: "النقر التلقائي",
+      items: [["/clickmate/", "ClickMate"], ["/auto-clicker/", "How to auto click"]] }
+  ];
+
+  function norm(p) { return p.length > 1 ? p.replace(/\/+$/, "") + "/" : "/"; }
 
   function build() {
-    if (document.getElementById("ad-slot-inline")) return true;
-    var main = document.querySelector("main") || document.body;
-    var heads = main.querySelectorAll("h2");
-    if (heads.length === 0) return true;
-    var anchor = heads.length > 1 ? heads[1] : heads[0];
-    var ar = (document.documentElement.lang || "en").indexOf("ar") === 0;
+    var here = norm(location.pathname.replace(/index\.html$/, ""));
+    var group = null;
+    for (var i = 0; i < GROUPS.length; i++) {
+      for (var j = 0; j < GROUPS[i].items.length; j++) {
+        if (GROUPS[i].items[j][0] === here) { group = GROUPS[i]; break; }
+      }
+      if (group) break;
+    }
+    if (!group) return true;
+    if (document.querySelector("[data-rel-programs]")) return true;
+
+    var seen = {};
+    Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
+      try { seen[norm(new URL(a.href, location.href).pathname)] = true; } catch (e) {}
+    });
+
+    var picks = [];
+    for (var k = 0; k < group.items.length && picks.length < 5; k++) {
+      var href = group.items[k][0];
+      if (href === here || seen[href]) continue;
+      picks.push(group.items[k]);
+    }
+    if (picks.length === 0) return true;
+
+    function links() {
+      var frag = document.createDocumentFragment();
+      picks.forEach(function (it, n) {
+        if (n) frag.appendChild(document.createTextNode(" · "));
+        var a = document.createElement("a");
+        a.href = it[0];
+        a.textContent = it[1];
+        frag.appendChild(a);
+      });
+      return frag;
+    }
 
     var box = document.createElement("div");
-    box.className = "adbox";
-    box.setAttribute("role", "complementary");
-    box.setAttribute("aria-label", ar ? "إعلان" : "Advertisement");
-    box.style.cssText = "max-width:320px;margin:30px auto;padding:0 4px;text-align:center;height:auto;overflow:visible";
+    box.className = "card";
+    box.setAttribute("data-rel-programs", "1");
+    box.style.cssText = "margin-top:26px";
 
-    var tag = document.createElement("div");
-    tag.className = "adtag";
-    tag.style.cssText = "font-size:10px;letter-spacing:.12em;color:#9aa3af;margin-bottom:6px;text-transform:uppercase";
-    tag.textContent = ar ? "إعلان" : "AD";
+    var en = document.createElement("div");
+    en.className = "en";
+    var enT = document.createElement("b");
+    enT.style.cssText = "display:block;margin-bottom:6px";
+    enT.textContent = "Other programs";
+    en.appendChild(enT);
+    en.appendChild(links());
 
-    var slot = document.createElement("div");
-    slot.id = "ad-slot-inline";
-    slot.className = "adslot";
-    slot.style.cssText = "min-height:" + INLINE_H + "px;display:flex;justify-content:center;overflow:hidden";
+    var ar = document.createElement("div");
+    ar.className = "ar";
+    var arT = document.createElement("b");
+    arT.style.cssText = "display:block;margin-bottom:6px";
+    arT.textContent = "برامج تانية";
+    ar.appendChild(arT);
+    ar.appendChild(links());
 
-    box.appendChild(tag);
-    box.appendChild(slot);
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
-    else main.appendChild(box);
+    box.appendChild(en);
+    box.appendChild(ar);
 
-    var conf = document.createElement("script");
-    conf.type = "text/javascript";
-    conf.text = "atOptions = {'key':'" + INLINE_KEY + "','format':'iframe','height':" + INLINE_H + ",'width':" + INLINE_W + ",'params':{}};";
-    slot.appendChild(conf);
-
-    var tagScript = document.createElement("script");
-    tagScript.type = "text/javascript";
-    tagScript.setAttribute("data-cfasync", "false");
-    tagScript.src = "https://bauval.org/22/" + INLINE_KEY;
-
-    var realWrite = document.write;
-    var realWriteln = document.writeln;
-    var restored = false;
-    function restore() {
-      if (restored) return;
-      restored = true;
-      document.write = realWrite;
-      document.writeln = realWriteln;
+    var footer = document.querySelector(".wrap > footer") || document.querySelector("footer");
+    if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer);
+    else {
+      var host = document.querySelector("main") || document.querySelector(".wrap") || document.body;
+      host.appendChild(box);
     }
-    document.write = document.writeln = function (html) {
-      slot.insertAdjacentHTML("beforeend", String(html));
-    };
-    tagScript.onload = restore;
-    tagScript.onerror = restore;
-    setTimeout(restore, 5000);
-    slot.appendChild(tagScript);
-
-    var looks = 0;
-    var watcher = setInterval(function () {
-      var filled = !!(slot.querySelector("iframe, img, ins, object, embed"));
-      if (filled) { box.style.display = ""; clearInterval(watcher); return; }
-      looks += 1;
-      if (looks === 9) box.style.display = "none";
-      if (looks >= 40) clearInterval(watcher);
-    }, 700);
     return true;
   }
 
-  var tries = 0;
-  var timer = setInterval(function () {
-    if (build() || ++tries > 40) clearInterval(timer);
-  }, 250);
+  function start() {
+    var tries = 0;
+    var timer = setInterval(function () {
+      if (build() || ++tries > 40) clearInterval(timer);
+    }, 150);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
