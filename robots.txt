@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://mwafak-tools.pages.dev/sitemap.xml
 Sitemap: https://mwafak-tools.pages.dev/sitemap-books.xml
+Sitemap: https://mwafak-tools.pages.dev/sitemap-school.xml

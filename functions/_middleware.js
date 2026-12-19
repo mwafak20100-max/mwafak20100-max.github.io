@@ -897,12 +897,72 @@ async function rewriteDownloadLinks(html, baseUrl, db) {
   });
 }
 
+/* ---------- school book requests ------------------------------------ */
+
+/* A student asks for a book that is not on the school pages yet. One small
+table, no IP address and no cookie stored, same as the short links. */
+async function ensureRequestTable(env) {
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS book_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, stage TEXT, note TEXT, created_at TEXT NOT NULL)"
+  ).run();
+}
+
+function cleanText(value, max) {
+  return String(value == null ? "" : value)
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
+async function handleBookRequest(request, env) {
+  if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
+  if (!env.DB) return json({ ok: false, error: "storage" }, 503);
+  let body;
+  try {
+    body = await request.json();
+  } catch (e) {
+    return json({ ok: false, error: "body" }, 400);
+  }
+  const title = cleanText(body && body.title, 200);
+  const stage = cleanText(body && body.stage, 120);
+  const note = cleanText(body && body.note, 500);
+  if (title.length < 2) return json({ ok: false, error: "title" }, 400);
+  try {
+    await ensureRequestTable(env);
+    const since = new Date(Date.now() - 86400000).toISOString();
+    const today = await env.DB.prepare("SELECT COUNT(*) AS n FROM book_requests WHERE created_at >= ?").bind(since).first();
+    if (today && today.n > 500) return json({ ok: false, error: "busy" }, 429);
+    await env.DB.prepare(
+      "INSERT INTO book_requests (title, stage, note, created_at) VALUES (?, ?, ?, ?)"
+    ).bind(title, stage, note, new Date().toISOString()).run();
+    return json({ ok: true });
+  } catch (e) {
+    return json({ ok: false, error: "server" }, 500);
+  }
+}
+
+async function handleBookRequests(url, env) {
+  if (!env.DB) return json({ ok: false, error: "storage" }, 503);
+  await ensureSchema(env);
+  const stored = await adminKey(env);
+  const given = url.searchParams.get("key");
+  if (!stored || !given || !sameKey(given, stored)) return json({ ok: false, error: "forbidden" }, 403);
+  await ensureRequestTable(env);
+  const rows = await env.DB.prepare(
+    "SELECT title, stage, note, created_at FROM book_requests ORDER BY created_at DESC LIMIT 200"
+  ).all();
+  return json({ ok: true, requests: (rows && rows.results) || [] });
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
   const path = url.pathname;
 
   try {
+    if (path === "/api/book-request") return await handleBookRequest(request, env);
+    if (path === "/api/book-requests") return await handleBookRequests(url, env);
     if (path === "/api/links") return await handleCreate(request, env);
     if (path === "/api/links/delete") return await handleDelete(request, env);
     if (path.startsWith("/api/")) return json({ ok: false, error: "not_found" }, 404);
@@ -981,7 +1041,7 @@ export async function onRequest(context) {
   try {
     if (request.method !== "GET") return response;
     if (!response || response.status !== 200) return response;
-    const staticContentPath = /^\/(books|learn|research|templates|ar\/game-codes)\//.test(path);
+    const staticContentPath = /^\/(books|learn|research|templates|school|ar\/game-codes)\//.test(path);
     const downloadContentPath = /^\/(books|templates)\//.test(path);
     const analyticsPath = /^\/(books|learn|spin|shortener|ar\/game-codes)\//.test(path);
     const programPath = /^\/[a-z0-9-]+\/?$/.test(path);

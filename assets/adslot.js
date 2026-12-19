@@ -29,7 +29,8 @@ var AD_PATHS = [
 ];
 
 var AD_PREFIXES = [
-  "/research/", "/books/", "/learn/", "/ar/codes/", "/ar/game-codes/", "/ar/games/"
+  "/research/", "/books/", "/learn/", "/ar/codes/", "/ar/game-codes/", "/ar/games/",
+  "/school/"
 ];
 
 /* Two zones, one per screen size: the 728x90 banner on a wide screen and
