@@ -337,7 +337,7 @@
       var qp = parseInt(localStorage.getItem('quran.page'), 10);
       if (qp >= 1 && qp <= PAGE_MAX) start = qp;
       var qr = parseInt(localStorage.getItem('quran.reciter'), 10);
-      if (qr >= 0 && qr < 4) rec = qr;
+      if (qr >= 0) rec = qr;
       if (localStorage.getItem('quran.night') === '1') {
         $('stage').classList.add('night');
         $('night').textContent = 'وضع نهاري';
@@ -346,12 +346,13 @@
     var m = /#p=(\d+)/.exec(location.hash);
     if (m) start = parseInt(m[1], 10);
 
-    fetch(BASE + 'data/index.json').then(function (r) { return r.json(); }).then(function (data) {
+    fetch(BASE + 'data/index.json?v=2').then(function (r) { return r.json(); }).then(function (data) {
       idx = data;
       offsets = [];
       var acc = 0;
       for (var i = 0; i < idx.surahs.length; i++) { offsets.push(acc); acc += idx.surahs[i].ayat; }
       fillSelects();
+      if (rec >= idx.reciters.length) rec = 0;
       $('reciter').value = String(rec);
       bind();
       goPage(start);
