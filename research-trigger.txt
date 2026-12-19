@@ -1,4 +1,6 @@
 
+retry author pages publish 2026-12-19 03:58
+
 author pages rebuilt with fixed mapping 2026-12-19 03:54
 
 fix author mapping in books-catalog 2026-12-19 03:46
