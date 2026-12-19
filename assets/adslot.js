@@ -79,6 +79,20 @@ function adZoneFor(viewWidth) {
   /* Pages that load common.js get their box from PT.mountAd. Pages that do
      not (the guide and program pages) get one built here, in the same shape
      and in the same place: at the top of the content. */
+  /* The ad sits under the page title and its intro line, not above them:
+     on a phone the first thing a visitor reads should be the page itself. */
+  function slotAnchor(host) {
+    var h1 = host.querySelector ? host.querySelector("h1") : null;
+    if (!h1) h1 = document.querySelector("h1");
+    if (!h1 || !h1.parentNode) return null;
+    var ref = h1.nextElementSibling;
+    if (ref && ref.tagName === "P") {
+      var t = (ref.textContent || "").trim();
+      if (t.length > 0 && t.length < 700) ref = ref.nextElementSibling;
+    }
+    return { parent: h1.parentNode, ref: ref || h1.nextSibling };
+  }
+
   function mount() {
     if (document.getElementById("ad-slot")) return true;
     var box = document.createElement("div");
@@ -95,18 +109,15 @@ function adZoneFor(viewWidth) {
     var slot = document.createElement("div");
     slot.id = "ad-slot";
     slot.className = "adslot";
-    slot.style.cssText = "min-height:90px;display:flex;justify-content:center;overflow:hidden";
+    slot.style.cssText = "display:flex;justify-content:center";
 
     box.appendChild(tag);
     box.appendChild(slot);
 
-    var main = document.querySelector("main");
-    if (main) main.insertBefore(box, main.firstChild);
-    else {
-      var bar = document.querySelector(".sitebar") || document.querySelector("header");
-      if (bar && bar.parentNode) bar.parentNode.insertBefore(box, bar.nextSibling);
-      else document.body.insertBefore(box, document.body.firstChild);
-    }
+    var host = document.querySelector("main") || document.querySelector(".wrap") || document.body;
+    var spot = slotAnchor(host);
+    if (spot) spot.parent.insertBefore(box, spot.ref);
+    else host.insertBefore(box, host.firstChild);
     return true;
   }
 
@@ -118,16 +129,11 @@ function adZoneFor(viewWidth) {
   function hoist() {
     Array.prototype.forEach.call(document.querySelectorAll(".adbox"), function (b) {
       var host = b.parentNode;
-      if (!host || host.firstElementChild === b) return;
-      if (host.tagName === "MAIN") {
-        host.insertBefore(b, host.firstElementChild);
-        return;
-      }
-      /* The guide pages (the research section) have no <main>, so the box
-         lands at the end of .wrap: below the whole article. Lift it above
-         the page title, so the banner still sits above the content. */
-      var title = host.querySelector ? host.querySelector("h1") : null;
-      if (title && title.parentNode === host) host.insertBefore(b, title);
+      if (!host) return;
+      var spot = slotAnchor(host);
+      if (!spot || spot.parent !== host) return;
+      if (b.nextElementSibling === spot.ref) return;
+      host.insertBefore(b, spot.ref);
     });
   }
 
@@ -139,7 +145,6 @@ function adZoneFor(viewWidth) {
     slot.setAttribute("data-ad", "on");
 
     var zone = adZoneFor(window.innerWidth);
-    slot.style.minHeight = zone.height + "px";
 
     /* The Adsterra tag goes straight into the page, inside the slot:
        Adsterra's terms do not allow their tag inside an iframe we build. */
@@ -189,7 +194,7 @@ function adZoneFor(viewWidth) {
         return;
       }
       looks += 1;
-      if (looks === 9 && box) box.style.display = "none";
+      if (looks === 5 && box) box.style.display = "none";
       if (looks >= 85) clearInterval(watcher);
     }, 700);
 

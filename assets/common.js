@@ -104,6 +104,20 @@
    * false nothing is inserted: no box, no gap. The switch lives in
    * assets/ads.js.
    */
+  /* The ad sits under the page title and its intro line, not above them:
+     on a phone the first thing a visitor reads should be the page itself. */
+  function slotAnchor(host) {
+    var h1 = host.querySelector ? host.querySelector("h1") : null;
+    if (!h1) h1 = document.querySelector("h1");
+    if (!h1 || !h1.parentNode) return null;
+    var ref = h1.nextElementSibling;
+    if (ref && ref.tagName === "P") {
+      var t = (ref.textContent || "").trim();
+      if (t.length > 0 && t.length < 700) ref = ref.nextElementSibling;
+    }
+    return { parent: h1.parentNode, ref: ref || h1.nextSibling };
+  }
+
   PT.mountAd = function (main, ar) {
     if (!window.AD_ENABLED) return null;
 
@@ -140,7 +154,9 @@
       box.appendChild(btn);
     }
 
-    main.appendChild(box);
+    var spot = slotAnchor(main);
+    if (spot) spot.parent.insertBefore(box, spot.ref);
+    else main.insertBefore(box, main.firstChild);
     return slot;
   };
 

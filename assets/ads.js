@@ -64,6 +64,20 @@ var AD_ZONE = {
   /* Pages that load common.js get their box from PT.mountAd. Pages that do
      not (the guide and program pages) get one built here, in the same shape
      and in the same place: above the footer. */
+  /* The ad sits under the page title and its intro line, not above them:
+     on a phone the first thing a visitor reads should be the page itself. */
+  function slotAnchor(host) {
+    var h1 = host.querySelector ? host.querySelector("h1") : null;
+    if (!h1) h1 = document.querySelector("h1");
+    if (!h1 || !h1.parentNode) return null;
+    var ref = h1.nextElementSibling;
+    if (ref && ref.tagName === "P") {
+      var t = (ref.textContent || "").trim();
+      if (t.length > 0 && t.length < 700) ref = ref.nextElementSibling;
+    }
+    return { parent: h1.parentNode, ref: ref || h1.nextSibling };
+  }
+
   function mount() {
     if (document.getElementById("ad-slot")) return true;
     var box = document.createElement("div");
@@ -80,14 +94,15 @@ var AD_ZONE = {
     var slot = document.createElement("div");
     slot.id = "ad-slot";
     slot.className = "adslot";
-    slot.style.cssText = "min-height:90px;display:flex;justify-content:center;overflow:hidden";
+    slot.style.cssText = "display:flex;justify-content:center";
 
     box.appendChild(tag);
     box.appendChild(slot);
 
-    var foot = document.querySelector("footer");
-    if (foot && foot.parentNode) foot.parentNode.insertBefore(box, foot);
-    else (document.querySelector(".wrap") || document.body).appendChild(box);
+    var host = document.querySelector("main") || document.querySelector(".wrap") || document.body;
+    var spot = slotAnchor(host);
+    if (spot) spot.parent.insertBefore(box, spot.ref);
+    else host.insertBefore(box, host.firstChild);
     return true;
   }
 
