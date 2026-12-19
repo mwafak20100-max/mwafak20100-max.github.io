@@ -1508,8 +1508,13 @@
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
   </url>
-  <url>
+<url>
     <loc>https://mwafak-tools.pages.dev/unit-converter/ar</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mwafak-tools.pages.dev/password-generator/ar</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
   </url>
