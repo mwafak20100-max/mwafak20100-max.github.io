@@ -117,6 +117,9 @@
 .quran-hero .qh-cta{display:inline-block;margin-top:13px;background:#fff;color:#0f5132;font-weight:800;padding:11px 20px;border-radius:12px;font-size:15px}
 @media(max-width:520px){.quran-hero{padding:16px 14px;border-radius:16px}.quran-hero .qh-title{font-size:21px}.quran-hero .qh-sub{font-size:14px}}
 </style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<meta name="application-name" content="Mwafak Tools">
 </head>
 <body>
 <div class="wrap">
@@ -339,5 +342,6 @@
 };</script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")["catch"](function(){})})}</script>
 </body>
 </html>
