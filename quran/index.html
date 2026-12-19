@@ -121,6 +121,10 @@
 .q-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .q-credits{font-size:13px;color:var(--muted);margin:20px 0 0;line-height:1.95}
 .q-credits a{color:var(--muted)}
+.q-adhome{max-width:760px;margin:16px auto 0}
+.q-adhome .adbox{margin:0 auto !important;padding:0 4px;max-height:260px;overflow:hidden;border-radius:14px}
+.q-adhome .adslot iframe,.q-adhome .adslot img{max-width:100%}
+@media (max-width:520px){.q-adhome{margin:12px auto 0}.q-adhome .adbox{max-height:210px}}
 @media (min-width:640px){.q-share-row{grid-template-columns:repeat(4,1fr)}.q-share{padding:22px 22px 20px}}
 @media (max-width:560px){
   .q-tools{padding:8px;gap:6px}
@@ -185,6 +189,8 @@
   <button type="button" id="zoomout" class="q-z" aria-label="تصغير الصفحة" title="تصغير">−</button>
   <button type="button" id="zoomin" class="q-z" aria-label="تكبير الصفحة" title="تكبير">+</button>
 </div>
+
+<div id="adhome" class="q-adhome"></div>
 
 <section class="q-share" id="sharebox">
   <h2>شارك المصحف</h2>
@@ -274,6 +280,24 @@
   if(pg) pg.addEventListener('change',sync);
   window.addEventListener('hashchange',sync);
   sync();
+})();
+</script>
+<script>
+(function(){
+  var box=null;
+  function place(){
+    var home=document.getElementById('adhome');
+    var b=document.querySelector('.adbox');
+    if(!home||!b) return false;
+    if(b.parentNode===home) return true;
+    b.setAttribute('data-fixed','1');
+    home.appendChild(b);
+    return true;
+  }
+  place();
+  var n=0,t=setInterval(function(){ if(place()||n++>60) clearInterval(t); },250);
+  document.addEventListener('click',function(){ place(); },true);
+  window.addEventListener('load',place);
 })();
 </script>
 </body>
