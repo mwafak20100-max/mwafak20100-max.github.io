@@ -1318,7 +1318,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
+<url>
     <loc>https://mwafak-tools.pages.dev/prayer-times/</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
