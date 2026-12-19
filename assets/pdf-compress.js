@@ -179,6 +179,7 @@
     a.download = baseName(file.name) + '-smaller.pdf';
     a.textContent = t('Download the smaller PDF', 'نزّل الملف الأصغر');
     row.appendChild(a);
+    if (window.PTGate) window.PTGate.wire(a, [{ blob: blob, name: baseName(file.name) + '-smaller.pdf' }]);
 
     var meta = document.createElement('span');
     meta.className = 'size';

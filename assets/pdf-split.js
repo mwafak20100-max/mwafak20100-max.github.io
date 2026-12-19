@@ -13,6 +13,7 @@
   var ranges = document.getElementById('ranges');
   var btn = document.getElementById('split');
   var drop = document.getElementById('drop');
+  var batch = [];            /* every part made in this run, for the download gate */
 
   function t(en, ar) {
     return document.documentElement.getAttribute('dir') === 'rtl' ? ar : en;
@@ -129,6 +130,8 @@
           a.download = base + ' part ' + (i + 1) + '.pdf';
           a.className = 'btn';
           a.textContent = t('Download part ' + (i + 1), 'نزّل الجزء ' + (i + 1));
+          batch.push({ blob: blob, name: base + ' part ' + (i + 1) + '.pdf' });
+          if (window.PTGate) window.PTGate.wire(a, batch);
           var meta = document.createElement('span');
           meta.className = 'size';
           meta.textContent = t('pages ' + r[0] + '-' + r[1] + ', ' + fmt(bytes.length),

@@ -89,12 +89,18 @@
     requires. The decoder runs inside your browser like the rest of the page; it has no network
     access of its own.</p>
 
-    <h2 style="font-size:19px;margin:24px 0 8px">Where the ad is, and where it is not</h2>
-    <p>One ad box appears on the content pages only: the home page, the guide pages and the
-    program pages (ClickMate, DupFinder, JPG2PDF).</p>
-    <p><b>The tool pages carry no ad.</b> HEIC to JPG, compress, WebP, QR codes and JSON load
-    nothing at all from another domain, because those pages promise that a file you pick never
-    leaves your device. That promise is the reason the ad is not there.</p>
+    <h2 style="font-size:19px;margin:24px 0 8px">Where the ad is</h2>
+    <p>One ad box on every page of the site: the home page, the guide pages, the program pages
+    (ClickMate, DupFinder, JPG2PDF) and the PDF tool pages (merge, split, compress, pictures to
+    PDF). On a tool page the ad sits <b>below the tool</b>, never above it.</p>
+    <p><b>The promise that does not change:</b> a file you pick never leaves your device. Nothing
+    is uploaded, there is no server that receives it, and the tool itself has no code that sends
+    anything.</p>
+    <p>When you download a file a tool just made, you pass through a download page that carries
+    one ad, and then the file downloads. That page learns that somebody came from a tool; it never
+    sees the file or its name, which stay on your device from start to finish.</p>
+    <p>HEIC to JPG, compress, WebP, QR codes and JSON still carry no ad, and still load nothing at
+    all from another domain.</p>
 
     <h2 style="font-size:19px;margin:24px 0 8px">What the ad box loads</h2>
     <p>The box is filled by the <b>Adsterra</b> advertising network. When it fills, it loads a

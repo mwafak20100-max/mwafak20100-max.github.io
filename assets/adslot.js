@@ -25,7 +25,9 @@ var AD_PATHS = [
   "/bmi-calculator/", "/age-calculator/", "/percentage-calculator/", "/pregnancy-calculator/",
   "/qr-wifi/", "/json-errors/", "/compress-photo/", "/webp-vs-jpg/",
   "/auto-clicker/", "/duplicate-files/", "/photos-to-pdf/", "/heic-windows/",
-  "/clickmate/", "/dupfinder/", "/jpg2pdf/"
+  "/clickmate/", "/dupfinder/", "/jpg2pdf/",
+  /* The PDF tools: one box, placed by the page itself under the tool. */
+  "/merge-pdf/ar", "/split-pdf/ar", "/compress-pdf/ar", "/images-to-pdf/ar", "/compress-pdf/"
 ];
 
 var AD_PREFIXES = [
@@ -128,6 +130,9 @@ function adZoneFor(viewWidth) {
      has already marked the slot as filled by the time this file looks. */
   function hoist() {
     Array.prototype.forEach.call(document.querySelectorAll(".adbox"), function (b) {
+      /* A page may place its own box (under the tool, for instance) and mark
+         it fixed; that one is not moved under the title. */
+      if (b.getAttribute("data-fixed") === "1") return;
       var host = b.parentNode;
       if (!host) return;
       var spot = slotAnchor(host);

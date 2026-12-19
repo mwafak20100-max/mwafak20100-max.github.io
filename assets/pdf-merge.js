@@ -127,6 +127,7 @@
         a.textContent = t('Download merged.pdf (' + fmt(bytes.length) + ')',
                           'نزّل merged.pdf (' + fmt(bytes.length) + ')');
         result.appendChild(a);
+        if (window.PTGate) window.PTGate.wire(a, [{ blob: blob, name: 'merged.pdf' }]);
         var note = document.createElement('p');
         note.className = 'meta';
         note.textContent = t(files.length + ' files, ' + pages + ' pages, ' + fmt(bytes.length) + ' in one PDF.',

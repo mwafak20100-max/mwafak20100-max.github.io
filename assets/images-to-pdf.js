@@ -162,6 +162,7 @@
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url; a.download = 'pictures.pdf'; a.className = 'btn';
+        if (window.PTGate) window.PTGate.wire(a, [{ blob: blob, name: 'pictures.pdf' }]);
         a.textContent = t('Download pictures.pdf (' + fmt(bytes.length) + ')',
                           'نزّل pictures.pdf (' + fmt(bytes.length) + ')');
         result.innerHTML = '';

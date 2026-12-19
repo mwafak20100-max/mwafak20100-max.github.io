@@ -57,6 +57,18 @@ const PROGRAM_FILES = {
   "p-invoicemate": "/invoicemate/InvoiceMate.exe",
 };
 const PROGRAM_CODE = /^p-[a-z0-9]{2,40}$/;
+/* The tools that build a file in the browser and then hand it over through
+   this page. The file itself never comes here: the tool keeps it on the
+   visitor's device and only the visitor passes through. Each code returns to
+   the page that made the file, with dl=1 telling it to finish the download. */
+const TOOL_GATE = {
+  "t-merge-pdf-ar": "/merge-pdf/ar?dl=1",
+  "t-split-pdf-ar": "/split-pdf/ar?dl=1",
+  "t-compress-pdf-ar": "/compress-pdf/ar?dl=1",
+  "t-images-to-pdf-ar": "/images-to-pdf/ar?dl=1",
+  "t-compress-pdf": "/compress-pdf/?dl=1",
+};
+const TOOL_CODE = /^t-[a-z0-9-]{2,40}$/;
 
 /* Game cheat-code sheets: fixed codes, so every download button goes
    through the same ad page as the rest of the site. */
@@ -584,8 +596,9 @@ function prettyBytes(n) {
   return n + " B";
 }
 
-async function redirectPage(lang, target, code) {
+async function redirectPage(lang, target, code, kind) {
   const ar = lang === "ar";
+  const isTool = kind === "tool";
   const parsed = new URL(target);
   const host = parsed.hostname;
   const prettyTarget = target.length > 120 ? target.slice(0, 117) + "…" : target;
@@ -598,19 +611,23 @@ async function redirectPage(lang, target, code) {
       <div class="adtag">${ar ? "إعلان" : "AD"}</div>
       <div class="adslot" id="ad-slot"></div>
     </div>` : ""}
-    <h1>${ar ? "لحظة واحدة قبل ما تكمل" : "One moment before you go"}</h1>
-    <p class="lead">${ar ? "اللينك ده بيوديك على:" : "This short link takes you to:"}</p>
+    <h1>${isTool
+      ? (ar ? "لحظة واحدة، والملف ينزل" : "One moment, and your file downloads")
+      : (ar ? "لحظة واحدة قبل ما تكمل" : "One moment before you go")}</h1>
+    <p class="lead">${isTool
+      ? (ar ? "الملف اللي عملته محفوظ على جهازك، مش مرفوع على أي سيرفر." : "The file you made is on your device. It was not uploaded anywhere.")
+      : (ar ? "اللينك ده بيوديك على:" : "This short link takes you to:")}</p>
     <div class="card" style="margin-top:6px">
-      <p style="margin:0;font-weight:700;font-size:19px;word-break:break-word" dir="ltr">${esc(file.name)}</p>
+      ${isTool ? "" : `<p style="margin:0;font-weight:700;font-size:19px;word-break:break-word" dir="ltr">${esc(file.name)}</p>
       <p style="margin:6px 0 0;color:var(--muted);font-size:14px" dir="ltr">${esc(fileLine)}</p>
-      <p style="margin:10px 0 0;color:var(--muted);font-size:13px" dir="ltr">${esc(host)}</p>
-      <p class="lead" style="margin:14px 0 0">${ar
-        ? "لو مش عارف العنوان ده، اقفل الصفحة. الصفحة دي بتعرض إعلان واحد وهو اللي مخلي الموقع مجاني."
-        : "If you do not recognise that address, close this page. This page shows one ad, and that ad is what keeps this site free."}</p>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:13px" dir="ltr">${esc(host)}</p>`}
+      <p class="lead" style="margin:${isTool ? "0" : "14px"} 0 0">${ar
+        ? "الصفحة دي بتعرض إعلان واحد وهو اللي مخلي الموقع مجاني. دوس كمّل والملف هينزل."
+        : "This page shows one ad, and that ad is what keeps this site free. Press continue and the file downloads."}</p>
     </div>
     <div class="row" style="margin-top:18px">
       <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer" style="display:block;width:100%;box-sizing:border-box;text-align:center;font-size:18px;font-weight:700;padding:16px 18px">${ar
-        ? "كمّل دلوقتي" : "Continue to download"}</a>
+        ? (isTool ? "كمّل ونزّل الملف" : "كمّل دلوقتي") : (isTool ? "Continue and download" : "Continue to download")}</a>
     </div>
     ${AD_ON_REDIRECT ? `<div class="adbox" id="adbox2" role="complementary" aria-label="${ar ? "إعلان" : "Advertisement"}" style="display:none;margin-top:24px">
       <div class="adtag">${ar ? "إعلان" : "AD"}</div>
@@ -1012,10 +1029,12 @@ export async function onRequest(context) {
           body: `<main><h1>${lang === "ar" ? "التخزين مش جاهز" : "Storage not ready"}</h1><p class="lead">${lang === "ar" ? "قاعدة البيانات مش مربوطة لسه." : "The database binding is missing."}</p></main>`
         }), 503, { "cache-control": "no-store" });
       }
-      if ((PROGRAM_CODE.test(code) && PROGRAM_FILES[code]) ||
+      const isToolGate = TOOL_CODE.test(code) && !!TOOL_GATE[code];
+      if (isToolGate ||
+          (PROGRAM_CODE.test(code) && PROGRAM_FILES[code]) ||
           (GAME_CODE.test(code) && GAME_FILES[code])) {
         const target = "https://" + SELF_HOST +
-          (PROGRAM_FILES[code] || GAME_FILES[code]);
+          (isToolGate ? TOOL_GATE[code] : (PROGRAM_FILES[code] || GAME_FILES[code]));
         try {
           await ensureSchema(env);
           await env.DB.prepare(
@@ -1026,7 +1045,7 @@ export async function onRequest(context) {
           ).bind(new Date().toISOString(), code).run().catch(() => {});
           if (context.waitUntil) context.waitUntil(programCounted);
         } catch (e) {}
-        return htmlPage(await redirectPage(lang, target, code), 200, {
+        return htmlPage(await redirectPage(lang, target, code, isToolGate ? "tool" : "link"), 200, {
           "cache-control": "no-store",
           "x-robots-tag": "noindex,nofollow,noarchive",
           "referrer-policy": "strict-origin-when-cross-origin",
