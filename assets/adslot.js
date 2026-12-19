@@ -36,7 +36,11 @@ var AD_PATHS = [
   "/auto-clicker/", "/duplicate-files/", "/photos-to-pdf/", "/heic-windows/",
   "/clickmate/", "/dupfinder/", "/jpg2pdf/",
   /* The PDF tools: one box, placed by the page itself under the tool. */
-  "/merge-pdf/ar", "/split-pdf/ar", "/compress-pdf/ar", "/images-to-pdf/ar", "/compress-pdf/"
+  "/merge-pdf/ar", "/split-pdf/ar", "/compress-pdf/ar", "/images-to-pdf/ar", "/compress-pdf/",
+  /* The text, password and unit tools: same rule, the page places the box under the tool. */
+  "/word-counter/", "/word-counter/ar",
+  "/password-generator/", "/password-generator/ar",
+  "/unit-converter/", "/unit-converter/ar"
 ];
 
 var AD_PREFIXES = [
