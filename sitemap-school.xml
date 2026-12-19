@@ -2,6 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
+    <loc>https://mwafak-tools.pages.dev/school/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/"/>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
     <loc>https://mwafak-tools.pages.dev/school/eg/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/eg/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/eg/"/>
@@ -58,6 +65,13 @@
     <priority>0.8</priority>
   </url>
 <url>
+    <loc>https://mwafak-tools.pages.dev/school/eg/primary/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/eg/primary/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/eg/primary/"/>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+<url>
     <loc>https://mwafak-tools.pages.dev/school/eg/primary/grade-1/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/eg/primary/grade-1/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/eg/primary/grade-1/"/>
@@ -100,13 +114,6 @@
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/school/eg/primary/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/eg/primary/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/eg/primary/"/>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
     <loc>https://mwafak-tools.pages.dev/school/eg/secondary/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/eg/secondary/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/eg/secondary/"/>
@@ -135,9 +142,9 @@
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/school/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/"/>
+    <loc>https://mwafak-tools.pages.dev/school/results/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/results/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/results/"/>
     <lastmod>2026-12-19</lastmod>
     <priority>0.8</priority>
   </url>
@@ -149,16 +156,16 @@
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/school/results/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/results/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/results/"/>
+    <loc>https://mwafak-tools.pages.dev/school/results/sa/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/results/sa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/results/sa/"/>
     <lastmod>2026-12-19</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://mwafak-tools.pages.dev/school/results/sa/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/results/sa/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/results/sa/"/>
+    <loc>https://mwafak-tools.pages.dev/school/sa/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/school/sa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/school/sa/"/>
     <lastmod>2026-12-19</lastmod>
     <priority>0.8</priority>
   </url>

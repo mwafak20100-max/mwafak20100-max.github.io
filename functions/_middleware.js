@@ -955,6 +955,33 @@ async function handleBookRequests(url, env) {
   return json({ ok: true, requests: (rows && rows.results) || [] });
 }
 
+async function handleRequestList(request, url, env) {
+  if (!env.DB) {
+    return htmlPage(shell({ lang: "en", title: "Storage not ready", robots: "noindex",
+      body: `<main><h1>Storage not ready</h1><p class="lead">The database binding is missing.</p></main>` }), 503);
+  }
+  await ensureSchema(env);
+  const stored = await adminKey(env);
+  const given = url.searchParams.get("key");
+  if (!stored || !given || !sameKey(given, stored)) {
+    return htmlPage(shell({ lang: "en", title: "Private page", robots: "noindex",
+      body: `<main><h1>Private page</h1><p class="lead">This page is for the owner. If you have the stats key, add it to the address.</p></main>` }),
+      200, { "cache-control": "no-store" });
+  }
+  await ensureRequestTable(env);
+  const rows = await env.DB.prepare(
+    "SELECT title, stage, note, created_at FROM book_requests ORDER BY created_at DESC LIMIT 500"
+  ).all();
+  const list = (rows && rows.results) || [];
+  const table = list.length === 0
+    ? `<p class="lead">Nothing yet.</p>`
+    : `<div class="card" style="padding:6px 14px;overflow-x:auto"><table><thead><tr><th>Book</th><th>Stage</th><th>Note</th><th>When</th></tr></thead><tbody>` +
+      list.map((r) => `<tr><td>${esc(r.title)}</td><td>${esc(r.stage || "—")}</td><td>${esc(r.note || "—")}</td><td>${esc(fmtTime(r.created_at))}</td></tr>`).join("") +
+      `</tbody></table></div>`;
+  const body = `<main><h1>Book requests</h1><p class="lead">What students asked for on the school pages. Newest first. No IP address or cookie is kept.</p>${table}</main>`;
+  return htmlPage(shell({ lang: "en", title: "Book requests", robots: "noindex", body }), 200, { "cache-control": "no-store" });
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
@@ -963,6 +990,7 @@ export async function onRequest(context) {
   try {
     if (path === "/api/book-request") return await handleBookRequest(request, env);
     if (path === "/api/book-requests") return await handleBookRequests(url, env);
+    if (path === "/book-requests" || path === "/book-requests/") return await handleRequestList(request, url, env);
     if (path === "/api/links") return await handleCreate(request, env);
     if (path === "/api/links/delete") return await handleDelete(request, env);
     if (path.startsWith("/api/")) return json({ ok: false, error: "not_found" }, 404);
