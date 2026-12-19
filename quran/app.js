@@ -72,7 +72,12 @@
     preload(n - 1);
     try { localStorage.setItem('quran.page', String(n)); } catch (e) {}
     if (history.replaceState) history.replaceState(null, '', '#p=' + n);
-    if (!keepPlaying && !playing) hideAyah();
+    if (!keepPlaying) {
+      /* المستخدم قلّب الصفحة بنفسه: نوقف التلاوة، والتشغيل يبدأ من أول آية في الصفحة الجديدة */
+      if (playing) { audio.pause(); playing = false; setPlayBtn(); }
+      try { audio.removeAttribute('src'); audio.load(); } catch (e) {}
+      hideAyah();
+    }
     return Promise.resolve();
   }
 

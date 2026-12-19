@@ -7,6 +7,7 @@
 <meta name="description" content="المصحف كامل بصور صفحات مصحف المدينة النبوية، مع تلاوة آية آية والصفحة تتقلب لوحدها مع الصوت، وبعد ما تحمّل الصفحات بيشتغل من غير إنترنت.">
 <link rel="icon" href="/assets/img/icon-64.png">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="preconnect" href="https://everyayah.com" crossorigin>
 <link rel="canonical" href="https://mwafak-tools.pages.dev/quran/">
 <meta property="og:title" content="المصحف كامل — مصحف المدينة بالصور مع التلاوة">
 <meta property="og:description" content="٦٠٤ صفحة مصحف بالصور، تلاوة آية آية، والصفحة تتقلب لوحدها مع الصوت. بيشتغل من غير إنترنت بعد التحميل.">
@@ -65,6 +66,81 @@
   .q-nav button{height:40px;padding:0 12px;font-size:14px}
   .q-stage img{max-height:70vh}
 }
+
+/* ---------- v2: reader polish ---------- */
+.q-meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0;padding:0;list-style:none}
+.q-meta li{background:#eef4ff;color:#1e40af;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:600}
+.q-tools{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(255,255,255,.95);backdrop-filter:saturate(1.2) blur(10px);border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin:14px 0 0;box-shadow:0 8px 22px rgba(17,24,39,.08)}
+.q-nav{display:flex;align-items:center;gap:6px;min-width:0}
+.q-nav button{height:44px;min-width:44px;padding:0 12px;border-radius:12px;border:1px solid #dfe3ea;background:#f7f9fc;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1}
+.q-nav button:active{background:#e8eefb}
+.q-pg{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted);white-space:nowrap}
+.q-pg input{width:62px;padding:10px 6px;border:1px solid #dfe3ea;border-radius:11px;font:inherit;font-size:16px;font-weight:700;text-align:center;background:#fff;color:var(--ink)}
+.q-playbtn{height:44px;padding:0 18px;border-radius:12px;border:0;background:linear-gradient(180deg,#2a72ee,#1b58c8);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 5px 14px rgba(31,111,235,.3)}
+.q-playbtn.on{background:linear-gradient(180deg,#178a53,#0f6b3e);box-shadow:0 5px 14px rgba(15,107,62,.3)}
+.q-sharebtn{height:44px;padding:0 14px;border-radius:12px;border:1px solid #cfe3d6;background:#eefaf2;color:#12603c;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.q-stage{position:relative;margin:12px 0 0;background:#fbf7ee;border:1px solid #ece2cf;border-radius:18px;padding:8px;overflow:hidden;box-shadow:0 12px 28px rgba(70,50,15,.09)}
+.q-stage img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:#fff;margin:0 auto;border-radius:12px;touch-action:pan-y}
+.q-stage.night{background:#0b0b0b;border-color:#1f1f1f}
+.q-stage.night img{filter:invert(1) hue-rotate(180deg)}
+.q-load{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(251,247,238,.82);font-size:15px;color:#4b5563}
+.q-load.on{display:flex}
+.q-ayah{background:linear-gradient(180deg,#fff,#f7faff);border:1px solid #e4ebf7;border-radius:16px;padding:14px 16px;margin:10px 0 0}
+.q-ayah .ref{display:inline-block;background:#eaf1ff;color:#1d4ed8;border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:800;margin:0 0 8px}
+.q-ayah .txt{font-family:"Noto Naskh Arabic","Traditional Arabic",Amiri,"Times New Roman",serif;font-size:23px;line-height:2.15;margin:0;direction:rtl}
+.q-ayah.empty{display:none}
+.q-player{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0 0}
+.q-player select{flex:1 1 170px;min-width:0;max-width:260px}
+.q-small{padding:10px 14px;font-size:14px;border-radius:11px}
+.q-now{flex:1 1 100%;font-size:14px;color:var(--muted);margin:0}
+.q-jump{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.q-jump select{flex:1 1 0;min-width:0;max-width:260px}
+.q-jump .q-z{width:44px;min-width:44px;height:44px;padding:0;border-radius:12px;border:1px solid #dfe3ea;background:#f7f9fc;font-size:20px;font-weight:800;color:#374151;cursor:pointer}
+.q-share{position:relative;margin:16px 0 0;scroll-margin-top:88px;padding:18px 16px 16px;border-radius:20px;border:1px solid #cde9d9;background:linear-gradient(160deg,#effbf3 0%,#e7f6ff 100%);box-shadow:0 12px 26px rgba(16,90,60,.1)}
+.q-share.flash{animation:qflash 1.2s ease}
+@keyframes qflash{0%{box-shadow:0 0 0 0 rgba(23,138,83,.55)}100%{box-shadow:0 0 0 18px rgba(23,138,83,0)}}
+.q-share h2{margin:0;font-size:20px;letter-spacing:-.2px}
+.q-share .q-slogan{margin:4px 0 0;font-size:16px;font-weight:800;color:#0f6b3e}
+.q-share .q-why{margin:8px 0 0;font-size:14px;line-height:1.85;color:#33544a}
+.q-share-main{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:14px 0 0;height:52px;border:0;border-radius:14px;background:linear-gradient(180deg,#1a9d5f,#127a48);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(18,122,72,.3)}
+.q-share-main:active{transform:translateY(1px)}
+.q-share-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 0}
+.q-share-row a,.q-share-row button{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:12px;border:1px solid #d7e6de;background:#fff;color:#12402f;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:none}
+.q-share-row a:active,.q-share-row button:active{background:#f0f8f3}
+.q-share-note{margin:10px 0 0;font-size:12.5px;color:#4c6b60}
+.q-share-ok{display:none;margin:8px 0 0;font-size:13px;font-weight:800;color:#0f6b3e}
+.q-share-ok.on{display:block}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;margin:14px 0 0;box-shadow:0 6px 18px rgba(17,24,39,.04)}
+.q-card h2{font-size:17px;margin:0 0 6px}
+.q-card p{margin:0 0 10px;font-size:14px;color:var(--muted);line-height:1.85}
+.q-card .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0}
+.q-card .btn{min-width:160px}
+.q-bar{height:9px;background:#eef1f6;border-radius:99px;overflow:hidden;margin:12px 0 0;display:none}
+.q-bar.on{display:block}
+.q-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2a72ee,#17a35c);transition:width .2s}
+.q-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.q-credits{font-size:13px;color:var(--muted);margin:20px 0 0;line-height:1.95}
+.q-credits a{color:var(--muted)}
+@media (min-width:640px){.q-share-row{grid-template-columns:repeat(4,1fr)}.q-share{padding:22px 22px 20px}}
+@media (max-width:560px){
+  .q-tools{padding:8px;gap:6px}
+  .q-tools .q-nav{flex:1 1 100%;justify-content:space-between}
+  .q-tools .q-nav:last-child .q-playbtn{flex:1 1 auto}
+  .q-tools .q-nav:last-child .q-sharebtn{flex:0 0 auto}
+}
+@media (max-width:520px){
+  .q-tools{padding:8px;gap:6px}
+  .q-nav{gap:5px}
+  .q-nav button{height:40px;min-width:40px;padding:0 9px;font-size:14px}
+  .q-pg input{width:52px;padding:9px 4px;font-size:15px}
+  .q-playbtn{height:40px;padding:0 13px;font-size:14px}
+  .q-sharebtn{height:40px;padding:0 11px;font-size:13.5px}
+  .q-ayah .txt{font-size:20px;line-height:2.05}
+  .q-stage img{max-height:72vh}
+  .q-jump .q-z{width:40px;min-width:40px;height:40px}
+  .q-share h2{font-size:18px}
+  .q-share-main{height:50px;font-size:16px}
+}
 </style>
 </head>
 <body><div class="wrap q-wrap">
@@ -72,20 +148,18 @@
 
 <p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">أدوات</a> / <span>المصحف</span></p>
 <h1>المصحف كامل</h1>
-<p class="lead">٦٠٤ صفحة من مصحف المدينة النبوية بالصور، مع التلاوة آية آية: الصفحة تتقلب لوحدها لما الآية تبقى في صفحة تانية. بعد ما تحمّل الصفحات بتشتغل من غير إنترنت.</p>
+<p class="lead">مصحف المدينة النبوية بالصور، مع التلاوة آية آية: الصفحة تتقلب لوحدها لما الآية تبقى في صفحة تانية. بعد ما تحمّل الصفحات بتشتغل من غير إنترنت.</p>
+<ul class="q-meta"><li>٦٠٤ صفحة</li><li>٦٢٣٦ آية</li><li>٤ قرّاء</li><li>بيشتغل من غير نت</li></ul>
 
 <div class="q-tools">
   <div class="q-nav">
-    <button type="button" id="prev" aria-label="الصفحة السابقة" title="الصفحة السابقة">السابقة</button>
+    <button type="button" id="prev" aria-label="الصفحة السابقة" title="الصفحة السابقة">‹ السابقة</button>
     <div class="q-pg"><input id="pgnum" type="number" min="1" max="604" inputmode="numeric" value="1" aria-label="رقم الصفحة"><span>من ٦٠٤</span></div>
-    <button type="button" id="next" aria-label="الصفحة التالية" title="الصفحة التالية">التالية</button>
-    <button type="button" id="play" class="q-playbtn" aria-label="تشغيل التلاوة" title="تشغيل التلاوة">▶ التلاوة</button>
+    <button type="button" id="next" aria-label="الصفحة التالية" title="الصفحة التالية">التالية ›</button>
   </div>
-  <div class="q-jump">
-    <select id="surah" aria-label="اختار السورة"></select>
-    <select id="juz" aria-label="اختار الجزء"></select>
-    <button type="button" id="zoomout" class="q-z" aria-label="تصغير الصفحة" title="تصغير">−</button>
-    <button type="button" id="zoomin" class="q-z" aria-label="تكبير الصفحة" title="تكبير">+</button>
+  <div class="q-nav">
+    <button type="button" id="play" class="q-playbtn" aria-label="تشغيل التلاوة" title="تشغيل التلاوة">▶ التلاوة</button>
+    <button type="button" id="sharetop" class="q-sharebtn" aria-label="شارك المصحف" title="شارك المصحف">↗ شارك</button>
   </div>
 </div>
 
@@ -94,18 +168,40 @@
   <div class="q-load" id="pload">بتحميل الصفحة…</div>
 </div>
 
-<div class="q-play">
-  <select id="reciter" aria-label="اختار القارئ"></select>
-  <button type="button" class="btn ghost q-small" id="night" aria-label="وضع ليلي">وضع ليلي</button>
-  <div class="q-now" id="now">التلاوة بتشتغل من أول آية في الصفحة، والصفحة بتتقلب لوحدها.</div>
-</div>
-
 <div class="q-ayah empty" id="ayahbar">
   <p class="ref" id="ayahref"></p>
   <p class="txt" id="ayahtxt"></p>
 </div>
 
-<div class="q-offline">
+<div class="q-player">
+  <select id="reciter" aria-label="اختار القارئ"></select>
+  <button type="button" class="btn ghost q-small" id="night" aria-label="وضع ليلي">وضع ليلي</button>
+  <p class="q-now" id="now">التلاوة بتشتغل من أول آية في الصفحة، والصفحة بتتقلب لوحدها.</p>
+</div>
+
+<div class="q-jump">
+  <select id="surah" aria-label="اختار السورة"></select>
+  <select id="juz" aria-label="اختار الجزء"></select>
+  <button type="button" id="zoomout" class="q-z" aria-label="تصغير الصفحة" title="تصغير">−</button>
+  <button type="button" id="zoomin" class="q-z" aria-label="تكبير الصفحة" title="تكبير">+</button>
+</div>
+
+<section class="q-share" id="sharebox">
+  <h2>شارك المصحف</h2>
+  <p class="q-slogan">من نشر الخير كفاعله — ولك الأجر والثواب</p>
+  <p class="q-why">اللي يقرأ أو يسمع من اللينك اللي هتبعته، أجره بإذن الله في ميزانك، والصفحة اللي انت واقف عليها هي اللي هتفتح له.</p>
+  <button type="button" class="q-share-main" id="sharemain">📤 شارك المصحف مع أصحابك</button>
+  <div class="q-share-row">
+    <a id="shwhats" href="#" rel="noopener" target="_blank">واتساب</a>
+    <a id="shtele" href="#" rel="noopener" target="_blank">تلجرام</a>
+    <a id="shface" href="#" rel="noopener" target="_blank">فيسبوك</a>
+    <button type="button" id="shcopy">انسخ اللينك</button>
+  </div>
+  <p class="q-share-ok" id="shareok">تم نسخ اللينك ✓ ابعته لأي حد تحبه.</p>
+  <p class="q-share-note">اللينك بيفتح على نفس الصفحة اللي انت فيها، والتطبيق بيشتغل من غير نت بعد التحميل.</p>
+</section>
+
+<div class="q-card q-offline">
   <h2>الاستخدام من غير إنترنت</h2>
   <p id="offstat">بتحميل حالة التحميل…</p>
   <div class="row">
@@ -116,7 +212,7 @@
   <p class="q-note">التلاوة بتتحفظ لوحدها أول ما تسمعها، فبعد كده بتشتغل من غير نت.</p>
 </div>
 
-<div class="q-offline">
+<div class="q-card">
   <h2>نسخة أندرويد</h2>
   <p>نفس المصحف كتطبيق على الموبايل: الصفحات جوّه التطبيق، والتلاوة بتتحفظ على الجهاز أول مرة تتسمع.</p>
   <div class="row">
@@ -136,6 +232,49 @@
 </footer>
 </div>
 <script src="/assets/adslot.js?v=12" defer></script>
-<script src="/quran/app.js?v=1" defer></script>
+<script src="/quran/app.js?v=2" defer></script>
+<script>
+(function(){
+  var pg=document.getElementById('pgnum');
+  function pageNo(){var n=parseInt((pg&&pg.value)||'1',10);return (n>=1&&n<=604)?n:1;}
+  function url(){return 'https://mwafak-tools.pages.dev/quran/#p='+pageNo();}
+  function text(){return 'المصحف كامل بالصور والتلاوة\n٦٠٤ صفحة من مصحف المدينة النبوية، تلاوة آية آية والصفحة تتقلب لوحدها مع الصوت، وبيشتغل من غير إنترنت بعد التحميل.\nمن نشر الخير كفاعله — ولك الأجر والثواب.\n'+url();}
+  var sh={whats:'https://wa.me/?text=',tele:'https://t.me/share/url?url=',face:'https://www.facebook.com/sharer/sharer.php?u='};
+  function sync(){
+    var u=encodeURIComponent(url()), t=encodeURIComponent(text());
+    var a=document.getElementById('shwhats'); if(a) a.href='https://wa.me/?text='+encodeURIComponent(text());
+    var b=document.getElementById('shtele'); if(b) b.href='https://t.me/share/url?url='+u+'&text='+encodeURIComponent('المصحف كامل بالصور والتلاوة — من نشر الخير كفاعله');
+    var c=document.getElementById('shface'); if(c) c.href=sh.face+u;
+  }
+  function ok(msg){var el=document.getElementById('shareok'); if(!el) return; el.textContent=msg; el.classList.add('on'); setTimeout(function(){el.classList.remove('on');},4000);}
+  function copy(){
+    var s=text();
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){ok('تم نسخ اللينك ✓ ابعته لأي حد تحبه.');},function(){fallback(s);});}
+    else fallback(s);
+  }
+  function fallback(s){
+    var ta=document.createElement('textarea'); ta.value=s; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); ok('تم نسخ اللينك ✓ ابعته لأي حد تحبه.');}catch(e){ok('انسخ اللينك من شريط العنوان.');}
+    document.body.removeChild(ta);
+  }
+  function share(){
+    var data={title:'المصحف كامل بالصور والتلاوة',text:text(),url:url()};
+    if(navigator.share){navigator.share(data).catch(function(){copy();});}
+    else{copy();}
+  }
+  var m=document.getElementById('sharemain'); if(m) m.addEventListener('click',share);
+  var t=document.getElementById('sharetop'); if(t) t.addEventListener('click',function(){
+    var box=document.getElementById('sharebox');
+    if(box){box.scrollIntoView({behavior:'smooth',block:'center'}); box.classList.add('flash'); setTimeout(function(){box.classList.remove('flash');},1300);}
+    if(navigator.share){share();}
+  });
+  var cp=document.getElementById('shcopy'); if(cp) cp.addEventListener('click',copy);
+  document.addEventListener('click',function(e){ if(e.target&&/^(shwhats|shtele|shface)$/.test(e.target.id||'')) sync(); },true);
+  if(pg) pg.addEventListener('change',sync);
+  window.addEventListener('hashchange',sync);
+  sync();
+})();
+</script>
 </body>
 </html>
