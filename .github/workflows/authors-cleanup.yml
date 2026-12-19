@@ -1,0 +1,27 @@
+name: authors-cleanup
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/authors-cleanup.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drop author pages that no longer have books
+        run: |
+          for d in edward-gibbon emily-bronte emma-helen-blair hjalmar-hjorth-boyesen john-c-john-caldwell-calhoun lafcadio-hearn mary-mapes-dodge oliver-wendell-holmes stendhal stewart-edward-white titus-lucretius-carus william-dean-howells; do
+            rm -rf "books/authors/$d"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A books/authors
+          git commit -m "Drop author pages that no longer have books" || echo "nothing to commit"
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase --autostash origin main && git push; then echo pushed; exit 0; fi
+            sleep 10
+          done
+          exit 1
