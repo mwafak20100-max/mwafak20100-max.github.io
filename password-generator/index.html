@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password generator: strong random passwords in your browser</title>
+<meta name="description" content="Make a strong random password with your own length, letters, digits and symbols. It is generated on your device with the browser's secure random number generator and never sent anywhere.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/password-generator/">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/password-generator/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/password-generator/ar">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/password-generator/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="Password generator: strong random passwords in your browser">
+<meta property="og:description" content="Make a strong random password with your own length, letters, digits and symbols. Generated on your device, never sent anywhere.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/password-generator/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Password generator in your browser">
+<meta name="twitter:description" content="Strong random passwords, made on your device. Nothing is sent anywhere.">
+<style>
+.pw-out{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 0}
+#out{flex:1 1 260px;min-width:0;padding:13px 14px;border:1px solid #d7dbe3;border-radius:12px;
+  background:#fbfcfe;color:var(--ink);font:600 18px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+  direction:ltr;text-align:left;letter-spacing:.5px}
+.pw-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+.pw-row label{display:flex;align-items:center;gap:8px;font-size:15px}
+#len{width:100%;max-width:320px}
+.pw-meter{height:10px;border-radius:999px;background:#eef1f6;overflow:hidden;margin:16px 0 6px}
+.pw-meter i{display:block;height:100%;width:0;background:#e0a100;transition:width .2s ease,background .2s ease}
+.pw-legend{font-size:14px;color:var(--muted)}
+.pw-legend b{color:var(--ink)}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/password-generator/#app",
+   "name": "Password generator",
+   "url": "https://mwafak-tools.pages.dev/password-generator/",
+   "description": "Make a strong random password with your own length, letters, digits and symbols, generated on your device.",
+   "applicationCategory": "SecurityApplication",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "isPartOf": {"@id": "https://mwafak-tools.pages.dev/#website"},
+   "publisher": {"@type": "Organization", "name": "Browser Tools", "url": "https://mwafak-tools.pages.dev/"}
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/password-generator/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {"@type": "Question", "name": "Is the password sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The password is made by JavaScript on your device with the browser's own secure random number generator. The page has no server side, no analytics and no cookies, so the password exists only in your browser until you copy it."}},
+    {"@type": "Question", "name": "How long should a password be?", "acceptedAnswer": {"@type": "Answer", "text": "For an account that matters, 16 characters or more with a mix of letters, digits and symbols. Length matters more than complexity: every extra character multiplies the number of guesses an attacker has to make."}},
+    {"@type": "Question", "name": "Should I reuse this password on other sites?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use a different password for every account, and keep them in a password manager. One reused password means one leaked site can open all the others."}},
+    {"@type": "Question", "name": "Why avoid look-alike characters?", "acceptedAnswer": {"@type": "Answer", "text": "Characters such as 0 and O, or 1 and l, are easy to confuse when you read a password from one screen and type it on another. Leaving them out makes a password you have to type by hand easier to get right."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="ar" hreflang="ar" lang="ar">العربية</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="Site sections">
+<a href="/books/">Books</a>
+<a href="/school/">School books</a>
+<a href="/learn/">Learning</a>
+<a href="/research/">Research</a>
+<a href="/templates/">Templates</a>
+<a href="/ar/codes/">Operator codes</a>
+<a href="/#tools">Tools</a>
+<a href="/#programs">Programs</a>
+</nav></div>
+<p class="crumbs"><a href="/">Home</a> / <a href="/#tools">Tools</a> / <span>Password generator</span></p>
+
+<main class="en">
+  <h1>Make a strong password in your browser.</h1>
+  <p class="lead">Choose the length and the kinds of characters, and the password is made on your device with
+  the browser's secure random number generator. Nothing is uploaded, nothing is stored, and no account is needed.</p>
+
+  <div class="card" id="tool">
+    <div class="pw-out">
+      <input id="out" readonly value="" aria-label="Generated password" spellcheck="false">
+      <button class="btn" id="copy" type="button">Copy</button>
+      <button class="btn ghost" id="again" type="button">New password</button>
+    </div>
+    <p class="lead" id="msg" style="margin:10px 0 0;font-size:14px"></p>
+
+    <div class="pw-meter" aria-hidden="true"><i id="bar"></i></div>
+    <p class="pw-legend" id="legend" aria-live="polite">—</p>
+
+    <div class="pw-row">
+      <label for="len" style="flex:1 1 100%">Length: <b id="lenval">16</b></label>
+      <input type="range" id="len" min="8" max="64" step="1" value="16" aria-label="Password length">
+      <input type="number" id="lennum" min="8" max="64" value="16" style="width:90px" aria-label="Password length number">
+    </div>
+
+    <div class="pw-row">
+      <label><input type="checkbox" id="upper" checked> Uppercase A-Z</label>
+      <label><input type="checkbox" id="lower" checked> Lowercase a-z</label>
+      <label><input type="checkbox" id="digits" checked> Digits 0-9</label>
+      <label><input type="checkbox" id="symbols" checked> Symbols !@#$</label>
+      <label><input type="checkbox" id="plain"> Avoid look-alike characters</label>
+    </div>
+  </div>
+
+  <div class="adbox" data-fixed="1" role="complementary" aria-label="Advertisement" style="max-width:760px;margin:26px auto 0;padding:0 4px;text-align:center">
+    <div class="adtag" style="font-size:10px;letter-spacing:.12em;color:#9aa3af;margin-bottom:6px;text-transform:uppercase">AD</div>
+    <div class="adslot" id="ad-slot" style="display:flex;justify-content:center"></div>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">How it is generated</h2>
+  <p>The characters come from <code>crypto.getRandomValues</code>, the random source the browser reserves for
+  security work. It is not the same as <code>Math.random</code>, which is fine for a game but predictable enough
+  to be a bad choice for a password. Each character is picked with rejection sampling, so no character is more
+  likely than another.</p>
+  <p>If you keep more than one kind of character switched on, the generator makes sure at least one character
+  from each kind is in the result, then shuffles the whole password, so a site that demands a digit and a symbol
+  is satisfied without making the password easier to guess.</p>
+  <p>The strength line shows the entropy in bits: the length multiplied by the base-2 logarithm of how many
+  characters were available. Roughly, 50 bits stops a casual attacker, 70 bits is strong for an online account,
+  and 80 bits or more is what you want for something that holds money or email.</p>
+
+  <div class="faq">
+    <h2>Questions people ask</h2>
+    <details><summary>Is the password sent anywhere?</summary><p>No. It is made by JavaScript on your device.
+    This page has no server side, no analytics and no cookies, so the password exists only in your browser
+    until you copy it.</p></details>
+    <details><summary>How long should a password be?</summary><p>Sixteen characters or more for an account that
+    matters. Length beats complexity: each extra character multiplies the work an attacker has to do.</p></details>
+    <details><summary>Can I reuse it on another site?</summary><p>No. Use a different password everywhere and
+    keep them in a password manager. One reused password means one leaked site can open all the others.</p></details>
+    <details><summary>What if a site rejects the symbols?</summary><p>Switch the symbols off and raise the
+    length instead. A longer password of letters and digits is still strong.</p></details>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">Other tools on the site</h2>
+  <div class="card">
+    <p style="margin:0"><a href="/word-counter/">Word counter</a> ·
+    <a href="/qr-code-generator/">QR code generator</a> ·
+    <a href="/json-formatter/">JSON formatter</a> ·
+    <a href="/#tools">All the tools</a></p>
+  </div>
+
+  <footer>
+    <span class="en">Free tools. The password is made on your device. <a href="/privacy">Privacy</a></span>
+  </footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var sets = {
+    upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    lower: 'abcdefghijklmnopqrstuvwxyz',
+    digits: '0123456789',
+    symbols: '!@#$%^&*()-_=+[]{};:,.?/'
+  };
+  var lookalike = '0O1lI|`\'"';
+  var out = document.getElementById('out');
+  var bar = document.getElementById('bar');
+  var legend = document.getElementById('legend');
+  var msg = document.getElementById('msg');
+  var len = document.getElementById('len');
+  var lennum = document.getElementById('lennum');
+  var lenval = document.getElementById('lenval');
+  var boxes = ['upper','lower','digits','symbols'];
+
+  function randInt(max){
+    var limit = Math.floor(4294967296 / max) * max;
+    var a = new Uint32Array(1);
+    do { crypto.getRandomValues(a); } while (a[0] >= limit);
+    return a[0] % max;
+  }
+
+  function pick(str){ return str.charAt(randInt(str.length)); }
+
+  function activeSets(){
+    var plain = document.getElementById('plain').checked;
+    var list = [];
+    for (var i = 0; i < boxes.length; i++) {
+      if (!document.getElementById(boxes[i]).checked) continue;
+      var s = sets[boxes[i]];
+      if (plain) {
+        s = s.split('').filter(function(c){ return lookalike.indexOf(c) === -1; }).join('');
+      }
+      if (s.length) list.push(s);
+    }
+    return list;
+  }
+
+  function strength(bits){
+    if (bits < 40) return {label: 'weak', color: '#c62828', pct: Math.max(8, bits / 100 * 100)};
+    if (bits < 60) return {label: 'fair', color: '#e0a100', pct: bits / 100 * 100};
+    if (bits < 80) return {label: 'strong', color: '#147a3d', pct: bits / 100 * 100};
+    return {label: 'very strong', color: '#0b6b34', pct: Math.min(100, bits / 100 * 100)};
+  }
+
+  function generate(){
+    var list = activeSets();
+    var n = parseInt(lennum.value, 10);
+    if (isNaN(n)) n = 16;
+    if (n < 8) n = 8;
+    if (n > 64) n = 64;
+    if (list.length === 0) {
+      out.value = '';
+      msg.textContent = 'Switch on at least one kind of character.';
+      legend.textContent = '—';
+      bar.style.width = '0';
+      return;
+    }
+    msg.textContent = '';
+    var pool = list.join('');
+    var chars = [];
+    for (var i = 0; i < list.length && i < n; i++) chars.push(pick(list[i]));
+    while (chars.length < n) chars.push(pick(pool));
+    for (var j = chars.length - 1; j > 0; j--) {
+      var k = randInt(j + 1);
+      var tmp = chars[j]; chars[j] = chars[k]; chars[k] = tmp;
+    }
+    out.value = chars.join('');
+    var bits = n * Math.log(pool.length) / Math.LN2;
+    var s = strength(bits);
+    bar.style.width = s.pct + '%';
+    bar.style.background = s.color;
+    legend.innerHTML = 'About <b>' + Math.round(bits) + ' bits</b> of entropy: <b>' + s.label + '</b>. ' +
+      (list.length) + ' character kind' + (list.length > 1 ? 's' : '') + ', ' + pool.length + ' possible characters.';
+  }
+
+  function syncLength(v){
+    var n = parseInt(v, 10);
+    if (isNaN(n)) return;
+    if (n < 8) n = 8;
+    if (n > 64) n = 64;
+    len.value = n;
+    lennum.value = n;
+    lenval.textContent = n;
+    generate();
+  }
+
+  len.addEventListener('input', function(){ syncLength(len.value); });
+  lennum.addEventListener('change', function(){ syncLength(lennum.value); });
+  for (var b = 0; b < boxes.length; b++) {
+    document.getElementById(boxes[b]).addEventListener('change', generate);
+  }
+  document.getElementById('plain').addEventListener('change', generate);
+  document.getElementById('again').addEventListener('click', generate);
+  document.getElementById('copy').addEventListener('click', function(){
+    if (!out.value) return;
+    function done(){ msg.textContent = 'Copied.'; setTimeout(function(){ msg.textContent = ''; }, 2000); }
+    function fail(){ out.select(); msg.textContent = 'Press Ctrl+C (or long-press on a phone) to copy it.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.value).then(done, fail);
+    } else {
+      out.select();
+      try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+    }
+  });
+
+  syncLength(16);
+})();
+</script>
+<script src="/assets/adslot.js?v=12" defer></script>
+</body>
+</html>
