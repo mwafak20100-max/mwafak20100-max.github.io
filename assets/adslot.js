@@ -212,8 +212,8 @@ function adZoneFor(viewWidth) {
 })();
 
 /* ---- second, in-content unit ---------------------------------------- *
- * One 300x250 banner inside the article body on book and research pages
- * only. It sits after the second section heading, well below the top
+ * One 300x250 banner inside the article body on the content sections
+ * (books, research, learn, school and the Arabic code pages) only. It sits after the second section heading, well below the top
  * banner and away from the download button, so the page never shows two
  * ads at once in the same view. */
 (function () {
@@ -222,7 +222,7 @@ function adZoneFor(viewWidth) {
   var INLINE_H = 250;
   if (!/(^|\.)pages\.dev$/.test(location.hostname)) return;
   var path = location.pathname;
-  var allowed = path.indexOf("/books/") === 0 || path.indexOf("/research/") === 0;
+  var allowed = ["/books/", "/research/", "/learn/", "/school/", "/ar/codes/", "/ar/game-codes/"].some(function (p) { return path.indexOf(p) === 0; });
   if (!allowed) return;
   if (window.innerWidth < 360) return;
 
