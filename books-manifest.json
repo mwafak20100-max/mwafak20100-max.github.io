@@ -42,6 +42,12 @@
     "lang": "en"
   },
   {
+    "slug": "al-adab-al-mufrad",
+    "title": "الأدب المفرد",
+    "pages": 150,
+    "lang": "ar"
+  },
+  {
     "slug": "al-bayan-wa-al-tabyin",
     "title": "البيان والتبيين",
     "pages": 266,
@@ -69,6 +75,12 @@
     "slug": "amusements-in-mathematics",
     "title": "Amusements in Mathematics",
     "pages": 223,
+    "lang": "en"
+  },
+  {
+    "slug": "at-the-back-of-the-north-wind",
+    "title": "At the Back of the North Wind",
+    "pages": 110,
     "lang": "en"
   },
   {
@@ -105,6 +117,30 @@
     "slug": "don-juan",
     "title": "Don Juan",
     "pages": 146,
+    "lang": "en"
+  },
+  {
+    "slug": "dr-montessori-s-own-handbook",
+    "title": "Dr. Montessori's Own Handbook",
+    "pages": 31,
+    "lang": "en"
+  },
+  {
+    "slug": "dress-design-an-account-of-costume-for-artists-amp-dressmakers",
+    "title": "Dress design : an account of costume for artists &amp; dressmakers",
+    "pages": 56,
+    "lang": "en"
+  },
+  {
+    "slug": "electricity-for-boys",
+    "title": "Electricity for Boys",
+    "pages": 67,
+    "lang": "en"
+  },
+  {
+    "slug": "endymion-a-poetic-romance",
+    "title": "Endymion: A Poetic Romance",
+    "pages": 31,
     "lang": "en"
   },
   {
@@ -150,6 +186,12 @@
     "lang": "en"
   },
   {
+    "slug": "grace-abounding-to-the-chief-of-sinners",
+    "title": "Grace Abounding to the Chief of Sinners",
+    "pages": 58,
+    "lang": "en"
+  },
+  {
     "slug": "grimms-fairy-tales",
     "title": "Grimms' Fairy Tales",
     "pages": 96,
@@ -168,9 +210,33 @@
     "lang": "en"
   },
   {
+    "slug": "handbook-of-medical-entomology",
+    "title": "Handbook of Medical Entomology",
+    "pages": 164,
+    "lang": "en"
+  },
+  {
+    "slug": "history-of-circumcision-from-the-earliest-times-to-the-present-moral-and-physica",
+    "title": "History of circumcision from the earliest times to the present : Moral and physical reasons for its performance, with a history of eunuchism, hermaphrodism, etc., and of the different operations practiced upon the prepuce",
+    "pages": 120,
+    "lang": "en"
+  },
+  {
     "slug": "history-of-the-comstock-patent-medicine-business-and-dr-morse-s-indian-root-pill",
     "title": "History of the Comstock Patent Medicine Business and Dr. Morse's Indian Root Pills",
     "pages": 27,
+    "lang": "en"
+  },
+  {
+    "slug": "hopes-and-fears-for-art",
+    "title": "Hopes and Fears for Art",
+    "pages": 56,
+    "lang": "en"
+  },
+  {
+    "slug": "household-stories-by-the-brothers-grimm",
+    "title": "Household Stories by the Brothers Grimm",
+    "pages": 113,
     "lang": "en"
   },
   {
@@ -180,9 +246,27 @@
     "lang": "en"
   },
   {
+    "slug": "ihya-ulum-al-din",
+    "title": "إحياء علوم الدين",
+    "pages": 785,
+    "lang": "ar"
+  },
+  {
+    "slug": "ilam-al-muwaqqiin",
+    "title": "إعلام الموقعين عن رب العالمين",
+    "pages": 774,
+    "lang": "ar"
+  },
+  {
     "slug": "incidents-in-the-life-of-a-slave-girl-written-by-herself",
     "title": "Incidents in the Life of a Slave Girl, Written by Herself",
     "pages": 82,
+    "lang": "en"
+  },
+  {
+    "slug": "jane-s-all-the-world-s-aircraft-1913-737",
+    "title": "Jane's All the World's Aircraft. 1913 737",
+    "pages": 163,
     "lang": "en"
   },
   {
@@ -210,6 +294,12 @@
     "lang": "en"
   },
   {
+    "slug": "little-lord-fauntleroy",
+    "title": "Little Lord Fauntleroy",
+    "pages": 68,
+    "lang": "en"
+  },
+  {
     "slug": "lyrical-ballads-with-a-few-other-poems-1798",
     "title": "Lyrical Ballads, With a Few Other Poems (1798)",
     "pages": 29,
@@ -228,9 +318,27 @@
     "lang": "ar"
   },
   {
+    "slug": "mukhtasar-sahih-muslim",
+    "title": "مختصر صحيح مسلم",
+    "pages": 300,
+    "lang": "ar"
+  },
+  {
+    "slug": "mysticism-and-logic-and-other-essays",
+    "title": "Mysticism and Logic and Other Essays",
+    "pages": 77,
+    "lang": "en"
+  },
+  {
     "slug": "narrative-of-the-life-of-frederick-douglass-an-american-slave",
     "title": "Narrative of the Life of Frederick Douglass, an American Slave",
     "pages": 40
+  },
+  {
+    "slug": "new-england-s-rarities-discovered-in-birds-beasts-fishes-serpents-and-plants-of",
+    "title": "New-England's rarities discovered : In birds, beasts, fishes, serpents, and plants of that country",
+    "pages": 65,
+    "lang": "en"
   },
   {
     "slug": "northanger-abbey",
@@ -293,10 +401,28 @@
     "lang": "ar"
   },
   {
+    "slug": "sahih-ibn-hibban",
+    "title": "صحيح ابن حبان",
+    "pages": 225,
+    "lang": "ar"
+  },
+  {
+    "slug": "sahih-ibn-khuzaymah",
+    "title": "صحيح ابن خزيمة",
+    "pages": 632,
+    "lang": "ar"
+  },
+  {
     "slug": "sahih-muslim",
     "title": "صحيح مسلم",
     "pages": 1080,
     "lang": "ar"
+  },
+  {
+    "slug": "selections-from-the-writings-of-kierkegaard",
+    "title": "Selections from the Writings of Kierkegaard",
+    "pages": 86,
+    "lang": "en"
   },
   {
     "slug": "siddhartha",
@@ -315,6 +441,24 @@
     "title": "St. Bernard of Clairvaux's Life of St. Malachy of Armagh",
     "pages": 118,
     "lang": "en"
+  },
+  {
+    "slug": "sunan-abu-dawud",
+    "title": "سنن أبي داود",
+    "pages": 758,
+    "lang": "ar"
+  },
+  {
+    "slug": "sunan-al-tirmidhi",
+    "title": "سنن الترمذي",
+    "pages": 667,
+    "lang": "ar"
+  },
+  {
+    "slug": "sunan-darimi",
+    "title": "سنن الدارمي",
+    "pages": 463,
+    "lang": "ar"
   },
   {
     "slug": "symbolic-logic",
@@ -359,9 +503,39 @@
     "lang": "en"
   },
   {
+    "slug": "the-american-frugal-housewife",
+    "title": "The American Frugal Housewife",
+    "pages": 53,
+    "lang": "en"
+  },
+  {
     "slug": "the-analects-of-confucius-from-the-chinese-classics",
     "title": "The Analects of Confucius (from the Chinese Classics)",
     "pages": 30,
+    "lang": "en"
+  },
+  {
+    "slug": "the-anatomy-of-the-human-peritoneum-and-abdominal-cavity",
+    "title": "The Anatomy of the Human Peritoneum and Abdominal Cavity",
+    "pages": 146,
+    "lang": "en"
+  },
+  {
+    "slug": "the-arabian-nights-their-best-known-tales",
+    "title": "The Arabian Nights: Their Best-known Tales",
+    "pages": 111,
+    "lang": "en"
+  },
+  {
+    "slug": "the-book-of-dragons",
+    "title": "The Book of Dragons",
+    "pages": 52,
+    "lang": "en"
+  },
+  {
+    "slug": "the-canterbury-puzzles-and-other-curious-problems",
+    "title": "The Canterbury Puzzles, and Other Curious Problems",
+    "pages": 78,
     "lang": "en"
   },
   {
@@ -443,6 +617,12 @@
     "lang": "en"
   },
   {
+    "slug": "the-medicinal-plants-of-the-philippines",
+    "title": "The Medicinal Plants of the Philippines",
+    "pages": 125,
+    "lang": "en"
+  },
+  {
     "slug": "the-metamorphoses-of-ovid-books-viii-xv",
     "title": "The Metamorphoses of Ovid, Books VIII-XV",
     "pages": 146,
@@ -464,6 +644,18 @@
     "slug": "the-philippine-islands-1493-1898-volume-33-1519-1522",
     "title": "The Philippine Islands, 1493-1898, Volume 33, 1519-1522",
     "pages": 100,
+    "lang": "en"
+  },
+  {
+    "slug": "the-philippine-islands-1493-1898-volume-51-1801-1840-821",
+    "title": "The Philippine Islands, 1493-1898, Volume 51, 1801-1840 821",
+    "pages": 92,
+    "lang": "en"
+  },
+  {
+    "slug": "the-pink-fairy-book",
+    "title": "The Pink Fairy Book",
+    "pages": 112,
     "lang": "en"
   },
   {
@@ -560,9 +752,21 @@
     "pages": 0
   },
   {
+    "slug": "the-story-of-a-soul-l-histoire-d-une-ame-the-autobiography-of-st-therese-of-lisi",
+    "title": "The Story of a Soul (L'Histoire d'une Âme): The Autobiography of St. Thérèse of Lisieux",
+    "pages": 119,
+    "lang": "en"
+  },
+  {
     "slug": "the-story-of-doctor-dolittle",
     "title": "The Story of Doctor Dolittle",
     "pages": 37,
+    "lang": "en"
+  },
+  {
+    "slug": "the-story-of-the-treasure-seekers",
+    "title": "The Story of the Treasure Seekers",
+    "pages": 63,
     "lang": "en"
   },
   {
@@ -601,6 +805,12 @@
     "slug": "the-varieties-of-religious-experience",
     "title": "",
     "pages": 601
+  },
+  {
+    "slug": "the-virginian-a-horseman-of-the-plains",
+    "title": "The Virginian: A Horseman of the Plains",
+    "pages": 159,
+    "lang": "en"
   },
   {
     "slug": "the-waterloo-roll-call",
@@ -646,6 +856,12 @@
     "pages": 0
   },
   {
+    "slug": "the-yellow-fairy-book",
+    "title": "The Yellow Fairy Book",
+    "pages": 120,
+    "lang": "en"
+  },
+  {
     "slug": "the-younger-edda-also-called-snorre-s-edda-or-the-prose-edda",
     "title": "The Younger Edda; Also called Snorre's Edda, or The Prose Edda",
     "pages": 75,
@@ -676,6 +892,12 @@
     "lang": "en"
   },
   {
+    "slug": "treatise-on-light-in-which-are-explained-the-causes-of-that-which-occurs-in-refl",
+    "title": "Treatise on light : In which are explained the causes of that which occurs in reflexion, &amp; in refraction and particularly in the strange refraction of Iceland crystal",
+    "pages": 41,
+    "lang": "en"
+  },
+  {
     "slug": "up-from-slavery-an-autobiography",
     "title": "Up from Slavery: An Autobiography",
     "pages": 76,
@@ -685,6 +907,12 @@
     "slug": "utilitarianism",
     "title": "Utilitarianism",
     "pages": 28,
+    "lang": "en"
+  },
+  {
+    "slug": "voyage-au-centre-de-la-terre-french",
+    "title": "Voyage au Centre de la Terre (French)",
+    "pages": 101,
     "lang": "en"
   },
   {
@@ -712,63 +940,9 @@
     "lang": "en"
   },
   {
-    "slug": "sunan-abu-dawud",
-    "title": "سنن أبي داود",
-    "pages": 758,
-    "lang": "ar"
-  },
-  {
-    "slug": "al-adab-al-mufrad",
-    "title": "الأدب المفرد",
-    "pages": 150,
-    "lang": "ar"
-  },
-  {
-    "slug": "mukhtasar-sahih-muslim",
-    "title": "مختصر صحيح مسلم",
-    "pages": 300,
-    "lang": "ar"
-  },
-  {
-    "slug": "sahih-ibn-hibban",
-    "title": "صحيح ابن حبان",
-    "pages": 225,
-    "lang": "ar"
-  },
-  {
-    "slug": "sunan-al-tirmidhi",
-    "title": "سنن الترمذي",
-    "pages": 667,
-    "lang": "ar"
-  },
-  {
-    "slug": "sunan-darimi",
-    "title": "سنن الدارمي",
-    "pages": 463,
-    "lang": "ar"
-  },
-  {
-    "slug": "sahih-ibn-khuzaymah",
-    "title": "صحيح ابن خزيمة",
-    "pages": 632,
-    "lang": "ar"
-  },
-  {
     "slug": "zad-al-maad",
     "title": "زاد المعاد في هدي خير العباد",
     "pages": 1030,
-    "lang": "ar"
-  },
-  {
-    "slug": "ilam-al-muwaqqiin",
-    "title": "إعلام الموقعين عن رب العالمين",
-    "pages": 774,
-    "lang": "ar"
-  },
-  {
-    "slug": "ihya-ulum-al-din",
-    "title": "إحياء علوم الدين",
-    "pages": 785,
     "lang": "ar"
   }
 ]
