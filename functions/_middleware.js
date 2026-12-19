@@ -1102,9 +1102,9 @@ export async function onRequest(context) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
     }
-    patched = patched.replace(/\/assets\/adslot\.js\?v=\d+/g, "/assets/adslot.js?v=8");
-    if (staticContentPath && patched.indexOf("/assets/adslot.js?v=8") === -1) {
-      patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=8"></script>\n</body>');
+    patched = patched.replace(/\/assets\/adslot\.js\?v=\d+/g, "/assets/adslot.js?v=11");
+    if (staticContentPath && patched.indexOf("/assets/adslot.js?v=11") === -1) {
+      patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=11"></script>\n</body>');
     }
     if (analyticsPath) patched = addAnalyticsBeacon(patched);
     const headers = new Headers(response.headers);
