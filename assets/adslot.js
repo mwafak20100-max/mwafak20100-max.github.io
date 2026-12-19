@@ -28,6 +28,7 @@ var AD_ENABLED = false;
 var AD_PRO_BUTTON = false;
 
 var AD_PATHS = [
+  "/prayer-times/",
   "/", "/ar", "/en",
   "/bmi-calculator/", "/age-calculator/", "/percentage-calculator/", "/pregnancy-calculator/",
   "/qr-wifi/", "/json-errors/", "/compress-photo/", "/webp-vs-jpg/",
