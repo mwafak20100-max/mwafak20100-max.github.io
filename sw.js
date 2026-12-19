@@ -1,11 +1,17 @@
 /* Service worker for mwafak-tools.pages.dev
  *
- * The site's pages and assets work offline once visited. Dynamic routes
- * (short links, the shortener, and the ad redirect page) always go to the
- * network so a short link never serves a stale destination.
+ * The site changes every day, so nothing is ever served from the cache while
+ * the network answers: every request goes to the server first and the cache is
+ * only a fallback for when the visitor is offline. Pages are never precached,
+ * so a returning visitor always gets the page the server has now.
  */
-const CACHE = "mwafak-tools-pwa-v1";
-const PRECACHE = ["/", "/manifest.json", "/assets/img/pwa-192.png", "/assets/img/pwa-512.png"];
+const CACHE = "mwafak-tools-offline-v2";
+const PRECACHE = ["/manifest.json", "/assets/img/pwa-192.png", "/assets/img/pwa-512.png"];
+
+const OFFLINE_HTML =
+  "<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>" +
+  "<title>Offline</title><body style='font-family:system-ui;padding:2rem;max-width:38rem;margin:auto'>" +
+  "<h1>You are offline</h1><p>Reconnect and reload to use the tools. Nothing you typed was uploaded anywhere.</p>";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -32,40 +38,25 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (/^\/(s|shortener|api)\//.test(url.pathname)) return;
 
-  if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
-          }
-          return response;
-        })
-        .catch(async () => {
-          const hit = await caches.match(request);
-          if (hit) return hit;
-          const home = await caches.match("/");
-          if (home) return home;
-          return new Response(
-            "<!doctype html><meta charset='utf-8'><title>Offline</title><body style='font-family:system-ui;padding:2rem'><h1>You are offline</h1><p>Reconnect to use the tools that need the internet. Everything else keeps working.</p>",
-            { status: 503, headers: { "content-type": "text/html; charset=utf-8" } }
-          );
-        })
-    );
-    return;
-  }
-
   event.respondWith(
-    caches.match(request).then((hit) => {
-      if (hit) return hit;
-      return fetch(request).then((response) => {
+    fetch(request)
+      .then((response) => {
         if (response && response.ok && response.type === "basic") {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
         }
         return response;
-      });
-    })
+      })
+      .catch(async () => {
+        const hit = await caches.match(request);
+        if (hit) return hit;
+        if (request.mode === "navigate") {
+          return new Response(OFFLINE_HTML, {
+            status: 503,
+            headers: { "content-type": "text/html; charset=utf-8" }
+          });
+        }
+        return new Response("", { status: 504 });
+      })
   );
 });
