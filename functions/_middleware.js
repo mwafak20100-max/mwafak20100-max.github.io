@@ -622,17 +622,13 @@ async function redirectPage(lang, target, code, kind) {
       <p style="margin:6px 0 0;color:var(--muted);font-size:14px" dir="ltr">${esc(fileLine)}</p>
       <p style="margin:10px 0 0;color:var(--muted);font-size:13px" dir="ltr">${esc(host)}</p>`}
       <p class="lead" style="margin:${isTool ? "0" : "14px"} 0 0">${ar
-        ? "الصفحة دي بتعرض إعلان واحد وهو اللي مخلي الموقع مجاني. دوس كمّل والملف هينزل."
-        : "This page shows one ad, and that ad is what keeps this site free. Press continue and the file downloads."}</p>
+        ? (isTool ? "دوس كمّل والملف هينزل." : "دوس كمّل واللينك هيفتح.")
+        : (isTool ? "Press continue and the file downloads." : "Press continue and the link opens.")}</p>
     </div>
     <div class="row" style="margin-top:18px">
       <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer" style="display:block;width:100%;box-sizing:border-box;text-align:center;font-size:18px;font-weight:700;padding:16px 18px">${ar
         ? (isTool ? "كمّل ونزّل الملف" : "كمّل دلوقتي") : (isTool ? "Continue and download" : "Continue to download")}</a>
     </div>
-    ${AD_ON_REDIRECT ? `<div class="adbox" id="adbox2" role="complementary" aria-label="${ar ? "إعلان" : "Advertisement"}" style="display:none;margin-top:24px">
-      <div class="adtag">${ar ? "إعلان" : "AD"}</div>
-      <div class="adslot" id="ad-slot2"></div>
-    </div>` : ""}
     <p class="lead" style="margin-top:22px;font-size:14px">${isTool
       ? (ar ? "صفحة التحميل على mwafak-tools.pages.dev" : "Download page on mwafak-tools.pages.dev")
       : (ar ? `لينك قصير <code>${esc(code)}</code> على mwafak-tools.pages.dev`
@@ -685,11 +681,10 @@ async function redirectPage(lang, target, code, kind) {
     }, 700);
   }
   mountAd("ad-slot", "adbox", narrow ? ${JSON.stringify(AD_ZONE_KEY_MOBILE)} : ${JSON.stringify(AD_ZONE_KEY)}, narrow ? 320 : 728, narrow ? 50 : 90);
-  setTimeout(function () {
-    restoreWrite();
-    mountAd("ad-slot2", "adbox2", narrow ? ${JSON.stringify(AD_ZONE_KEY_MOBILE)} : ${JSON.stringify(AD_ZONE_KEY_BOTTOM)}, narrow ? 320 : 468, narrow ? 50 : 60);
-    setTimeout(restoreWrite, 5000);
-  }, 1500);
+  /* One box is the whole ad load of this page. The second unit that used to
+     sit under the continue button is gone: two ads between a visitor and the
+     file they came for is the pattern that makes a free site feel like a trap. */
+  setTimeout(restoreWrite, 5000);
 ` : "";
 
   const scripts = `
