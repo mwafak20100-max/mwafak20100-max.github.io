@@ -1,0 +1,92 @@
+name: publish-quran
+# Installs the Quran reader carried as quran.zip on the site-bundles release,
+# then fetches the 604 Madinah mushaf page images from the pinned source commit
+# and checks every one against the sha256 list that was recorded with the page.
+# Re-runnable and idempotent: patches skip anything already there.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-quran.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/q
+          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'quran.zip' -D /tmp/q --clobber
+          ls -la /tmp/q
+      - name: Unpack it
+        run: |
+          unzip -o -q /tmp/q/quran.zip -d .
+          ls -la quran
+          echo "page files: $(ls quran/data/pages | wc -l)"
+          wc -c quran/index.html quran/app.js quran/sw.js quran/data/index.json
+      - name: Fetch the 604 mushaf pages
+        run: |
+          SRC="https://raw.githubusercontent.com/Five-Prayers/quran-pages/a04bc4e91149f01991c246101ca0343bf7ac69aa/quran_pages"
+          mkdir -p quran/pages
+          seq 1 604 | xargs -P 8 -I{} curl -sSfL "$SRC/{}.png" -o "quran/pages/{}.png"
+          echo "downloaded: $(ls quran/pages | wc -l)"
+          du -sh quran/pages
+      - name: Check every page against the recorded sha256
+        run: |
+          cd quran/pages
+          sha256sum -c ../data/pages.sha256 --strict --quiet
+          echo "all 604 pages match the recorded hashes"
+      - name: Ad slot, home page card and cache headers
+        run: |
+          python3 - <<'PY'
+          import pathlib
+
+          a = pathlib.Path('assets/adslot.js')
+          s = a.read_text(encoding='utf-8')
+          if '"/quran/"' not in s:
+              s = s.replace('var AD_PATHS = [', 'var AD_PATHS = [\n  "/quran/",', 1)
+              a.write_text(s, encoding='utf-8')
+              print('adslot patched')
+
+          h = pathlib.Path('index.html')
+          t = h.read_text(encoding='utf-8')
+          if '/quran/' not in t:
+              card = ('<div class="card">\n'
+                      '      <h2 style="font-size:19px;margin:0 0 6px">'
+                      '<a href="/quran/">المصحف كامل بالصور والتلاوة</a></h2>\n'
+                      '      <p style="margin:0">٦٠٤ صفحة من مصحف المدينة النبوية، مع تلاوة آية آية '
+                      'والصفحة تتقلب لوحدها مع الصوت، وبيشتغل من غير إنترنت بعد التحميل.</p>\n'
+                      '    </div>\n    ')
+              needle = '<h2 id="tools" style="font-size:20px;margin:26px 0 8px">أدوات المتصفح</h2>\n    '
+              if needle in t:
+                  t = t.replace(needle, needle + card, 1)
+                  h.write_text(t, encoding='utf-8')
+                  print('home card added')
+              else:
+                  print('NEEDLE MISSING')
+
+          hd = pathlib.Path('_headers')
+          hs = hd.read_text(encoding='utf-8')
+          if '/quran/pages/*' not in hs:
+              hs += ('\n/quran/pages/*\n'
+                     '  Cache-Control: public, max-age=31536000, immutable\n\n'
+                     '/quran/data/*\n'
+                     '  Cache-Control: public, max-age=604800\n')
+              hd.write_text(hs, encoding='utf-8')
+              print('headers patched')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the Quran reader: 604 mushaf pages, ayah audio, offline" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "push failed"; exit 1
