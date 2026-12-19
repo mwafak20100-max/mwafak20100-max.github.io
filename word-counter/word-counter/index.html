@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word counter: words, characters and reading time</title>
+<meta name="description" content="Count words, characters, sentences and paragraphs as you type, with reading and speaking time. Runs in your browser, nothing is uploaded, no account.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/word-counter/">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/word-counter/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/word-counter/ar">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/word-counter/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="Word counter: words, characters and reading time">
+<meta property="og:description" content="Count words, characters, sentences and paragraphs as you type, with reading and speaking time. Nothing is uploaded.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/word-counter/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Word counter: words, characters and reading time">
+<meta name="twitter:description" content="Count words, characters, sentences and paragraphs as you type. Nothing is uploaded.">
+<style>
+.wc-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0 0}
+.wc-stat{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.wc-stat b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.wc-stat span{font-size:13px;color:var(--muted)}
+#inp{width:100%;min-height:200px;padding:12px 14px;border:1px solid #d7dbe3;border-radius:12px;
+  font:inherit;font-size:16px;line-height:1.7;background:#fbfcfe;color:var(--ink);resize:vertical}
+.wc-btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/word-counter/#app",
+   "name": "Word counter",
+   "url": "https://mwafak-tools.pages.dev/word-counter/",
+   "description": "Count words, characters, sentences and paragraphs as you type, with reading and speaking time.",
+   "applicationCategory": "UtilitiesApplication",
+   "applicationSubCategory": "Text tools",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "isPartOf": {"@id": "https://mwafak-tools.pages.dev/#website"},
+   "publisher": {"@type": "Organization", "name": "Browser Tools", "url": "https://mwafak-tools.pages.dev/"}
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/word-counter/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {"@type": "Question", "name": "Is the text uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The counting is done by JavaScript on your device. The page has no server side, no analytics and no cookies, so the text you paste never leaves your browser."}},
+    {"@type": "Question", "name": "Does it count Arabic and other non-Latin text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A word is any run of letters or digits, so Arabic, English, French and other scripts are counted the same way."}},
+    {"@type": "Question", "name": "How is reading time calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Reading time uses 200 words per minute and speaking time uses 130 words per minute, the usual averages for adults reading and reading aloud."}},
+    {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs in any modern mobile browser and keeps counting while you type, and it still works after the page has loaded even with no connection."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="ar" hreflang="ar" lang="ar">العربية</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="Site sections">
+<a href="/books/">Books</a>
+<a href="/school/">School books</a>
+<a href="/learn/">Learning</a>
+<a href="/research/">Research</a>
+<a href="/templates/">Templates</a>
+<a href="/ar/codes/">Operator codes</a>
+<a href="/#tools">Tools</a>
+<a href="/#programs">Programs</a>
+</nav></div>
+<p class="crumbs"><a href="/">Home</a> / <a href="/#tools">Tools</a> / <span>Word counter</span></p>
+
+<main class="en">
+  <h1>Count words and characters as you type.</h1>
+  <p class="lead">Paste or type your text and the numbers update on every keystroke: words, characters
+  with and without spaces, sentences, paragraphs, unique words, and how long it takes to read or say out loud.
+  Nothing is uploaded and no account is needed.</p>
+
+  <div class="card" id="tool">
+    <label class="f" for="inp" style="margin-bottom:8px">Your text</label>
+    <textarea id="inp" placeholder="Type or paste your text here." spellcheck="false"></textarea>
+
+    <div class="wc-stats" aria-live="polite">
+      <div class="wc-stat"><b id="s-words">0</b><span>Words</span></div>
+      <div class="wc-stat"><b id="s-chars">0</b><span>Characters</span></div>
+      <div class="wc-stat"><b id="s-nospace">0</b><span>Characters, no spaces</span></div>
+      <div class="wc-stat"><b id="s-sent">0</b><span>Sentences</span></div>
+      <div class="wc-stat"><b id="s-para">0</b><span>Paragraphs</span></div>
+      <div class="wc-stat"><b id="s-lines">0</b><span>Lines</span></div>
+      <div class="wc-stat"><b id="s-unique">0</b><span>Unique words</span></div>
+      <div class="wc-stat"><b id="s-read">0s</b><span>Reading time</span></div>
+      <div class="wc-stat"><b id="s-speak">0s</b><span>Speaking time</span></div>
+    </div>
+
+    <div class="wc-btns">
+      <button class="btn" id="copy" type="button">Copy the numbers</button>
+      <button class="btn ghost" id="clear" type="button">Clear</button>
+    </div>
+    <p class="lead" id="msg" style="margin:12px 0 0;font-size:14px"></p>
+  </div>
+
+  <div class="adbox" data-fixed="1" role="complementary" aria-label="Advertisement" style="max-width:760px;margin:26px auto 0;padding:0 4px;text-align:center">
+    <div class="adtag" style="font-size:10px;letter-spacing:.12em;color:#9aa3af;margin-bottom:6px;text-transform:uppercase">AD</div>
+    <div class="adslot" id="ad-slot" style="display:flex;justify-content:center"></div>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">How the numbers are counted</h2>
+  <p><b>A word</b> is any run of letters or digits. Punctuation and spaces separate words, so
+  <code>don't</code> counts as one word and a hyphenated pair counts as two. This works the same for Arabic,
+  English and every other script.</p>
+  <p><b>Characters</b> are counted as real characters, not as storage units, so an emoji counts once and not
+  twice. The second figure leaves out spaces, tabs and line breaks.</p>
+  <p><b>Sentences</b> are split on a full stop, question mark or exclamation mark, including the Arabic
+  question mark <code>؟</code> and the ellipsis. Abbreviations such as "e.g." can add one extra sentence,
+  which is the same trade-off every online counter makes.</p>
+  <p><b>Paragraphs</b> are blocks of text separated by an empty line. <b>Reading time</b> uses 200 words a
+  minute, and <b>speaking time</b> uses 130 words a minute, the usual figures for an adult reading silently
+  and reading aloud.</p>
+
+  <div class="faq">
+    <h2>Questions people ask</h2>
+    <details><summary>Is the text uploaded anywhere?</summary><p>No. The counting happens in JavaScript on
+    your device. This page has no server side, no analytics and no cookies, so the text you paste never leaves
+    your browser.</p></details>
+    <details><summary>Does it count Arabic and other non-Latin text?</summary><p>Yes. Arabic, English, French
+    and every other script are counted the same way, because a word is defined by letters and digits rather
+    than by the Latin alphabet.</p></details>
+    <details><summary>Why is my word count different from Word or Google Docs?</summary><p>Different tools
+    treat hyphens, numbers and punctuation slightly differently, and some count a hyphenated pair as one word.
+    A gap of a word or two on a long text is normal.</p></details>
+    <details><summary>Does it work offline on a phone?</summary><p>Yes. Once the page has loaded it needs no
+    connection, because all the work is done on the device.</p></details>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">Other tools on the site</h2>
+  <div class="card">
+    <p style="margin:0"><a href="/json-formatter/">JSON formatter</a> ·
+    <a href="/qr-code-generator/">QR code generator</a> ·
+    <a href="/image-compress/">Image compressor</a> ·
+    <a href="/pdfslim/">PDF compressor</a> ·
+    <a href="/#tools">All the tools</a></p>
+  </div>
+
+  <footer>
+    <span class="en">Free tools. Your text stays on your device. <a href="/privacy">Privacy</a></span>
+  </footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var ta = document.getElementById('inp');
+  var el = {
+    words: document.getElementById('s-words'),
+    chars: document.getElementById('s-chars'),
+    nospace: document.getElementById('s-nospace'),
+    sent: document.getElementById('s-sent'),
+    para: document.getElementById('s-para'),
+    lines: document.getElementById('s-lines'),
+    unique: document.getElementById('s-unique'),
+    read: document.getElementById('s-read'),
+    speak: document.getElementById('s-speak')
+  };
+  var msg = document.getElementById('msg');
+
+  function fmtTime(seconds){
+    if (seconds < 1) return '0s';
+    var m = Math.floor(seconds / 60), s = Math.round(seconds % 60);
+    if (s === 60) { m += 1; s = 0; }
+    if (m === 0) return s + 's';
+    return m + ' min' + (s ? ' ' + s + 's' : '');
+  }
+
+  function count(text){
+    var words = text.match(/[\p{L}\p{N}][\p{L}\p{N}'\u2019\u002D]*/gu) || [];
+    var chars = Array.from(text).length;
+    var noSpace = Array.from(text.replace(/[\s\u00A0]/g, '')).length;
+    var trimmed = text.trim();
+    var sentences = trimmed ? (trimmed.split(/[.!?\u061F\u2026]+/).filter(function(s){ return s.trim().length > 0; }).length) : 0;
+    var paras = trimmed ? trimmed.split(/\n\s*\n/).filter(function(p){ return p.trim().length > 0; }).length : 0;
+    var lines = trimmed ? text.split(/\n/).length : 0;
+    var seen = Object.create(null), uniq = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i].toLowerCase();
+      if (!seen[w]) { seen[w] = 1; uniq++; }
+    }
+    var readSec = words.length / 200 * 60;
+    var speakSec = words.length / 130 * 60;
+    return {
+      words: words.length, chars: chars, noSpace: noSpace, sentences: sentences,
+      paras: paras, lines: lines, unique: uniq, readSec: readSec, speakSec: speakSec
+    };
+  }
+
+  function render(){
+    var r = count(ta.value);
+    el.words.textContent = r.words.toLocaleString('en-US');
+    el.chars.textContent = r.chars.toLocaleString('en-US');
+    el.nospace.textContent = r.noSpace.toLocaleString('en-US');
+    el.sent.textContent = r.sentences.toLocaleString('en-US');
+    el.para.textContent = r.paras.toLocaleString('en-US');
+    el.lines.textContent = r.lines.toLocaleString('en-US');
+    el.unique.textContent = r.unique.toLocaleString('en-US');
+    el.read.textContent = fmtTime(r.readSec);
+    el.speak.textContent = fmtTime(r.speakSec);
+    return r;
+  }
+
+  ta.addEventListener('input', render);
+  document.getElementById('clear').addEventListener('click', function(){
+    ta.value = '';
+    msg.textContent = '';
+    render();
+    ta.focus();
+  });
+  document.getElementById('copy').addEventListener('click', function(){
+    var r = render();
+    var text = 'Words: ' + r.words + '\nCharacters: ' + r.chars + '\nCharacters without spaces: ' + r.noSpace +
+      '\nSentences: ' + r.sentences + '\nParagraphs: ' + r.paras + '\nUnique words: ' + r.unique +
+      '\nReading time: ' + fmtTime(r.readSec) + '\nSpeaking time: ' + fmtTime(r.speakSec);
+    function done(){ msg.textContent = 'Copied.'; setTimeout(function(){ msg.textContent = ''; }, 2000); }
+    function fail(){ msg.textContent = 'Could not copy automatically. Select the numbers and copy them.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      var t = document.createElement('textarea');
+      t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+      document.body.removeChild(t);
+    }
+  });
+  render();
+})();
+</script>
+<script src="/assets/adslot.js?v=12" defer></script>
+</body>
+</html>
