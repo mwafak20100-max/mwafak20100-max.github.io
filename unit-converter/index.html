@@ -293,7 +293,7 @@ html[dir="rtl"] .uc-res .n{text-align:right}
     }
     var r = convert(c, n, from.value, to.value);
     out.textContent = fmt(r);
-    unitEl.textContent = symbol(c, to.value) + ' (' + label(c, to.value) + ')';
+    unitEl.textContent = label(c, to.value);
     var one = convert(c, 1, from.value, to.value);
     line.textContent = '1 ' + symbol(c, from.value) + ' = ' + fmt(one) + ' ' + symbol(c, to.value) +
       ' · ' + fmt(n) + ' ' + symbol(c, from.value) + ' = ' + fmt(r) + ' ' + symbol(c, to.value);
