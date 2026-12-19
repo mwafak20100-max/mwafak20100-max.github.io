@@ -109,7 +109,10 @@
   }
 
   function setPlayBtn() {
-    $('play').textContent = playing ? 'إيقاف مؤقت' : 'تشغيل التلاوة';
+    var b = $('play');
+    b.textContent = playing ? '⏸ إيقاف' : '▶ التلاوة';
+    b.classList.toggle('on', playing);
+    if (!playing) $('now').textContent = 'التلاوة بتشتغل من أول آية في الصفحة، والصفحة بتتقلب لوحدها.';
   }
 
   function playGi(g) {
@@ -287,6 +290,14 @@
       if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
       goPage(dx < 0 ? cur + 1 : cur - 1);
     }, { passive: true });
+
+    window.addEventListener('hashchange', function () {
+      var m = /#p=(\d+)/.exec(location.hash);
+      if (m) {
+        var n = parseInt(m[1], 10);
+        if (n >= 1 && n <= PAGE_MAX && n !== cur) goPage(n);
+      }
+    });
 
     document.addEventListener('keydown', function (e) {
       if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
