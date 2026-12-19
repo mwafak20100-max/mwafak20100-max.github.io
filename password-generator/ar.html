@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد كلمات مرور قوية: كلمة سر عشوائية في المتصفح</title>
+<meta name="description" content="اعمل كلمة مرور قوية بطول تختاره، بحروف وأرقام ورموز، بتتولد على جهازك بمولّد الأرقام العشوائية الآمن في المتصفح ومش بتتبعت لأي مكان.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/password-generator/ar">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/password-generator/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/password-generator/ar">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/password-generator/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="مولّد كلمات مرور قوية في المتصفح">
+<meta property="og:description" content="كلمة سر عشوائية بطول تختاره، بتتولد على جهازك ومش بتتبعت لأي مكان.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/password-generator/ar">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="مولّد كلمات مرور قوية">
+<meta name="twitter:description" content="كلمة سر عشوائية بتتولد على جهازك. مفيش أي حاجة بتتبعت.">
+<style>
+.pw-out{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 0}
+#out{flex:1 1 260px;min-width:0;padding:13px 14px;border:1px solid #d7dbe3;border-radius:12px;
+  background:#fbfcfe;color:var(--ink);font:600 18px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+  direction:ltr;text-align:left;letter-spacing:.5px}
+.pw-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+.pw-row label{display:flex;align-items:center;gap:8px;font-size:15px}
+#len{width:100%;max-width:320px}
+.pw-meter{height:10px;border-radius:999px;background:#eef1f6;overflow:hidden;margin:16px 0 6px}
+.pw-meter i{display:block;height:100%;width:0;background:#e0a100;transition:width .2s ease,background .2s ease}
+.pw-legend{font-size:14px;color:var(--muted)}
+.pw-legend b{color:var(--ink)}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/password-generator/ar#app",
+   "name": "مولّد كلمات المرور",
+   "url": "https://mwafak-tools.pages.dev/password-generator/ar",
+   "description": "كلمة مرور عشوائية قوية بطول تختاره، بتتولد على جهازك.",
+   "applicationCategory": "SecurityApplication",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "ar",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"},
+   "isPartOf": {"@id": "https://mwafak-tools.pages.dev/#website"},
+   "publisher": {"@type": "Organization", "name": "Browser Tools", "url": "https://mwafak-tools.pages.dev/"}
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/password-generator/ar#faq",
+   "inLanguage": "ar",
+   "mainEntity": [
+    {"@type": "Question", "name": "كلمة المرور بتتبعت لأي مكان؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. كلمة المرور بتتولد بالجافاسكربت على جهازك بمولّد الأرقام العشوائية الآمن اللي في المتصفح. الصفحة مفيش فيها سيرفر ولا تحليلات ولا كوكيز، فكلمة المرور موجودة في متصفحك بس لحد ما تنسخها."}},
+    {"@type": "Question", "name": "كلمة المرور تبقى كام حرف؟", "acceptedAnswer": {"@type": "Answer", "text": "١٦ حرف أو أكتر لأي حساب مهم، بخليط من الحروف والأرقام والرموز. الطول أهم من التعقيد: كل حرف زيادة بيضاعف عدد المحاولات اللي المهاجم محتاجها."}},
+    {"@type": "Question", "name": "ينفع أستخدم نفس كلمة المرور في مواقع تانية؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. استخدم كلمة مختلفة لكل حساب واحفظهم في برنامج إدارة كلمات مرور. كلمة واحدة مكررة معناها إن موقع واحد بيتسرب يفتح كل الباقي."}},
+    {"@type": "Question", "name": "ليه نشيل الحروف المتشابهة؟", "acceptedAnswer": {"@type": "Answer", "text": "حروف زي 0 وO أو 1 وl بتتلخبط بسهولة لما تقرا كلمة المرور من شاشة وتكتبها على جهاز تاني. شيلها بيخلي الكتابة بالإيد أسهل وأقل غلط."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="/password-generator/" hreflang="en" lang="en">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/#tools">الأدوات</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>مولّد كلمات المرور</span></p>
+
+<main class="ar">
+  <h1>اعمل كلمة مرور قوية هنا في المتصفح.</h1>
+  <p class="lead">اختار الطول ونوع الحروف، وكلمة المرور بتتولد على جهازك بمولّد الأرقام العشوائية الآمن
+  اللي في المتصفح. مفيش رفع، مفيش تخزين، ومفيش حساب.</p>
+
+  <div class="card" id="tool">
+    <div class="pw-out">
+      <input id="out" readonly value="" aria-label="كلمة المرور" spellcheck="false">
+      <button class="btn" id="copy" type="button">انسخ</button>
+      <button class="btn ghost" id="again" type="button">كلمة جديدة</button>
+    </div>
+    <p class="lead" id="msg" style="margin:10px 0 0;font-size:14px"></p>
+
+    <div class="pw-meter" aria-hidden="true"><i id="bar"></i></div>
+    <p class="pw-legend" id="legend" aria-live="polite">—</p>
+
+    <div class="pw-row">
+      <label for="len" style="flex:1 1 100%">الطول: <b id="lenval">16</b></label>
+      <input type="range" id="len" min="8" max="64" step="1" value="16" aria-label="طول كلمة المرور">
+      <input type="number" id="lennum" min="8" max="64" value="16" style="width:90px" aria-label="طول كلمة المرور بالأرقام">
+    </div>
+
+    <div class="pw-row">
+      <label><input type="checkbox" id="upper" checked> حروف كبيرة A-Z</label>
+      <label><input type="checkbox" id="lower" checked> حروف صغيرة a-z</label>
+      <label><input type="checkbox" id="digits" checked> أرقام 0-9</label>
+      <label><input type="checkbox" id="symbols" checked> رموز !@#$</label>
+      <label><input type="checkbox" id="plain"> من غير حروف متشابهة</label>
+    </div>
+  </div>
+
+  <div class="adbox" data-fixed="1" role="complementary" aria-label="إعلان" style="max-width:760px;margin:26px auto 0;padding:0 4px;text-align:center">
+    <div class="adtag" style="font-size:10px;letter-spacing:.12em;color:#9aa3af;margin-bottom:6px;text-transform:uppercase">إعلان</div>
+    <div class="adslot" id="ad-slot" style="display:flex;justify-content:center"></div>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">كلمة المرور بتتولد إزاي</h2>
+  <p>الحروف بتيجي من <code>crypto.getRandomValues</code>، مصدر العشوائية اللي المتصفح بيحتفظ بيه
+  لشغل الأمان. ده مش زي <code>Math.random</code> اللي ينفع في لعبة لكنه متوقّع ومش مناسب لكلمة مرور.
+  كل حرف بيتختار بطريقة «العينة المرفوضة» (rejection sampling)، فمفيش حرف فرصته أكبر من التاني.</p>
+  <p>لو سايب أكتر من نوع حروف شغال، المولّد بيتأكد إن فيه حرف واحد على الأقل من كل نوع في النتيجة،
+  وبعدها بيخلط كلمة المرور كلها، فالموقع اللي بيطلب رقم ورمز بيتقبلها من غير ما تبقى أسهل في التخمين.</p>
+  <p>خط القوة بيقول الإنتروبيا بالبت: الطول مضروب في لوغاريتم ٢ لعدد الحروف المتاحة. تقريبًا:
+  ٥٠ بت بيمنع المهاجم العادي، ٧٠ بت قوية لحساب على الإنترنت، و٨٠ بت أو أكتر هي اللي عايزها لحاجة
+  فيها فلوس أو إيميل.</p>
+
+  <div class="faq">
+    <h2>أسئلة متكررة</h2>
+    <details><summary>كلمة المرور بتتبعت لأي مكان؟</summary><p>لأ. بتتولد بالجافاسكربت على جهازك.
+    الصفحة مفيش فيها سيرفر ولا تحليلات ولا كوكيز، فكلمة المرور في متصفحك بس لحد ما تنسخها.</p></details>
+    <details><summary>الطول المناسب كام؟</summary><p>١٦ حرف أو أكتر لأي حساب مهم. الطول أهم من التعقيد:
+    كل حرف زيادة بيضاعف الشغل اللي المهاجم محتاج يعمله.</p></details>
+    <details><summary>أستخدمها في أكتر من موقع؟</summary><p>لأ. كلمة مختلفة لكل حساب، واحفظهم في برنامج
+    إدارة كلمات مرور. كلمة واحدة مكررة معناها إن تسريب موقع واحد يفتح الباقي.</p></details>
+    <details><summary>لو الموقع رافض الرموز؟</summary><p>اقفل الرموز وزوّد الطول بدالها. كلمة أطول
+    من حروف وأرقام بس تفضل قوية.</p></details>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">أدوات تانية على الموقع</h2>
+  <div class="card">
+    <p style="margin:0"><a href="/word-counter/ar">عدّاد الكلمات</a> ·
+    <a href="/qr-code-generator/ar">مولّد رموز QR</a> ·
+    <a href="/json-formatter/ar">منسّق JSON</a> ·
+    <a href="/#tools">كل الأدوات</a></p>
+  </div>
+
+  <footer>
+    <span class="ar">أدوات مجانية. كلمة المرور بتتولد على جهازك. <a href="/privacy-ar">الخصوصية</a></span>
+  </footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var sets = {
+    upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    lower: 'abcdefghijklmnopqrstuvwxyz',
+    digits: '0123456789',
+    symbols: '!@#$%^&*()-_=+[]{};:,.?/'
+  };
+  var lookalike = '0O1lI|`\'"';
+  var out = document.getElementById('out');
+  var bar = document.getElementById('bar');
+  var legend = document.getElementById('legend');
+  var msg = document.getElementById('msg');
+  var len = document.getElementById('len');
+  var lennum = document.getElementById('lennum');
+  var lenval = document.getElementById('lenval');
+  var boxes = ['upper','lower','digits','symbols'];
+
+  function randInt(max){
+    var limit = Math.floor(4294967296 / max) * max;
+    var a = new Uint32Array(1);
+    do { crypto.getRandomValues(a); } while (a[0] >= limit);
+    return a[0] % max;
+  }
+
+  function pick(str){ return str.charAt(randInt(str.length)); }
+
+  function activeSets(){
+    var plain = document.getElementById('plain').checked;
+    var list = [];
+    for (var i = 0; i < boxes.length; i++) {
+      if (!document.getElementById(boxes[i]).checked) continue;
+      var s = sets[boxes[i]];
+      if (plain) {
+        s = s.split('').filter(function(c){ return lookalike.indexOf(c) === -1; }).join('');
+      }
+      if (s.length) list.push(s);
+    }
+    return list;
+  }
+
+  function strength(bits){
+    if (bits < 40) return {label: 'ضعيفة', color: '#c62828', pct: Math.max(8, bits)};
+    if (bits < 60) return {label: 'متوسطة', color: '#e0a100', pct: bits};
+    if (bits < 80) return {label: 'قوية', color: '#147a3d', pct: bits};
+    return {label: 'قوية جدًا', color: '#0b6b34', pct: Math.min(100, bits)};
+  }
+
+  function generate(){
+    var list = activeSets();
+    var n = parseInt(lennum.value, 10);
+    if (isNaN(n)) n = 16;
+    if (n < 8) n = 8;
+    if (n > 64) n = 64;
+    if (list.length === 0) {
+      out.value = '';
+      msg.textContent = 'شغّل نوع حروف واحد على الأقل.';
+      legend.textContent = '—';
+      bar.style.width = '0';
+      return;
+    }
+    msg.textContent = '';
+    var pool = list.join('');
+    var chars = [];
+    for (var i = 0; i < list.length && i < n; i++) chars.push(pick(list[i]));
+    while (chars.length < n) chars.push(pick(pool));
+    for (var j = chars.length - 1; j > 0; j--) {
+      var k = randInt(j + 1);
+      var tmp = chars[j]; chars[j] = chars[k]; chars[k] = tmp;
+    }
+    out.value = chars.join('');
+    var bits = n * Math.log(pool.length) / Math.LN2;
+    var s = strength(bits);
+    bar.style.width = s.pct + '%';
+    bar.style.background = s.color;
+    legend.innerHTML = 'حوالي <b>' + Math.round(bits) + ' بت</b> إنتروبيا: <b>' + s.label + '</b>. ' +
+      list.length + ' نوع حروف، و' + pool.length + ' حرف متاح.';
+  }
+
+  function syncLength(v){
+    var n = parseInt(v, 10);
+    if (isNaN(n)) return;
+    if (n < 8) n = 8;
+    if (n > 64) n = 64;
+    len.value = n;
+    lennum.value = n;
+    lenval.textContent = n;
+    generate();
+  }
+
+  len.addEventListener('input', function(){ syncLength(len.value); });
+  lennum.addEventListener('change', function(){ syncLength(lennum.value); });
+  for (var b = 0; b < boxes.length; b++) {
+    document.getElementById(boxes[b]).addEventListener('change', generate);
+  }
+  document.getElementById('plain').addEventListener('change', generate);
+  document.getElementById('again').addEventListener('click', generate);
+  document.getElementById('copy').addEventListener('click', function(){
+    if (!out.value) return;
+    function done(){ msg.textContent = 'اتنسخت.'; setTimeout(function(){ msg.textContent = ''; }, 2000); }
+    function fail(){ out.select(); msg.textContent = 'دوس Ctrl+C (أو اضغط مطوّل على الموبايل) عشان تنسخها.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.value).then(done, fail);
+    } else {
+      out.select();
+      try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+    }
+  });
+
+  syncLength(16);
+})();
+</script>
+<script src="/assets/adslot.js?v=12" defer></script>
+</body>
+</html>
