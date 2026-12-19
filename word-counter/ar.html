@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عدّاد الكلمات والحروف: احسب عدد الكلمات ووقت القراءة</title>
+<meta name="description" content="احسب عدد الكلمات والحروف والجمل والفقرات ووقت القراءة والكلام وانت بتكتب. الأداة بتشتغل في المتصفح، مفيش رفع ولا حساب.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/word-counter/ar">
+<link rel="alternate" hreflang="en" href="https://mwafak-tools.pages.dev/word-counter/">
+<link rel="alternate" hreflang="ar" href="https://mwafak-tools.pages.dev/word-counter/ar">
+<link rel="alternate" hreflang="x-default" href="https://mwafak-tools.pages.dev/word-counter/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Browser Tools">
+<meta property="og:title" content="عدّاد الكلمات والحروف: احسب عدد الكلمات ووقت القراءة">
+<meta property="og:description" content="احسب عدد الكلمات والحروف والجمل والفقرات ووقت القراءة والكلام وانت بتكتب. مفيش رفع ولا حساب.">
+<meta property="og:url" content="https://mwafak-tools.pages.dev/word-counter/ar">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="عدّاد الكلمات والحروف">
+<meta name="twitter:description" content="احسب عدد الكلمات والحروف والجمل ووقت القراءة وانت بتكتب. مفيش رفع ولا حساب.">
+<style>
+.wc-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0 0}
+.wc-stat{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.wc-stat b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.wc-stat span{font-size:13px;color:var(--muted)}
+#inp{width:100%;min-height:200px;padding:12px 14px;border:1px solid #d7dbe3;border-radius:12px;
+  font:inherit;font-size:16px;line-height:1.8;background:#fbfcfe;color:var(--ink);resize:vertical}
+.wc-btns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://mwafak-tools.pages.dev/word-counter/ar#app",
+   "name": "عدّاد الكلمات والحروف",
+   "url": "https://mwafak-tools.pages.dev/word-counter/ar",
+   "description": "احسب عدد الكلمات والحروف والجمل والفقرات ووقت القراءة والكلام وانت بتكتب.",
+   "applicationCategory": "UtilitiesApplication",
+   "applicationSubCategory": "Text tools",
+   "operatingSystem": "Any device with a modern web browser",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "ar",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"},
+   "isPartOf": {"@id": "https://mwafak-tools.pages.dev/#website"},
+   "publisher": {"@type": "Organization", "name": "Browser Tools", "url": "https://mwafak-tools.pages.dev/"}
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://mwafak-tools.pages.dev/word-counter/ar#faq",
+   "inLanguage": "ar",
+   "mainEntity": [
+    {"@type": "Question", "name": "النص بيترفع على سيرفر؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. العد بيحصل بالجافاسكربت على جهازك، والصفحة مفيش فيها سيرفر ولا تحليلات ولا كوكيز، فالنص مش بيسيب المتصفح."}},
+    {"@type": "Question", "name": "بيعدّ العربي والإنجليزي صح؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. الكلمة هي أي سلسلة حروف أو أرقام، فالعدّاد بيشتغل مع العربي والإنجليزي والفرنساوي وأي لغة تانية بنفس الطريقة."}},
+    {"@type": "Question", "name": "وقت القراءة بيتحسب إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "وقت القراءة على ٢٠٠ كلمة في الدقيقة، ووقت الكلام بصوت عالي على ١٣٠ كلمة في الدقيقة، ودي المتوسطات المعتادة للبالغين."}},
+    {"@type": "Question", "name": "بيشتغل على الموبايل؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، بيشتغل في أي متصفح موبايل حديث وبيعدّ وانت بتكتب، وبيفضل شغال بعد ما الصفحة تتحمّل حتى من غير نت."}}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="../assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <a class="langbtn" href="/word-counter/" hreflang="en" lang="en">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/#tools">الأدوات</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>عدّاد الكلمات</span></p>
+
+<main class="ar">
+  <h1>احسب عدد الكلمات والحروف وانت بتكتب.</h1>
+  <p class="lead">الصق نصك أو اكتبه، والأرقام بتتحدّث مع كل حرف: عدد الكلمات، والحروف بالمسافات ومن غيرها،
+  والجمل والفقرات، ووقت القراءة ووقت الكلام بصوت عالي. مفيش رفع ولا حساب.</p>
+
+  <div class="card" id="tool">
+    <label class="f" for="inp" style="margin-bottom:8px">النص بتاعك</label>
+    <textarea id="inp" placeholder="اكتب أو الصق النص هنا." spellcheck="false"></textarea>
+
+    <div class="wc-stats" aria-live="polite">
+      <div class="wc-stat"><b id="s-words">0</b><span>كلمة</span></div>
+      <div class="wc-stat"><b id="s-chars">0</b><span>حرف</span></div>
+      <div class="wc-stat"><b id="s-nospace">0</b><span>حرف بدون مسافات</span></div>
+      <div class="wc-stat"><b id="s-sent">0</b><span>جملة</span></div>
+      <div class="wc-stat"><b id="s-para">0</b><span>فقرة</span></div>
+      <div class="wc-stat"><b id="s-lines">0</b><span>سطر</span></div>
+      <div class="wc-stat"><b id="s-unique">0</b><span>كلمة مختلفة</span></div>
+      <div class="wc-stat"><b id="s-read">0</b><span>وقت القراءة</span></div>
+      <div class="wc-stat"><b id="s-speak">0</b><span>وقت الكلام</span></div>
+    </div>
+
+    <div class="wc-btns">
+      <button class="btn" id="copy" type="button">انسخ الأرقام</button>
+      <button class="btn ghost" id="clear" type="button">فضّي النص</button>
+    </div>
+    <p class="lead" id="msg" style="margin:12px 0 0;font-size:14px"></p>
+  </div>
+
+  <div class="adbox" data-fixed="1" role="complementary" aria-label="إعلان" style="max-width:760px;margin:26px auto 0;padding:0 4px;text-align:center">
+    <div class="adtag" style="font-size:10px;letter-spacing:.12em;color:#9aa3af;margin-bottom:6px;text-transform:uppercase">إعلان</div>
+    <div class="adslot" id="ad-slot" style="display:flex;justify-content:center"></div>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">الأرقام بتتحسب إزاي</h2>
+  <p><b>الكلمة</b> هي أي سلسلة من الحروف أو الأرقام. المسافات وعلامات الترقيم بتفصل بين الكلمات،
+  فـ<code>don't</code> بتتحسب كلمة واحدة، والكلمة الموصولة بشرطة بتتحسب كلمتين. وده بيشتغل مع العربي
+  والإنجليزي وأي لغة تانية بنفس الطريقة.</p>
+  <p><b>الحروف</b> بتتحسب حرف بحرف بغض النظر عن طريقة تخزينها في الكمبيوتر، فالرمز التعبيري (الإيموجي)
+  بيتحسب مرة واحدة مش مرتين. الرقم التاني بيشيل المسافات والتاب والسطور.</p>
+  <p><b>الجمل</b> بتتقسم على النقطة وعلامة الاستفهام والتعجب، بما فيهم علامة الاستفهام العربي «؟»
+  والنقاط الثلاث. الاختصارات زي «م.» ممكن تزوّد جملة، وده نفس اللي بيحصل في كل العدادات الأونلاين.</p>
+  <p><b>الفقرات</b> هي البلوكات المفصولة بسطر فاضي. و<b>وقت القراءة</b> على ٢٠٠ كلمة في الدقيقة،
+  و<b>وقت الكلام</b> على ١٣٠ كلمة في الدقيقة، ودي المتوسطات المعتادة للبالغ.</p>
+
+  <div class="faq">
+    <h2>أسئلة متكررة</h2>
+    <details><summary>النص بيترفع على سيرفر؟</summary><p>لأ. العد كله بيحصل بالجافاسكربت على جهازك.
+    الصفحة مفيش فيها سيرفر ولا تحليلات ولا كوكيز، فالنص اللي بتلصقه مش بيسيب المتصفح.</p></details>
+    <details><summary>بيعدّ العربي زي الإنجليزي؟</summary><p>أيوه. الكلمة معرّفة بحروف وأرقام مش بالحروف
+    اللاتينية، فالعربي والفرنساوي وأي خط تاني بيتعدّوا بنفس الطريقة.</p></details>
+    <details><summary>ليه العدد مختلف عن وورد أو جوجل دوكس؟</summary><p>كل أداة بتتعامل مع الشرطة والأرقام
+    وعلامات الترقيم بشكل مختلف، وبعضها بيحسب الكلمة الموصولة بشرطة كلمة واحدة. فرق كلمة أو اتنين في نص
+    طويل طبيعي.</p></details>
+    <details><summary>بيشتغل من غير نت على الموبايل؟</summary><p>أيوه. بعد ما الصفحة تتحمّل مش محتاجة نت،
+    لأن كل الشغل بيتم على الجهاز.</p></details>
+  </div>
+
+  <h2 style="font-size:20px;margin:30px 0 8px">أدوات تانية على الموقع</h2>
+  <div class="card">
+    <p style="margin:0"><a href="/json-formatter/ar">منسّق JSON</a> ·
+    <a href="/qr-code-generator/ar">مولّد رموز QR</a> ·
+    <a href="/compress/ar">ضغط الصور</a> ·
+    <a href="/compress-pdf/ar">ضغط PDF</a> ·
+    <a href="/#tools">كل الأدوات</a></p>
+  </div>
+
+  <footer>
+    <span class="ar">أدوات مجانية. نصك بيفضل على جهازك. <a href="/privacy-ar">الخصوصية</a></span>
+  </footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var ta = document.getElementById('inp');
+  var el = {
+    words: document.getElementById('s-words'),
+    chars: document.getElementById('s-chars'),
+    nospace: document.getElementById('s-nospace'),
+    sent: document.getElementById('s-sent'),
+    para: document.getElementById('s-para'),
+    lines: document.getElementById('s-lines'),
+    unique: document.getElementById('s-unique'),
+    read: document.getElementById('s-read'),
+    speak: document.getElementById('s-speak')
+  };
+  var msg = document.getElementById('msg');
+
+  function fmtTime(seconds){
+    if (seconds < 1) return '٠ث';
+    var m = Math.floor(seconds / 60), s = Math.round(seconds % 60);
+    if (s === 60) { m += 1; s = 0; }
+    if (m === 0) return s + ' ث';
+    return m + ' د' + (s ? ' ' + s + ' ث' : '');
+  }
+
+  function count(text){
+    var words = text.match(/[\p{L}\p{N}][\p{L}\p{N}'\u2019\u002D]*/gu) || [];
+    var chars = Array.from(text).length;
+    var noSpace = Array.from(text.replace(/[\s\u00A0]/g, '')).length;
+    var trimmed = text.trim();
+    var sentences = trimmed ? (trimmed.split(/[.!?\u061F\u2026]+/).filter(function(s){ return s.trim().length > 0; }).length) : 0;
+    var paras = trimmed ? trimmed.split(/\n\s*\n/).filter(function(p){ return p.trim().length > 0; }).length : 0;
+    var lines = trimmed ? text.split(/\n/).length : 0;
+    var seen = Object.create(null), uniq = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i].toLowerCase();
+      if (!seen[w]) { seen[w] = 1; uniq++; }
+    }
+    return {
+      words: words.length, chars: chars, noSpace: noSpace, sentences: sentences,
+      paras: paras, lines: lines, unique: uniq,
+      readSec: words.length / 200 * 60, speakSec: words.length / 130 * 60
+    };
+  }
+
+  function render(){
+    var r = count(ta.value);
+    el.words.textContent = r.words.toLocaleString('en-US');
+    el.chars.textContent = r.chars.toLocaleString('en-US');
+    el.nospace.textContent = r.noSpace.toLocaleString('en-US');
+    el.sent.textContent = r.sentences.toLocaleString('en-US');
+    el.para.textContent = r.paras.toLocaleString('en-US');
+    el.lines.textContent = r.lines.toLocaleString('en-US');
+    el.unique.textContent = r.unique.toLocaleString('en-US');
+    el.read.textContent = fmtTime(r.readSec);
+    el.speak.textContent = fmtTime(r.speakSec);
+    return r;
+  }
+
+  ta.addEventListener('input', render);
+  document.getElementById('clear').addEventListener('click', function(){
+    ta.value = '';
+    msg.textContent = '';
+    render();
+    ta.focus();
+  });
+  document.getElementById('copy').addEventListener('click', function(){
+    var r = render();
+    var text = 'الكلمات: ' + r.words + '\nالحروف: ' + r.chars + '\nحروف بدون مسافات: ' + r.noSpace +
+      '\nالجمل: ' + r.sentences + '\nالفقرات: ' + r.paras + '\nكلمات مختلفة: ' + r.unique +
+      '\nوقت القراءة: ' + fmtTime(r.readSec) + '\nوقت الكلام: ' + fmtTime(r.speakSec);
+    function done(){ msg.textContent = 'اتنسخ.'; setTimeout(function(){ msg.textContent = ''; }, 2000); }
+    function fail(){ msg.textContent = 'النسخ التلقائي مش شغال. اختار الأرقام وانسخها بنفسك.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      var t = document.createElement('textarea');
+      t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+      document.body.removeChild(t);
+    }
+  });
+  render();
+})();
+</script>
+<script src="/assets/adslot.js?v=12" defer></script>
+</body>
+</html>
