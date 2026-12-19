@@ -1,4 +1,6 @@
 
+publish gutenberg id fix 2026-12-19 04:18
+
 publish catalog author fix 2026-12-19 04:15
 
 publish author pages after clearing stale bundles 2026-12-19 04:06
