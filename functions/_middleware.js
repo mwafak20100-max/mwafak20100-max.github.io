@@ -1098,14 +1098,13 @@ export async function onRequest(context) {
   try {
     if (request.method !== "GET") return response;
     if (!response || response.status !== 200) return response;
+    /* Religious pages and apps never load ad scripts. Return their HTML untouched. */
+    if (/^\/(quran|prayer-times|islamic|islamic-books)(\/|$)/.test(path)) return response;
     const staticContentPath = /^\/(books|learn|research|templates|school|ar\/game-codes)\//.test(path);
     const downloadContentPath = /^\/(books|templates)\//.test(path);
     const analyticsPath = /^\/(books|learn|spin|shortener|ar\/game-codes)\//.test(path);
     const programPath = /^\/[a-z0-9-]+\/?$/.test(path);
-    /* Religious pages carry the one small banner too, so they get the script
-       injected even though they are not program or static-content pages. */
-    const religiousPath = /^\/(quran|prayer-times|islamic|islamic-books)(\/|$)/.test(path);
-    if (!staticContentPath && !analyticsPath && !downloadContentPath && !programPath && !religiousPath) return response;
+    if (!staticContentPath && !analyticsPath && !downloadContentPath && !programPath) return response;
     const type = response.headers.get("content-type") || "";
     if (type.indexOf("text/html") === -1) return response;
     let patched = await response.text();
@@ -1115,7 +1114,7 @@ export async function onRequest(context) {
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
     }
     patched = patched.replace(/\/assets\/adslot\.js\?v=\d+/g, "/assets/adslot.js?v=14");
-    if ((staticContentPath || religiousPath) && patched.indexOf("/assets/adslot.js?v=14") === -1) {
+    if (staticContentPath && patched.indexOf("/assets/adslot.js?v=14") === -1) {
       patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=14"></script>\n</body>');
     }
     if (analyticsPath) patched = addAnalyticsBeacon(patched);
