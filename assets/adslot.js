@@ -86,7 +86,9 @@ var AD_ZONE = {
    320x50 unit at the end of the page and skip Hilltop. */
 var HILLTOP = {
   desktop: "//puzzled-society.com/bFX.V/sudDGol-0SY/WZca/we/m_9buYZ/UglbkoP/TQcu3RNxTmcly-OYDNELtRNpzKcg1FN/zHIT4/NEQK",
-  mobile: "//puzzled-society.com/b.XOVfs-ddG/l/0uY/WccG/fe/mc9Tu_ZvUIlhkJPRTKc/3nN/TBceyFOET-cYtkN/zrcm1iNizIMJw/MvQx"
+  /* The 300x100 mobile zone (7757297-7757301) does not serve yet, so a
+     phone gets the approved 300x250 zone until it is approved. */
+  mobile: "//puzzled-society.com/bFX.V/sudDGol-0SY/WZca/we/m_9buYZ/UglbkoP/TQcu3RNxTmcly-OYDNELtRNpzKcg1FN/zHIT4/NEQK"
 };
 
 function hilltopLoader(src) {
