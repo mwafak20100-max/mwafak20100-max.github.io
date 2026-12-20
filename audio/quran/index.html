@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل تلاوات القرآن MP3 — 18 قارئًا و114 سورة | مكتبة تولز</title>
+<meta name="description" content="استمع أو حمّل تلاوات القرآن الكريم MP3: 18 قارئًا (الحصري، المنشاوي، عبدالباسط، السديس، الشريم، العفاسي، المعيقلي) و114 سورة. اختار القارئ والسورة ونزّل الملف مباشرة.">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css?v=2">
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/audio/quran/">
+<meta property="og:title" content="تحميل تلاوات القرآن MP3 — 18 قارئًا و114 سورة">
+<meta property="og:description" content="اختار القارئ والسورة، اسمع مباشرة، أو حمّل ملف MP3 على موبايلك. مجانًا وبدون تطبيق.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools-library.pages.dev/audio/quran/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"تحميل تلاوات القرآن MP3","url":"https://tools-library.pages.dev/audio/quran/","inLanguage":"ar","isPartOf":{"@type":"WebSite","name":"مكتبة تولز","url":"https://tools-library.pages.dev/"},"about":{"@type":"Thing","name":"تلاوات القرآن الكريم"}}
+</script>
+<style>
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+.picker label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.picker select{width:100%}
+@media(max-width:560px){.picker{grid-template-columns:1fr}}
+.playerbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0 0}
+.now{font-weight:700;font-size:17px;margin:0 0 2px}
+.nowsub{color:var(--muted);font-size:14px;margin:0 0 12px}
+audio{width:100%;margin:6px 0 10px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chips button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:#c7d2fe}
+.hint{color:var(--muted);font-size:13.5px;margin:10px 0 0;line-height:1.7}
+.body p{font-size:16.5px;line-height:1.9;margin:0 0 14px}
+.reciters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.reciters span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;color:#374151}
+</style>
+</head>
+<body class="reading">
+<div class="wrap">
+<header>
+  <div class="brand"><img src="/assets/img/icon-64.png" alt="">مكتبة تولز</div>
+  <a class="langbtn" href="/audio/">المكتبة الصوتية</a>
+</header>
+
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/#tools">الأدوات</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/audio/">المكتبة الصوتية</a> / <span>تلاوات القرآن</span></p>
+
+<h1>تحميل تلاوات القرآن MP3</h1>
+<p class="lead">اختار القارئ والسورة، اسمع على طول، أو نزّل الملف على جهازك. 18 قارئًا و114 سورة، من غير تطبيق ومن غير حساب.</p>
+
+<div class="playerbox">
+  <div class="picker">
+    <label>القارئ
+      <select id="reciter" aria-label="اختيار القارئ"></select>
+    </label>
+    <label>السورة
+      <select id="surah" aria-label="اختيار السورة"></select>
+    </label>
+  </div>
+
+  <p class="now" id="now">—</p>
+  <p class="nowsub" id="nowsub">اختار من فوق عشان يبدأ التشغيل</p>
+
+  <audio id="player" controls preload="none"></audio>
+
+  <div class="acts">
+    <button class="btn" id="play">شغّل التلاوة</button>
+    <button class="btn ghost" id="dl">حمّل MP3</button>
+    <a class="btn ghost" href="/quran/">اقرأ المصحف كامل ←</a>
+  </div>
+  <p class="hint" id="hint">الملفات بتوصل من سيرفرات MP3Quran مباشرة، وجودتها زي ما القارئ سجلها.</p>
+</div>
+
+<div class="chips" id="quick"></div>
+
+<h2 style="font-size:21px;margin:30px 0 8px">إزاي تنزّل تلاوة</h2>
+<div class="body">
+<p>اختار القارئ من القائمة الأولى، بعدين اختار السورة. زرار «شغّل التلاوة» بيبدأ الاستماع فورًا من غير ما تنزّل حاجة. لو عايز الملف على جهازك، اضغط «حمّل MP3» وهيفتح صفحة قصيرة بعدين يبدأ التحميل — الملف بيشتغل في أي مشغل صوت على الموبايل أو الكمبيوتر.</p>
+<p>الملفات كاملة السورة، مش مقاطع. سورة البقرة مثلًا بتاخد حوالي ساعتين مع بعض القراء، فلو النت ضعيف سيب التحميل يخلص الأول.</p>
+</div>
+
+<h2 style="font-size:21px;margin:30px 0 8px">القراء المتاحين</h2>
+<div class="reciters" id="reciters"></div>
+
+<h2 style="font-size:21px;margin:30px 0 8px">عن المصدر والترخيص</h2>
+<div class="body">
+<p>التلاوات بتوصل من واجهة MP3Quran المفتوحة للمطوّرين (mp3quran.net/ar/api) — واجهة مجانية بتقدم ملفات الصوت لكل تلاوة، وبتستخدمها تطبيقات ومواقع كتير. الملفات نفسها مستضافة على سيرفراتهم (cdn.mp3quran.net)، وإحنا مش بنعيد رفعها ولا بنعدّل فيها.</p>
+<p>لو لقيت تلاوة مش شغالة، ده غالبًا ملف اتشال من المصدر. جرّب قارئ تاني أو سورة تانية، والاختيار بيحفظ نفسه لما ترجع للصفحة.</p>
+</div>
+
+<div class="faq">
+<h2>أسئلة سريعة</h2>
+<details><summary>هل التحميل مجاني؟</summary><p>أيوه، كل التلاوات مجانية للاستماع والتحميل.</p></details>
+<details><summary>هل الملفات كاملة؟</summary><p>أيوه، كل ملف سورة كاملة بصوت القارئ المختار، مش مقطع.</p></details>
+<details><summary>ليه بتفتح صفحة قبل التحميل؟</summary><p>عشان الموقع بيشتغل بالإعلانات، والصفحة القصيرة دي هي اللي بتغطي تكلفة السيرفر. الملف نفسه بينزل بعد ثانية أو اتنين.</p></details>
+<details><summary>هل ينفع أسمع من غير تحميل؟</summary><p>أيوه، زرار التشغيل بيشتغل على طول من غير ما تنزّل أي حاجة.</p></details>
+</div>
+
+<p class="footline">قسم المكتبة الصوتية — مكتبة تولز. التلاوات من MP3Quran، والاستخدام حسب شروط المصدر.</p>
+</div>
+
+<script>
+(function(){
+  var recSel=document.getElementById('reciter');
+  var surSel=document.getElementById('surah');
+  var nowEl=document.getElementById('now');
+  var subEl=document.getElementById('nowsub');
+  var player=document.getElementById('player');
+  var hint=document.getElementById('hint');
+  var reciters=[], surahs=[];
+
+  function pad(n){n=String(n);while(n.length<3)n='0'+n;return n;}
+  function currentUrl(){
+    var r=reciters[recSel.value]; var s=surahs[surSel.value];
+    if(!r||!s) return '';
+    return r.template.replace('{n}',pad(s.n));
+  }
+  function refresh(){
+    var r=reciters[recSel.value], s=surahs[surSel.value];
+    if(!r||!s) return;
+    var url=currentUrl();
+    nowEl.textContent='سورة '+s.name;
+    subEl.textContent=r.name+' — '+r.style_ar+' — '+s.ayahs+' آية';
+    player.src=url;
+    try{localStorage.setItem('tl_audio_rec',recSel.value);localStorage.setItem('tl_audio_sur',surSel.value);}catch(e){}
+  }
+  document.getElementById('play').addEventListener('click',function(){
+    if(!player.src) refresh();
+    player.play().catch(function(){ hint.textContent='المتصفح منع التشغيل التلقائي — اضغط زرار التشغيل جوه المشغل.'; });
+  });
+  document.getElementById('dl').addEventListener('click',async function(){
+    var url=currentUrl(); if(!url) return;
+    var btn=this; var old=btn.textContent; btn.textContent='بنجهّز اللينك…'; btn.disabled=true;
+    try{
+      var res=await fetch('/api/links',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:url})});
+      var j=await res.json();
+      if(j&&j.ok){ window.open(j.short||('/s/'+j.code),'_blank','noopener'); }
+      else { window.open(url,'_blank','noopener'); }
+    }catch(e){ window.open(url,'_blank','noopener'); }
+    btn.textContent=old; btn.disabled=false;
+  });
+  recSel.addEventListener('change',refresh);
+  surSel.addEventListener('change',refresh);
+
+  Promise.all([
+    fetch('data/recitations.json').then(function(r){return r.json();}),
+    fetch('data/surahs.json').then(function(r){return r.json();})
+  ]).then(function(res){
+    reciters=res[0].reciters; surahs=res[1].surahs;
+    reciters.forEach(function(r,i){
+      var o=document.createElement('option'); o.value=i; o.textContent=r.name; recSel.appendChild(o);
+    });
+    surahs.forEach(function(s,i){
+      var o=document.createElement('option'); o.value=i; o.textContent=s.n+'. '+s.name+' ('+s.ayahs+' آية)'; surSel.appendChild(o);
+    });
+    var rl=document.getElementById('reciters');
+    reciters.forEach(function(r){var sp=document.createElement('span');sp.textContent=r.name;rl.appendChild(sp);});
+
+    var quick=[1,2,18,36,55,67,112,113,114];
+    var q=document.getElementById('quick');
+    quick.forEach(function(n){
+      var s=surahs[n-1]; if(!s) return;
+      var b=document.createElement('button'); b.type='button'; b.textContent='سورة '+s.name;
+      b.addEventListener('click',function(){ surSel.value=n-1; refresh(); player.play().catch(function(){}); window.scrollTo({top:0,behavior:'smooth'}); });
+      q.appendChild(b);
+    });
+
+    var savedR=null,savedS=null;
+    try{savedR=localStorage.getItem('tl_audio_rec');savedS=localStorage.getItem('tl_audio_sur');}catch(e){}
+    if(savedR!==null&&reciters[savedR]) recSel.value=savedR;
+    if(savedS!==null&&surahs[savedS]) surSel.value=savedS;
+    refresh();
+  }).catch(function(){ hint.textContent='مش قادر أحمّل قائمة القراء. حدّث الصفحة وجرّب تاني.'; });
+})();
+</script>
+</body>
+</html>
