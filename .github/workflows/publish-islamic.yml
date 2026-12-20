@@ -1,0 +1,62 @@
+name: publish-islamic
+# ينشر مجلد islamic/ من الحزمة islamic.zip على إصدار site-bundles،
+# ويضيف صفحاته لملف sitemap.xml لو مش موجودة.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-islamic.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/i
+          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'islamic*.zip' -D /tmp/i --clobber
+          ls -la /tmp/i
+
+      - name: Unpack into the repository
+        run: |
+          for f in $(ls /tmp/i/*.zip | sort); do unzip -o -q "$f" -d .; done
+          ls islamic
+          find islamic -name '*.html' | wc -l
+
+      - name: Add the new pages to the sitemap
+        run: |
+          python3 - <<'PY'
+          import os, re, datetime
+          s = open('sitemap.xml', encoding='utf-8').read()
+          have = set(re.findall(r'<loc>([^<]+)</loc>', s))
+          today = datetime.date.today().isoformat()
+          add = []
+          for root, dirs, files in os.walk('islamic'):
+              if 'index.html' not in files:
+                  continue
+              u = 'https://mwafak-tools.pages.dev/' + root.replace(os.sep, '/') + '/'
+              if u in have:
+                  continue
+              add.append('  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>' % (u, today))
+          if add:
+              s = s.replace('</urlset>', '\n'.join(add) + '\n</urlset>')
+              open('sitemap.xml', 'w', encoding='utf-8').write(s)
+          print('sitemap entries added:', len(add))
+          PY
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish the Adhkari app pages" || echo "nothing to commit"
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase --autostash origin main && git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 10
+          done
+          echo "push failed after retries"; exit 1
