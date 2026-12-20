@@ -136,6 +136,13 @@ function adZoneFor(viewWidth, religious) {
   var religious = isReligiousPath(here);
   if (!allowed && religious) allowed = true;
   if (!allowed) return;
+
+  /* Phones get no banner until a mobile zone actually fills: measured 0 of
+     12 loads at 390px on 21 Dec 2026, and a blank 300x250 frame cannot be
+     detected from here (cross-origin), so it stayed on screen as a white
+     box. Desktop keeps its banner. */
+  if (!religious && window.innerWidth < 780) return;
+
   AD_ENABLED = true;
 
   var ar = (document.documentElement.lang || "en").indexOf("ar") === 0;
