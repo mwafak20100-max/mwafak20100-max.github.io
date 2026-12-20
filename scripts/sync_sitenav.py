@@ -60,7 +60,10 @@ def partial_links(text):
 def merge(existing, shared, english):
     """Add every shared link the page lacks, at its shared position."""
     wrong = AR_ONLY_ANCHORS if english else EN_ONLY_ANCHORS
-    out = [(h, t) for h, t in existing if h not in wrong]
+    labels = dict(shared)
+    # a shared link always carries the shared label, so an English page never
+    # shows an Arabic label (and the other way round)
+    out = [(h, labels.get(h, t)) for h, t in existing if h not in wrong]
     for idx, (href, label) in enumerate(shared):
         if any(h == href for h, _ in out):
             continue
