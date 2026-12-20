@@ -96,7 +96,7 @@
 
   /* ---------- azkar ---------- */
   function initAzkar() {
-    var root = $("[data-azkar]"); if (!root || !window.AZKAR) return;
+    var root = $("[data-azkar]") || document; if (!window.AZKAR) return;
     var state = load("azkar", {});
     var tabBtns = $$("[data-tab]"), lists = $$("[data-list]");
     function render(key) {

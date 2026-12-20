@@ -1,13 +1,13 @@
 /* أذكاري — service worker: كل الصفحات والملفات محفوظة للعمل بدون إنترنت */
-var V = "adhkari-v1";
+var V = "adhkari-v2";
 var FILES = [
   "/islamic/", "/islamic/azkar/", "/islamic/tasbih/", "/islamic/names/",
   "/islamic/dua/", "/islamic/arbaeen/", "/islamic/qibla/",
   "/islamic/en/", "/islamic/en/azkar/", "/islamic/en/tasbih/", "/islamic/en/names/",
   "/islamic/en/dua/", "/islamic/en/arbaeen/", "/islamic/en/qibla/",
-  "/islamic/app.css?v=1", "/islamic/app.js?v=1", "/islamic/manifest.webmanifest",
-  "/islamic/data/azkar.js?v=1", "/islamic/data/tasbih.js?v=1", "/islamic/data/names.js?v=1",
-  "/islamic/data/duas.js?v=1", "/islamic/data/arbaeen.js?v=1",
+  "/islamic/app.css?v=2", "/islamic/app.js?v=2", "/islamic/manifest.webmanifest",
+  "/islamic/data/azkar.js?v=2", "/islamic/data/tasbih.js?v=2", "/islamic/data/names.js?v=2",
+  "/islamic/data/duas.js?v=2", "/islamic/data/arbaeen.js?v=2",
   "/islamic/icons/icon-192.png", "/islamic/icons/icon-512.png", "/islamic/icons/icon-maskable-512.png"
 ];
 self.addEventListener("install", function (e) {
@@ -26,7 +26,7 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;         /* الإعلانات وباقي النطاقات: من الشبكة */
   if (url.pathname.indexOf("/islamic/") !== 0) return;
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
+  e.respondWith(caches.match(req).then(function (hit) {
     if (hit) return hit;
     return fetch(req).then(function (res) {
       var copy = res.clone();
