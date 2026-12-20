@@ -38,6 +38,8 @@ jobs:
                   p = os.path.join(root, f)[2:]
                   if re.match(r"^(404\.html|google|0be5)", p):
                       continue
+                  if p.startswith("_partials/"):
+                      continue  # fragments, not pages
                   s = open(p, encoding="utf-8", errors="ignore").read()
                   if 'rel="canonical"' in s:
                       continue
@@ -98,6 +100,8 @@ jobs:
                   p = os.path.join(root, f)[2:]
                   if re.match(r"^(404\.html|google|0be5)", p):
                       continue
+                  if p.startswith("_partials/"):
+                      continue  # fragments, not pages
                   s = open(p, encoding="utf-8", errors="ignore").read()
                   m = re.search(r'<link[^>]+rel="canonical"[^>]+href="([^"]+)"', s)
                   if m and m.group(1).startswith(BASE):
@@ -115,7 +119,8 @@ jobs:
           for u in ("/shortener", "/shortener/ar"):
               pages.setdefault(u, None)
           # Drop deleted pages and keep only URLs represented by a current page.
-          have = {u: b for u, b in have.items() if u in pages}
+          have = {u: b for u, b in have.items()
+                  if u in pages and not u.startswith("/_partials")}
           def lastmod(p):
               try:
                   r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", p],
