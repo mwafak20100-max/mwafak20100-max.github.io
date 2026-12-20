@@ -1,0 +1,148 @@
+{
+ "reciters": [
+  {
+   "code": "mahmoud-husary/r1",
+   "name": "محمود خليل الحصري",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/mahmoud-husary/r1/{n}.mp3",
+   "server": "husr"
+  },
+  {
+   "code": "muhammad-minshawi/r1",
+   "name": "محمد صديق المنشاوي",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/{n}.mp3",
+   "server": "minsh"
+  },
+  {
+   "code": "abdulbasit-abdulsamad/r3",
+   "name": "عبدالباسط عبدالصمد",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/{n}.mp3",
+   "server": "Rewayat-Warsh-A-n-Nafi"
+  },
+  {
+   "code": "abdulrahman-sudais/r1",
+   "name": "عبدالرحمن السديس",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/{n}.mp3",
+   "server": "sds"
+  },
+  {
+   "code": "saud-shuraim/r1",
+   "name": "سعود الشريم",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/saud-shuraim/r1/{n}.mp3",
+   "server": "shur"
+  },
+  {
+   "code": "mishary-alafasy/r1",
+   "name": "مشاري العفاسي",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/mishary-alafasy/r1/{n}.mp3",
+   "server": "afs"
+  },
+  {
+   "code": "yasser-dosari/r1",
+   "name": "ياسر الدوسري",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/yasser-dosari/r1/{n}.mp3",
+   "server": "yasser"
+  },
+  {
+   "code": "maher-muaiqly/r1",
+   "name": "ماهر المعيقلي",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/maher-muaiqly/r1/{n}.mp3",
+   "server": "maher"
+  },
+  {
+   "code": "muhammad-ayyub/r1",
+   "name": "محمد أيوب",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/{n}.mp3",
+   "server": "ayyub"
+  },
+  {
+   "code": "ali-hudhaifi/r1",
+   "name": "علي بن عبدالرحمن الحذيفي",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/{n}.mp3",
+   "server": "hthfi"
+  },
+  {
+   "code": "muhammad-tablawi/r1",
+   "name": "محمد الطبلاوي",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/{n}.mp3",
+   "server": "tblawi"
+  },
+  {
+   "code": "mustafa-ismail/r1",
+   "name": "مصطفى إسماعيل",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/mustafa-ismail/r1/{n}.mp3",
+   "server": "mustafa"
+  },
+  {
+   "code": "abubakr-shatri/r1",
+   "name": "شيخ أبو بكر الشاطري",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/abubakr-shatri/r1/{n}.mp3",
+   "server": "shatri"
+  },
+  {
+   "code": "ahmad-ajmi/r1",
+   "name": "أحمد بن علي العجمي",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/{n}.mp3",
+   "server": "ajm"
+  },
+  {
+   "code": "saad-ghamdi/r1",
+   "name": "سعد الغامدي",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/saad-ghamdi/r1/{n}.mp3",
+   "server": "s_gmd"
+  },
+  {
+   "code": "ahmad-hawashi/r1",
+   "name": "أحمد الحواشي",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/ahmad-hawashi/r1/{n}.mp3",
+   "server": "hawashi"
+  },
+  {
+   "code": "idrees-abkar/r1",
+   "name": "إدريس أبكر",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/idrees-abkar/r1/{n}.mp3",
+   "server": "abkr"
+  },
+  {
+   "code": "salah-bukhatir/r1",
+   "name": "صلاح بو خاطر",
+   "style": "murattal",
+   "style_ar": "مرتّل",
+   "template": "https://cdn.mp3quran.net/audio/salah-bukhatir/r1/{n}.mp3",
+   "server": "bu_khtr"
+  }
+ ]
+}
