@@ -46,4 +46,4 @@ jobs:
           done
           echo "push failed after 5 attempts"; exit 1
 
-# v9 continuous names track
+# v10 rating widget
