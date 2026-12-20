@@ -48,7 +48,7 @@ var AD_PATHS = [
 
 var AD_PREFIXES = [
   "/research/", "/books/", "/learn/", "/ar/codes/", "/ar/game-codes/", "/ar/games/",
-  "/school/"
+  "/school/", "/sport/"
 ];
 
 /* Religious pages carry one banner and it is the small one: 320x50, at the
