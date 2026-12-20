@@ -106,7 +106,7 @@
     </label>
     <button type="button" class="pt-geo" id="geo">حدّد موقعي</button>
   </div>
-  <p class="pt-sub" id="status">المواقيت محسوبة فلكيًا لموقع المدينة، ومقرّبة لأقرب دقيقة لأعلى.</p>
+  <p class="pt-sub" id="status">المواقيت محسوبة فلكيًا لموقع المدينة، ومقرّبة لأقرب دقيقة في الاتجاه الآمن: بداية كل صلاة لأعلى، والشروق لتحت.</p>
 </div>
 
 <div class="pt-hero">
@@ -306,7 +306,12 @@ function hoursFor(y,m,d,lat,lng,mk,asrF){
 }
 function timesOn(y,m,d,c,mk,asrF){
   var h=hoursFor(y,m,d,c.lat,c.lng,mk,asrF), base=Date.UTC(y,m-1,d), o={};
-  for(var k in h) o[k]=new Date(base+Math.ceil(h[k]*3600e3/60000)*60000);
+  for(var k in h){
+    /* round in the safe direction: prayer starts up (never early),
+       sunrise down (Fajr never runs past it) */
+    var mins=(k==='sunrise')?Math.floor(h[k]*60):Math.ceil(h[k]*60);
+    o[k]=new Date(base+mins*60000);
+  }
   return o;
 }
 function hhmm(d,tz){
