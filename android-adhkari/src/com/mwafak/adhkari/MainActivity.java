@@ -7,13 +7,15 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.webkit.GeolocationPermissions;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/* التطبيق كله صفحة المصحف نفسها اللي على الموقع، لكن من جوه الجهاز:
-   الملفات كلها في الـ assets، والتلاوة بتتحمّل مرة واحدة وتتخزن على الجهاز. */
+/* التطبيق كله صفحات «أذكار الصباح والمساء» نفسها اللي على الموقع، لكن من جوه
+   الجهاز: الملفات كلها في الـ assets، وبيشتغل بدون إنترنت. */
 public class MainActivity extends Activity {
 
     private WebView web;
@@ -53,6 +55,19 @@ public class MainActivity extends Activity {
             }
         });
 
+        /* الموقع محتاج إذن الموقع الجغرافي عشان يحسب القبلة */
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
+                cb.invoke(origin, true, false);
+            }
+        });
+        if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{
+                    android.Manifest.permission.ACCESS_FINE_LOCATION,
+                    android.Manifest.permission.ACCESS_COARSE_LOCATION}, 7);
+        }
+
         web.setBackgroundColor(0xFFFBF8F0);
         setContentView(web);
 
@@ -77,8 +92,13 @@ public class MainActivity extends Activity {
         return true;
     }
 
+    /* زرار الرجوع في الأندرويد بيرجع خطوة في صفحات التطبيق، وبيقفل لو مفيش صفحة قبلها */
     @Override
     public void onBackPressed() {
+        if (web != null && web.canGoBack()) {
+            web.goBack();
+            return;
+        }
         finish();
     }
 

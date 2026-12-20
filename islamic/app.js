@@ -178,11 +178,11 @@
     var q = $("[data-name-search]");
     function paint(filter) {
       grid.innerHTML = "";
-      window.NAMES.forEach(function (it) {
+      window.NAMES.forEach(function (it, idx) {
         if (filter && it.name.replace(/[\u064B-\u0652]/g, "").indexOf(filter.replace(/[\u064B-\u0652]/g, "")) === -1) return;
         var d = document.createElement("div");
         d.className = "namecard";
-        d.innerHTML = "<b>" + it.name + "</b><small>" + (it.meaning || "") + "</small>";
+        d.innerHTML = '<span class="idx">' + (idx + 1) + '</span><b>' + it.name + "</b><small>" + (it.meaning || "") + "</small>";
         d.addEventListener("click", function () { share(it.name, it.meaning || it.name); });
         grid.appendChild(d);
       });
@@ -194,67 +194,119 @@
   /* ---------- qibla ---------- */
   function initQibla() {
     var box = $("[data-qibla]"); if (!box) return;
-    var KA = { lat: 21.4225, lon: 39.8262 };
-    var arrow = $(".arrow", box), degEl = $("[data-deg]"), distEl = $("[data-dist]"), stat = $("[data-status]");
-    var bearing = null, heading = null;
+    var KA = { lat: 21.4225, lon: 39.8262 };   /* الكعبة */
+    var arrow = $(".arrow", box), degEl = $("[data-deg]"), distEl = $("[data-dist]"),
+        stat = $("[data-status]"), conf = $("[data-confidence]"), big = $("[data-bigdeg]");
+    var bearing = null, heading = null, recent = [], lastGood = 0, sensorOk = false;
     function toRad(d) { return d * Math.PI / 180; }
     function toDeg(r) { return r * 180 / Math.PI; }
+    /* اتجاه القبلة: زاوية الانحراف الابتدائي من الشمال الحقيقي */
     function qiblaBearing(lat, lon) {
       var p1 = toRad(lat), p2 = toRad(KA.lat), dl = toRad(KA.lon - lon);
-      var y = Math.sin(dl), x = Math.cos(p1) * Math.tan(p2) - Math.sin(p1) * Math.cos(dl);
+      var y = Math.sin(dl);
+      var x = Math.cos(p1) * Math.tan(p2) - Math.sin(p1) * Math.cos(dl);
       return (toDeg(Math.atan2(y, x)) + 360) % 360;
     }
     function distance(lat, lon) {
-      var R = 6371, p1 = toRad(lat), p2 = toRad(KA.lat), dp = p2 - p1, dl = toRad(KA.lon - lon);
+      var R = 6371.0088, p1 = toRad(lat), p2 = toRad(KA.lat), dp = p2 - p1, dl = toRad(KA.lon - lon);
       var a = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
       return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+    /* متوسط دائري للقراءات، وانحرافها عن المتوسط = مقياس الثبات */
+    function circularMean(list) {
+      var sx = 0, sy = 0;
+      for (var i = 0; i < list.length; i++) { sx += Math.cos(toRad(list[i])); sy += Math.sin(toRad(list[i])); }
+      var m = (toDeg(Math.atan2(sy, sx)) + 360) % 360;
+      var dev = 0;
+      for (var j = 0; j < list.length; j++) {
+        var d = Math.abs(((list[j] - m + 540) % 360) - 180);
+        if (d > dev) dev = d;
+      }
+      return { mean: m, dev: dev };
     }
     function paint() {
       if (bearing === null) return;
       var rot = heading === null ? bearing : bearing - heading;
       if (arrow) arrow.style.transform = "rotate(" + rot.toFixed(1) + "deg)";
       if (degEl) degEl.textContent = Math.round(bearing) + "°";
-      if (distEl && box._dist) distEl.textContent = box._dist + " كم";
-      if (stat) stat.textContent = heading === null
-        ? (AR ? "الدرجة محسوبة من موقعك. لف الموبايل لحد ما السهم يبقى لفوق." : "Bearing computed from your position. Turn the phone until the arrow points up.")
-        : (AR ? "البوصلة شغالة — السهم بيتبع حركة الموبايل." : "Compass active — the arrow follows the phone.");
+      if (big) big.textContent = Math.round(bearing) + "°";
+      if (distEl) distEl.textContent = (box._dist === 0 ? "0" : box._dist) + " كم";
+      if (stat) {
+        if (heading === null) {
+          stat.textContent = AR
+            ? "القبلة على " + Math.round(bearing) + " درجة من الشمال. حط الموبايل أفقي ولفّه لحد ما السهم يطلع لفوق، أو استخدم بوصلة عادية واضبطها على الشمال ثم اتجه للرقم ده."
+            : "The qibla is " + Math.round(bearing) + "° from true north. Hold the phone flat and turn until the arrow points up, or use a physical compass set to north and face that bearing.";
+        } else {
+          stat.textContent = AR
+            ? "السهم بيدور مع الموبايل. خلي الموبايل أفقي بعيد عن المعادن، ولو الرقم بيرقص حرّكه على شكل ٨."
+            : "The arrow follows the phone. Keep it flat and away from metal; if the number jumps, move the phone in a figure 8.";
+        }
+      }
+      if (conf) {
+        if (!sensorOk) { conf.textContent = AR ? "البوصلة مش شغالة — استخدم الرقم مع بوصلة عادية." : "Compass off — use the number with a physical compass."; }
+        else if (recent.length < 5) { conf.textContent = AR ? "بنجمع قراءات البوصلة…" : "Reading the compass…"; }
+        else {
+          var c = circularMean(recent);
+          if (c.dev <= 12) conf.textContent = AR ? "إشارة البوصلة ثابتة ✓" : "Compass steady ✓";
+          else if (c.dev <= 35) conf.textContent = AR ? "الإشارة مش ثابتة — قرّب الموبايل من جسم معدني بعيد وحرّكه على شكل ٨." : "Compass drifting — move away from metal and try a figure 8.";
+          else conf.textContent = AR ? "الإشارة ضعيفة — متعتمدش على السهم، استخدم الرقم." : "Weak compass signal — rely on the number, not the arrow.";
+        }
+      }
     }
     function setPos(lat, lon, fromGps) {
       bearing = qiblaBearing(lat, lon); box._dist = distance(lat, lon);
-      save("qibla:pos", [lat, lon]);
       var la = $("[data-lat]"), lo = $("[data-lon]");
       if (la) la.value = lat.toFixed(4);
       if (lo) lo.value = lon.toFixed(4);
       if (stat && fromGps) stat.textContent = AR ? "اتحدد موقعك." : "Location set.";
+      save("qibla:pos", [lat, lon]);
       paint();
     }
     var btn = $("[data-locate]");
     if (btn) btn.addEventListener("click", function () {
-      if (!navigator.geolocation) { if (stat) stat.textContent = AR ? "جهازك مش بيدعم تحديد الموقع. اكتب الإحداثيات تحت." : "Geolocation unsupported. Enter coordinates below."; return; }
-      if (stat) stat.textContent = AR ? "بنجيب موقعك..." : "Getting your location...";
+      if (!navigator.geolocation) {
+        if (stat) stat.textContent = AR ? "جهازك مش بيدعم تحديد الموقع. اكتب خط العرض وخط الطول تحت." : "Geolocation is not available. Enter your coordinates below.";
+        return;
+      }
+      if (stat) stat.textContent = AR ? "بنجيب موقعك…" : "Getting your location…";
       navigator.geolocation.getCurrentPosition(function (p) {
         setPos(p.coords.latitude, p.coords.longitude, true);
-      }, function () {
-        if (stat) stat.textContent = AR ? "الإذن مرفوض. اكتب خط العرض وخط الطول تحت، أو استخدم بوصلة عادية بالدرجة اللي فوق." : "Permission denied. Enter latitude and longitude below.";
-      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+      }, function (e) {
+        if (stat) stat.textContent = AR
+          ? "مقدرتش أجيب موقعك (" + (e && e.code === 1 ? "الإذن مرفوض" : "الموقع مش متاح") + "). اكتب خط العرض وخط الطول من تطبيق خرائط، أو اضغط «شغّل البوصلة»."
+          : "Could not get your location. Enter latitude and longitude from a maps app, or use the compass.";
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
     });
     var form = $("[data-manual]");
     if (form) form.addEventListener("submit", function (e) {
       e.preventDefault();
       var la = parseFloat($("[data-lat]").value), lo = parseFloat($("[data-lon]").value);
-      if (isFinite(la) && isFinite(lo)) setPos(la, lo, false);
+      if (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180) setPos(la, lo, false);
     });
     function onOrient(e) {
       var h = null;
-      if (typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading;
-      else if (e.absolute === true && typeof e.alpha === "number") h = 360 - e.alpha;
-      else if (typeof e.alpha === "number") h = 360 - e.alpha;
-      if (h === null || isNaN(h)) return;
-      heading = h; paint();
+      if (typeof e.webkitCompassHeading === "number" && !isNaN(e.webkitCompassHeading)) h = e.webkitCompassHeading;
+      else if (typeof e.alpha === "number" && !isNaN(e.alpha)) h = (e.absolute === false) ? (360 - e.alpha) : (360 - e.alpha);
+      if (h === null) return;
+      h = (h + 360) % 360;
+      sensorOk = true;
+      recent.push(h);
+      if (recent.length > 12) recent.shift();
+      var c = circularMean(recent);
+      heading = c.mean;
+      paint();
     }
     var comp = $("[data-compass]");
     if (comp) comp.addEventListener("click", function () {
-      function start() { window.addEventListener("deviceorientationabsolute", onOrient, true); window.addEventListener("deviceorientation", onOrient, true); }
+      function start() {
+        window.addEventListener("deviceorientationabsolute", onOrient, true);
+        window.addEventListener("deviceorientation", onOrient, true);
+        setTimeout(function () {
+          if (!sensorOk && conf) conf.textContent = AR
+            ? "مفيش قراءة من حساس الجهاز. اتأكد إن البوصلة مش مقفولة في إعدادات المتصفح، واستخدم الرقم مع بوصلة عادية."
+            : "No reading from the device sensor. Use the number with a physical compass.";
+        }, 2500);
+      }
       if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
         DeviceOrientationEvent.requestPermission().then(function (r) { if (r === "granted") start(); }).catch(function () {});
       } else start();

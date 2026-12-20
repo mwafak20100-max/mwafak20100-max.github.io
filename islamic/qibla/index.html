@@ -18,13 +18,14 @@
 <meta property="og:description" content="اتجاه القبلة من موقعك في المتصفح بالدرجة والمسافة، مع بوصلة وبديل يدوي بإحداثياتك. بيشتغل بدون إنترنت بعد أول زيارة.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mwafak-tools.pages.dev/islamic/icons/icon-512.png">
-<link rel="stylesheet" href="/islamic/app.css?v=2">
-<script src="/islamic/app.js?v=2" defer></script>
+<link rel="stylesheet" href="/islamic/app.css?v=3">
+<script src="/islamic/app.js?v=3" defer></script>
 
 </head>
 <body data-page="qibla" data-lang="ar">
 <header class="topbar">
   <a href="/islamic/" style="color:#fff;text-decoration:none"><span class="brand">أذكار الصباح والمساء<small>أسماء الله الحسنى والأدعية</small></span></a>
+  <a class="btn-ghost home" href="https://mwafak-tools.pages.dev/" title="رجوع لموقع موفق"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><span>الرئيسية</span></a>
   <span class="spacer"></span>
   <button data-font type="button">A+</button>
   <a class="btn-ghost" href="/islamic/en/qibla/" hreflang="en">English</a>
@@ -44,8 +45,10 @@
 </svg>
 <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="86" height="86" fill="none" stroke="#0f5132" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4.5"/><path d="M5.5 11L12 4.5 18.5 11"/></svg></div>
 </div>
-<div class="readout"><span>الدرجة: <b data-deg>—</b></span><span>المسافة: <b data-dist>—</b></span></div>
-<p class="note" style="text-align:center;min-height:2.6em" data-status>دوس «حدّد موقعي» عشان نحسب اتجاه القبلة من مكانك.</p>
+<p style="text-align:center;margin:6px 0 2px;font-size:1.05em">القبلة على <b data-bigdeg style="font-size:2.4em;color:var(--green-2)">—</b> من الشمال</p>
+<div class="readout"><span>الدرجة: <b data-deg>—</b></span><span>المسافة للكعبة: <b data-dist>—</b></span></div>
+<p class="note" style="text-align:center;margin:6px 0 0" data-confidence></p>
+<p class="note" style="text-align:center;min-height:3.2em" data-status>دوس «حدّد موقعي» عشان نحسب اتجاه القبلة من مكانك.</p>
 <button class="btn" data-locate type="button">حدّد موقعي</button>
 <button class="btn sec" style="margin-top:10px" data-compass type="button">شغّل البوصلة</button>
 <form data-manual style="margin-top:16px">
