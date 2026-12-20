@@ -52,6 +52,7 @@ var AD_PATHS = [
 ];
 
 var AD_PREFIXES = [
+  "/ai/",
   "/research/", "/books/", "/learn/", "/ar/codes/", "/ar/game-codes/", "/ar/games/",
   "/school/", "/sport/"
 ];

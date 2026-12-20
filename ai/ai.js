@@ -38,6 +38,24 @@
   var lang = (document.documentElement.getAttribute("lang") || "en").indexOf("ar") === 0 ? "ar" : "en";
   var t = T[lang];
 
+  /* The ad box stays hidden until the network actually paints something in
+     it, so a page never shows an empty white frame. */
+  (function () {
+    var box = document.getElementById("aiadbox");
+    var slot = document.getElementById("ad-slot");
+    if (!box || !slot) return;
+    var waited = 0;
+    var timer = setInterval(function () {
+      if (slot.querySelector("iframe, img, ins, object, embed")) {
+        box.hidden = false;
+        clearInterval(timer);
+        return;
+      }
+      waited += 500;
+      if (waited >= 6000) clearInterval(timer);
+    }, 500);
+  })();
+
   var form = document.getElementById("aiform");
   if (!form) return;
 

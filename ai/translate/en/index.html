@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translate between Arabic and English | Tools Library</title>
+<link rel="icon" href="/assets/img/icon-64.png">
+<meta name="description" content="Translate a paragraph between Arabic and English with an AI model. Free, no account, and nothing is stored on the site.">
+<link rel="stylesheet" href="/assets/style.css?v=2">
+<link rel="stylesheet" href="/ai/ai.css">
+<link rel="canonical" href="https://tools-library.pages.dev/ai/translate/en/">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/ai/translate/en/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/ai/translate/">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/ai/translate/">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Library">
+<meta property="og:title" content="Translate between Arabic and English">
+<meta property="og:description" content="Translate a paragraph between Arabic and English with an AI model. Free, no account, nothing stored.">
+<meta property="og:url" content="https://tools-library.pages.dev/ai/translate/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication",
+"name":"Translate a text","url":"https://tools-library.pages.dev/ai/translate/",
+"description":"Translate a paragraph between Arabic and English with an AI model.",
+"applicationCategory":"UtilitiesApplication","operatingSystem":"Any device with a modern web browser",
+"isAccessibleForFree":true,"inLanguage":["en","ar"],
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<div class="wrap aiwrap">
+  <header>
+    <div class="brand"><img src="/assets/img/icon-64.png" alt="Tools Library">Tools Library</div>
+    <a class="langbtn" href="/ai/translate/" hreflang="ar" lang="ar">العربية</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="Site sections">
+<a href="/books/">Books</a>
+<a href="/islamic-books/">Islamic books</a>
+<a href="/school/">School books</a>
+<a href="/learn/">Learning</a>
+<a href="/research/">Research</a>
+<a href="/templates/">Templates</a>
+<a href="/ar/codes/">Operator codes</a>
+<a href="/audio/">Audio</a>
+<a href="/sport/">Sport</a>
+<a href="/en/#tools">Tools</a>
+<a href="/en/#programs">Programs</a>
+</nav></div>
+<p class="crumbs"><a href="/">Home</a> / <a href="/ai/en/">AI tools</a> / <span>Translate</span></p>
+
+  <main>
+    <h1>Translate between Arabic and English.</h1>
+    <p class="lead">Paste up to 2,000 characters and get a translation that keeps the meaning
+    and the tone, not a word-for-word copy. Free, no account, nothing saved on the site.</p>
+
+    <div class="card">
+      <form id="aiform" data-endpoint="/ai/api/translate" data-max="2000">
+        <textarea id="txt" maxlength="2400" dir="auto" placeholder="Paste the text to translate here…" aria-label="Text to translate"></textarea>
+        <div class="aimeta">
+          <label class="aicount" for="dir" style="display:flex;gap:8px;align-items:center">
+            <span>Direction</span>
+            <select id="dir" aria-label="Translation direction">
+              <option value="auto" selected>Detect automatically</option>
+              <option value="ar-en">Arabic → English</option>
+              <option value="en-ar">English → Arabic</option>
+            </select>
+          </label>
+          <span class="aicount" id="count">0 / 2,000</span>
+          <div class="aiactions">
+            <button class="btn ghost" type="button" id="clear">Clear</button>
+            <button class="btn" type="submit" id="go">Translate</button>
+          </div>
+        </div>
+      </form>
+      <div class="aierr" id="err" hidden></div>
+    </div>
+
+    <div class="card aiout" id="out" hidden>
+      <h2 style="font-size:19px;margin:0 0 10px">Translation</h2>
+      <div class="res" id="res"></div>
+      <div class="aiactions" style="margin-top:16px">
+        <button class="btn ghost" type="button" id="copy">Copy</button>
+      </div>
+    </div>
+
+    <div class="ainote">
+      <b>Where the text goes:</b> it is sent to Cloudflare's AI model to be translated and
+      comes back to this page. This site stores nothing: no text, no account, no cookie.
+      A machine translation is a draft, so have a person check anything official.
+    </div>
+
+    <section class="faq">
+      <h2>Questions people ask</h2>
+      <details><summary>Which languages does it handle?</summary><p>Arabic and English, both directions. Leave the direction on detect and the tool works it out from the text itself.</p></details>
+      <details><summary>Is the translation exact?</summary><p>It keeps the meaning and the tone, which is what you want for a message or an article. It is not a certified translation: for a contract, a certificate or a legal paper, use a human translator.</p></details>
+      <details><summary>How long can the text be?</summary><p>2,000 characters at a time, about 300 words. Split a long document into paragraphs and translate them one by one.</p></details>
+      <details><summary>Is my text saved?</summary><p>Not on this site. It goes to Cloudflare's AI model for the one answer and is not written to a database or a log here.</p></details>
+      <details><summary>Why is there a daily limit?</summary><p>The site runs on Cloudflare's free AI quota. When the day's quota is used up the page says so and the tool works again the next day.</p></details>
+    </section>
+
+    <p style="margin:22px 0 0"><b>Also:</b> <a href="/ai/summarize/en/">Summarize a long text</a></p>
+
+    <div class="adbox" id="aiadbox" data-fixed="1" role="complementary" aria-label="Advertisement" hidden
+         style="max-width:760px;margin:26px auto 0;padding:0 4px;text-align:center">
+      <div class="adtag" style="font-size:10px;letter-spacing:.12em;color:#9aa3af;margin-bottom:6px;text-transform:uppercase">AD</div>
+      <div class="adslot" id="ad-slot" style="display:flex;justify-content:center"></div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Free tools. <a href="/ai/en/">AI tools</a>. <a href="/privacy">Privacy</a></span>
+  </footer>
+</div>
+<script src="/ai/ai.js"></script>
+<script src="/assets/adslot.js?v=23" defer></script>
+
+</body>
+</html>
