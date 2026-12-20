@@ -8,6 +8,9 @@ in the shared order. Section-only links a page already has (for example
 /quran/ on the adhkar pages or /ar/game-codes/ on the codes pages) are kept,
 so nothing a page offers today disappears.
 
+A page never keeps the other language's anchors: English pages drop /#tools and
+/#programs, Arabic pages drop /en/#tools and /en/#programs.
+
 The current section is marked with aria-current="page".
 
 Usage:
@@ -27,7 +30,10 @@ PARTIAL_EN = os.path.join(ROOT, "_partials", "sitenav-en.html")
 NAV_RE = re.compile(r'<nav class="sitenav"[^>]*>.*?</nav>', re.S)
 LINK_RE = re.compile(r'<a href="([^"]+)"[^>]*>([^<]*)</a>')
 MARKER = "<!--NAV-->"
-SKIP_DIRS = {".git", "node_modules"}
+SKIP_DIRS = {".git", "node_modules", "_partials"}
+
+AR_ONLY_ANCHORS = {"/#tools", "/#programs"}
+EN_ONLY_ANCHORS = {"/en/#tools", "/en/#programs"}
 
 
 def read(path):
@@ -51,9 +57,10 @@ def partial_links(text):
     return [(m.group(1), m.group(2).strip()) for m in LINK_RE.finditer(text)]
 
 
-def merge(existing, shared):
+def merge(existing, shared, english):
     """Add every shared link the page lacks, at its shared position."""
-    out = list(existing)
+    wrong = AR_ONLY_ANCHORS if english else EN_ONLY_ANCHORS
+    out = [(h, t) for h, t in existing if h not in wrong]
     for idx, (href, label) in enumerate(shared):
         if any(h == href for h, _ in out):
             continue
@@ -104,7 +111,7 @@ def main():
             shared = shared_en if english else shared_ar
             label = "Site sections" if english else "أقسام الموقع"
             existing = partial_links(nav_match.group(0)) if nav_match else []
-            links = merge(existing, shared)
+            links = merge(existing, shared, english)
             nav = render(links, page_url(path), label)
             out = src.replace(MARKER, nav)
             out = NAV_RE.sub(lambda _m: nav, out)
