@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القرآن الكريم بالصوت وبدون إنترنت</title>
+<meta name="description" content="القرآن الكريم كامل: ٦٠٤ صفحات بشكل مصحف المدينة، مع التلاوة آية آية من ٣٠ قارئًا، وحفظ العلامة وفهرس السور والأجزاء، وبيشتغل بدون إنترنت بعد التحميل.">
+<meta name="description" lang="en" content="The Holy Quran - Audio, Works Offline. The full 604-page Madinah mushaf, ayah-by-ayah recitation from 30 reciters, bookmark, surah and juz indexes. Works offline after download.">
+<link rel="canonical" href="https://mwafak-tools.pages.dev/quran/">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="preload" href="/quran/fonts/amiri-quran.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="القرآن الكريم بالصوت وبدون إنترنت">
+<meta property="og:description" content="٦٠٤ صفحات مصحف المدينة، تلاوة آية آية من ٣٠ قارئًا، وفهارس للسور والأجزاء. بيشتغل بدون إنترنت بعد التحميل.">
+<meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/index.png">
+<meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/index.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar">
+<meta property="og:locale:alternate" content="en">
+<meta property="og:site_name" content="The Holy Quran - Audio, Works Offline">
+<style>
+@font-face{
+  font-family:'Amiri Quran';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url('/quran/fonts/amiri-quran.woff2') format('woff2');
+}
+.q-wrap{padding-bottom:30px}
+.q-wrap h1{font-size:27px;line-height:1.3;margin:16px 0 6px}
+/* ---------- شريط الأدوات ---------- */
+.q-tools{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:14px;padding:8px;margin:14px 0 0;box-shadow:0 4px 14px rgba(17,24,39,.06)}
+.q-row{display:flex;align-items:center;gap:6px}
+.q-row+.q-row{margin-top:7px}
+.q-nav{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0}
+.q-nav button{height:40px;min-width:40px;padding:0 10px;border-radius:11px;border:1px solid #d7dbe3;background:#fbfcfe;
+  font:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;color:var(--ink);white-space:nowrap}
+.q-nav button:active{background:#eef2f9}
+.q-pg{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;
+  height:40px;border-radius:11px;border:1px solid #e6e9ef;background:#fff;font-size:13.5px;color:var(--muted);cursor:pointer}
+.q-pg b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.q-zoom{display:flex;gap:4px}
+.q-zoom button{width:34px;height:40px;padding:0;border-radius:11px;border:1px solid #d7dbe3;background:#fbfcfe;
+  font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#374151;line-height:1}
+.q-chips{display:flex;gap:5px;overflow:visible}
+.q-chip{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  height:46px;padding:0 4px;border-radius:11px;border:1px solid #e6e9ef;background:#fff;font:inherit;
+  font-size:11.5px;font-weight:600;color:#374151;cursor:pointer;line-height:1.1}
+.q-chip i{font-style:normal;font-size:15px;line-height:1}
+.q-chip:active{background:#eef2f9}
+.q-chip.on{background:#eef4ff;border-color:#bfd3ff;color:#1d4ed8}
+/* ---------- صفحة المصحف ---------- */
+.q-stage{margin:12px 0 0}
+.mp{background:#fffdf6;border:1px solid #e6d9bd;border-radius:12px;padding:8px;
+  box-shadow:0 3px 14px rgba(120,90,30,.10)}
+.mp-frame{position:relative;border:2px solid #c9ae7a;border-radius:7px;background:#fffef9;padding:9px 11px 7px}
+.mp-frame:before{content:"";position:absolute;inset:3px;border:1px solid #e3d2ab;border-radius:4px;pointer-events:none}
+.mp-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12.5px;line-height:1.4;color:#7a5a25;border-bottom:1px solid #e3d2ab;padding:0 2px 6px;margin-bottom:9px}
+.mp-head .mp-surah{font-weight:700;font-size:13.5px}
+.mp-head .mp-juz{font-weight:600;letter-spacing:.01em}
+.mp-body{font-family:'Amiri Quran','Traditional Arabic',serif;font-size:var(--qfs,19px);line-height:2.12;
+  text-align:justify;text-align-last:justify;color:#101418;word-spacing:.01em;overflow-wrap:break-word}
+.mp-ayah{white-space:normal}
+.mp-num{display:inline-block;min-width:1.62em;height:1.62em;line-height:1.6em;text-align:center;
+  border:1px solid #c9ae7a;border-radius:50%;background:#fdf6e3;color:#7a5a25;
+  font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:.56em;font-weight:700;
+  margin:0 .16em;vertical-align:middle;position:relative;top:-.06em;white-space:nowrap;padding:0 .1em}
+.mp-band{position:relative;text-align:center;margin:9px 0 5px;color:#7a5a25;font-size:.8em;font-weight:700;
+  font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.mp-band span{background:#fffef9;padding:0 10px;position:relative;z-index:1}
+.mp-band:before{content:"";position:absolute;top:50%;right:0;left:0;height:1px;background:#e3d2ab}
+.mp-basmala{text-align:center;margin:0 0 6px;color:#101418}
+.mp-foot{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;
+  border-top:1px solid #e3d2ab;padding-top:6px}
+.mp-foot .mp-pgnum{min-width:2.6em;text-align:center;border:1px solid #c9ae7a;border-radius:999px;
+  padding:1px 9px;background:#fdf6e3;color:#7a5a25;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.mp-foot .mp-line{flex:0 1 40px;height:1px;background:#e3d2ab}
+/* ---------- المشغل ---------- */
+.q-player{position:sticky;bottom:0;z-index:25;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:10px 0 0;box-shadow:0 -4px 16px rgba(17,24,39,.08)}
+.q-player .q-prow{display:flex;align-items:center;gap:8px}
+.q-playbtn{flex:0 0 auto;height:42px;padding:0 14px;border-radius:12px;border:0;background:var(--blue);color:#fff;
+  font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.q-playbtn.on{background:#0f5132}
+.q-player select{flex:1 1 auto;min-width:0;height:42px;font-size:14px}
+.q-now{flex:1 1 100%;font-size:13px;color:var(--muted);margin:6px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.q-goto{padding:5px 10px;border-radius:9px;border:1px solid #bfd3ff;background:#eef4ff;color:#1d4ed8;
+  font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+/* ---------- لوحات ---------- */
+.sheet{position:fixed;inset:0;z-index:70;display:none}
+.sheet.on{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(17,24,39,.45)}
+.sheet-card{position:absolute;inset-inline:0;bottom:0;max-height:80vh;overflow:auto;background:#fff;
+  border-radius:18px 18px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.sheet-head h2{margin:0;font-size:17px}
+.sheet-x{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;
+  line-height:1;cursor:pointer;color:#374151}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid3 button,.grid2 button{min-height:44px;padding:6px 4px;border-radius:10px;border:1px solid #e6e9ef;background:#fff;
+  font:inherit;font-size:13px;color:#1f2328;cursor:pointer;line-height:1.25}
+.grid3 button b{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.grid3 button:active,.grid2 button:active{background:#eef2f9}
+.q-jumprow{display:flex;gap:8px;align-items:center;margin:10px 0 0}
+.q-jumprow input{flex:1 1 auto;min-width:0;padding:11px 12px;border:1px solid #d7dbe3;border-radius:10px;
+  font:inherit;font-size:16px;text-align:center;background:#fbfcfe;color:var(--ink)}
+.q-jumprow button{height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;
+  font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.q-markline{font-size:14px;color:var(--muted);margin:2px 0 10px;line-height:1.6}
+.q-share-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 0}
+.q-share-row a,.q-share-row button{min-height:44px;display:flex;align-items:center;justify-content:center;
+  border-radius:10px;border:1px solid #e6e9ef;background:#fff;font:inherit;font-size:14px;font-weight:600;
+  color:#1f2328;text-decoration:none;cursor:pointer}
+.q-share-main{width:100%;min-height:48px;border-radius:12px;border:0;background:var(--blue);color:#fff;
+  font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;margin:2px 0 0}
+.q-share-ok{display:none;font-size:13.5px;color:var(--green);font-weight:600;margin:8px 0 0}
+.q-share-ok.on{display:block}
+.q-slogan{font-size:13.5px;color:#7a5a25;margin:0 0 8px;font-weight:600}
+/* ---------- البطاقات ---------- */
+.q-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0 0}
+.q-card h2{font-size:17px;margin:0 0 8px}
+.q-card p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#374151}
+.q-card .row{margin:0}
+.q-bar{display:none;height:7px;border-radius:999px;background:#eef1f6;overflow:hidden;margin:10px 0 0}
+.q-bar.on{display:block}
+.q-bar i{display:block;height:100%;width:0;background:var(--blue)}
+.q-note{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+.q-meta{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:10px 0 0}
+.q-meta li{font-size:12.5px;color:#374151;background:#eef1f6;border-radius:999px;padding:4px 10px}
+.q-en{font-size:13px;color:var(--muted);margin:6px 0 0;direction:ltr;text-align:right}
+.in-app header,.in-app .crumbs,.in-app footer,.in-app .q-androidcard{display:none!important}
+.in-app .q-wrap{padding-top:6px}
+.in-app h1{margin-top:6px}
+.q-credits{font-size:12.5px;color:var(--muted);line-height:1.9;margin:16px 0 0}
+@media (min-width:640px){
+  .mp-body{line-height:2.2}
+  .grid3{grid-template-columns:repeat(6,1fr)}
+  .q-share-row{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body><div class="wrap q-wrap">
+<header><div class="brand"><img src="/assets/img/icon-64.png" alt="">Browser Tools</div><a class="langbtn" href="/#tools">كل الأدوات</a></header>
+
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">أدوات</a> / <span>القرآن الكريم</span></p>
+<h1>القرآن الكريم بالصوت وبدون إنترنت</h1>
+<p class="lead">مصحف المدينة كامل في ٦٠٤ صفحات، تلاوة آية آية من ٣٠ قارئًا، وعلامة وفهارس للسور والأجزاء. بيشتغل بدون إنترنت بعد التحميل.</p>
+<p class="q-en">The Holy Quran - Audio, Works Offline</p>
+<ul class="q-meta"><li>٦٠٤ صفحة</li><li>٦٢٣٦ آية</li><li>٣٠ قارئًا</li><li>بدون إنترنت</li></ul>
+
+<div class="q-tools">
+  <div class="q-row">
+    <div class="q-nav">
+      <button type="button" id="prev" aria-label="الصفحة السابقة" title="الصفحة السابقة">›</button>
+      <button type="button" class="q-pg" id="pginfo" aria-label="انتقل لصفحة"><b id="pgnum">١</b> من ٦٠٤</button>
+      <button type="button" id="next" aria-label="الصفحة التالية" title="الصفحة التالية">‹</button>
+    </div>
+    <div class="q-zoom">
+      <button type="button" id="zoomin" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+      <button type="button" id="zoomout" aria-label="تصغير الخط" title="تصغير الخط">A−</button>
+    </div>
+  </div>
+  <div class="q-row">
+    <div class="q-chips">
+      <button type="button" class="q-chip" id="markbtn"><i>🔖</i>العلامة</button>
+      <button type="button" class="q-chip" id="surahbtn"><i>☰</i>السور</button>
+      <button type="button" class="q-chip" id="juzbtn"><i>۞</i>الأجزاء</button>
+      <button type="button" class="q-chip" id="pagebtn"><i>#</i>صفحة</button>
+      <button type="button" class="q-chip" id="sharebtn"><i>↗</i>مشاركة</button>
+    </div>
+  </div>
+</div>
+
+<main class="q-stage" id="stage">
+  <article class="mp" id="page" aria-live="polite">
+    <div class="mp-frame">
+      <div class="mp-head"><span class="mp-surah" id="headsurah">سورة الفاتحة</span><span class="mp-juz" id="headjuz">الجزء ١</span></div>
+      <div class="mp-body" id="mpbody"><p style="text-align:center;color:#6b7280;font-family:inherit;font-size:15px">بتحميل الصفحة…</p></div>
+      <div class="mp-foot"><span class="mp-line"></span><span class="mp-pgnum" id="footnum">١</span><span class="mp-line"></span></div>
+    </div>
+  </article>
+</main>
+
+<div class="q-player" id="player">
+  <div class="q-prow">
+    <button type="button" class="q-playbtn" id="play" aria-label="تشغيل التلاوة">▶ التلاوة</button>
+    <select id="reciter" aria-label="اختار القارئ"></select>
+  </div>
+  <p class="q-now" id="now">التلاوة آية آية، والصفحة بتتقلب لوحدها مع الصوت.</p>
+</div>
+
+<div class="q-card">
+  <h2>الاستخدام بدون إنترنت</h2>
+  <p id="offstat">بتحميل حالة التحميل…</p>
+  <div class="row">
+    <button type="button" class="btn ghost" id="dlall">حمّل النص كامل</button>
+    <button type="button" class="btn ghost" id="dlsurah">حمّل تلاوة السورة</button>
+    <button type="button" class="btn ghost" id="dlclear">امسح التحميل</button>
+  </div>
+  <div class="q-bar" id="dlbar"><i id="dlfill"></i></div>
+  <p class="q-note">النص بيتحمّل مرة واحدة (٦٠٤ صفحة) وبيشتغل بعدها بدون نت. التلاوة بتتحفظ لوحدها أول ما تسمعها، وزر «حمّل تلاوة السورة» بيحفظ تلاوة السورة الحالية كاملة بالقارئ اللي مختاره.</p>
+</div>
+
+<div class="q-card q-androidcard">
+  <h2>نسخة أندرويد</h2>
+  <p>نفس المصحف كتطبيق على الموبايل، بنفس الشكل: الصفحات جوّه التطبيق، والتلاوة بتتحفظ على الجهاز أول مرة تتسمع.</p>
+  <div class="row">
+    <a class="btn" href="https://github.com/mwafak20100-max/mwafak20100-max.github.io/releases/download/quran-apk/quran.apk" rel="noopener">نزّل تطبيق أندرويد</a>
+  </div>
+  <p class="q-note">لو الأندرويد حذّرك إن التطبيق من مصدر غير معروف، اختار «تثبيت» من الإعدادات.</p>
+</div>
+
+<p class="q-credits">
+  النص: مشروع تنزيل للقرآن الكريم (tanzil.net)، رواية حفص عن عاصم.<br>
+  التلاوة: ٣٠ قارئًا، منهم مشاري راشد العفاسي، وعبد الرحمن السديس، وماهر المعيقلي، وسعود الشريم، ومحمد صديق المنشاوي، وعبد الباسط عبد الصمد، ومحمود خليل الحصري — من everyayah.com.<br>
+  تصميم الصفحة على شكل مصحف المدينة النبوية.
+</p>
+
+<footer>
+  <p class="footline">القرآن الكريم بيشتغل بدون إنترنت بعد التحميل. <a href="/prayer-times/">مواقيت الصلاة</a> · <a href="/books/">كتب مجانية</a> · <a href="/#tools">أدوات تانية</a>.</p>
+</footer>
+</div>
+
+<!-- لوحة السور -->
+<div class="sheet" id="sheetsurah" role="dialog" aria-modal="true" aria-label="فهرس السور">
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card">
+    <div class="sheet-head"><h2>فهرس السور</h2><button type="button" class="sheet-x" data-close="1" aria-label="إغلاق">✕</button></div>
+    <div class="grid3" id="surahlist"></div>
+  </div>
+</div>
+
+<!-- لوحة الأجزاء -->
+<div class="sheet" id="sheetjuz" role="dialog" aria-modal="true" aria-label="فهرس الأجزاء">
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card">
+    <div class="sheet-head"><h2>فهرس الأجزاء</h2><button type="button" class="sheet-x" data-close="1" aria-label="إغلاق">✕</button></div>
+    <div class="grid3" id="juzlist"></div>
+  </div>
+</div>
+
+<!-- لوحة الانتقال لصفحة -->
+<div class="sheet" id="sheetpage" role="dialog" aria-modal="true" aria-label="الانتقال لصفحة">
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card">
+    <div class="sheet-head"><h2>الانتقال لصفحة</h2><button type="button" class="sheet-x" data-close="1" aria-label="إغلاق">✕</button></div>
+    <p class="q-markline">اكتب رقم الصفحة من ١ إلى ٦٠٤.</p>
+    <div class="q-jumprow">
+      <input id="pageinput" type="number" min="1" max="604" inputmode="numeric" placeholder="رقم الصفحة" aria-label="رقم الصفحة">
+      <button type="button" id="pagego">انتقل</button>
+    </div>
+  </div>
+</div>
+
+<!-- لوحة العلامة -->
+<div class="sheet" id="sheetmark" role="dialog" aria-modal="true" aria-label="العلامة">
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card">
+    <div class="sheet-head"><h2>العلامة</h2><button type="button" class="sheet-x" data-close="1" aria-label="إغلاق">✕</button></div>
+    <p class="q-markline" id="marktext">مفيش علامة محفوظة.</p>
+    <div class="grid2">
+      <button type="button" id="marksave">احفظ الصفحة الحالية</button>
+      <button type="button" id="markgo">روح للعلامة</button>
+      <button type="button" id="markdel">امسح العلامة</button>
+    </div>
+  </div>
+</div>
+
+<!-- لوحة المشاركة -->
+<div class="sheet" id="sheetshare" role="dialog" aria-modal="true" aria-label="مشاركة">
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card">
+    <div class="sheet-head"><h2>شارك القرآن الكريم</h2><button type="button" class="sheet-x" data-close="1" aria-label="إغلاق">✕</button></div>
+    <p class="q-slogan">من نشر الخير كفاعله — ولك الأجر والثواب</p>
+    <p class="q-markline">اللينك بيفتح على نفس الصفحة اللي انت واقف عليها.</p>
+    <button type="button" class="q-share-main" id="sharemain">📤 شارك مع أصحابك</button>
+    <div class="q-share-row">
+      <a id="shwhats" href="#" rel="noopener" target="_blank">واتساب</a>
+      <a id="shtele" href="#" rel="noopener" target="_blank">تلجرام</a>
+      <a id="shface" href="#" rel="noopener" target="_blank">فيسبوك</a>
+      <button type="button" id="shcopy">انسخ اللينك</button>
+    </div>
+    <p class="q-share-ok" id="shareok">تم نسخ اللينك ✓ ابعته لأي حد تحبه.</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"القرآن الكريم بالصوت وبدون إنترنت","alternateName":"The Holy Quran - Audio, Works Offline","url":"https://mwafak-tools.pages.dev/quran/","applicationCategory":"ReferenceApplication","operatingSystem":"Any","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"القرآن الكريم كامل، ٦٠٤ صفحات بشكل مصحف المدينة، مع التلاوة آية آية من ٣٠ قارئًا، ويعمل بدون إنترنت بعد التحميل."}
+</script>
+<audio id="audio" preload="none"></audio>
+<script src="/quran/app.js?v=4" defer></script>
+</body>
+</html>
