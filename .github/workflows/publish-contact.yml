@@ -1,6 +1,6 @@
 name: publish-contact
-# ينشر صفحة التواصل /contact/ ودالة الإرسال /contact/send (تخزين الرسائل في D1)،
-# ومعاها سطر صفحة التواصل في تقييم النجوم، وسطر الخصوصية.
+# ينشر صفحة التواصل /contact/ ودالة الإرسال /contact/send (تخزين الرسائل في D1).
+# صفحات الخصوصية بتتظبّط بالباتش على نسخة الريبو الحالية، مش بنكتب فوقها نسخة قديمة.
 on:
   workflow_dispatch:
   push:
@@ -30,14 +30,19 @@ jobs:
           rm -f functions/api/contact.js
           test -f functions/contact/send.js && echo "send route ok"
           grep -c 'contact/send' contact/index.html
-          grep -c 'data-rate' islamic/index.html
+
+      - name: Patch the privacy pages in place
+        run: |
+          python3 patch-privacy.py
+          grep -c '/sport/' privacy-ar.html privacy.html
+          grep -c 'contact/' privacy-ar.html privacy.html
 
       - name: Commit only these paths
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A contact functions privacy-ar.html privacy.html islamic quran
-          git commit -m "Contact page, /contact/send route, and the contact link in the rating widget" || echo "nothing to commit"
+          git add -A contact functions islamic privacy-ar.html privacy.html
+          git commit -m "Contact page and /contact/send; privacy pages patched in place" || echo "nothing to commit"
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash origin main || true
             if git push; then echo "pushed on attempt $i"; exit 0; fi
