@@ -87,8 +87,10 @@ var AD_ZONE = {
 var HILLTOP = {
   desktop: "//puzzled-society.com/bFX.V/sudDGol-0SY/WZca/we/m_9buYZ/UglbkoP/TQcu3RNxTmcly-OYDNELtRNpzKcg1FN/zHIT4/NEQK",
   /* The 300x100 mobile zone (7757297-7757301) does not serve yet, so a
-     phone gets the approved 300x250 zone until it is approved. */
-  mobile: "//puzzled-society.com/bFX.V/sudDGol-0SY/WZca/we/m_9buYZ/UglbkoP/TQcu3RNxTmcly-OYDNELtRNpzKcg1FN/zHIT4/NEQK"
+     phone gets the approved 300x250 zone until it is approved. Religious
+     pages wait for the 300x100 unit: a 300x250 banner never goes there. */
+  mobile: "//puzzled-society.com/bFX.V/sudDGol-0SY/WZca/we/m_9buYZ/UglbkoP/TQcu3RNxTmcly-OYDNELtRNpzKcg1FN/zHIT4/NEQK",
+  religious: "//puzzled-society.com/b.XOVfs-ddG/l/0uY/WccG/fe/mc9Tu_ZvUIlhkJPRTKc/3nN/TBceyFOET-cYtkN/zrcm1iNizIMJw/MvQx"
 };
 
 function hilltopLoader(src) {
@@ -208,6 +210,22 @@ function adZoneFor(viewWidth, religious) {
     });
   }
 
+  /* Hilltop first: give its loader four seconds to put an iframe or image
+     in the slot, then hand the slot to the fallback. */
+  function hilltopTry(slot, src, onFail) {
+    var hs = document.createElement("script");
+    hs.text = hilltopLoader(src);
+    slot.appendChild(hs);
+    var waited = 0;
+    var timer = setInterval(function () {
+      if (slot.querySelector("iframe, img, ins, object, embed")) { clearInterval(timer); return; }
+      waited += 500;
+      if (waited < 4000) return;
+      clearInterval(timer);
+      onFail();
+    }, 500);
+  }
+
   function fill() {
     if (!mount()) return false;
     var slot = document.getElementById("ad-slot");
@@ -217,26 +235,19 @@ function adZoneFor(viewWidth, religious) {
 
     /* Religious pages keep the one small 320x50 banner at the end. */
     if (religious) {
-      adsterraFill(slot, adZoneFor(window.innerWidth, true));
+      hilltopTry(slot, HILLTOP.religious, function () {
+        slot.innerHTML = "";
+        adsterraFill(slot, adZoneFor(window.innerWidth, true));
+      });
       return true;
     }
 
     /* Other pages: HilltopAds first, Adsterra as the fallback. */
     var hsrc = window.innerWidth < 780 ? HILLTOP.mobile : HILLTOP.desktop;
-    var hs = document.createElement("script");
-    hs.text = hilltopLoader(hsrc);
-    slot.appendChild(hs);
-
-    var waited = 0;
-    var fallback = setInterval(function () {
-      if (slot.querySelector("iframe, img, ins, object, embed")) { clearInterval(fallback); return; }
-      waited += 500;
-      if (waited < 4000) return;
-      clearInterval(fallback);
+    hilltopTry(slot, hsrc, function () {
       slot.innerHTML = "";
       adsterraFill(slot, adZoneFor(window.innerWidth, false));
-    }, 500);
-
+    });
     return true;
   }
 
