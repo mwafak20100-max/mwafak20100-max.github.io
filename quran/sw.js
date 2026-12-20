@@ -1,18 +1,29 @@
-/* تخزين صفحات المصحف والتلاوة على الجهاز، عشان يشتغل من غير إنترنت. */
-var CACHE = 'quran-v1';
-var CORE = ['/quran/', '/quran/app.js', '/quran/data/index.json', '/assets/style.css'];
+/* تخزين نص المصحف والخط والتلاوة على الجهاز، عشان يشتغل من غير إنترنت. */
+var CACHE = 'quran-v2';
+var CORE = [
+  '/quran/',
+  '/quran/app.js',
+  '/quran/data/index.json',
+  '/quran/fonts/amiri-quran.woff2',
+  '/assets/style.css',
+  '/assets/img/icon-64.png'
+];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(CORE.map(function (u) {
-      return fetch(u).then(function (r) { if (r.ok) return c.put(u, r); }).catch(function () {});
+      return fetch(u, { cache: 'reload' }).then(function (r) { if (r && r.ok) return c.put(u, r); }).catch(function () {});
     }));
   }));
 });
 
 self.addEventListener('activate', function (e) {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.map(function (k) {
+      if (k !== CACHE && k.indexOf('quran-') === 0) return caches.delete(k);
+    }));
+  }).then(function () { return self.clients.claim(); }));
 });
 
 self.addEventListener('fetch', function (e) {
@@ -24,7 +35,9 @@ self.addEventListener('fetch', function (e) {
   var inQuran = sameOrigin && u.pathname.indexOf('/quran/') === 0;
   var isAudio = /(^|\.)everyayah\.com$/.test(u.hostname) ||
                 (sameOrigin && u.pathname.indexOf('/audio/') === 0);
-  if (!inQuran && !isAudio) return;
+  var inAssets = sameOrigin && (u.pathname === '/assets/style.css' ||
+                 u.pathname.indexOf('/assets/img/') === 0);
+  if (!inQuran && !isAudio && !inAssets) return;
 
   /* صفحة المصحف نفسها: من الشبكة الأول، ولو مفيش نت من المخزن */
   if (inQuran && (u.pathname === '/quran/' || u.pathname === '/quran/index.html')) {
@@ -34,15 +47,17 @@ self.addEventListener('fetch', function (e) {
         caches.open(CACHE).then(function (c) { c.put('/quran/', copy); });
         return r;
       }).catch(function () {
-        return caches.match('/quran/').then(function (hit) { return hit || caches.match(req); });
+        return caches.match('/quran/').then(function (hit) {
+          return hit || caches.match(req, { ignoreSearch: true });
+        });
       })
     );
     return;
   }
 
-  /* الصور والنصوص والصوت: من المخزن الأول، ولو مش موجود نجيبه ونخزنه */
+  /* النص والخط والصوت: من المخزن الأول، ولو مش موجود نجيبه ونخزنه */
   e.respondWith(
-    caches.match(req).then(function (hit) {
+    caches.match(req, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
       return fetch(req).then(function (r) {
         if (r && (r.ok || r.type === 'opaque')) {

@@ -1,31 +1,55 @@
-/* المصحف: صفحات مصحف المدينة بالصور، مع تلاوة آية آية والصفحة تتقلب مع الصوت.
-   كل البيانات من ملفات على نفس الموقع: data/index.json و data/pages/N.json
-   والصور pages/N.png. الصوت من everyayah.com (أو من السيرفر المحلي في تطبيق
-   أندرويد، اللي بيحمّل الملف مرة واحدة ويخزنه على الجهاز). */
+/* القرآن الكريم: صفحة مصحف كاملة (٦٠٤ صفحة) من بيانات الصفحات الموجودة على الموقع
+   (data/index.json و data/pages/N.json)، مع التلاوة آية آية من ٣٠ قارئًا،
+   وعلامة محفوظة في المتصفح، وفهارس للسور والأجزاء، وبيشتغل بدون إنترنت. */
 (function () {
   'use strict';
 
   var PAGE_MAX = 604;
   var BASE = '/quran/';
-  var CACHE = 'quran-v1';
-  var CDN = 'https://cdn.jsdelivr.net/gh/Five-Prayers/quran-pages@a04bc4e91149f01991c246101ca0343bf7ac69aa/quran_pages/';
-  var LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  var CACHE = 'quran-v2';
+  var LOCAL = /^127\.0\.0\.1$/.test(location.hostname);
   var AUDIO_BASE = LOCAL ? '/audio/' : 'https://everyayah.com/data/';
+  var DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  var MARKS = /[\u064B-\u0652\u0670\u06D6-\u06ED\u0653-\u0655\u0640\u200c\u200d]/;
+  var MARKS_G = /[\u064B-\u0652\u0670\u06D6-\u06ED\u0653-\u0655\u0640\u200c\u200d]/g;
+  var BASMALA_PLAIN = 'بسم الله الرحمن الرحيم';
 
   var idx = null;          /* data/index.json */
-  var offsets = [];        /* أول آية في كل سورة، بترتيب المصحف (0-based) */
+  var offsets = [];        /* أول آية في كل سورة بترتيب المصحف (0-based) */
+  var juzStart = [];       /* أول آية في كل جزء (0-based) */
   var texts = {};          /* نصوص الصفحات اللي اتفتحت */
   var cur = 1;             /* الصفحة الحالية */
   var gi = 0;              /* الآية الحالية في ترتيب المصحف (0-based) */
   var playing = false;
+  var detached = false;    /* المستخدم ساب صفحة التلاوة */
   var rec = 0;
-  var zoom = 1;
-  var busyDownload = false;
+  var zoom = 19;
+  var busy = false;
+  var audio = null;
 
-  var $ = function (id) { return document.getElementById(id); };
-  var img, audio;
-
+  function $(id) { return document.getElementById(id); }
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return DIGITS[+d]; }); }
   function pad3(n) { return ('00' + n).slice(-3); }
+
+  /* البسملة في بداية السورة: بنفصلها عن أول آية للعرض بس (نفس حروف النص)،
+     عشان تطلع في سطر لوحدها زي المصحف. */
+  function plain(s) { return s.replace(MARKS_G, '').replace(/\u0671/g, 'ا'); }
+  function splitBasmala(t) {
+    if (plain(t).indexOf(BASMALA_PLAIN) !== 0) return null;
+    var seen = 0, i = 0;
+    for (; i < t.length; i++) {
+      if (!MARKS.test(t.charAt(i))) {
+        seen++;
+        if (seen === BASMALA_PLAIN.length) { i++; break; }
+      }
+    }
+    while (i < t.length && MARKS.test(t.charAt(i))) i++;
+    var head = t.slice(0, i).replace(/\s+$/, '');
+    var rest = t.slice(i).replace(/^[\s\u00a0]+/, '');
+    if (!rest) return null;
+    return { head: head, rest: rest };
+  }
+
   function surahOfGi(g) {
     var lo = 0, hi = 113;
     while (lo < hi) {
@@ -35,14 +59,18 @@
     return lo + 1;
   }
   function ayaOfGi(g) { var s = surahOfGi(g); return g - offsets[s - 1] + 1; }
-
-  /* ---------- الصفحة ---------- */
-
-  function preload(n) {
-    if (n < 1 || n > PAGE_MAX) return;
-    var im = new Image();
-    im.src = BASE + 'pages/' + n + '.png';
+  function pageOfGi(g) { return idx.ayahPage[g] || 1; }
+  function firstGiOfPage(n) { var st = idx.pages[n - 1]; return offsets[st[0] - 1] + st[1] - 1; }
+  function juzOfGi(g) {
+    var lo = 0, hi = juzStart.length - 1;
+    while (lo < hi) {
+      var mid = (lo + hi + 1) >> 1;
+      if (juzStart[mid] <= g) lo = mid; else hi = mid - 1;
+    }
+    return lo + 1;
   }
+
+  /* ---------- رسم الصفحة ---------- */
 
   function loadPageText(n) {
     if (texts[n]) return Promise.resolve(texts[n]);
@@ -52,61 +80,72 @@
       .catch(function () { return []; });
   }
 
-  function goPage(n, keepPlaying) {
-    n = Math.max(1, Math.min(PAGE_MAX, n | 0 || 1));
+  function ayahHtml(text, num) {
+    return '<span class="mp-ayah">' + text + '<span class="mp-num">' + ar(num) + '</span></span> ';
+  }
+
+  function render(list, n) {
+    var body = $('mpbody');
+    if (!list || !list.length) {
+      body.innerHTML = '<p style="text-align:center;color:#6b7280;font-family:inherit;font-size:15px">' +
+        'مش قادر أحمّل الصفحة. اتأكد من الإنترنت وجرّب تاني.</p>';
+      return;
+    }
+    var first = list[0];
+    $('headsurah').textContent = 'سورة ' + idx.surahs[first[0] - 1].name;
+    $('headjuz').textContent = 'الجزء ' + ar(juzOfGi(offsets[first[0] - 1] + first[1] - 1));
+    $('footnum').textContent = ar(n);
+
+    var html = '';
+    var jz = juzOfGi(offsets[first[0] - 1] + first[1] - 1);
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i][0], a = list[i][1], t = list[i][2];
+      var g = offsets[s - 1] + a - 1;
+      var thisJuz = juzOfGi(g);
+      if (i > 0 && thisJuz !== jz) {
+        html += '<div class="mp-band"><span>الجزء ' + ar(thisJuz) + '</span></div>';
+        jz = thisJuz;
+      }
+      if (a === 1 && s !== 1) {
+        html += '<div class="mp-band"><span>سورة ' + idx.surahs[s - 1].name + '</span></div>';
+        var bs = s !== 9 ? splitBasmala(t) : null;
+        if (bs) {
+          html += '<div class="mp-basmala">' + bs.head + '</div>';
+          t = bs.rest;
+        }
+      }
+      html += ayahHtml(t, a);
+    }
+    body.innerHTML = html;
+  }
+
+  function goPage(n, fromAudio) {
+    n = Math.max(1, Math.min(PAGE_MAX, parseInt(n, 10) || 1));
     cur = n;
-    $('pgnum').value = n;
-    $('pload').classList.add('on');
-    img.onload = function () { $('pload').classList.remove('on'); };
-    img.onerror = function () {
-      /* لو الصورة مش موجودة على الموقع، بنجيبها من نسخة تانية */
-      if (img.dataset.fallback) { $('pload').classList.remove('on'); return; }
-      img.dataset.fallback = '1';
-      img.src = CDN + n + '.png';
-    };
-    img.dataset.fallback = '';
-    img.src = BASE + 'pages/' + n + '.png';
-    img.alt = 'صفحة ' + n + ' من المصحف';
-    loadPageText(n);
-    preload(n + 1);
-    preload(n - 1);
+    $('pgnum').textContent = ar(n);
     try { localStorage.setItem('quran.page', String(n)); } catch (e) {}
     if (history.replaceState) history.replaceState(null, '', '#p=' + n);
-    if (!keepPlaying) {
-      /* المستخدم قلّب الصفحة بنفسه: نوقف التلاوة، والتشغيل يبدأ من أول آية في الصفحة الجديدة */
-      if (playing) { audio.pause(); playing = false; setPlayBtn(); }
-      try { audio.removeAttribute('src'); audio.load(); } catch (e) {}
-      hideAyah();
+    loadPageText(n).then(function (list) {
+      if (cur === n) render(list, n);
+    });
+    if (n < PAGE_MAX) loadPageText(n + 1);
+    if (n > 1) loadPageText(n - 1);
+    if (!fromAudio) {
+      /* التنقل اليدوي مش بيقطع الصوت: بنقول بس إذا المستخدم ساب صفحة التلاوة */
+      detached = playing && pageOfGi(gi) !== n;
+      updateNow();
+      if (!playing) window.scrollTo({ top: 0, behavior: 'auto' });
     }
     return Promise.resolve();
   }
 
   function setZoom(z) {
-    zoom = Math.max(1, Math.min(2.5, z));
-    img.style.width = (zoom * 100) + '%';
-    img.style.maxHeight = zoom === 1 ? '78vh' : 'none';
-    $('stage').style.overflow = zoom === 1 ? 'hidden' : 'auto';
+    zoom = Math.max(15, Math.min(30, z));
+    $('mpbody').style.setProperty('--qfs', zoom + 'px');
+    try { localStorage.setItem('quran.zoom', String(zoom)); } catch (e) {}
   }
 
-  /* ---------- الآية والتلاوة ---------- */
-
-  function hideAyah() {
-    $('ayahbar').classList.add('empty');
-  }
-
-  function showAyah(g) {
-    var s = surahOfGi(g), a = ayaOfGi(g);
-    var page = idx.ayahPage[g];
-    $('ayahref').textContent = 'سورة ' + idx.surahs[s - 1].name + ' — الآية ' + a + ' · صفحة ' + page;
-    loadPageText(page).then(function (list) {
-      var found = null;
-      for (var i = 0; i < list.length; i++) {
-        if (list[i][0] === s && list[i][1] === a) { found = list[i][2]; break; }
-      }
-      $('ayahtxt').textContent = found || '';
-      $('ayahbar').classList.toggle('empty', !found);
-    });
-  }
+  /* ---------- التلاوة ---------- */
 
   function audioUrl(g) {
     var s = surahOfGi(g), a = ayaOfGi(g);
@@ -117,23 +156,37 @@
     var b = $('play');
     b.textContent = playing ? '⏸ إيقاف' : '▶ التلاوة';
     b.classList.toggle('on', playing);
-    if (!playing) $('now').textContent = 'التلاوة بتشتغل من أول آية في الصفحة، والصفحة بتتقلب لوحدها.';
+  }
+
+  function updateNow() {
+    var el = $('now');
+    if (!idx) return;
+    if (!playing) {
+      el.innerHTML = 'التلاوة آية آية، والصفحة بتتقلب لوحدها مع الصوت.';
+      return;
+    }
+    var s = surahOfGi(gi), a = ayaOfGi(gi);
+    var txt = 'بتتلا: سورة ' + idx.surahs[s - 1].name + ' — آية ' + ar(a) + ' · صفحة ' + ar(pageOfGi(gi));
+    if (detached) {
+      el.innerHTML = txt + ' <button type="button" class="q-goto" id="gotoplay">روح لصفحة التلاوة</button>';
+      var g = $('gotoplay');
+      if (g) g.addEventListener('click', function () { detached = false; goPage(pageOfGi(gi), true); window.scrollTo({ top: 0 }); });
+    } else {
+      el.textContent = txt;
+    }
   }
 
   function playGi(g) {
-    gi = g;
-    var page = idx.ayahPage[g];
-    if (page !== cur) goPage(page, true);   /* الصفحة تتقلب لوحدها مع الآية */
-    showAyah(g);
-    audio.src = audioUrl(g);
+    if (!idx) return;
+    gi = Math.max(0, Math.min(6235, g));
+    var page = pageOfGi(gi);
+    if (page !== cur && !detached) goPage(page, true);
+    playing = true;
+    setPlayBtn();
+    updateNow();
+    audio.src = audioUrl(gi);
     var p = audio.play();
-    if (p && p.catch) p.catch(function () { playing = false; setPlayBtn(); });
-  }
-
-  function firstGiOfPage(n) {
-    var st = idx.pages[n - 1];
-    var s = st[0], a = st[1];
-    return offsets[s - 1] + a - 1;
+    if (p && p.catch) p.catch(function () { playing = false; setPlayBtn(); updateNow(); });
   }
 
   function togglePlay() {
@@ -142,27 +195,35 @@
       audio.pause();
       playing = false;
       setPlayBtn();
+      updateNow();
       return;
     }
-    playing = true;
-    setPlayBtn();
-    if (audio.src && !audio.ended) { audio.play(); return; }
+    if (audio.src && audio.currentTime > 0 && !audio.ended) {
+      playing = true; setPlayBtn(); updateNow();
+      audio.play();
+      return;
+    }
+    detached = false;
     playGi(firstGiOfPage(cur));
   }
 
-  /* ---------- التحميل من غير إنترنت ---------- */
+  /* ---------- التحميل بدون إنترنت ---------- */
 
   function openCache() {
     if (!('caches' in window)) return Promise.reject(new Error('no cache'));
     return caches.open(CACHE);
   }
 
-  function putInCache(url, opts) {
+  function putInCache(url) {
     return openCache().then(function (c) {
-      return fetch(url, opts).then(function (r) {
-        if (r && (r.ok || r.type === 'opaque')) return c.put(url, r);
-      }).catch(function () {});
-    });
+      return c.match(url).then(function (hit) {
+        if (hit) return true;
+        return fetch(url).then(function (r) {
+          if (r && (r.ok || r.type === 'opaque')) return c.put(url, r).then(function () { return true; });
+          return false;
+        }).catch(function () { return false; });
+      });
+    }).catch(function () { return false; });
   }
 
   function countCachedPages() {
@@ -170,49 +231,94 @@
     return openCache().then(function (c) { return c.keys(); }).then(function (keys) {
       var n = 0;
       for (var i = 0; i < keys.length; i++) {
-        if (keys[i].url.indexOf('/quran/pages/') !== -1) n++;
+        if (keys[i].url.indexOf('/quran/data/pages/') !== -1) n++;
       }
       return n;
     }).catch(function () { return 0; });
   }
 
-  function refreshOfflineStatus() {
-    countCachedPages().then(function (n) {
+  function countAudio() {
+    if (!('caches' in window)) return Promise.resolve(0);
+    return openCache().then(function (c) { return c.keys(); }).then(function (keys) {
+      var n = 0;
+      for (var i = 0; i < keys.length; i++) {
+        if (/everyayah\.com|\/audio\//.test(keys[i].url)) n++;
+      }
+      return n;
+    }).catch(function () { return 0; });
+  }
+
+  function refreshOffline() {
+    Promise.all([countCachedPages(), countAudio()]).then(function (r) {
+      var pages = r[0], aud = r[1];
       var el = $('offstat');
-      if (n >= PAGE_MAX) el.textContent = 'كل الصفحات متاحة من غير إنترنت (٦٠٤ صفحة).';
-      else if (n > 0) el.textContent = 'متاح من غير إنترنت: ' + n + ' صفحة من ٦٠٤. كمّل التحميل في أي وقت.';
-      else el.textContent = 'الصفحات لسه مش متحملة. التحميل مرة واحدة وبيشتغل بعدها من غير نت.';
+      if (pages >= PAGE_MAX) el.textContent = 'النص كامل متاح بدون إنترنت (٦٠٤ صفحة)، والتلاوة المحفوظة: ' + ar(aud) + ' آية.';
+      else if (pages > 0) el.textContent = 'متاح بدون إنترنت: ' + ar(pages) + ' صفحة من ٦٠٤. كمّل التحميل في أي وقت.';
+      else el.textContent = 'النص لسه مش متحمّل. حمّله مرة واحدة وبيشتغل بعدها بدون نت.';
     });
   }
 
-  function downloadAll() {
-    if (busyDownload || !idx) return;
-    busyDownload = true;
+  function progress(done, total) {
     var bar = $('dlbar'), fill = $('dlfill');
     bar.classList.add('on');
-    $('dlall').textContent = 'بيتحمّل…';
-    var next = 1, done = 0;
+    fill.style.width = Math.round(done / total * 100) + '%';
+  }
 
-    function step() {
-      if (next > PAGE_MAX) {
-        busyDownload = false;
-        $('dlall').textContent = 'حمّل كل الصفحات';
-        fill.style.width = '100%';
-        refreshOfflineStatus();
-        return;
-      }
-      var n = next++;
-      var jobs = [putInCache(BASE + 'pages/' + n + '.png'), putInCache(BASE + 'data/pages/' + n + '.json')];
-      Promise.all(jobs).then(function () {
-        done++;
-        fill.style.width = Math.round(done / PAGE_MAX * 100) + '%';
-        $('offstat').textContent = 'بيتحمّل: ' + done + ' صفحة من ٦٠٤…';
-        step();
-        step();
-        step();   /* ٤ صفحات في نفس الوقت */
-      });
+  function downloadText() {
+    if (busy || !idx) return;
+    busy = true;
+    $('dlall').textContent = 'بيتحمّل…';
+    var i = 1, done = 0, active = 0, CONC = 6, ended = false;
+    function finish() {
+      if (ended) return;
+      ended = true;
+      busy = false;
+      $('dlall').textContent = 'حمّل النص كامل';
+      refreshOffline();
     }
-    step();
+    function pump() {
+      while (active < CONC && i <= PAGE_MAX) {
+        var n = i++;
+        active++;
+        putInCache(BASE + 'data/pages/' + n + '.json').then(function () {
+          active--; done++;
+          progress(done, PAGE_MAX);
+          $('offstat').textContent = 'بيتحمّل: ' + ar(done) + ' صفحة من ٦٠٤…';
+          if (done >= PAGE_MAX) finish(); else pump();
+        });
+      }
+    }
+    putInCache(BASE + 'data/index.json').then(pump);
+  }
+
+  function downloadSurahAudio() {
+    if (busy || !idx) return;
+    busy = true;
+    var s = surahOfGi(firstGiOfPage(cur));
+    var count = idx.surahs[s - 1].ayat;
+    var start = offsets[s - 1];
+    var i = 0, done = 0, active = 0, CONC = 3, ended = false;
+    $('dlsurah').textContent = 'بيتحمّل…';
+    function finish() {
+      if (ended) return;
+      ended = true;
+      busy = false;
+      $('dlsurah').textContent = 'حمّل تلاوة السورة';
+      refreshOffline();
+    }
+    function pump() {
+      while (active < CONC && i < count) {
+        var k = i++;
+        active++;
+        putInCache(audioUrl(start + k)).then(function () {
+          active--; done++;
+          progress(done, count);
+          $('offstat').textContent = 'تلاوة سورة ' + idx.surahs[s - 1].name + ': ' + ar(done) + ' من ' + ar(count) + ' آية…';
+          if (done >= count) finish(); else pump();
+        });
+      }
+    }
+    pump();
   }
 
   function clearDownload() {
@@ -220,69 +326,204 @@
     caches.delete(CACHE).then(function () {
       $('dlfill').style.width = '0';
       $('dlbar').classList.remove('on');
-      refreshOfflineStatus();
+      refreshOffline();
     });
   }
 
-  /* ---------- الواجهة ---------- */
+  /* ---------- اللوحات ---------- */
 
-  function fillSelects() {
-    var s = $('surah');
-    var html = '<option value="">اختار السورة</option>';
+  function openSheet(id) {
+    var s = $(id);
+    if (!s) return;
+    s.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheets() {
+    var all = document.querySelectorAll('.sheet.on');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('on');
+    document.body.style.overflow = '';
+  }
+
+  function fillIndexes() {
+    var s = $('surahlist'), html = '';
     for (var i = 0; i < idx.surahs.length; i++) {
-      html += '<option value="' + idx.surahs[i].page + '">' + idx.surahs[i].n + '. ' + idx.surahs[i].name + '</option>';
+      var su = idx.surahs[i];
+      html += '<button type="button" data-page="' + su.page + '">' + su.name + '<b>' + ar(su.page) + '</b></button>';
     }
     s.innerHTML = html;
 
-    var j = $('juz');
-    var jh = '<option value="">اختار الجزء</option>';
+    var j = $('juzlist'), jh = '';
     for (var k = 0; k < idx.juz.length; k++) {
       var st = idx.juz[k];
-      var g = offsets[st[0] - 1] + st[1] - 1;
-      jh += '<option value="' + idx.ayahPage[g] + '">الجزء ' + (k + 1) + '</option>';
+      var page = pageOfGi(offsets[st[0] - 1] + st[1] - 1);
+      jh += '<button type="button" data-page="' + page + '">الجزء ' + ar(k + 1) + '<b>' + ar(page) + '</b></button>';
     }
     j.innerHTML = jh;
 
-    var r = $('reciter');
-    var rh = '';
+    var r = $('reciter'), rh = '';
     for (var m = 0; m < idx.reciters.length; m++) {
       rh += '<option value="' + m + '">' + idx.reciters[m].name + '</option>';
     }
     r.innerHTML = rh;
+    r.value = String(rec);
   }
+
+  /* ---------- العلامة ---------- */
+
+  function getMark() {
+    try {
+      var v = JSON.parse(localStorage.getItem('quran.mark') || 'null');
+      if (v && v.page >= 1 && v.page <= PAGE_MAX) return v;
+    } catch (e) {}
+    return null;
+  }
+  function showMark() {
+    var m = getMark();
+    $('marktext').textContent = m ? ('العلامة محفوظة على صفحة ' + ar(m.page) + '.') : 'مفيش علامة محفوظة.';
+    $('markbtn').classList.toggle('on', !!m);
+  }
+  function saveMark() {
+    try { localStorage.setItem('quran.mark', JSON.stringify({ page: cur, at: Date.now() })); } catch (e) {}
+    showMark();
+    closeSheets();
+    flash('اتحفظت العلامة على صفحة ' + ar(cur) + '.');
+  }
+
+  /* ---------- المشاركة ---------- */
+
+  function pageUrl() { return 'https://mwafak-tools.pages.dev/quran/#p=' + cur; }
+  function shareText() {
+    return 'القرآن الكريم - بالصوت وبدون إنترنت\n٦٠٤ صفحات بشكل مصحف المدينة، تلاوة آية آية من ٣٠ قارئًا، وبيشتغل بدون إنترنت بعد التحميل.\nمن نشر الخير كفاعله — ولك الأجر والثواب.\n' + pageUrl();
+  }
+  function syncShare() {
+    var u = encodeURIComponent(pageUrl());
+    var w = $('shwhats'), t = $('shtele'), f = $('shface');
+    if (w) w.href = 'https://wa.me/?text=' + encodeURIComponent(shareText());
+    if (t) t.href = 'https://t.me/share/url?url=' + u + '&text=' + encodeURIComponent('القرآن الكريم بالصوت وبدون إنترنت');
+    if (f) f.href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+  }
+  function flash(msg) {
+    var el = $('shareok');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    setTimeout(function () { el.classList.remove('on'); }, 4000);
+  }
+  function copyLink() {
+    var s = shareText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(s).then(function () { flash('تم نسخ اللينك ✓ ابعته لأي حد تحبه.'); },
+        function () { fallbackCopy(s); });
+    } else fallbackCopy(s);
+  }
+  function fallbackCopy(s) {
+    var ta = document.createElement('textarea');
+    ta.value = s;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); flash('تم نسخ اللينك ✓ ابعته لأي حد تحبه.'); }
+    catch (e) { flash('انسخ اللينك من شريط العنوان.'); }
+    document.body.removeChild(ta);
+  }
+  function share() {
+    var data = { title: 'القرآن الكريم - بالصوت وبدون إنترنت', text: shareText(), url: pageUrl() };
+    if (navigator.share) navigator.share(data).catch(function () { copyLink(); });
+    else copyLink();
+  }
+
+  /* ---------- الإعلان: بانر صغير تحت الصفحة، وبس لو فيه إنترنت ---------- */
+
+  function loadAd() {
+    var home = $('adhome');
+    if (!home) return;
+    if (!/(^|\.)pages\.dev$/.test(location.hostname) || !navigator.onLine) { home.hidden = true; return; }
+    home.hidden = false;
+    if (document.getElementById('adslot-loaded')) return;
+    var s = document.createElement('script');
+    s.id = 'adslot-loaded';
+    s.src = '/assets/adslot.js?v=13';
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+
+  /* ---------- الربط ---------- */
 
   function bind() {
     $('prev').addEventListener('click', function () { goPage(cur - 1); });
     $('next').addEventListener('click', function () { goPage(cur + 1); });
-    $('pgnum').addEventListener('change', function () { goPage(parseInt(this.value, 10) || 1); });
-    $('surah').addEventListener('change', function () {
-      if (this.value) { goPage(parseInt(this.value, 10)); this.value = ''; }
+    $('zoomin').addEventListener('click', function () { setZoom(zoom + 1); });
+    $('zoomout').addEventListener('click', function () { setZoom(zoom - 1); });
+
+    $('pginfo').addEventListener('click', function () {
+      openSheet('sheetpage');
+      var i = $('pageinput');
+      i.value = '';
+      setTimeout(function () { i.focus(); }, 80);
     });
-    $('juz').addEventListener('change', function () {
-      if (this.value) { goPage(parseInt(this.value, 10)); this.value = ''; }
+    $('pagebtn').addEventListener('click', function () {
+      openSheet('sheetpage');
+      var i = $('pageinput');
+      i.value = '';
+      setTimeout(function () { i.focus(); }, 80);
     });
+    $('pagego').addEventListener('click', function () {
+      var v = parseInt($('pageinput').value, 10);
+      if (v >= 1 && v <= PAGE_MAX) { closeSheets(); goPage(v); }
+      else $('pageinput').focus();
+    });
+    $('pageinput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') $('pagego').click();
+    });
+
+    $('surahbtn').addEventListener('click', function () { openSheet('sheetsurah'); });
+    $('juzbtn').addEventListener('click', function () { openSheet('sheetjuz'); });
+    $('markbtn').addEventListener('click', function () { showMark(); openSheet('sheetmark'); });
+    $('sharebtn').addEventListener('click', function () { syncShare(); openSheet('sheetshare'); });
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('[data-close]')) { closeSheets(); return; }
+      var b = t && t.closest ? t.closest('[data-page]') : null;
+      if (b) {
+        var p = parseInt(b.getAttribute('data-page'), 10);
+        closeSheets();
+        if (p >= 1 && p <= PAGE_MAX) { goPage(p); window.scrollTo({ top: 0, behavior: 'auto' }); }
+      }
+    });
+
+    $('marksave').addEventListener('click', saveMark);
+    $('markdel').addEventListener('click', function () {
+      try { localStorage.removeItem('quran.mark'); } catch (e) {}
+      showMark();
+      flash('اتمسحت العلامة.');
+    });
+    $('markgo').addEventListener('click', function () {
+      var m = getMark();
+      if (!m) { flash('مفيش علامة محفوظة.'); return; }
+      closeSheets();
+      goPage(m.page);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+
+    $('sharemain').addEventListener('click', share);
+    $('shcopy').addEventListener('click', copyLink);
+
     $('play').addEventListener('click', togglePlay);
     $('reciter').addEventListener('change', function () {
       rec = parseInt(this.value, 10) || 0;
       try { localStorage.setItem('quran.reciter', String(rec)); } catch (e) {}
       if (playing) playGi(gi);
     });
-    $('night').addEventListener('click', function () {
-      var on = $('stage').classList.toggle('night');
-      try { localStorage.setItem('quran.night', on ? '1' : '0'); } catch (e) {}
-      this.textContent = on ? 'وضع نهاري' : 'وضع ليلي';
-    });
-    $('dlall').addEventListener('click', downloadAll);
+
+    $('dlall').addEventListener('click', downloadText);
+    $('dlsurah').addEventListener('click', downloadSurahAudio);
     $('dlclear').addEventListener('click', clearDownload);
 
-    /* تكبير وتصغير */
-    var zIn = $('zoomin'), zOut = $('zoomout');
-    if (zIn) zIn.addEventListener('click', function () { setZoom(zoom + 0.35); });
-    if (zOut) zOut.addEventListener('click', function () { setZoom(zoom - 0.35); });
-
-    /* السحب على الصفحة: شمال = اللي بعده، يمين = اللي قبله */
-    var x0 = null, y0 = null;
-    var stage = $('stage');
+    /* السحب: شمال = الصفحة اللي بعدها، يمين = اللي قبلها */
+    var x0 = null, y0 = null, stage = $('stage');
     stage.addEventListener('touchstart', function (e) {
       if (e.touches.length !== 1) return;
       x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
@@ -292,9 +533,18 @@
       var dx = e.changedTouches[0].clientX - x0;
       var dy = e.changedTouches[0].clientY - y0;
       x0 = null;
-      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
       goPage(dx < 0 ? cur + 1 : cur - 1);
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }, { passive: true });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowLeft') goPage(cur + 1);
+      else if (e.key === 'ArrowRight') goPage(cur - 1);
+      else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+      else if (e.key === 'Escape') closeSheets();
+    });
 
     window.addEventListener('hashchange', function () {
       var m = /#p=(\d+)/.exec(location.hash);
@@ -304,32 +554,27 @@
       }
     });
 
-    document.addEventListener('keydown', function (e) {
-      if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
-      if (e.key === 'ArrowLeft') goPage(cur + 1);
-      else if (e.key === 'ArrowRight') goPage(cur - 1);
-      else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    window.addEventListener('online', function () { loadAd(); });
+    window.addEventListener('offline', function () {
+      var b = document.querySelector('#adhome .adbox');
+      if (b) b.remove();
+      var h = $('adhome');
+      if (h) h.hidden = true;
     });
   }
 
   function init() {
-    img = $('pimg');
-    audio = new Audio();
-    audio.preload = 'none';
-
+    audio = $('audio');
     audio.addEventListener('ended', function () {
       if (!playing) return;
       if (gi + 1 < 6236) playGi(gi + 1);
-      else { playing = false; setPlayBtn(); }
+      else { playing = false; setPlayBtn(); updateNow(); }
     });
     audio.addEventListener('error', function () {
       if (!playing) return;
       $('now').textContent = 'الصوت مش راضي يشتغل. اتأكد من الإنترنت أو جرّب قارئ تاني.';
       playing = false;
       setPlayBtn();
-    });
-    audio.addEventListener('play', function () {
-      $('now').textContent = 'التلاوة شغالة — ' + (idx ? idx.reciters[rec].name : '');
     });
 
     var start = 1;
@@ -338,25 +583,30 @@
       if (qp >= 1 && qp <= PAGE_MAX) start = qp;
       var qr = parseInt(localStorage.getItem('quran.reciter'), 10);
       if (qr >= 0) rec = qr;
-      if (localStorage.getItem('quran.night') === '1') {
-        $('stage').classList.add('night');
-        $('night').textContent = 'وضع نهاري';
-      }
+      var qz = parseInt(localStorage.getItem('quran.zoom'), 10);
+      if (qz >= 15 && qz <= 30) zoom = qz;
     } catch (e) {}
     var m = /#p=(\d+)/.exec(location.hash);
-    if (m) start = parseInt(m[1], 10);
+    if (m) start = Math.max(1, Math.min(PAGE_MAX, parseInt(m[1], 10)));
 
-    fetch(BASE + 'data/index.json?v=2').then(function (r) { return r.json(); }).then(function (data) {
+    setZoom(zoom);
+
+    fetch(BASE + 'data/index.json?v=3').then(function (r) { return r.json(); }).then(function (data) {
       idx = data;
       offsets = [];
       var acc = 0;
       for (var i = 0; i < idx.surahs.length; i++) { offsets.push(acc); acc += idx.surahs[i].ayat; }
-      fillSelects();
+      juzStart = [];
+      for (var k = 0; k < idx.juz.length; k++) {
+        juzStart.push(offsets[idx.juz[k][0] - 1] + idx.juz[k][1] - 1);
+      }
       if (rec >= idx.reciters.length) rec = 0;
-      $('reciter').value = String(rec);
+      fillIndexes();
       bind();
+      showMark();
       goPage(start);
-      refreshOfflineStatus();
+      refreshOffline();
+      loadAd();
     }).catch(function () {
       $('offstat').textContent = 'مش قادر أحمّل بيانات المصحف. اتأكد من الإنترنت وجرّب تاني.';
     });
