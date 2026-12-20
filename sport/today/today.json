@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T19:58:20Z",
+ "generated_at": "2026-12-20T20:43:13Z",
  "date": "2026-12-20",
  "timezone": "Africa/Cairo",
  "count": 17,
@@ -168,7 +168,7 @@
    "away": "Levante",
    "kickoff_utc": "2026-12-20T17:30:00.000Z",
    "kickoff_local": "19:30",
-   "status": "LIVE",
+   "status": "FINISHED",
    "score": "1 - 0",
    "channel": "بي إن سبورت",
    "page": "/sport/laliga/"
@@ -180,8 +180,8 @@
    "away": "B. Monchengladbach",
    "kickoff_utc": "2026-12-20T18:30:00.000Z",
    "kickoff_local": "20:30",
-   "status": "LIVE",
-   "score": "1 - 1",
+   "status": "FINISHED",
+   "score": "2 - 1",
    "channel": "",
    "page": "/sport/bundesliga/"
   },
@@ -192,8 +192,8 @@
    "away": "Napoli",
    "kickoff_utc": "2026-12-20T19:45:00.000Z",
    "kickoff_local": "21:45",
-   "status": "LIVE",
-   "score": "0 - 0",
+   "status": "HALF_TIME",
+   "score": "1 - 2",
    "channel": "STARZPLAY",
    "page": "/sport/italian-league/"
   },
@@ -204,8 +204,8 @@
    "away": "Real Madrid",
    "kickoff_utc": "2026-12-20T20:00:00.000Z",
    "kickoff_local": "22:00",
-   "status": "SCHEDULED",
-   "score": "",
+   "status": "LIVE",
+   "score": "0 - 1",
    "channel": "بي إن سبورت",
    "page": "/sport/laliga/"
   }
