@@ -1,9 +1,10 @@
 name: books-catalog
+# Legacy one-off bootstrap: rebuilds the books catalogue, covers, author pages
+# and the Arabic-first home. Dispatch-only on purpose: a run rewrites index.html
+# from ar.html and rebuilds books/index.html from books/all/index.html, which
+# drops home cards and catalogue entries added since. Review gen.py first.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/books-catalog.yml'
 permissions:
   contents: write
 jobs:
@@ -16,7 +17,7 @@ jobs:
         run: |
           mkdir -p /tmp/build
           base64 -d <<'B64' | tar xz -C /tmp/build
-H4sIAKLqJWsC/+19a5PjxrWYPs+vaHGzAqAhwce8djnD2axWK9sVX0kly7cqmaFZINAksQMCXACc
+          H4sIAKLqJWsC/+19a5PjxrWYPs+vaHGzAqAhwce8djnD2axWK9sVX0kly7cqmaFZINAksQMCXACc
           h2an6spXr+jmy63KP3BiPSxd1UZWHPl+86+Y+ZpfknNOdwMNgOTMyr5yEg+3dohH9+nT5336Rbtp
           N//9287pT7nj8filf5NPS3yWfbdaGxv5NT5vtzrt9kvs9KUf4TNPUieG5l/62/x0dtg09ae81965
           v7O9uX1vu21vtrY72/fXXrr9/P//GfPQnp3927aBSr29uYnf7Z2tlv4Nn80d0PeX2lsb7fbG9lar
