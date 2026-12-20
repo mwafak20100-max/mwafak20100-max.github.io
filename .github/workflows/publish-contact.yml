@@ -1,5 +1,5 @@
 name: publish-contact
-# ينشر صفحة التواصل /contact/ ودالة /api/contact (تخزين الرسائل في D1)،
+# ينشر صفحة التواصل /contact/ ودالة الإرسال /contact/send (تخزين الرسائل في D1)،
 # ومعاها سطر صفحة التواصل في تقييم النجوم، وسطر الخصوصية.
 on:
   workflow_dispatch:
@@ -27,17 +27,17 @@ jobs:
           newest=$(ls -t /tmp/c/contact*.zip | head -1)
           echo "using $newest"
           unzip -o -q "$newest" -d .
-          ls contact
-          test -f functions/api/contact.js && echo "api ok"
+          rm -f functions/api/contact.js
+          test -f functions/contact/send.js && echo "send route ok"
+          grep -c 'contact/send' contact/index.html
           grep -c 'data-rate' islamic/index.html
-          grep -c '/contact/' quran/index.html
 
       - name: Commit only these paths
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add contact functions privacy-ar.html privacy.html islamic quran
-          git commit -m "Contact page and message storage; contact link in the rating widget" || echo "nothing to commit"
+          git add -A contact functions privacy-ar.html privacy.html islamic quran
+          git commit -m "Contact page, /contact/send route, and the contact link in the rating widget" || echo "nothing to commit"
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash origin main || true
             if git push; then echo "pushed on attempt $i"; exit 0; fi
