@@ -33,3 +33,13 @@
 
 # Yandex Webmaster verification file must answer 200 at its .html URL.
 /yandex_7f51d16a3631d5fa.html  /yandex_7f51d16a3631d5fa  200
+
+# Build scripts and logs are not site content: keep them out of the public
+# site. They stay in the repo for the workflows that run them.
+/patch-quran.sh          /  302
+/seed-download-links.mjs /  302
+/remove-trigger.txt      /  302
+/research-trigger.txt    /  302
+/game-codes/gen.py       /  302
+/game-codes/games_new.py /  302
+/ar/game-codes/pdf-build.log  /  302
