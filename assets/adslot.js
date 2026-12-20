@@ -85,6 +85,13 @@ var AD_ZONE = {
   mobileHeight: 50
 };
 
+/* Phones: Adsterra 320x50. Adsterra's tag lets the page see whether a
+   creative actually painted (its iframe gets a real src), so an empty slot
+   can be taken off the screen instead of leaving a white box. Hilltop's
+   empty frame comes from another origin and cannot be read, so Hilltop is
+   desktop only. */
+var ADSTERRA_MOBILE = { key: "21950d481f07bec2c03ace3a24223dc7", width: 320, height: 50 };
+
 
 /* HilltopAds banners: 300x250 on a wide screen and 300x100 on a phone.
    Hilltop loads first; when it has nothing to show, the Adsterra tag runs
@@ -136,13 +143,6 @@ function adZoneFor(viewWidth, religious) {
   var religious = isReligiousPath(here);
   if (!allowed && religious) allowed = true;
   if (!allowed) return;
-
-  /* Phones get no banner until a mobile zone actually fills: measured 0 of
-     12 loads at 390px on 21 Dec 2026, and a blank 300x250 frame cannot be
-     detected from here (cross-origin), so it stayed on screen as a white
-     box. Desktop keeps its banner. */
-  if (!religious && window.innerWidth < 780) return;
-
   AD_ENABLED = true;
 
   var ar = (document.documentElement.lang || "en").indexOf("ar") === 0;
@@ -258,9 +258,14 @@ function adZoneFor(viewWidth, religious) {
       return true;
     }
 
-    /* Other pages: HilltopAds first, Adsterra as the fallback. */
-    var hsrc = window.innerWidth < 780 ? HILLTOP.mobile : HILLTOP.desktop;
-    hilltopTry(slot, hsrc, function () {
+    /* Phones: Adsterra only, so an empty slot can be removed. */
+    if (window.innerWidth < 780) {
+      adsterraFill(slot, ADSTERRA_MOBILE);
+      return true;
+    }
+
+    /* Desktop: HilltopAds first, Adsterra as the fallback. */
+    hilltopTry(slot, HILLTOP.desktop, function () {
       slot.innerHTML = "";
       adsterraFill(slot, adZoneFor(window.innerWidth, false));
     });
@@ -308,8 +313,18 @@ function adZoneFor(viewWidth, religious) {
        real ad. */
     var box = slot.closest(".adbox");
     var looks = 0;
+    /* An empty Adsterra tag leaves an iframe with src about:blank. That is
+       not an ad, so it must not count as one. */
+    function painted() {
+      var f = slot.querySelector("iframe");
+      if (f) {
+        var s = f.getAttribute("src") || "";
+        if (s && s.indexOf("about:") !== 0) return true;
+      }
+      return !!slot.querySelector("img, ins, object, embed");
+    }
     var watcher = setInterval(function () {
-      var filled = !!(slot.querySelector("iframe, img, ins, object, embed"));
+      var filled = painted();
       if (filled) {
         if (box) box.style.display = "";
         clearInterval(watcher);
