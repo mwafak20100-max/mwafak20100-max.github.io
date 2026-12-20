@@ -1,0 +1,42 @@
+name: build-adhkari-apk
+# يبني تطبيق أندرويد «أذكار الصباح والمساء» من مجلد android-adhkari/،
+# وبيحطّ ملف APK على إصدار adhkari-apk عشان الصفحة تنزّله.
+# التطبيق بيقدّم صفحات /islamic/ من جوه الجهاز، فبيشتغل بدون إنترنت.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android-adhkari/**'
+      - 'islamic/**'
+      - '.github/workflows/build-adhkari-apk.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the app files into the Android project
+        run: |
+          rm -rf android-adhkari/assets
+          mkdir -p android-adhkari/assets
+          cp -r islamic android-adhkari/assets/islamic
+          find android-adhkari/assets/islamic -type f | wc -l
+
+      - name: Build the APK
+        run: |
+          cd android-adhkari
+          chmod +x build.sh
+          KEYSTORE="$PWD/../android/quran-key.jks" KS_PASS=QuranApp2026Key ./build.sh
+
+      - name: Publish the APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view adhkari-apk -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create adhkari-apk -R "$GITHUB_REPOSITORY" \
+                 --title "تطبيق أذكار الصباح والمساء (أندرويد)" \
+                 --notes "أذكار الصباح والمساء بعدّاد، سبحة إلكترونية، أسماء الله الحسنى بالترتيب، أدعية، الأربعين النووية، واتجاه القبلة. بيشتغل بدون إنترنت."
+          gh release upload adhkari-apk android-adhkari/adhkari.apk -R "$GITHUB_REPOSITORY" --clobber
+          ls -l android-adhkari/adhkari.apk
