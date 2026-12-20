@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>القرآن الكريم بالصوت وبدون إنترنت</title>
-<meta name="description" content="القرآن الكريم كامل: ٦٠٤ صفحات بشكل مصحف المدينة، مع التلاوة آية آية من ٣٠ قارئًا، وحفظ العلامة وفهرس السور والأجزاء، وبيشتغل بدون إنترنت بعد التحميل.">
-<meta name="description" lang="en" content="The Holy Quran - Audio, Works Offline. The full 604-page Madinah mushaf, ayah-by-ayah recitation from 30 reciters, bookmark, surah and juz indexes. Works offline after download.">
+<title>القرآن الكريم - بالصوت وبدون إعلانات</title>
+<meta name="description" content="القرآن الكريم كامل: ٦٠٤ صفحات بشكل مصحف المدينة، مع التلاوة آية آية من ٣٠ قارئًا، بدون إعلانات، وبيشتغل بدون إنترنت بعد التحميل.">
+<meta name="description" lang="en" content="The Holy Quran - Audio, No Ads. The full 604-page Madinah mushaf, ayah-by-ayah recitation from 30 reciters, bookmark, surah and juz indexes. Works offline after download.">
 <link rel="canonical" href="https://mwafak-tools.pages.dev/quran/">
-<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="icon" href="/quran/icon-192.png">
+<link rel="apple-touch-icon" href="/quran/apple-touch-icon.png">
+<link rel="manifest" href="/quran/manifest.json">
 <link rel="preload" href="/quran/fonts/amiri-quran.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="القرآن الكريم بالصوت وبدون إنترنت">
+<meta property="og:title" content="القرآن الكريم - بالصوت وبدون إعلانات">
 <meta property="og:description" content="٦٠٤ صفحات مصحف المدينة، تلاوة آية آية من ٣٠ قارئًا، وفهارس للسور والأجزاء. بيشتغل بدون إنترنت بعد التحميل.">
 <meta property="og:image" content="https://mwafak-tools.pages.dev/assets/img/og/index.png">
 <meta name="twitter:image" content="https://mwafak-tools.pages.dev/assets/img/og/index.png">
@@ -28,10 +30,21 @@
   src:url('/quran/fonts/amiri-quran.woff2') format('woff2');
 }
 .q-wrap{padding-bottom:30px}
-.q-wrap h1{font-size:27px;line-height:1.3;margin:16px 0 6px}
+.q-wrap h1{font-size:22px;line-height:1.25;margin:8px 0 4px}
+.q-wrap .lead{font-size:13.5px;line-height:1.6;margin:0 0 8px}
+.q-wrap .q-en{display:none}
+.q-sub{font-size:14px;color:#6b4a16;font-weight:600;margin:0 0 6px}
+.q-wrap .q-meta{display:none;margin:0}
+@media (min-width:640px){
+  .q-wrap h1{font-size:27px;margin:14px 0 6px}
+  .q-wrap .lead{font-size:16px}
+  .q-wrap .q-en{display:block}
+  .q-sub{font-size:16px}
+  .q-wrap .q-meta{display:flex}
+}
 /* ---------- شريط الأدوات ---------- */
-.q-tools{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
-  border:1px solid var(--line);border-radius:14px;padding:8px;margin:14px 0 0;box-shadow:0 4px 14px rgba(17,24,39,.06)}
+.q-tools{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0 0;box-shadow:0 4px 14px rgba(17,24,39,.06)}
 .q-row{display:flex;align-items:center;gap:6px}
 .q-row+.q-row{margin-top:7px}
 .q-nav{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0}
@@ -52,35 +65,34 @@
 .q-chip:active{background:#eef2f9}
 .q-chip.on{background:#eef4ff;border-color:#bfd3ff;color:#1d4ed8}
 /* ---------- صفحة المصحف ---------- */
-.q-stage{margin:12px 0 0}
-.mp{background:#fffdf6;border:1px solid #e6d9bd;border-radius:12px;padding:8px;
-  box-shadow:0 3px 14px rgba(120,90,30,.10)}
-.mp-frame{position:relative;border:2px solid #c9ae7a;border-radius:7px;background:#fffef9;padding:9px 11px 7px}
-.mp-frame:before{content:"";position:absolute;inset:3px;border:1px solid #e3d2ab;border-radius:4px;pointer-events:none}
-.mp-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font-size:12.5px;line-height:1.4;color:#7a5a25;border-bottom:1px solid #e3d2ab;padding:0 2px 6px;margin-bottom:9px}
-.mp-head .mp-surah{font-weight:700;font-size:13.5px}
+.q-wrap{padding-left:6px;padding-right:6px}
+.q-stage{margin:6px 0 0}
+.mp{background:#f7efd8;border:1px solid #dcc79b;border-radius:8px;padding:2px;
+  box-shadow:0 3px 14px rgba(120,90,30,.12)}
+.mp-frame{position:relative;display:flex;flex-direction:column;min-height:var(--pageh,520px);
+  border:1.5px solid #c9a86a;border-radius:5px;background:#f9f2df;padding:3px 5px 4px}
+.mp-frame:before{content:"";position:absolute;inset:2px;border:1px solid #e0cda4;border-radius:3px;pointer-events:none}
+.mp-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:11.5px;line-height:1.3;color:#6b4a16;border-bottom:1px solid #dcc79b;padding:0 2px 3px;margin-bottom:4px}
+.mp-head .mp-surah{font-weight:700;font-size:12.5px}
+.mp-head .mp-pg{font-weight:700;color:#7a4a12;border:1px solid #d9be8a;border-radius:999px;padding:0 7px;background:#f3e6c6;font-variant-numeric:tabular-nums}
 .mp-head .mp-juz{font-weight:600;letter-spacing:.01em}
-.mp-body{font-family:'Amiri Quran','Traditional Arabic',serif;font-size:var(--qfs,19px);line-height:2.12;
-  text-align:justify;text-align-last:justify;color:#101418;word-spacing:.01em;overflow-wrap:break-word}
+.mp-body{font-family:'Amiri Quran','Traditional Arabic',serif;font-size:var(--qfs,21px);line-height:1.72;
+  text-align:justify;text-align-last:justify;color:#17181a;word-spacing:0;overflow-wrap:break-word}
 .mp-ayah{white-space:normal}
-.mp-num{display:inline-block;min-width:1.62em;height:1.62em;line-height:1.6em;text-align:center;
-  border:1px solid #c9ae7a;border-radius:50%;background:#fdf6e3;color:#7a5a25;
-  font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:.56em;font-weight:700;
-  margin:0 .16em;vertical-align:middle;position:relative;top:-.06em;white-space:nowrap;padding:0 .1em}
+.mp-num{display:inline-flex;align-items:center;justify-content:center;width:2.9em;height:2.9em;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g fill='none' stroke='%23b8893c' stroke-width='3'><circle cx='32' cy='32' r='27'/><circle cx='32' cy='32' r='21'/></g><g fill='%23b8893c'><circle cx='32' cy='4.5' r='2.8'/><circle cx='32' cy='59.5' r='2.8'/><circle cx='4.5' cy='32' r='2.8'/><circle cx='59.5' cy='32' r='2.8'/><circle cx='12' cy='12' r='2.4'/><circle cx='52' cy='12' r='2.4'/><circle cx='12' cy='52' r='2.4'/><circle cx='52' cy='52' r='2.4'/></g></svg>") center/100% 100% no-repeat;
+  font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:.5em;font-weight:700;color:#5f3d0d;
+  margin:0 .1em;vertical-align:middle;position:relative;top:-.04em;line-height:1;white-space:nowrap}
 .mp-band{position:relative;text-align:center;margin:9px 0 5px;color:#7a5a25;font-size:.8em;font-weight:700;
   font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
-.mp-band span{background:#fffef9;padding:0 10px;position:relative;z-index:1}
-.mp-band:before{content:"";position:absolute;top:50%;right:0;left:0;height:1px;background:#e3d2ab}
+.mp-band span{background:#f9f2df;padding:0 10px;position:relative;z-index:1}
+.mp-band:before{content:"";position:absolute;top:50%;right:0;left:0;height:1px;background:#dcc79b}
 .mp-basmala{text-align:center;margin:0 0 6px;color:#101418}
-.mp-foot{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;
-  border-top:1px solid #e3d2ab;padding-top:6px}
-.mp-foot .mp-pgnum{min-width:2.6em;text-align:center;border:1px solid #c9ae7a;border-radius:999px;
-  padding:1px 9px;background:#fdf6e3;color:#7a5a25;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.mp-foot .mp-line{flex:0 1 40px;height:1px;background:#e3d2ab}
+
 /* ---------- المشغل ---------- */
-.q-player{position:sticky;bottom:0;z-index:25;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
-  border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:10px 0 0;box-shadow:0 -4px 16px rgba(17,24,39,.08)}
+.q-player{position:sticky;bottom:0;z-index:25;background:rgba(255,255,255,.98);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:12px;padding:6px 8px;margin:6px 0 0;box-shadow:0 -4px 16px rgba(17,24,39,.08)}
 .q-player .q-prow{display:flex;align-items:center;gap:8px}
 .q-playbtn{flex:0 0 auto;height:42px;padding:0 14px;border-radius:12px;border:0;background:var(--blue);color:#fff;
   font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -121,7 +133,9 @@
 .q-share-ok{display:none;font-size:13.5px;color:var(--green);font-weight:600;margin:8px 0 0}
 .q-share-ok.on{display:block}
 .q-slogan{font-size:13.5px;color:#7a5a25;margin:0 0 8px;font-weight:600}
-/* ---------- البطاقات ---------- */
+/* ---------- الإعلان والبطاقات ---------- */
+.q-adhome{margin:8px 0 0}
+.q-adhome[hidden]{display:none}
 .q-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0 0}
 .q-card h2{font-size:17px;margin:0 0 8px}
 .q-card p{margin:0 0 10px;font-size:14.5px;line-height:1.7;color:#374151}
@@ -148,10 +162,8 @@
 <header><div class="brand"><img src="/assets/img/icon-64.png" alt="">Browser Tools</div><a class="langbtn" href="/#tools">كل الأدوات</a></header>
 
 <p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">أدوات</a> / <span>القرآن الكريم</span></p>
-<h1>القرآن الكريم بالصوت وبدون إنترنت</h1>
-<p class="lead">مصحف المدينة كامل في ٦٠٤ صفحات، تلاوة آية آية من ٣٠ قارئًا، وعلامة وفهارس للسور والأجزاء. بيشتغل بدون إنترنت بعد التحميل.</p>
-<p class="q-en">The Holy Quran - Audio, Works Offline</p>
-<ul class="q-meta"><li>٦٠٤ صفحة</li><li>٦٢٣٦ آية</li><li>٣٠ قارئًا</li><li>بدون إنترنت</li></ul>
+<h1>القرآن الكريم</h1>
+<p class="q-sub">بالصوت وبدون إعلانات</p>
 
 <div class="q-tools">
   <div class="q-row">
@@ -179,9 +191,8 @@
 <main class="q-stage" id="stage">
   <article class="mp" id="page" aria-live="polite">
     <div class="mp-frame">
-      <div class="mp-head"><span class="mp-surah" id="headsurah">سورة الفاتحة</span><span class="mp-juz" id="headjuz">الجزء ١</span></div>
+      <div class="mp-head"><span class="mp-surah" id="headsurah">سورة الفاتحة</span><span class="mp-pg" id="headpg">١</span><span class="mp-juz" id="headjuz">الجزء ١ · الحزب ١</span></div>
       <div class="mp-body" id="mpbody"><p style="text-align:center;color:#6b7280;font-family:inherit;font-size:15px">بتحميل الصفحة…</p></div>
-      <div class="mp-foot"><span class="mp-line"></span><span class="mp-pgnum" id="footnum">١</span><span class="mp-line"></span></div>
     </div>
   </article>
 </main>
@@ -193,6 +204,13 @@
   </div>
   <p class="q-now" id="now">التلاوة آية آية، والصفحة بتتقلب لوحدها مع الصوت.</p>
 </div>
+
+<p class="lead">مصحف المدينة كامل في ٦٠٤ صفحات، تلاوة آية آية من ٣٠ قارئًا، وعلامة وفهارس للسور والأجزاء. بيشتغل بدون إنترنت بعد التحميل.</p>
+<p class="q-en">The Holy Quran - Audio, No Ads</p>
+<ul class="q-meta"><li>٦٠٤ صفحة</li><li>٦٢٣٦ آية</li><li>٣٠ قارئًا</li><li>بدون إنترنت</li></ul>
+
+<!-- مكان بانر صغير تحت المحتوى: بيتحط فيه إعلان شبكة نظيفة لما يبقى فيه مفتاح، وبيختفي لو فاضي -->
+<div class="q-adhome" id="adhome" hidden></div>
 
 <div class="q-card">
   <h2>الاستخدام بدون إنترنت</h2>
@@ -290,7 +308,7 @@
 </div>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"القرآن الكريم بالصوت وبدون إنترنت","alternateName":"The Holy Quran - Audio, Works Offline","url":"https://mwafak-tools.pages.dev/quran/","applicationCategory":"ReferenceApplication","operatingSystem":"Any","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"القرآن الكريم كامل، ٦٠٤ صفحات بشكل مصحف المدينة، مع التلاوة آية آية من ٣٠ قارئًا، ويعمل بدون إنترنت بعد التحميل."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"القرآن الكريم","alternateName":"The Holy Quran - Audio, No Ads","url":"https://mwafak-tools.pages.dev/quran/","applicationCategory":"ReferenceApplication","operatingSystem":"Any","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"القرآن الكريم كامل، ٦٠٤ صفحات بشكل مصحف المدينة، مع التلاوة آية آية من ٣٠ قارئًا، ويعمل بدون إنترنت بعد التحميل."}
 </script>
 <audio id="audio" preload="none"></audio>
 <script src="/quran/app.js?v=4" defer></script>
