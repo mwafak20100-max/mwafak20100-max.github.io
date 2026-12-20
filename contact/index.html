@@ -40,7 +40,6 @@
     <a href="/research/">الأبحاث</a>
     <a href="/templates/">القوالب</a>
     <a href="/audio/">الصوتيات</a>
-<a href="/sport/">الرياضة</a>
     <a href="/#tools">الأدوات</a>
     <a href="/contact/">تواصل معنا</a>
   </nav></div>
@@ -98,7 +97,7 @@
     if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { say('الإيميل مش مظبوط. صحّحه أو سيب الخانة فاضية.', true); return; }
     btn.disabled = true;
     say('بنبعت…');
-    fetch('/api/contact', {
+    fetch('/contact/send', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ type: type, body: body, email: email, website: hp })
