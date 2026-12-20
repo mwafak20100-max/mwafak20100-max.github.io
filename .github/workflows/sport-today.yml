@@ -1,19 +1,23 @@
 name: sport-today
 
-# Builds /sport/today/ (today's matches) from the GOAL API free plan and commits
-# the page. No server: the page is static, Cloudflare Pages picks the commit up.
+# Builds /sport/today/ (today's matches) from the GOAL API free plan, and on the
+# morning run posts the day's fixtures to the Telegram channel. No server: the
+# page is static and Cloudflare Pages picks the commit up.
 #
-# Three runs a day. The cron is UTC; Cairo is UTC+2 in winter and UTC+3 in
-# summer, so the page refreshes around 06:10 / 12:10 / 18:10 local time in
-# winter and an hour later in summer.
+# The crons are UTC. Cairo is UTC+2 in winter and UTC+3 in summer, so the page
+# refreshes around 06:10 / 12:10 / 18:10 local time in winter, an hour later in
+# summer. Only the first one posts.
 on:
   schedule:
-    - cron: '10 4,10,16 * * *'
+    - cron: '10 4 * * *'
+    - cron: '10 10 * * *'
+    - cron: '10 16 * * *'
   workflow_dispatch:
   push:
     paths:
       - '.github/workflows/sport-today.yml'
       - 'scripts/sport_today.py'
+      - 'scripts/sport_telegram.py'
       - 'sport/today/channels.json'
 
 permissions:
@@ -34,7 +38,15 @@ jobs:
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
         run: python3 scripts/sport_today.py
 
+      - name: Post the day's matches to Telegram
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '10 4 * * *'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/sport_telegram.py
+
       - name: Commit the page
+        if: always()
         run: |
           git config user.name "mwafak20100-max"
           git config user.email "mwafak20100@gmail.com"
