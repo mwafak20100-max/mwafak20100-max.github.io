@@ -75,7 +75,7 @@
       x.fillText(title, W / 2, H - 170);
     }
     x.fillStyle = "#8a7a4a"; x.font = "400 26px 'Noto Naskh Arabic','Amiri',serif";
-    x.fillText(foot || "tools-library.pages.dev/islamic", W / 2, H - 110);
+    x.fillText(foot || "mwafak-tools.pages.dev/islamic", W / 2, H - 110);
     return c;
   }
   function share(title, body, foot) {
@@ -182,13 +182,84 @@
         if (filter && it.name.replace(/[\u064B-\u0652]/g, "").indexOf(filter.replace(/[\u064B-\u0652]/g, "")) === -1) return;
         var d = document.createElement("div");
         d.className = "namecard";
-        d.innerHTML = '<span class="idx">' + (idx + 1) + '</span><b>' + it.name + "</b><small>" + (it.meaning || "") + "</small>";
+        var num = ("00" + (idx + 1)).slice(-3);
+        d.setAttribute("data-audio", "/islamic/audio/names/" + num + ".mp3");
+        d.setAttribute("data-name", it.name);
+        d.innerHTML = '<span class="idx">' + (idx + 1) + '</span><b>' + it.name + "</b><small>" + (it.meaning || "") + "</small>"
+          + '<button class="play" type="button" data-play aria-label="تشغيل الصوت"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>';
         d.addEventListener("click", function () { share(it.name, it.meaning || it.name); });
         grid.appendChild(d);
       });
     }
     if (q) q.addEventListener("input", function () { paint(q.value.trim()); });
     paint("");
+    initNameAudio(grid);
+  }
+
+  /* ---------- صوت أسماء الله الحسنى ---------- */
+  function initNameAudio(grid) {
+    var audio = document.getElementById("name-audio") || new Audio();
+    audio.setAttribute("playsinline", "");
+    var current = null, playingAll = false;
+    function stop() {
+      audio.pause(); audio.currentTime = 0;
+      if (current) current.classList.remove("playing");
+      current = null;
+    }
+    function playCard(card, next) {
+      if (!card) { stop(); playingAll = false; return; }
+      if (current === card && !audio.paused) { stop(); playingAll = false; return; }
+      stop();
+      current = card;
+      card.classList.add("playing");
+      audio.src = card.getAttribute("data-audio");
+      var pr = audio.play();
+      if (pr && pr.catch) pr.catch(function () { /* المتصفح ممكن يطلب لمسة تانية */ });
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      audio.onended = function () {
+        if (current) current.classList.remove("playing");
+        if (playingAll) playCard(nextCard(card));
+        else current = null;
+      };
+    }
+    function nextCard(card) {
+      var all = $$(".namecard", grid).filter(function (c) { return c.offsetParent !== null; });
+      var i = all.indexOf(card);
+      return i >= 0 ? all[i + 1] : null;
+    }
+    grid.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-play]");
+      if (!btn) return;
+      e.stopPropagation();
+      playingAll = false;
+      playCard(btn.closest(".namecard"));
+    });
+    var allBtn = $("[data-play-all]");
+    if (allBtn) allBtn.addEventListener("click", function () {
+      var first = $$(".namecard", grid).filter(function (c) { return c.offsetParent !== null; })[0];
+      if (!first) return;
+      playingAll = true;
+      playCard(first);
+      allBtn.textContent = AR ? "■ وقّف" : "■ Stop";
+      audio.addEventListener("ended", function once() {
+        if (!playingAll) { allBtn.textContent = AR ? "▶ شغّل الكل" : "▶ Play all"; audio.removeEventListener("ended", once); }
+      });
+    });
+    var offBtn = $("[data-offline-audio]");
+    if (offBtn) offBtn.addEventListener("click", function () {
+      var cards = $$(".namecard", grid);
+      var n = 0;
+      offBtn.disabled = true;
+      var startTxt = offBtn.textContent;
+      function step() {
+        if (n >= cards.length) { offBtn.textContent = AR ? "✓ الأصوات محفوظة" : "✓ Audio saved"; return; }
+        var url = cards[n].getAttribute("data-audio"); n++;
+        offBtn.textContent = (AR ? "بنزّل " : "Saving ") + n + " / " + cards.length;
+        fetch(url).catch(function () {}).then(step);
+      }
+      step();
+      setTimeout(function () { if (offBtn.textContent.indexOf("/") > 0) offBtn.textContent = startTxt; }, 1000);
+    });
   }
 
   /* ---------- qibla ---------- */
