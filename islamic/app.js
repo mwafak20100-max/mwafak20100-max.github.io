@@ -235,15 +235,26 @@
       playCard(tile);
     });
     var allBtn = $("[data-play-all]");
+    var fullAudio = null;
     if (allBtn) allBtn.addEventListener("click", function () {
-      var first = $$(".namecard", grid).filter(function (c) { return c.offsetParent !== null; })[0];
-      if (!first) return;
-      playingAll = true;
-      playCard(first);
+      if (!fullAudio) {
+        fullAudio = new Audio("/islamic/audio/names-full.mp3");
+        fullAudio.setAttribute("playsinline", "");
+      }
+      if (!fullAudio.paused) {
+        fullAudio.pause();
+        fullAudio.currentTime = 0;
+        allBtn.textContent = AR ? "▶ شغّل الكل" : "▶ Play all";
+        return;
+      }
+      playingAll = false;
+      stop();
+      var pr = fullAudio.play();
+      if (pr && pr.catch) pr.catch(function () {});
       allBtn.textContent = AR ? "■ وقّف" : "■ Stop";
-      audio.addEventListener("ended", function once() {
-        if (!playingAll) { allBtn.textContent = AR ? "▶ شغّل الكل" : "▶ Play all"; audio.removeEventListener("ended", once); }
-      });
+      fullAudio.onended = function () {
+        allBtn.textContent = AR ? "▶ شغّل الكل" : "▶ Play all";
+      };
     });
     var offBtn = $("[data-offline-audio]");
     if (offBtn) offBtn.addEventListener("click", function () {
