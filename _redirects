@@ -1,6 +1,18 @@
 /google0be5aff2150d.html  /google0be5aff2150d  200
 /0be5aff2150d.html  /0be5aff2150d  200
 
+# Build scripts and logs are not site content: keep them out of the public
+# site. They stay in the repo for the workflows that run them. These sit at the
+# top because _redirects is first-match-wins and /ar/game-codes/* below would
+# otherwise serve pdf-build.log.
+/patch-quran.sh               /  302
+/seed-download-links.mjs      /  302
+/remove-trigger.txt           /  302
+/research-trigger.txt         /  302
+/game-codes/gen.py            /  302
+/game-codes/games_new.py      /  302
+/ar/game-codes/pdf-build.log  /  302
+
 # Arabic pages live as files (/ar, /heic-to-jpg/ar ...), so a trailing slash or an
 # /ar/<tool>/ path would 404. Send each one to the real Arabic page.
 /ar  /  301
@@ -33,13 +45,3 @@
 
 # Yandex Webmaster verification file must answer 200 at its .html URL.
 /yandex_7f51d16a3631d5fa.html  /yandex_7f51d16a3631d5fa  200
-
-# Build scripts and logs are not site content: keep them out of the public
-# site. They stay in the repo for the workflows that run them.
-/patch-quran.sh          /  302
-/seed-download-links.mjs /  302
-/remove-trigger.txt      /  302
-/research-trigger.txt    /  302
-/game-codes/gen.py       /  302
-/game-codes/games_new.py /  302
-/ar/game-codes/pdf-build.log  /  302
