@@ -40,3 +40,5 @@ jobs:
                  --notes "أذكار الصباح والمساء بعدّاد، سبحة إلكترونية، أسماء الله الحسنى بالترتيب، أدعية، الأربعين النووية، واتجاه القبلة. بيشتغل بدون إنترنت."
           gh release upload adhkari-apk android-adhkari/adhkari.apk -R "$GITHUB_REPOSITORY" --clobber
           ls -l android-adhkari/adhkari.apk
+
+# rebuild after cache fix v2
