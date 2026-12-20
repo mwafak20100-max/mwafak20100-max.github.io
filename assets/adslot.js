@@ -79,6 +79,22 @@ var AD_ZONE = {
   mobileHeight: 50
 };
 
+
+/* HilltopAds banners: 300x250 on a wide screen and 300x100 on a phone.
+   Hilltop loads first; when it has nothing to show, the Adsterra tag runs
+   in the same slot as the fallback. Religious pages keep the one small
+   320x50 unit at the end of the page and skip Hilltop. */
+var HILLTOP = {
+  desktop: "//puzzled-society.com/b.XeVes/djGclv0yYFW-cA/Pe/m-9sukZaUAlxksPRTzcz3dNHTOcIyaOYDREOtfNyzicK1/NizNIa4hNEQi",
+  mobile: "//puzzled-society.com/b/X/Vhsgd.Gml/0rYSWOcD/ReDmk9-u-ZbUplPkNPjTSc/3RNfTTcbyKO/TecJtwNwzScb1/NEzkMrwRMIQh"
+};
+
+function hilltopLoader(src) {
+  return "(function(h){var d=document,s=d.createElement('script'),l=d.currentScript||d.scripts[d.scripts.length-1];" +
+    "s.settings=h||{};s.src='" + src + "';s.async=true;s.referrerPolicy='no-referrer-when-downgrade';" +
+    "l.parentNode.insertBefore(s,l);})({})";
+}
+
 function adZoneFor(viewWidth, religious) {
   if (religious || viewWidth < 780) {
     return { key: AD_ZONE.mobileKey, width: AD_ZONE.mobileWidth, height: AD_ZONE.mobileHeight };
@@ -197,10 +213,34 @@ function adZoneFor(viewWidth, religious) {
     if (slot.getAttribute("data-ad") === "on") return true;
     slot.setAttribute("data-ad", "on");
 
-    var zone = adZoneFor(window.innerWidth, religious);
+    /* Religious pages keep the one small 320x50 banner at the end. */
+    if (religious) {
+      adsterraFill(slot, adZoneFor(window.innerWidth, true));
+      return true;
+    }
 
-    /* The Adsterra tag goes straight into the page, inside the slot:
-       Adsterra's terms do not allow their tag inside an iframe we build. */
+    /* Other pages: HilltopAds first, Adsterra as the fallback. */
+    var hsrc = window.innerWidth < 780 ? HILLTOP.mobile : HILLTOP.desktop;
+    var hs = document.createElement("script");
+    hs.text = hilltopLoader(hsrc);
+    slot.appendChild(hs);
+
+    var waited = 0;
+    var fallback = setInterval(function () {
+      if (slot.querySelector("iframe, img, ins, object, embed")) { clearInterval(fallback); return; }
+      waited += 500;
+      if (waited < 4000) return;
+      clearInterval(fallback);
+      slot.innerHTML = "";
+      adsterraFill(slot, adZoneFor(window.innerWidth, false));
+    }, 500);
+
+    return true;
+  }
+
+  /* The Adsterra tag goes straight into the page, inside the slot:
+     Adsterra's terms do not allow their tag inside an iframe we build. */
+  function adsterraFill(slot, zone) {
     var conf = document.createElement("script");
     conf.type = "text/javascript";
     conf.text = "atOptions = {'key':'" + zone.key + "','format':'iframe','height':" + zone.height + ",'width':" + zone.width + ",'params':{}};";
