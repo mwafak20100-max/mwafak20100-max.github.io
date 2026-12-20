@@ -17,6 +17,12 @@
  * The zone also loads only on the Cloudflare Pages host. GitHub Pages
  * keeps serving the same files with no ads at all.
  *
+ * NO ADS ON RELIGIOUS PAGES. The Quran page, the prayer times page and
+ * every page of the Islamic books section carry no ad at all: Adsterra
+ * has no gambling filter, so a betting banner can land there, and a
+ * religious page is the last place that may happen. Not a path in the
+ * lists below, so nothing is mounted there.
+ *
  * ONE BOX PER PAGE. The site carries a single banner on a page, never two:
  * the box under the title is the whole ad load of a content page. A second
  * in-content unit used to run on the book, research, learning, school and
@@ -28,8 +34,6 @@ var AD_ENABLED = false;
 var AD_PRO_BUTTON = false;
 
 var AD_PATHS = [
-  "/quran/",
-  "/prayer-times/",
   "/", "/ar", "/en",
   "/bmi-calculator/", "/age-calculator/", "/percentage-calculator/", "/pregnancy-calculator/",
   "/qr-wifi/", "/json-errors/", "/compress-photo/", "/webp-vs-jpg/",
@@ -44,7 +48,7 @@ var AD_PATHS = [
 ];
 
 var AD_PREFIXES = [
-  "/research/", "/books/", "/islamic-books/", "/learn/", "/ar/codes/", "/ar/game-codes/", "/ar/games/",
+  "/research/", "/books/", "/learn/", "/ar/codes/", "/ar/game-codes/", "/ar/games/",
   "/school/"
 ];
 
