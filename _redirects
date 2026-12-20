@@ -45,3 +45,6 @@
 
 # Yandex Webmaster verification file must answer 200 at its .html URL.
 /yandex_7f51d16a3631d5fa.html  /yandex_7f51d16a3631d5fa  200
+
+# Yandex Webmaster verification file (new domain) must answer 200 at its .html URL.
+/yandex_e0881c248262723d.html  /yandex_e0881c248262723d  200
