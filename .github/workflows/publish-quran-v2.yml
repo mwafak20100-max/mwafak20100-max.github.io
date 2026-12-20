@@ -22,7 +22,7 @@ jobs:
           ls -la /tmp/q
       - name: Unpack it
         run: |
-          unzip -o -q /tmp/q/quran2.zip -d .
+          unzip -o -q /tmp/q/quran2.zip -d . -x '.github/*'
           ls -la quran quran/fonts
           wc -c quran/index.html quran/app.js quran/sw.js quran/fonts/amiri-quran.woff2
       - name: Cache the font
