@@ -1,0 +1,34 @@
+name: publish-quran-v6
+# نسخة القرآن الكريم: تثبّت quran6.zip (شكل صفحة المصحف، أيقونة التطبيق، بدون إعلانات)
+# (تشيل /quran/ من صفحات الإعلان وتحدّث نص كارت القرآن في الرئيسية).
+on:
+  workflow_dispatch:
+    push:
+        paths:
+              - '.github/workflows/publish-quran-v6.yml'
+              permissions:
+                contents: write
+                jobs:
+                  publish:
+                      runs-on: ubuntu-latest
+                          steps:
+                            - uses: actions/checkout@v4
+                                    - name: Fetch the bundle
+                                      env:
+                                        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                                                run: |
+                                                    mkdir -p /tmp/q
+                                                              gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'quran6.zip' -D /tmp/q --clobber
+                                                              ls -la /tmp/q
+                                                          - name: Unpack and patch
+                                                            run: |
+                                                              unzip -o -q /tmp/q/quran6.zip -d . -x '.github/*'
+                                                              bash patch-quran.sh
+                                                              grep -c adhome quran/index.html || echo "no ad block in the page"
+                                                          - name: Commit
+                                                            run: |
+                                                              git config user.name "github-actions[bot]"
+                                                              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                                                              git add -A
+                                                              git commit -m "Quran page update" || true
+                                                              git push
