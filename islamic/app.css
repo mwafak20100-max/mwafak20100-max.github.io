@@ -1,0 +1,126 @@
+/* أذكاري — أنماط التطبيق */
+:root{
+  --green:#0f5132; --green-2:#14653f; --gold:#c8a24a; --cream:#fbf8f0;
+  --ink:#1b2430; --muted:#5d6b7a; --line:#e4ddcc; --card:#fffdf8;
+  --radius:16px; --tab-h:62px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --cream:#12161b; --ink:#e8edf3; --muted:#9fb0c0; --line:#27313b; --card:#1a2027; --green:#14653f; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:"Noto Naskh Arabic","Amiri","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px; line-height:1.85; padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));
+}
+body.big{font-size:22px; line-height:2}
+body.big .dhikr-text{font-size:1.22em}
+a{color:var(--green-2); text-decoration:none}
+h1{font-size:1.5em; line-height:1.5; margin:0 0 .35em}
+h2{font-size:1.15em; margin:1.4em 0 .5em}
+.wrap{max-width:720px; margin:0 auto; padding:16px 16px 40px}
+.topbar{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:10px;
+  padding:10px 14px; background:var(--green); color:#fff;
+  padding-top:calc(10px + env(safe-area-inset-top));
+}
+.topbar .brand{font-weight:700; font-size:1.05em; line-height:1.2}
+.topbar .brand small{display:block; font-weight:400; font-size:.62em; opacity:.85; letter-spacing:.02em}
+.topbar .spacer{flex:1}
+.topbar button, .topbar a.btn-ghost{
+  background:rgba(255,255,255,.14); color:#fff; border:0; border-radius:10px;
+  font:inherit; font-size:.8em; padding:7px 10px; cursor:pointer;
+}
+.lead{color:var(--muted); margin:0 0 18px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin:0 0 14px}
+.tabs{display:flex; gap:8px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink);
+  border-radius:999px; padding:8px 14px; font:inherit; font-size:.82em; cursor:pointer;
+}
+.tabs button[aria-selected="true"]{background:var(--green); color:#fff; border-color:var(--green)}
+.dhikr{position:relative; cursor:pointer; transition:background .15s, border-color .15s; -webkit-tap-highlight-color:transparent}
+.dhikr:active{background:#f0ecdf}
+.dhikr.done{border-color:var(--green); background:#eef7f1}
+.dhikr-text{font-size:1.05em; line-height:2.05; margin:0 0 12px; white-space:pre-line}
+.dhikr-foot{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:.8em; color:var(--muted)}
+.pill{background:#efe9d8; color:#6b5a2a; border-radius:999px; padding:4px 12px; font-size:.85em}
+.dhikr.done .pill{background:var(--green); color:#fff}
+.icon-btn{
+  border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:10px;
+  padding:6px 10px; font:inherit; font-size:.78em; cursor:pointer;
+}
+.progress{height:6px; background:var(--line); border-radius:99px; overflow:hidden; margin:0 0 16px}
+.progress i{display:block; height:100%; background:var(--green); width:0; transition:width .25s}
+.tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.tile{display:flex; flex-direction:column; gap:4px; background:var(--card); border:1px solid var(--line);
+  border-radius:var(--radius); padding:14px; min-height:96px; justify-content:center}
+.tile b{font-size:1em}
+.tile span{font-size:.78em; color:var(--muted); line-height:1.5}
+.tile .em{color:var(--green-2);display:flex;justify-content:center;margin-bottom:2px}
+@media (prefers-color-scheme: dark){.tile .em{color:#8fd3ae}}
+.counter-wrap{display:flex; flex-direction:column; align-items:center; gap:14px; padding:8px 0 4px}
+.tap{
+  width:min(68vw,260px); aspect-ratio:1; border-radius:50%; border:0; cursor:pointer;
+  background:radial-gradient(circle at 50% 35%, var(--green-2), var(--green));
+  color:#fff; font:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  box-shadow:0 8px 24px rgba(15,81,50,.25); -webkit-tap-highlight-color:transparent; user-select:none;
+}
+.tap .n{font-size:3.2em; font-weight:700; line-height:1}
+.tap .of{font-size:.8em; opacity:.85; margin-top:6px}
+.tap:active{transform:scale(.985)}
+.phrase{font-size:1.15em; text-align:center; min-height:2.4em; margin:0}
+.chips{display:flex; gap:8px; flex-wrap:wrap; justify-content:center}
+.chips button{border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:7px 13px; font:inherit; font-size:.8em; cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--green); color:#fff; border-color:var(--green)}
+.names-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (min-width:640px){ .names-grid{grid-template-columns:repeat(3,1fr)} }
+.namecard{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; text-align:center; cursor:pointer}
+.namecard b{display:block; font-size:1.15em; margin-bottom:4px; color:var(--green-2)}
+.namecard small{color:var(--muted); font-size:.72em; display:block; line-height:1.5}
+@media (prefers-color-scheme: dark){ .namecard b{color:#8fd3ae} }
+details.hadith{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:10px}
+details.hadith summary{cursor:pointer; font-weight:700; list-style:none; display:flex; gap:10px; align-items:baseline}
+details.hadith summary::-webkit-details-marker{display:none}
+details.hadith summary .num{flex:0 0 auto; background:var(--green); color:#fff; border-radius:8px; font-size:.75em; padding:2px 8px}
+details.hadith .body{padding-top:10px}
+details.hadith .expl{color:var(--muted); font-size:.92em; border-top:1px dashed var(--line); margin-top:12px; padding-top:10px}
+.ref{font-size:.78em; color:var(--muted); display:block; margin-top:8px}
+.adbox{max-width:760px; margin:26px auto 0; text-align:center}
+.adtag{font-size:10px; letter-spacing:.12em; color:#9aa3af; margin-bottom:6px; text-transform:uppercase}
+.adslot{display:flex; justify-content:center}
+footer.site{border-top:1px solid var(--line); margin-top:28px; padding-top:16px; font-size:.78em; color:var(--muted); line-height:1.8}
+footer.site a{color:var(--muted); text-decoration:underline}
+.tabbar{
+  position:fixed; bottom:0; left:0; right:0; z-index:30; display:flex; justify-content:space-around;
+  background:var(--card); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom);
+}
+.tabbar a{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  height:var(--tab-h); font-size:.68em; color:var(--muted); text-align:center; padding:0 2px;
+}
+.tabbar a .em{line-height:1;display:flex}
+.tabbar a[aria-current="page"]{color:var(--green-2); font-weight:700}
+@media (prefers-color-scheme: dark){ .tabbar a[aria-current="page"]{color:#8fd3ae} }
+.qibla-dial{position:relative; width:min(78vw,300px); aspect-ratio:1; margin:6px auto 4px}
+.qibla-dial svg{width:100%; height:100%; display:block}
+.arrow{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; transition:transform .18s ease-out; will-change:transform}
+.arrow svg{width:44%; height:44%; max-width:120px; max-height:120px; opacity:.9}
+.readout{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; font-size:.85em; color:var(--muted); margin-top:8px}
+input[type=number], input[type=text]{
+  font:inherit; font-size:.9em; padding:10px 12px; border:1px solid var(--line); border-radius:10px;
+  background:var(--card); color:var(--ink); width:100%;
+}
+label.field{display:block; margin:0 0 10px}
+label.field span{display:block; font-size:.78em; color:var(--muted); margin-bottom:4px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%;
+  background:var(--green); color:#fff; border:0; border-radius:12px; padding:13px 16px;
+  font:inherit; font-size:.92em; cursor:pointer; text-decoration:none;
+}
+.btn.sec{background:transparent; color:var(--green-2); border:1px solid var(--line)}
+.note{font-size:.8em; color:var(--muted)}
+.hide{display:none !important}
+@media print{ .tabbar,.topbar,.adbox{display:none} }

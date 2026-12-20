@@ -1,0 +1,23 @@
+{
+  "name": "أذكار الصباح والمساء — أسماء الله الحسنى والأدعية",
+  "short_name": "أذكار الصباح والمساء",
+  "description": "أذكار الصباح والمساء بعدّاد، سبحة إلكترونية، أسماء الله الحسنى بالترتيب، أدعية من الكتاب والسنة، الأربعين النووية، واتجاه القبلة. بدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/islamic/",
+  "scope": "/islamic/",
+  "display": "standalone",
+  "background_color": "#fbf8f0",
+  "theme_color": "#0f5132",
+  "categories": ["books", "education", "lifestyle"],
+  "icons": [
+    { "src": "/islamic/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/islamic/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/islamic/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "أذكار الصباح والمساء", "url": "/islamic/azkar/" },
+    { "name": "سبحة إلكترونية", "url": "/islamic/tasbih/" },
+    { "name": "اتجاه القبلة", "url": "/islamic/qibla/" }
+  ]
+}
