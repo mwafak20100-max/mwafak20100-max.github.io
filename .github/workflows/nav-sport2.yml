@@ -1,0 +1,95 @@
+name: nav-sport
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nav-sport2.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the sport section to the nav and home page
+        run: |
+          cat > /tmp/nav_sport.py <<'PY'
+          import os, re
+
+          NAV = re.compile(r'<nav class="sitenav"[^>]*>.*?</nav>', re.S)
+          AUDIO = re.compile(r'<a href="/audio/">([^<]*)</a>')
+
+          def patch_nav(match):
+              block = match.group(0)
+              if 'href="/sport/"' in block:
+                  return block
+              english = ('Templates' in block) or ('/en/#tools' in block)
+              label = 'Sport' if english else 'الرياضة'
+              anchor = '<a href="/sport/">' + label + '</a>'
+              m = AUDIO.search(block)
+              if m:
+                  end = m.end()
+                  return block[:end] + '\n' + anchor + block[end:]
+              m2 = re.search(r'<a href="/(en/)?#(tools|programs)"', block)
+              if m2:
+                  return block[:m2.start()] + anchor + '\n' + block[m2.start():]
+              idx = block.rfind('</a>')
+              return block[:idx + 4] + '\n' + anchor + block[idx + 4:]
+
+          CARD = ('<a href="/sport/"><b>الدش والقنوات الرياضية</b>'
+                  '<span>ترددات نايل سات، ضبط الريسيفر، والدوريات.</span></a>')
+
+          def patch_sections(src):
+              m = re.search(r'<nav class="sections"[^>]*>.*?</nav>', src, re.S)
+              if not m:
+                  return src
+              block = m.group(0)
+              if 'href="/sport/"' in block:
+                  return src
+              codes = re.search(r'<a href="/ar/codes/"><b>[^<]*</b><span>[^<]*</span></a>', block)
+              if codes:
+                  new = block[:codes.end()] + '\n' + CARD + block[codes.end():]
+              else:
+                  new = block.replace('</nav>', CARD + '\n</nav>')
+              return src[:m.start()] + new + src[m.end():]
+
+          changed_nav = 0
+          changed_home = 0
+          for root, dirs, files in os.walk('.'):
+              if root.startswith('./.git'):
+                  continue
+              for name in files:
+                  if not name.endswith('.html'):
+                      continue
+                  path = os.path.join(root, name)
+                  with open(path, encoding='utf-8') as f:
+                      src = f.read()
+                  out = src
+                  if '<nav class="sitenav"' in out:
+                      new = NAV.sub(patch_nav, out)
+                      if new != out:
+                          out = new
+                          changed_nav += 1
+                  if root == '.' and name == 'index.html':
+                      new = patch_sections(out)
+                      if new != out:
+                          out = new
+                          changed_home += 1
+                  if out != src:
+                      with open(path, 'w', encoding='utf-8') as f:
+                          f.write(out)
+          print('nav pages updated:', changed_nav, '| home cards added:', changed_home)
+          PY
+          python3 /tmp/nav_sport.py
+          git config user.name "mwafak20100-max"
+          git config user.email "mwafak20100@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Add the sport section to the site nav and the home page"
+          for i in 1 2 3 4 5; do
+            git fetch origin main || true
+            git rebase origin/main || git rebase --abort || true
+            if git push; then echo pushed; exit 0; fi
+            sleep 6
+          done
+          echo push failed; exit 1
