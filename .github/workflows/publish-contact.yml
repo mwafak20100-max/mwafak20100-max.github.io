@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - '.github/workflows/publish-contact.yml'
+# run 2 (rerun after the honeypot CSS fix)
 permissions:
   contents: write
 jobs:
