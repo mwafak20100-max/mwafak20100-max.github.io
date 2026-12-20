@@ -1,7 +1,7 @@
-name: publish-islamic
+name: publish-adhkari
 # ينشر مجلد islamic/ ومشروع الأندرويد android-adhkari/ من الحزمة islamic.zip
 # اللي على إصدار site-bundles. بيكوميت الملفات بتاعته بس، وبيعيد المحاولة
-# لو حد تاني كان بيكتب على الريبو في نفس اللحظة.
+# لو حد تاني كان بيكتب على الريبو في نفس اللحظة. (نسخة 2)
 on:
   workflow_dispatch:
   push:
@@ -43,3 +43,5 @@ jobs:
             sleep 8
           done
           echo "push failed after 5 attempts"; exit 1
+
+# v2
