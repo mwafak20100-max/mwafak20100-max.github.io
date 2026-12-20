@@ -26,7 +26,9 @@ jobs:
 
       - name: Unpack into the repository
         run: |
-          for f in $(ls /tmp/i/*.zip | sort); do unzip -o -q "$f" -d .; done
+          newest=$(ls -t /tmp/i/*.zip | head -1)
+          echo "using $newest"
+          unzip -o -q "$newest" -d .
           find islamic -name '*.html' | wc -l
           find android-adhkari -type f | wc -l
           rm -rf .github/workflows/build-adhkari-apk.yml 2>/dev/null || true
@@ -44,4 +46,4 @@ jobs:
           done
           echo "push failed after 5 attempts"; exit 1
 
-# v4
+# v6 newest-bundle + design
