@@ -53,6 +53,10 @@
 .q-top-pg{height:34px;padding:0 10px;border-radius:9px;border:1px solid #d9be8a;background:#fff8e6;
   font:inherit;font-size:13px;font-weight:700;color:#5f3d0d;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
 .q-top-pg b{font-size:14px}
+.q-home{width:36px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;
+  border:1px solid #d9be8a;background:#fff8e6;color:#6b4a16;text-decoration:none;font-size:17px;line-height:1;flex:0 0 auto}
+.q-home:active{background:#f3e6c6}
+.in-app .q-home{display:none!important}
 /* وضع القراءة: العنوان والمسار والإحصائيات والأدوات بتختفي على الموبايل */
 @media (max-width:639px){
   .q-wrap header,.q-wrap .crumbs,.q-wrap h1,.q-wrap .q-sub,.q-wrap .q-en,.q-wrap .q-meta,.q-wrap .lead{display:none}
@@ -163,6 +167,7 @@
   <button type="button" class="q-menu-btn" id="menubtn" aria-label="القائمة والأدوات" title="القائمة">☰</button>
   <span class="q-top-surah" id="topsurah">سورة الفاتحة</span>
   <button type="button" class="q-top-pg" id="toppg" aria-label="انتقل لصفحة"><b id="pgnum">١</b> / ٦٠٤</button>
+  <a class="q-home" id="homebtn" href="https://mwafak-tools.pages.dev/" aria-label="الرئيسية" title="رجوع لموقع الأدوات">⌂</a>
 </div>
 
 <main class="q-stage" id="stage">

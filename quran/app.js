@@ -134,13 +134,16 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
   }
 
-  function goPage(n, fromAudio) {
+  function goPage(n, fromAudio, pushHistory) {
     n = Math.max(1, Math.min(PAGE_MAX, parseInt(n, 10) || 1));
     cur = n;
     $('pgnum').textContent = ar(n);
     if ($('toppg')) $('toppg').setAttribute('aria-label', 'صفحة ' + ar(n) + ' من ٦٠٤');
     try { localStorage.setItem('quran.page', String(n)); } catch (e) {}
-    if (history.replaceState) history.replaceState(null, '', '#p=' + n);
+    try {
+      if (pushHistory !== false && !fromAudio) history.pushState({ p: n }, '', '#p=' + n);
+      else history.replaceState({ p: n }, '', '#p=' + n);
+    } catch (e) {}
     loadPageText(n).then(function (list) {
       if (cur === n) render(list, n);
     });
@@ -382,16 +385,32 @@
 
   /* ---------- اللوحات ---------- */
 
+  var fromHistory = false;
+
   function openSheet(id) {
     var s = $(id);
     if (!s) return;
+    var already = !!document.querySelector('.sheet.on');
+    hideSheets();
     s.classList.add('on');
     document.body.style.overflow = 'hidden';
+    try {
+      if (already) history.replaceState({ sheet: id }, '', '#p=' + cur);
+      else history.pushState({ sheet: id }, '', '#p=' + cur);
+    } catch (e) {}
   }
-  function closeSheets() {
+  function hideSheets() {
     var all = document.querySelectorAll('.sheet.on');
     for (var i = 0; i < all.length; i++) all[i].classList.remove('on');
     document.body.style.overflow = '';
+  }
+  function closeSheets() {
+    var wasSheet = !!(history.state && history.state.sheet);
+    hideSheets();
+    if (wasSheet) {
+      fromHistory = true;
+      try { history.back(); } catch (e) {}
+    }
   }
 
   function fillIndexes() {
@@ -487,8 +506,8 @@
   /* ---------- الربط ---------- */
 
   function bind() {
-    $('prev').addEventListener('click', function () { closeSheets(); goPage(cur - 1); window.scrollTo({ top: 0 }); });
-    $('next').addEventListener('click', function () { closeSheets(); goPage(cur + 1); window.scrollTo({ top: 0 }); });
+    $('prev').addEventListener('click', function () { hideSheets(); goPage(cur - 1); window.scrollTo({ top: 0 }); });
+    $('next').addEventListener('click', function () { hideSheets(); goPage(cur + 1); window.scrollTo({ top: 0 }); });
     $('zoomin').addEventListener('click', function () { setScale(scale + 0.1); });
     $('zoomout').addEventListener('click', function () { setScale(scale - 0.1); });
 
@@ -500,7 +519,6 @@
       setTimeout(function () { i.focus(); }, 80);
     });
     $('pagebtn').addEventListener('click', function () {
-      closeSheets();
       openSheet('sheetpage');
       var i = $('pageinput');
       i.value = '';
@@ -508,17 +526,17 @@
     });
     $('pagego').addEventListener('click', function () {
       var v = parseInt($('pageinput').value, 10);
-      if (v >= 1 && v <= PAGE_MAX) { closeSheets(); goPage(v); }
+      if (v >= 1 && v <= PAGE_MAX) { hideSheets(); goPage(v, false, false); }
       else $('pageinput').focus();
     });
     $('pageinput').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') $('pagego').click();
     });
 
-    $('surahbtn').addEventListener('click', function () { closeSheets(); openSheet('sheetsurah'); });
-    $('juzbtn').addEventListener('click', function () { closeSheets(); openSheet('sheetjuz'); });
-    $('markbtn').addEventListener('click', function () { closeSheets(); showMark(); openSheet('sheetmark'); });
-    $('sharebtn').addEventListener('click', function () { closeSheets(); syncShare(); openSheet('sheetshare'); });
+    $('surahbtn').addEventListener('click', function () { openSheet('sheetsurah'); });
+    $('juzbtn').addEventListener('click', function () { openSheet('sheetjuz'); });
+    $('markbtn').addEventListener('click', function () { showMark(); openSheet('sheetmark'); });
+    $('sharebtn').addEventListener('click', function () { syncShare(); openSheet('sheetshare'); });
 
     document.addEventListener('click', function (e) {
       var t = e.target;
@@ -526,8 +544,8 @@
       var b = t && t.closest ? t.closest('[data-page]') : null;
       if (b) {
         var p = parseInt(b.getAttribute('data-page'), 10);
-        closeSheets();
-        if (p >= 1 && p <= PAGE_MAX) { goPage(p); window.scrollTo({ top: 0, behavior: 'auto' }); }
+        hideSheets();
+        if (p >= 1 && p <= PAGE_MAX) { goPage(p, false, false); window.scrollTo({ top: 0, behavior: 'auto' }); }
       }
     });
 
@@ -540,8 +558,8 @@
     $('markgo').addEventListener('click', function () {
       var m = getMark();
       if (!m) { flash('مفيش علامة محفوظة.'); return; }
-      closeSheets();
-      goPage(m.page);
+      hideSheets();
+      goPage(m.page, false, false);
       window.scrollTo({ top: 0, behavior: 'auto' });
     });
 
@@ -583,11 +601,15 @@
       else if (e.key === 'Escape') closeSheets();
     });
 
-    window.addEventListener('hashchange', function () {
+    window.addEventListener('popstate', function (e) {
+      if (fromHistory) { fromHistory = false; return; }
+      if (document.querySelector('.sheet.on')) { hideSheets(); return; }
+      var st = e.state || {};
       var m = /#p=(\d+)/.exec(location.hash);
-      if (m) {
-        var n = parseInt(m[1], 10);
-        if (n >= 1 && n <= PAGE_MAX && n !== cur) goPage(n);
+      var n = parseInt(st.p || (m ? m[1] : 0), 10);
+      if (n >= 1 && n <= PAGE_MAX && n !== cur) {
+        goPage(n, false, false);
+        window.scrollTo({ top: 0 });
       }
     });
 
@@ -639,7 +661,7 @@
       fillIndexes();
       bind();
       showMark();
-      goPage(start);
+      goPage(start, false, false);
       layout();
       refreshOffline();
     }).catch(function () {

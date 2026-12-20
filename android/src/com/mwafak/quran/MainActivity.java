@@ -12,7 +12,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/* التطبيق كله صفحة المصحف نفسها اللي على الموقع، لكن من جوه الجهاز:
+/* التطبيق كله صفحة القرآن نفسها اللي على الموقع، لكن من جوه الجهاز:
    الملفات كلها في الـ assets، والتلاوة بتتحمّل مرة واحدة وتتخزن على الجهاز. */
 public class MainActivity extends Activity {
 
@@ -61,7 +61,7 @@ public class MainActivity extends Activity {
             web.loadUrl("http://127.0.0.1:" + port + "/quran/");
         } else {
             web.loadData("<html dir=rtl><body style='font-family:sans-serif;padding:24px'>"
-                    + "مش قادر أشغّل المصحف. اقفل التطبيق وافتحه تاني.</body></html>",
+                    + "مش قادر أشغّل القرآن. اقفل التطبيق وافتحه تاني.</body></html>",
                     "text/html; charset=utf-8", "UTF-8");
         }
     }
@@ -77,8 +77,13 @@ public class MainActivity extends Activity {
         return true;
     }
 
+    /* زرار الرجوع: يقفل الفهرس أو يرجع للصفحة اللي قبلها، ولو مفيش حاجة يخرج */
     @Override
     public void onBackPressed() {
+        if (web != null && web.canGoBack()) {
+            web.goBack();
+            return;
+        }
         finish();
     }
 
