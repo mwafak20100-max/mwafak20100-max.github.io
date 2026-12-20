@@ -154,6 +154,23 @@
   .grid3{grid-template-columns:repeat(6,1fr)}
   .q-share-row{grid-template-columns:repeat(4,1fr)}
 }
+
+/* ---------- تقييم بالنجوم ---------- */
+.rate{margin:18px 0;padding:14px 16px 16px;background:#fff;border:1px solid #e6e0d0;border-radius:14px;text-align:center;font-family:inherit}
+.rate[hidden]{display:none}
+.rate-q{margin:0 0 10px;font-weight:700;font-size:16px;color:#1b2430}
+.stars{display:flex;justify-content:center;gap:6px;direction:ltr}
+.stars button{background:none;border:0;padding:0;font-size:34px;line-height:1;color:#d8d2c2;cursor:pointer}
+.stars button.on{color:#c8a24a}
+.stars button:disabled{cursor:default}
+.rate-thanks{margin:10px 0 0;color:#0f5132;font-weight:700;font-size:15px}
+.rate-feedback{margin-top:10px;text-align:start}
+.rate-lbl{display:block;font-size:13px;color:#5d6b7a;margin-bottom:6px}
+.rate textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:10px;border:1px solid #e6e0d0;border-radius:10px;background:#fbf8f0;color:#1b2430;resize:vertical}
+.rate-note{font-size:12px;color:#5d6b7a;margin:8px 0 0}
+.rate-share{margin-top:10px}
+.rate-btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:14px;cursor:pointer;background:#0f5132;color:#fff}
+.rate-btn.sec{background:#f1ece0;color:#0f5132;border:1px solid #e6e0d0}
 </style>
 </head>
 <body><div class="wrap q-wrap">
@@ -220,6 +237,23 @@
   التلاوة: ٣٠ قارئًا، منهم مشاري راشد العفاسي، وعبد الرحمن السديس، وماهر المعيقلي، وسعود الشريم، ومحمد صديق المنشاوي، وعبد الباسط عبد الصمد، ومحمود خليل الحصري — من everyayah.com.<br>
   تصميم الصفحة على شكل مصحف المدينة النبوية.
 </p>
+
+<section class="rate" data-rate hidden aria-label="تقييم التطبيق">
+  <p class="rate-q">عجّبك المصحف؟ اضغط على النجوم وقيّمه</p>
+  <div class="stars" data-stars role="group" aria-label="تقييم من ٥ نجوم"><button type="button" data-star="1" aria-label="1 / 5">★</button><button type="button" data-star="2" aria-label="2 / 5">★</button><button type="button" data-star="3" aria-label="3 / 5">★</button><button type="button" data-star="4" aria-label="4 / 5">★</button><button type="button" data-star="5" aria-label="5 / 5">★</button></div>
+  <div class="rate-after" data-rate-after hidden>
+    <p class="rate-thanks" data-rate-thanks></p>
+    <div class="rate-feedback" data-rate-feedback hidden>
+      <label class="rate-lbl" for="rate-note">إيه اللي مش عاجبك؟ (اختياري)</label>
+      <textarea id="rate-note" data-rate-note rows="3" maxlength="500" placeholder="اكتب ملاحظتك هنا…"></textarea>
+      <button class="rate-btn sec" type="button" data-rate-save>احفظ ملاحظتك</button>
+      <p class="rate-note">ملاحظتك بتتحفظ على جهازك بس. مفيش أي بيانات بتتبعت لأي سيرفر، ومفيش حساب ولا إيميل.</p>
+    </div>
+    <div class="rate-share" data-rate-share hidden>
+      <button class="rate-btn" type="button" data-rate-share-btn>شارك التطبيق</button>
+    </div>
+  </div>
+</section>
 
 <footer>
   <p class="footline">القرآن الكريم بيشتغل بدون إنترنت بعد التحميل. <a href="/prayer-times/">مواقيت الصلاة</a> · <a href="/books/">كتب مجانية</a> · <a href="/#tools">أدوات تانية</a>.</p>
@@ -311,7 +345,7 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"القرآن الكريم","alternateName":"The Holy Quran - Audio, No Ads","url":"https://tools-library.pages.dev/quran/","applicationCategory":"ReferenceApplication","operatingSystem":"Any","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"القرآن الكريم كامل، ٦٠٤ صفحات بشكل مصحف المدينة، مع التلاوة آية آية من ٣٠ قارئًا، ويعمل بدون إنترنت بعد التحميل."}
 </script>
 <audio id="audio" preload="none"></audio>
-<script src="/quran/app.js?v=5" defer></script>
+<script src="/quran/app.js?v=6" defer></script>
 <script>
 if ("serviceWorker" in navigator) {
   var hadController = !!navigator.serviceWorker.controller;

@@ -1,8 +1,8 @@
 /* تخزين نص المصحف والخط والتلاوة على الجهاز، عشان يشتغل من غير إنترنت. */
-var CACHE = 'quran-v4';
+var CACHE = 'quran-v5';
 var CORE = [
   '/quran/',
-  '/quran/app.js?v=5',
+  '/quran/app.js?v=6',
   '/quran/data/index.json',
   '/quran/fonts/amiri-quran.woff2',
   '/assets/style.css',

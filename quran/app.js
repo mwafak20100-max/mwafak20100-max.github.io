@@ -615,7 +615,64 @@
 
   }
 
+  /* ---------- تقييم بالنجوم (محلي بالكامل، مفتاح مستقل لتطبيق القرآن) ---------- */
+  function initRating() {
+    var box = document.querySelector('[data-rate]'); if (!box) return;
+    var KEY = 'quran:rating', saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (saved && saved.stars) return;
+    box.hidden = false;
+    var stars = box.querySelectorAll('[data-star]'),
+        after = box.querySelector('[data-rate-after]'),
+        thanks = box.querySelector('[data-rate-thanks]'),
+        fb = box.querySelector('[data-rate-feedback]'),
+        sh = box.querySelector('[data-rate-share]'),
+        note = box.querySelector('[data-rate-note]'),
+        saveBtn = box.querySelector('[data-rate-save]'),
+        shareBtn = box.querySelector('[data-rate-share-btn]');
+    function paint(n) {
+      for (var i = 0; i < stars.length; i++) {
+        stars[i].classList.toggle('on', parseInt(stars[i].getAttribute('data-star'), 10) <= n);
+      }
+    }
+    for (var i = 0; i < stars.length; i++) {
+      (function (s) {
+        s.addEventListener('mouseenter', function () { paint(parseInt(s.getAttribute('data-star'), 10)); });
+        s.addEventListener('click', function () {
+          var n = parseInt(s.getAttribute('data-star'), 10);
+          paint(n);
+          try { localStorage.setItem(KEY, JSON.stringify({ stars: n, ts: Date.now() })); } catch (e) {}
+          for (var k = 0; k < stars.length; k++) stars[k].disabled = true;
+          after.hidden = false;
+          thanks.textContent = n >= 4
+            ? 'شكرًا لك! يسعدنا إن المصحف عجبك.'
+            : 'شكرًا لك، ملاحظتك بتساعدنا نحسّن التطبيق.';
+          if (n >= 4) sh.hidden = false; else fb.hidden = false;
+        });
+      })(stars[i]);
+    }
+    if (saveBtn) saveBtn.addEventListener('click', function () {
+      var v = note && note.value ? note.value.slice(0, 500) : '';
+      try {
+        var o = JSON.parse(localStorage.getItem(KEY) || '{}');
+        o.note = v; o.ts = Date.now();
+        localStorage.setItem(KEY, JSON.stringify(o));
+      } catch (e) {}
+      saveBtn.textContent = '✓ اتحفظت';
+      saveBtn.disabled = true;
+    });
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      var url = location.origin + '/quran/';
+      var data = { title: document.title, text: 'القرآن الكريم — مصحف كامل بالصوت وبدون إنترنت', url: url };
+      if (navigator.share) { navigator.share(data).catch(function () {}); }
+      else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { shareBtn.textContent = '✓ اتنسخ اللينك'; }).catch(function () {});
+      }
+    });
+  }
+
   function init() {
+    initRating();
     if (LOCAL) document.documentElement.classList.add('in-app');
     audio = $('audio');
     audio.addEventListener('ended', function () {
