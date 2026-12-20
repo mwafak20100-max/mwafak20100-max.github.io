@@ -85,8 +85,8 @@ var AD_ZONE = {
    in the same slot as the fallback. Religious pages keep the one small
    320x50 unit at the end of the page and skip Hilltop. */
 var HILLTOP = {
-  desktop: "//puzzled-society.com/b.XeVes/djGclv0yYFW-cA/Pe/m-9sukZaUAlxksPRTzcz3dNHTOcIyaOYDREOtfNyzicK1/NizNIa4hNEQi",
-  mobile: "//puzzled-society.com/b/X/Vhsgd.Gml/0rYSWOcD/ReDmk9-u-ZbUplPkNPjTSc/3RNfTTcbyKO/TecJtwNwzScb1/NEzkMrwRMIQh"
+  desktop: "//puzzled-society.com/bFX.V/sudDGol-0SY/WZca/we/m_9buYZ/UglbkoP/TQcu3RNxTmcly-OYDNELtRNpzKcg1FN/zHIT4/NEQK",
+  mobile: "//puzzled-society.com/b.XOVfs-ddG/l/0uY/WccG/fe/mc9Tu_ZvUIlhkJPRTKc/3nN/TBceyFOET-cYtkN/zrcm1iNizIMJw/MvQx"
 };
 
 function hilltopLoader(src) {
