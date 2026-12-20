@@ -178,9 +178,10 @@ function adZoneFor(viewWidth, religious) {
     if (religious) {
       box.setAttribute("data-fixed", "1");
       box.style.cssText = "max-width:320px;margin:26px auto 8px;padding:0 4px;text-align:center";
-      /* Last thing in the content, after the reader bar and every other
-         block: the banner closes the page, it never sits in the middle. */
-      host.appendChild(box);
+      /* The very last thing on the page: after the reader bar, after the
+         footer, after everything. The banner closes the page; it never sits
+         in the middle of the content. */
+      document.body.appendChild(box);
       return true;
     }
 
