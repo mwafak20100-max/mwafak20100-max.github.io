@@ -6,7 +6,7 @@ on:
   push:
     paths:
       - '.github/workflows/publish-contact.yml'
-# run 2 (rerun after the honeypot CSS fix)
+# run 3 (pick the newest bundle by updatedAt)
 permissions:
   contents: write
 jobs:
@@ -20,12 +20,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p /tmp/c
-          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'contact*.zip' -D /tmp/c --clobber
+          name=$(gh release view site-bundles -R "$GITHUB_REPOSITORY" --json assets \
+            --jq '[.assets[] | select(.name|startswith("contact"))] | sort_by(.updatedAt) | last | .name')
+          echo "newest asset: $name"
+          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p "$name" -D /tmp/c --clobber
           ls -la /tmp/c
 
       - name: Unpack
         run: |
-          newest=$(ls -t /tmp/c/contact*.zip | head -1)
+          newest=$(ls /tmp/c/*.zip | head -1)
           echo "using $newest"
           unzip -o -q "$newest" -d .
           rm -f functions/api/contact.js
