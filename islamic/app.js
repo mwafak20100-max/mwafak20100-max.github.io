@@ -180,14 +180,14 @@
       grid.innerHTML = "";
       window.NAMES.forEach(function (it, idx) {
         if (filter && it.name.replace(/[\u064B-\u0652]/g, "").indexOf(filter.replace(/[\u064B-\u0652]/g, "")) === -1) return;
-        var d = document.createElement("div");
-        d.className = "namecard";
+        var d = document.createElement("button");
+        d.type = "button";
+        d.className = "tile namecard";
         var num = ("00" + (idx + 1)).slice(-3);
         d.setAttribute("data-audio", "/islamic/audio/names/" + num + ".mp3");
         d.setAttribute("data-name", it.name);
-        d.innerHTML = '<span class="idx">' + (idx + 1) + '</span><b>' + it.name + "</b><small>" + (it.meaning || "") + "</small>"
-          + '<button class="play" type="button" data-play aria-label="تشغيل الصوت"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>';
-        d.addEventListener("click", function () { share(it.name, it.meaning || it.name); });
+        d.setAttribute("aria-label", (AR ? "تشغيل: " : "Play: ") + it.name);
+        d.innerHTML = "<b>" + it.name + "</b><span class=\"pbtn\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5z\"/></svg></span>";
         grid.appendChild(d);
       });
     }
@@ -228,11 +228,11 @@
       return i >= 0 ? all[i + 1] : null;
     }
     grid.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-play]");
-      if (!btn) return;
-      e.stopPropagation();
+      var tile = e.target.closest(".tile");
+      if (!tile) return;
+      e.preventDefault();
       playingAll = false;
-      playCard(btn.closest(".namecard"));
+      playCard(tile);
     });
     var allBtn = $("[data-play-all]");
     if (allBtn) allBtn.addEventListener("click", function () {
