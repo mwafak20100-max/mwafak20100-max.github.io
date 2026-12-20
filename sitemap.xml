@@ -10,16 +10,6 @@
     <priority>1.0</priority>
   </url>
 <url>
-    <loc>https://tools-library.pages.dev/_partials/sitenav</loc>
-    <lastmod>2026-12-20</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/_partials/sitenav-en</loc>
-    <lastmod>2026-12-20</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://tools-library.pages.dev/age-calculator/</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
