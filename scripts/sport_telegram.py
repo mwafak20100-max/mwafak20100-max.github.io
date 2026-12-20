@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "sport", "today", "today.json")
+MAP = os.path.join(ROOT, "sport", "today", "channels.json")
 STATE = os.path.join(ROOT, "sport", "today", "last-post.txt")
 PAGE = "https://tools-library.pages.dev/sport/today/"
 TZ = ZoneInfo("Africa/Cairo")
@@ -48,10 +49,16 @@ def build_message(data):
     day = datetime.fromisoformat(data["date"] + "T00:00:00+02:00")
     head = ("⚽️ <b>ماتشات النهاردة</b> — %s\n"
             "<i>المواعيد بتوقيت القاهرة</i>\n" % ar_date(day))
-    lines, order = [], []
+    # Keep the competitions in the order of the map file, then anything else.
+    try:
+        wanted = [lg["label"] for lg in json.loads(open(MAP, encoding="utf-8").read())["leagues"]]
+    except (OSError, KeyError, ValueError):
+        wanted = []
+    lines, seen = [], []
     for m in data["matches"]:
-        if m["label"] not in order:
-            order.append(m["label"])
+        if m["label"] not in seen:
+            seen.append(m["label"])
+    order = [l for l in wanted if l in seen] + [l for l in seen if l not in wanted]
     for label in order:
         rows = [m for m in data["matches"] if m["label"] == label]
         block = ["", "<b>%s</b>" % esc(label)]
@@ -71,11 +78,11 @@ def main():
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat:
-        print("error: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID are not set", file=sys.stderr)
-        return 2
+        print("::warning::TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID are not set, skipping the post")
+        return 0
     if not os.path.exists(DATA):
-        print("error: %s is missing" % DATA, file=sys.stderr)
-        return 2
+        print("::warning::%s is missing, skipping the post" % DATA)
+        return 0
 
     data = json.loads(open(DATA, encoding="utf-8").read())
     posted = open(STATE, encoding="utf-8").read().strip() if os.path.exists(STATE) else ""
@@ -95,14 +102,16 @@ def main():
     try:
         resp = json.load(urllib.request.urlopen(req, timeout=30))
     except urllib.error.HTTPError as exc:
-        print("telegram error: %s %s" % (exc.code, exc.read().decode()[:400]), file=sys.stderr)
-        return 1
+        # A refused post (bot not an admin, wrong chat) must never fail the job
+        # that publishes the page: warn and carry on.
+        print("::warning::telegram rejected the post: %s %s" % (exc.code, exc.read().decode()[:300]))
+        return 0
     except urllib.error.URLError as exc:
-        print("telegram unreachable: %s" % exc, file=sys.stderr)
-        return 1
+        print("::warning::telegram unreachable: %s" % exc)
+        return 0
     if not resp.get("ok"):
-        print("telegram refused: %s" % json.dumps(resp)[:400], file=sys.stderr)
-        return 1
+        print("::warning::telegram refused: %s" % json.dumps(resp)[:300])
+        return 0
     with open(STATE, "w", encoding="utf-8") as fh:
         fh.write(data["date"] + "\n")
     print("posted %d matches for %s" % (len(data["matches"]), data["date"]))
