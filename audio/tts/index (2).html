@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل النص إلى صوت عربي مجانًا — اسمع ونزّل ملف صوتي | مكتبة تولز</title>
+<meta name="description" content="حوّل أي نص إلى صوت عربي داخل المتصفح: الصق النص، اسمعه بصوت جهازك بالسرعة اللي تختارها، ونزّل ملف WAV على جهازك. بدون رفع، بدون حساب، ومجاني.">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css?v=2">
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/audio/tts/">
+<meta property="og:title" content="تحويل النص إلى صوت عربي مجانًا — اسمع ونزّل ملف صوتي">
+<meta property="og:description" content="الصق النص، اسمعه بصوت جهازك، ونزّل ملف WAV. كله جوه المتصفح بدون رفع.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools-library.pages.dev/audio/tts/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"قارئ النصوص — تحويل النص إلى صوت","url":"https://tools-library.pages.dev/audio/tts/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isPartOf":{"@type":"WebSite","name":"مكتبة تولز","url":"https://tools-library.pages.dev/"}}
+</script>
+<style>
+textarea#txt{width:100%;min-height:190px;padding:14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16.5px;line-height:1.8;background:#fbfcfe;color:var(--ink);resize:vertical;direction:rtl;text-align:right}
+textarea#txt:focus{outline:2px solid #c7d2fe;border-color:#93b4ff}
+.toolsrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.count{color:var(--muted);font-size:13.5px;margin-inline-start:auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+.opts label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.opts select{width:100%}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.ratebox{display:flex;align-items:center;gap:10px;margin:12px 0 0}
+.ratebox input{flex:1 1 auto;max-width:260px}
+.rateval{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;min-width:52px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.genbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0 0}
+.genbox h2{font-size:18px;margin:0 0 6px}
+.genbox p{color:var(--muted);font-size:14.5px;margin:0 0 12px;line-height:1.7}
+.status{font-size:14.5px;margin:10px 0 0;color:var(--muted)}
+.status.ok{color:var(--green);font-weight:600}
+.status.err{color:#b42318}
+#out{display:none;margin:14px 0 0}
+#out.on{display:block}
+#out audio{width:100%;margin:0 0 10px}
+.badge{display:inline-block;background:#eef4ff;color:#1d4ed8;font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 10px;margin-inline-start:6px}
+.body p{font-size:16.5px;line-height:1.9;margin:0 0 14px}
+.body li{font-size:16.5px;line-height:1.9;margin:0 0 6px}
+</style>
+</head>
+<body class="reading">
+<div class="wrap">
+<header>
+  <div class="brand"><img src="/assets/img/icon-64.png" alt="">مكتبة تولز</div>
+  <a class="langbtn" href="/audio/">المكتبة الصوتية</a>
+</header>
+
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/#tools">الأدوات</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/audio/">المكتبة الصوتية</a> / <span>قارئ النصوص</span></p>
+
+<h1>تحويل النص إلى صوت — جوه المتصفح</h1>
+<p class="lead">الصق أي نص، اسمعه بصوت جهازك، أو نزّل ملف صوتي WAV على جهازك. مفيش رفع، مفيش حساب، ومفيش حد بيشوف اللي بتكتبه.</p>
+
+<div class="card">
+  <textarea id="txt" aria-label="النص اللي عايز تحوّله لصوت" placeholder="الصق هنا النص اللي عايز تسمعه… عربي أو إنجليزي."></textarea>
+  <div class="toolsrow">
+    <button class="btn ghost" id="sample" type="button">حطّ مثال</button>
+    <button class="btn ghost" id="clear" type="button">امسح</button>
+    <span class="count" id="count">0 حرف</span>
+  </div>
+
+  <div class="opts">
+    <label>الصوت
+      <select id="voice" aria-label="اختيار الصوت"></select>
+    </label>
+    <label>السرعة
+      <span class="ratebox">
+        <input type="range" id="rate" min="0.6" max="1.8" step="0.1" value="1">
+        <span class="rateval" id="rateval">1.0×</span>
+      </span>
+    </label>
+  </div>
+
+  <div class="acts">
+    <button class="btn" id="play" type="button">استمع للنص</button>
+    <button class="btn ghost" id="stop" type="button">وقف</button>
+  </div>
+  <p class="status" id="pstatus">بيستخدم أصوات الجهاز نفسها — أوضح صوت متاح على موبايلك.</p>
+</div>
+
+<div class="genbox">
+  <h2>نزّل ملف صوتي <span class="badge">WAV</span></h2>
+  <p>لو عايز الملف على جهازك، الأداة بتولّده هنا في المتصفح بمحرّك eSpeak NG المفتوح. الصوت آلي وواضح لكن مش زي صوت الجهاز، والملف بيشتغل في أي مشغل أو برنامج مونتاج.</p>
+  <button class="btn" id="gen" type="button">ولّد ملف WAV</button>
+  <p class="status" id="gstatus">أول مرة بس بيحمّل المحرّك (حوالي 18 ميجا)، بعدها بيبقى محفوظ في المتصفح.</p>
+  <div id="out">
+    <audio id="preview" controls preload="none"></audio>
+    <a class="btn ghost" id="save" href="#" download="tools-library-tts.wav">حمّل الملف ←</a>
+  </div>
+</div>
+
+<h2 style="font-size:21px;margin:30px 0 8px">إزاي تستخدمها</h2>
+<div class="body">
+<ol>
+<li>الصق النص في الصندوق اللي فوق — مقال، ملخص، درس، أو أي كلام كتبته بنفسك.</li>
+<li>اختار الصوت والسرعة. لو جهازك فيه أكتر من صوت عربي هتلاقيهم في القائمة، وأول صوت عربي بيكون مختار تلقائيًا.</li>
+<li>اضغط «استمع للنص». لو عايز تحتفظ بالصوت، اضغط «ولّد ملف WAV» واستنى لحد ما يخلص، وبعدها زرار التحميل بيظهر.</li>
+</ol>
+</div>
+
+<h2 style="font-size:21px;margin:30px 0 8px">ليه صوتين مختلفين؟</h2>
+<div class="body">
+<p>الاستماع بيستخدم محرّك الصوت المثبّت على جهازك (على أندرويد غالبًا صوت جوجل العربي، وعلى ويندوز صوت مايكروسوفت). ده أوضح صوت وأقربه لطبيعي، وبيشتغل من غير أي تحميل.</p>
+<p>لكن المتصفحات مش بتسمح لأي صفحة إنها تسجّل الصوت اللي بتشغّله، فمفيش طريقة قانونية إن الصفحة تحفظ صوت الجهاز في ملف. عشان كده التحميل بيستخدم محرّك تاني مفتوح المصدر بيشتغل جوه الصفحة وبينتج ملف WAV مباشرة. النتيجة: تقدر تسمع بأحسن صوت، وتنزّل ملف بصوت مفهوم — والاتنين على جهازك.</p>
+</div>
+
+<h2 style="font-size:21px;margin:30px 0 8px">بيتفيد في إيه؟</h2>
+<div class="body">
+<ul>
+<li>مراجعة قبل امتحان: اسمع الملخص وأنت ماشي بدل ما تقعد تقرا.</li>
+<li>مقال أو بحث طويل: حوّله لصوت واسمعه في المواصلات.</li>
+<li>تعلم لغة: اسمع نص إنجليزي بسرعة أبطأ وبصوت واضح.</li>
+<li>محتوى: ملف WAV بينفع في فيديو، أو درس، أو رسالة صوتية.</li>
+</ul>
+</div>
+
+<h2 style="font-size:21px;margin:30px 0 8px">الخصوصية والترخيص</h2>
+<div class="body">
+<p>مفيش سيرفر بيستقبل النص. الصفحة بتشتغل بالكامل على جهازك، والنص بيفضل في المتصفح. مفيش تسجيل ولا تتبع للنص اللي بتكتبه.</p>
+<p>محرّك التحميل هو eSpeak NG (مفتوح المصدر، رخصة GPLv3)، وأصوات الاستماع ملك نظام التشغيل على جهازك. الملفات اللي بتولّدها ملكك وتقدر تستخدمها زي ما تحب.</p>
+</div>
+
+<div class="faq">
+<h2>أسئلة سريعة</h2>
+<details><summary>هل الأداة مجانية؟</summary><p>أيوه، ومفيش حد ليه حد أقصى للاستخدام اليومي.</p></details>
+<details><summary>هل النص بيتبعت لحد؟</summary><p>لا. التحويل بيحصل جوه المتصفح، والصفحة مش بتبعت النص لأي سيرفر.</p></details>
+<details><summary>ليه ملف WAV وصوته مش زي اللي سمعته؟</summary><p>لأن التحميل بيستخدم محرّك محلي مفتوح المصدر، والاستماع بيستخدم صوت جهازك. الاتنين على جهازك، بس جودة الصوت بتختلف.</p></details>
+<details><summary>بيشتغل على الموبايل؟</summary><p>أيوه على كروم وسفاري وأندرويد. لو جهازك مفيهوش صوت عربي مثبّت، التحميل لسه شغال.</p></details>
+<details><summary>أقصى طول للنص؟</summary><p>الاستماع بيشتغل مع نصوص طويلة. توليد الملف بيشتغل لحد حوالي 5000 حرف في المرة عشان الذاكرة، فلو النص أطول قسّمه جزئين.</p></details>
+</div>
+
+<p class="footline">قسم المكتبة الصوتية — مكتبة تولز. مفيش نص بيخرج من جهازك.</p>
+</div>
+
+<script>
+(function(){
+  var txt=document.getElementById('txt');
+  var countEl=document.getElementById('count');
+  var voiceSel=document.getElementById('voice');
+  var rate=document.getElementById('rate');
+  var rateval=document.getElementById('rateval');
+  var pstatus=document.getElementById('pstatus');
+  var gstatus=document.getElementById('gstatus');
+  var out=document.getElementById('out');
+  var preview=document.getElementById('preview');
+  var save=document.getElementById('save');
+  var genBtn=document.getElementById('gen');
+
+  var SAMPLE='القراءة بصوت عالي مش بديل عن القراءة، لكنها بتنجح مع الناس اللي وقتها مش كفاية. جرب تسمع الملخص ده وأنت ماشي، ولو عجبك استخدم الأداة على أي نص عندك.';
+
+  function updCount(){ countEl.textContent = txt.value.length.toLocaleString('ar-EG') + ' حرف'; }
+  txt.addEventListener('input',updCount); updCount();
+
+  document.getElementById('sample').addEventListener('click',function(){ txt.value=SAMPLE; updCount(); });
+  document.getElementById('clear').addEventListener('click',function(){ stopAll(); txt.value=''; updCount(); txt.focus(); });
+  rate.addEventListener('input',function(){ rateval.textContent=Number(rate.value).toFixed(1)+'×'; });
+
+  /* ---------- device voices ---------- */
+  var voices=[];
+  function loadVoices(){
+    if(!('speechSynthesis' in window)) return;
+    voices=window.speechSynthesis.getVoices().slice();
+    voices.sort(function(a,b){
+      var aa=(a.lang||'').toLowerCase().indexOf('ar')===0?0:1;
+      var bb=(b.lang||'').toLowerCase().indexOf('ar')===0?0:1;
+      return aa-bb;
+    });
+    voiceSel.innerHTML='';
+    if(!voices.length){
+      var o=document.createElement('option'); o.textContent='مفيش صوت مثبّت على الجهاز — استخدم التحميل'; o.value='';
+      voiceSel.appendChild(o);
+      pstatus.textContent='جهازك (أو المتصفح ده) مش فيه أصوات مثبّتة. تقدر تولّد ملف WAV من تحت.';
+      return;
+    }
+    voices.forEach(function(v,i){
+      var o=document.createElement('option'); o.value=i;
+      o.textContent=v.name+' — '+v.lang;
+      voiceSel.appendChild(o);
+    });
+    pstatus.textContent='بيستخدم أصوات الجهاز نفسها — أوضح صوت متاح على موبايلك.';
+  }
+  if('speechSynthesis' in window){
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged=loadVoices;
+  } else {
+    pstatus.textContent='المتصفح ده مش بيدعم الاستماع المباشر. تقدر تولّد ملف WAV من تحت.';
+  }
+
+  /* ---------- playback with chunks ---------- */
+  var chunks=[], idx=0, speaking=false;
+  function chunkText(t){
+    var parts=t.replace(/\s+/g,' ').trim().split(/(?<=[.!?؟।\n])\s+/);
+    var out=[], cur='';
+    parts.forEach(function(p){
+      if((cur+' '+p).length>180){ if(cur) out.push(cur); cur=p; }
+      else cur = cur? cur+' '+p : p;
+    });
+    if(cur) out.push(cur);
+    // hard-split anything still too long
+    var fin=[];
+    out.forEach(function(s){
+      while(s.length>220){ var cut=s.lastIndexOf(' ',220); if(cut<40) cut=220; fin.push(s.slice(0,cut)); s=s.slice(cut).trim(); }
+      if(s) fin.push(s);
+    });
+    return fin;
+  }
+  function speakNext(){
+    if(idx>=chunks.length){ speaking=false; pstatus.textContent='خلص النص.'; return; }
+    var u=new SpeechSynthesisUtterance(chunks[idx]);
+    var v=voices[Number(voiceSel.value)];
+    if(v){ u.voice=v; u.lang=v.lang; }
+    u.rate=Number(rate.value);
+    u.onend=function(){ idx++; speakNext(); };
+    u.onerror=function(){ idx++; speakNext(); };
+    window.speechSynthesis.speak(u);
+  }
+  function stopAll(){
+    speaking=false; idx=0; chunks=[];
+    if('speechSynthesis' in window){ try{window.speechSynthesis.cancel();}catch(e){} }
+    if(preview) { try{preview.pause();}catch(e){} }
+  }
+  document.getElementById('play').addEventListener('click',function(){
+    var t=txt.value.trim();
+    if(!t){ pstatus.textContent='اكتب أو الصق نص الأول.'; txt.focus(); return; }
+    if(!('speechSynthesis' in window)||!voices.length){ pstatus.textContent='مفيش صوت على الجهاز. استخدم «ولّد ملف WAV» تحت.'; return; }
+    stopAll();
+    chunks=chunkText(t); idx=0; speaking=true;
+    pstatus.textContent='بيقرا… ('+chunks.length+' جزء)';
+    speakNext();
+  });
+  document.getElementById('stop').addEventListener('click',function(){ stopAll(); pstatus.textContent='وقف.'; });
+
+  /* ---------- local WAV generation ---------- */
+  var modPromise=null;
+  function loadEngine(){
+    if(!modPromise){
+      modPromise=import('./espeak/espeak-ng.js').then(function(m){ return m.default || m; });
+    }
+    return modPromise;
+  }
+  function isArabic(s){ return /[\u0600-\u06FF]/.test(s); }
+
+  async function generate(text){
+    var t=(text||'').trim();
+    if(!t) throw new Error('empty');
+    if(t.length>5000) t=t.slice(0,5000);
+    var factory=await loadEngine();
+    var lang=isArabic(t)?'ar':'en';
+    var wpm=Math.round(175*Number(rate.value));
+    wpm=Math.max(80,Math.min(320,wpm));
+    var fs;
+    var mod=await factory({ arguments:['-v',lang,'-s',String(wpm),'-w','out.wav',t] });
+    fs=mod.FS;
+    var data=fs.readFile('out.wav');
+    if(!data||data.length<44) throw new Error('no-audio');
+    return new Blob([data],{type:'audio/wav'});
+  }
+
+  genBtn.addEventListener('click',async function(){
+    var t=txt.value.trim();
+    if(!t){ gstatus.textContent='اكتب أو الصق نص الأول.'; gstatus.className='status err'; txt.focus(); return; }
+    genBtn.disabled=true;
+    gstatus.className='status';
+    gstatus.textContent='بنجهّز المحرّك… أول مرة بياخد شوية وقت.';
+    var t0=Date.now();
+    try{
+      var blob=await generate(t);
+      var url=URL.createObjectURL(blob);
+      preview.src=url; save.href=url;
+      var kb=Math.round(blob.size/1024);
+      out.classList.add('on');
+      gstatus.className='status ok';
+      gstatus.textContent='الملف جاهز: '+kb+' كيلوبايت، اتحوّل في '+((Date.now()-t0)/1000).toFixed(1)+' ثانية. اضغط «حمّل الملف».';
+    }catch(e){
+      gstatus.className='status err';
+      gstatus.textContent='حصلت مشكلة في توليد الملف. جرّب نص أقصر أو حدّث الصفحة.';
+    }
+    genBtn.disabled=false;
+  });
+
+  window.TL={generate:generate,chunk:chunkText,voices:function(){return voices;}};
+})();
+</script>
+</body>
+</html>
