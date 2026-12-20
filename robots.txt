@@ -5,3 +5,4 @@ Sitemap: https://tools-library.pages.dev/sitemap.xml
 Sitemap: https://tools-library.pages.dev/sitemap-books.xml
 Sitemap: https://tools-library.pages.dev/sitemap-school.xml
 Sitemap: https://tools-library.pages.dev/audio/sitemap.xml
+Sitemap: https://tools-library.pages.dev/sitemap-sport.xml
