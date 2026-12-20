@@ -46,4 +46,4 @@ jobs:
           done
           echo "push failed after 5 attempts"; exit 1
 
-# v7 newest-bundle + audio
+# v8 tiles for the names page
