@@ -30,6 +30,11 @@
  * already covered by the one ad on the download page.
  */
 var AD_ENABLED = false;
+
+/* The religious banner stays off while Hilltop 300x100 returns an empty
+   frame: a reserved white box is worse than no banner. Turn it on once
+   that zone paints a real creative. */
+var RELIGIOUS_AD = false;
 var AD_PRO_BUTTON = false;
 
 var AD_PATHS = [
@@ -86,9 +91,11 @@ var AD_ZONE = {
    320x50 unit at the end of the page and skip Hilltop. */
 var HILLTOP = {
   desktop: "//puzzled-society.com/bFX.V/sudDGol-0SY/WZca/we/m_9buYZ/UglbkoP/TQcu3RNxTmcly-OYDNELtRNpzKcg1FN/zHIT4/NEQK",
-  /* Phones get the 300x100 unit, which now serves. A phone never gets the
-     300x250 banner, and a religious page never gets it either. */
-  mobile: "//puzzled-society.com/b.XOVfs-ddG/l/0uY/WccG/fe/mc9Tu_ZvUIlhkJPRTKc/3nN/TBceyFOET-cYtkN/zrcm1iNizIMJw/MvQx",
+  /* The 300x100 zone is approved but returns an empty frame, so a phone
+     gets the 300x250 banner that actually paints. A religious page never
+     gets the 300x250 banner: it gets the 300x100 unit only while
+     RELIGIOUS_AD is on, and off means no box at all, not an empty one. */
+  mobile: "//puzzled-society.com/bFX.V/sudDGol-0SY/WZca/we/m_9buYZ/UglbkoP/TQcu3RNxTmcly-OYDNELtRNpzKcg1FN/zHIT4/NEQK",
   religious: "//puzzled-society.com/b.XOVfs-ddG/l/0uY/WccG/fe/mc9Tu_ZvUIlhkJPRTKc/3nN/TBceyFOET-cYtkN/zrcm1iNizIMJw/MvQx"
 };
 
@@ -227,6 +234,7 @@ function adZoneFor(viewWidth, religious) {
   }
 
   function fill() {
+    if (religious && !RELIGIOUS_AD) return false;
     if (!mount()) return false;
     var slot = document.getElementById("ad-slot");
     if (!slot) return false;
