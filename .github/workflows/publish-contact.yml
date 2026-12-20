@@ -19,12 +19,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p /tmp/c
-          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'contact.zip' -D /tmp/c --clobber
+          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'contact*.zip' -D /tmp/c --clobber
           ls -la /tmp/c
 
       - name: Unpack
         run: |
-          unzip -o -q /tmp/c/contact.zip -d .
+          newest=$(ls -t /tmp/c/contact*.zip | head -1)
+          echo "using $newest"
+          unzip -o -q "$newest" -d .
           ls contact
           test -f functions/api/contact.js && echo "api ok"
           grep -c 'data-rate' islamic/index.html
