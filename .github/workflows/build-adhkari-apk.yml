@@ -41,4 +41,4 @@ jobs:
           gh release upload adhkari-apk android-adhkari/adhkari.apk -R "$GITHUB_REPOSITORY" --clobber
           ls -l android-adhkari/adhkari.apk
 
-# rebuild v3: home button, names layout, qibla + location permission
+# rebuild v5: the names page as a tile grid
