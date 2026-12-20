@@ -1,0 +1,55 @@
+name: ai-tools4
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ai-tools4.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the translate function
+        run: |
+          base64 -di > /tmp/ai4.tar.gz <<'B64'
+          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
+          B64
+          tar xzf /tmp/ai4.tar.gz -C .
+          head -5 functions/ai/api/translate.js
+      - name: Commit and push
+        run: |
+          git config user.name "mwafak20100-max"
+          git config user.email "mwafak20100@gmail.com"
+          git rm -q .github/workflows/ai-tools4.yml
+          git add -A
+          git commit -m "Translate: put the instruction in the user turn and refuse an echo"
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main || true
+            if ! git rebase origin/main; then git rebase --abort || true; sleep 8; continue; fi
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "push failed"; exit 1
