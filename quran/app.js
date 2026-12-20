@@ -393,7 +393,7 @@
 
   function pageUrl() { return 'https://mwafak-tools.pages.dev/quran/#p=' + cur; }
   function shareText() {
-    return 'القرآن الكريم - بالصوت وبدون إنترنت\n٦٠٤ صفحات بشكل مصحف المدينة، تلاوة آية آية من ٣٠ قارئًا، وبيشتغل بدون إنترنت بعد التحميل.\nمن نشر الخير كفاعله — ولك الأجر والثواب.\n' + pageUrl();
+    return 'القرآن الكريم بالصوت وبدون إنترنت\n٦٠٤ صفحات بشكل مصحف المدينة، تلاوة آية آية من ٣٠ قارئًا، وبيشتغل بدون إنترنت بعد التحميل.\nمن نشر الخير كفاعله — ولك الأجر والثواب.\n' + pageUrl();
   }
   function syncShare() {
     var u = encodeURIComponent(pageUrl());
@@ -429,7 +429,7 @@
     document.body.removeChild(ta);
   }
   function share() {
-    var data = { title: 'القرآن الكريم - بالصوت وبدون إنترنت', text: shareText(), url: pageUrl() };
+    var data = { title: 'القرآن الكريم بالصوت وبدون إنترنت', text: shareText(), url: pageUrl() };
     if (navigator.share) navigator.share(data).catch(function () { copyLink(); });
     else copyLink();
   }
@@ -439,14 +439,55 @@
   function loadAd() {
     var home = $('adhome');
     if (!home) return;
-    if (!/(^|\.)pages\.dev$/.test(location.hostname) || !navigator.onLine) { home.hidden = true; return; }
-    home.hidden = false;
-    if (document.getElementById('adslot-loaded')) return;
-    var s = document.createElement('script');
-    s.id = 'adslot-loaded';
-    s.src = '/assets/adslot.js?v=13';
-    s.defer = true;
-    document.body.appendChild(s);
+    if (!navigator.onLine) { home.hidden = true; return; }
+    if (/(^|\.)pages\.dev$/.test(location.hostname)) {
+      home.hidden = false;
+      if (document.getElementById('adslot-loaded')) return;
+      var s = document.createElement('script');
+      s.id = 'adslot-loaded';
+      s.src = '/assets/adslot.js?v=13';
+      s.defer = true;
+      document.body.appendChild(s);
+      return;
+    }
+    if (LOCAL) { appAd(home); return; }
+    home.hidden = true;
+  }
+
+  /* إعلان التطبيق: نفس البانر الصغير تحت الصفحة، وبس لما يكون فيه إنترنت. */
+  function appAd(home) {
+    if (home.getAttribute('data-ad') === 'on') { return; }
+    home.setAttribute('data-ad', 'on');
+    var slot = $('ad-slot');
+    if (!slot) { home.hidden = true; return; }
+    var key = '21950d481f07bec2c03ace3a24223dc7';
+    var conf = document.createElement('script');
+    conf.type = 'text/javascript';
+    conf.text = "atOptions = {'key':'" + key + "','format':'iframe','height':50,'width':320,'params':{}};";
+    slot.appendChild(conf);
+    var tag = document.createElement('script');
+    tag.type = 'text/javascript';
+    tag.setAttribute('data-cfasync', 'false');
+    tag.src = 'https://bauval.org/22/' + key;
+    var realWrite = document.write, realWriteln = document.writeln, restored = false;
+    function restore() {
+      if (restored) return;
+      restored = true;
+      document.write = realWrite;
+      document.writeln = realWriteln;
+    }
+    document.write = document.writeln = function (html) { slot.insertAdjacentHTML('beforeend', String(html)); };
+    tag.onload = restore;
+    tag.onerror = restore;
+    setTimeout(restore, 5000);
+    slot.appendChild(tag);
+    var looks = 0;
+    var watcher = setInterval(function () {
+      if (slot.querySelector('iframe, img, ins, object, embed')) { clearInterval(watcher); return; }
+      looks++;
+      if (looks === 6) home.hidden = true;
+      if (looks >= 60) clearInterval(watcher);
+    }, 800);
   }
 
   /* ---------- الربط ---------- */
@@ -564,6 +605,7 @@
   }
 
   function init() {
+    if (LOCAL) document.documentElement.classList.add('in-app');
     audio = $('audio');
     audio.addEventListener('ended', function () {
       if (!playing) return;
