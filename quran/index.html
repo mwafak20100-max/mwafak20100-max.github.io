@@ -311,6 +311,15 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"القرآن الكريم","alternateName":"The Holy Quran - Audio, No Ads","url":"https://mwafak-tools.pages.dev/quran/","applicationCategory":"ReferenceApplication","operatingSystem":"Any","inLanguage":["ar","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"القرآن الكريم كامل، ٦٠٤ صفحات بشكل مصحف المدينة، مع التلاوة آية آية من ٣٠ قارئًا، ويعمل بدون إنترنت بعد التحميل."}
 </script>
 <audio id="audio" preload="none"></audio>
-<script src="/quran/app.js?v=4" defer></script>
+<script src="/quran/app.js?v=5" defer></script>
+<script>
+if ("serviceWorker" in navigator) {
+  var hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!hadController) { hadController = true; return; }
+    location.reload();
+  });
+}
+</script>
 </body>
 </html>
