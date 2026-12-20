@@ -43,27 +43,21 @@
   .q-wrap .q-meta{display:flex}
 }
 /* ---------- شريط الأدوات ---------- */
-.q-tools{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
-  border:1px solid var(--line);border-radius:12px;padding:6px;margin:8px 0 0;box-shadow:0 4px 14px rgba(17,24,39,.06)}
-.q-row{display:flex;align-items:center;gap:6px}
-.q-row+.q-row{margin-top:7px}
-.q-nav{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0}
-.q-nav button{height:40px;min-width:40px;padding:0 10px;border-radius:11px;border:1px solid #d7dbe3;background:#fbfcfe;
-  font:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;color:var(--ink);white-space:nowrap}
-.q-nav button:active{background:#eef2f9}
-.q-pg{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;
-  height:40px;border-radius:11px;border:1px solid #e6e9ef;background:#fff;font-size:13.5px;color:var(--muted);cursor:pointer}
-.q-pg b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
-.q-zoom{display:flex;gap:4px}
-.q-zoom button{width:34px;height:40px;padding:0;border-radius:11px;border:1px solid #d7dbe3;background:#fbfcfe;
-  font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#374151;line-height:1}
-.q-chips{display:flex;gap:5px;overflow:visible}
-.q-chip{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  height:46px;padding:0 4px;border-radius:11px;border:1px solid #e6e9ef;background:#fff;font:inherit;
-  font-size:11.5px;font-weight:600;color:#374151;cursor:pointer;line-height:1.1}
-.q-chip i{font-style:normal;font-size:15px;line-height:1}
-.q-chip:active{background:#eef2f9}
-.q-chip.on{background:#eef4ff;border-color:#bfd3ff;color:#1d4ed8}
+.q-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;
+  background:rgba(249,242,223,.98);backdrop-filter:blur(8px);border-bottom:1px solid #dcc79b;
+  margin:0 0 4px;padding:4px 2px;min-height:42px}
+.q-menu-btn{width:38px;height:34px;border-radius:9px;border:1px solid #d9be8a;background:#fff8e6;
+  font:inherit;font-size:17px;line-height:1;color:#6b4a16;cursor:pointer}
+.q-top-surah{flex:1 1 auto;text-align:center;font-size:13.5px;font-weight:700;color:#5f3d0d;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-top-pg{height:34px;padding:0 10px;border-radius:9px;border:1px solid #d9be8a;background:#fff8e6;
+  font:inherit;font-size:13px;font-weight:700;color:#5f3d0d;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q-top-pg b{font-size:14px}
+/* وضع القراءة: العنوان والمسار والإحصائيات والأدوات بتختفي على الموبايل */
+@media (max-width:639px){
+  .q-wrap header,.q-wrap .crumbs,.q-wrap h1,.q-wrap .q-sub,.q-wrap .q-en,.q-wrap .q-meta,.q-wrap .lead{display:none}
+  .q-wrap{padding:0 5px 10px}
+}
 /* ---------- صفحة المصحف ---------- */
 .q-wrap{padding-left:6px;padding-right:6px}
 .q-stage{margin:6px 0 0}
@@ -72,12 +66,12 @@
 .mp-frame{position:relative;display:flex;flex-direction:column;min-height:var(--pageh,520px);
   border:1.5px solid #c9a86a;border-radius:5px;background:#f9f2df;padding:3px 5px 4px}
 .mp-frame:before{content:"";position:absolute;inset:2px;border:1px solid #e0cda4;border-radius:3px;pointer-events:none}
-.mp-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;
-  font-size:11.5px;line-height:1.3;color:#6b4a16;border-bottom:1px solid #dcc79b;padding:0 2px 3px;margin-bottom:4px}
+.mp-head{position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  min-height:26px;font-size:12px;line-height:1.3;color:#6b4a16;background:#f9f2df;border-bottom:1px solid #dcc79b;padding:0 2px 3px;margin-bottom:5px}
 .mp-head .mp-surah{font-weight:700;font-size:12.5px}
 .mp-head .mp-pg{font-weight:700;color:#7a4a12;border:1px solid #d9be8a;border-radius:999px;padding:0 7px;background:#f3e6c6;font-variant-numeric:tabular-nums}
 .mp-head .mp-juz{font-weight:600;letter-spacing:.01em}
-.mp-body{font-family:'Amiri Quran','Traditional Arabic',serif;font-size:var(--qfs,21px);line-height:1.72;
+.mp-body{position:relative;z-index:1;font-family:'Amiri Quran','Traditional Arabic',serif;font-size:var(--qfs,21px);line-height:1.72;
   text-align:justify;text-align-last:justify;color:#17181a;word-spacing:0;overflow-wrap:break-word}
 .mp-ayah{white-space:normal}
 .mp-num{display:inline-flex;align-items:center;justify-content:center;width:2.9em;height:2.9em;
@@ -165,27 +159,10 @@
 <h1>القرآن الكريم</h1>
 <p class="q-sub">بالصوت وبدون إعلانات</p>
 
-<div class="q-tools">
-  <div class="q-row">
-    <div class="q-nav">
-      <button type="button" id="prev" aria-label="الصفحة السابقة" title="الصفحة السابقة">›</button>
-      <button type="button" class="q-pg" id="pginfo" aria-label="انتقل لصفحة"><b id="pgnum">١</b> من ٦٠٤</button>
-      <button type="button" id="next" aria-label="الصفحة التالية" title="الصفحة التالية">‹</button>
-    </div>
-    <div class="q-zoom">
-      <button type="button" id="zoomin" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
-      <button type="button" id="zoomout" aria-label="تصغير الخط" title="تصغير الخط">A−</button>
-    </div>
-  </div>
-  <div class="q-row">
-    <div class="q-chips">
-      <button type="button" class="q-chip" id="markbtn"><i>🔖</i>العلامة</button>
-      <button type="button" class="q-chip" id="surahbtn"><i>☰</i>السور</button>
-      <button type="button" class="q-chip" id="juzbtn"><i>۞</i>الأجزاء</button>
-      <button type="button" class="q-chip" id="pagebtn"><i>#</i>صفحة</button>
-      <button type="button" class="q-chip" id="sharebtn"><i>↗</i>مشاركة</button>
-    </div>
-  </div>
+<div class="q-top">
+  <button type="button" class="q-menu-btn" id="menubtn" aria-label="القائمة والأدوات" title="القائمة">☰</button>
+  <span class="q-top-surah" id="topsurah">سورة الفاتحة</span>
+  <button type="button" class="q-top-pg" id="toppg" aria-label="انتقل لصفحة"><b id="pgnum">١</b> / ٦٠٤</button>
 </div>
 
 <main class="q-stage" id="stage">
@@ -242,6 +219,24 @@
 <footer>
   <p class="footline">القرآن الكريم بيشتغل بدون إنترنت بعد التحميل. <a href="/prayer-times/">مواقيت الصلاة</a> · <a href="/books/">كتب مجانية</a> · <a href="/#tools">أدوات تانية</a>.</p>
 </footer>
+</div>
+
+<div class="sheet" id="sheetmenu" role="dialog" aria-modal="true" aria-label="القائمة">
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card">
+    <div class="sheet-head"><h2>القائمة</h2><button type="button" class="sheet-x" data-close="1" aria-label="إغلاق">✕</button></div>
+    <div class="grid2">
+      <button type="button" id="surahbtn">فهرس السور</button>
+      <button type="button" id="juzbtn">فهرس الأجزاء</button>
+      <button type="button" id="pagebtn">الانتقال لصفحة</button>
+      <button type="button" id="markbtn">العلامة</button>
+      <button type="button" id="sharebtn">مشاركة</button>
+      <button type="button" id="prev">الصفحة السابقة</button>
+      <button type="button" id="next">الصفحة التالية</button>
+      <button type="button" id="zoomin">تكبير الخط +</button>
+      <button type="button" id="zoomout">تصغير الخط −</button>
+    </div>
+  </div>
 </div>
 
 <!-- لوحة السور -->

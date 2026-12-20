@@ -103,7 +103,9 @@
     }
     var first = list[0];
     var g0 = offsets[first[0] - 1] + first[1] - 1;
-    $('headsurah').textContent = 'سورة ' + idx.surahs[first[0] - 1].name;
+    var sname = 'سورة ' + idx.surahs[first[0] - 1].name;
+    $('headsurah').textContent = sname;
+    $('topsurah').textContent = sname;
     $('headjuz').textContent = 'الجزء ' + ar(juzOfGi(g0)) + ' · الحزب ' + ar(hizbOfGi(g0));
     $('headpg').textContent = ar(n);
 
@@ -136,6 +138,7 @@
     n = Math.max(1, Math.min(PAGE_MAX, parseInt(n, 10) || 1));
     cur = n;
     $('pgnum').textContent = ar(n);
+    if ($('toppg')) $('toppg').setAttribute('aria-label', 'صفحة ' + ar(n) + ' من ٦٠٤');
     try { localStorage.setItem('quran.page', String(n)); } catch (e) {}
     if (history.replaceState) history.replaceState(null, '', '#p=' + n);
     loadPageText(n).then(function (list) {
@@ -169,24 +172,20 @@
     var frame = document.querySelector('.mp-frame');
     if (!body || !frame) return;
     var head = document.querySelector('.mp-head');
-    var foot = document.querySelector('.mp-foot');
     var cs = getComputedStyle(frame);
     var pageh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pageh')) || 0;
     var base = pageh > 0 ? pageh : frame.clientHeight;
     var avail = base - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0)
-      - (head ? head.offsetHeight : 0) - (foot ? foot.offsetHeight : 0) - 10;
+      - (head ? head.offsetHeight : 0) - 10;
     if (avail < 80) return;
-    var fs = 22, i, h, next;
-    body.style.setProperty('--qfs', fs + 'px');
-    for (i = 0; i < 6; i++) {
-      h = body.scrollHeight;
-      if (!h) break;
-      next = fs * (avail / h);
-      next = Math.max(22, Math.min(40, next));
-      if (Math.abs(next - fs) < 0.5) { fs = next; break; }
-      fs = next;
-      body.style.setProperty('--qfs', fs.toFixed(1) + 'px');
+    /* أكبر خط بيخلّي النص يدخل الصفحة: بحث ثنائي بين ٢٠ و٤٨ بكسل */
+    var lo = 20, hi = 48, best = 0, mid, i;
+    for (i = 0; i < 7; i++) {
+      mid = (lo + hi) / 2;
+      body.style.setProperty('--qfs', mid.toFixed(1) + 'px');
+      if (body.scrollHeight <= avail) { best = mid; lo = mid; } else { hi = mid; }
     }
+    var fs = best > 0 ? best : 22;
     body.style.setProperty('--qfs', (fs * scale).toFixed(1) + 'px');
   }
 
@@ -488,18 +487,20 @@
   /* ---------- الربط ---------- */
 
   function bind() {
-    $('prev').addEventListener('click', function () { goPage(cur - 1); });
-    $('next').addEventListener('click', function () { goPage(cur + 1); });
+    $('prev').addEventListener('click', function () { closeSheets(); goPage(cur - 1); window.scrollTo({ top: 0 }); });
+    $('next').addEventListener('click', function () { closeSheets(); goPage(cur + 1); window.scrollTo({ top: 0 }); });
     $('zoomin').addEventListener('click', function () { setScale(scale + 0.1); });
     $('zoomout').addEventListener('click', function () { setScale(scale - 0.1); });
 
-    $('pginfo').addEventListener('click', function () {
+    $('menubtn').addEventListener('click', function () { openSheet('sheetmenu'); });
+    $('toppg').addEventListener('click', function () {
       openSheet('sheetpage');
       var i = $('pageinput');
       i.value = '';
       setTimeout(function () { i.focus(); }, 80);
     });
     $('pagebtn').addEventListener('click', function () {
+      closeSheets();
       openSheet('sheetpage');
       var i = $('pageinput');
       i.value = '';
@@ -514,10 +515,10 @@
       if (e.key === 'Enter') $('pagego').click();
     });
 
-    $('surahbtn').addEventListener('click', function () { openSheet('sheetsurah'); });
-    $('juzbtn').addEventListener('click', function () { openSheet('sheetjuz'); });
-    $('markbtn').addEventListener('click', function () { showMark(); openSheet('sheetmark'); });
-    $('sharebtn').addEventListener('click', function () { syncShare(); openSheet('sheetshare'); });
+    $('surahbtn').addEventListener('click', function () { closeSheets(); openSheet('sheetsurah'); });
+    $('juzbtn').addEventListener('click', function () { closeSheets(); openSheet('sheetjuz'); });
+    $('markbtn').addEventListener('click', function () { closeSheets(); showMark(); openSheet('sheetmark'); });
+    $('sharebtn').addEventListener('click', function () { closeSheets(); syncShare(); openSheet('sheetshare'); });
 
     document.addEventListener('click', function (e) {
       var t = e.target;
