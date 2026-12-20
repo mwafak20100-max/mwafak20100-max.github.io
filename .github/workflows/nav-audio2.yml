@@ -1,0 +1,65 @@
+name: nav-audio
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nav-audio2.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the audio section to the site nav
+        run: |
+          cat > /tmp/nav_audio.py <<'PY'
+          import os, re
+
+          NAV = re.compile(r'<nav class="sitenav"[^>]*>.*?</nav>', re.S)
+
+          def patch(match):
+              block = match.group(0)
+              if '/audio/' in block:
+                  return block
+              english = ('Templates' in block) or ('/en/#tools' in block)
+              label = 'Audio' if english else 'الصوتيات'
+              anchor = '<a href="/audio/">' + label + '</a>'
+              m = re.search(r'<a href="/(en/)?#(tools|programs)"', block)
+              if m:
+                  return block[:m.start()] + anchor + '\n' + block[m.start():]
+              idx = block.rfind('</a>')
+              return block[:idx + 4] + '\n' + anchor + block[idx + 4:]
+
+          changed = 0
+          for root, dirs, files in os.walk('.'):
+              if root.startswith('./.git'):
+                  continue
+              for name in files:
+                  if not name.endswith('.html'):
+                      continue
+                  path = os.path.join(root, name)
+                  with open(path, encoding='utf-8') as f:
+                      src = f.read()
+                  if '<nav class="sitenav"' not in src:
+                      continue
+                  out = NAV.sub(patch, src)
+                  if out != src:
+                      with open(path, 'w', encoding='utf-8') as f:
+                          f.write(out)
+                      changed += 1
+          print('pages updated:', changed)
+          PY
+          python3 /tmp/nav_audio.py
+          git config user.name "mwafak20100-max"
+          git config user.email "mwafak20100@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Add the audio section to the site nav"
+          for i in 1 2 3 4 5; do
+            git fetch origin main || true
+            git rebase origin/main || git rebase --abort || true
+            if git push; then echo pushed; exit 0; fi
+            sleep 6
+          done
+          echo push failed; exit 1
