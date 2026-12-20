@@ -1,0 +1,38 @@
+/* AI tool pages. One small stylesheet on top of /assets/style.css so the
+   pages keep the same look as the rest of the site. */
+.aiwrap{max-width:760px}
+.aiwrap textarea{width:100%;min-height:200px;padding:14px;border:1px solid var(--line);
+  border-radius:12px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;
+  line-height:1.7;resize:vertical;display:block}
+.aiwrap textarea:focus{outline:2px solid #bfd3ff;border-color:var(--blue)}
+.aimeta{display:flex;gap:12px;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:14px}
+.aicount{font-variant-numeric:tabular-nums}
+.aicount.over{color:#b42318;font-weight:600}
+.aiactions{display:flex;gap:10px;flex-wrap:wrap}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.aiout{margin-top:16px}
+.aiout .res{white-space:pre-wrap;font-size:16px;line-height:1.8;color:var(--ink)}
+.aiout .res:empty{display:none}
+.aierr{margin-top:14px;background:#fff5f4;border:1px solid #f3b3ab;color:#8a1f11;
+  border-radius:10px;padding:12px 14px;font-size:15px}
+.aierr[hidden]{display:none}
+.aiok{margin-top:14px;background:#f1fbf4;border:1px solid #b7e0c4;color:#0d5b2b;
+  border-radius:10px;padding:12px 14px;font-size:15px}
+.aiok[hidden]{display:none}
+.aitools{display:grid;grid-template-columns:1fr;gap:14px;margin:20px 0 0}
+@media (min-width:680px){.aitools{grid-template-columns:1fr 1fr}}
+.aitool{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:18px;text-decoration:none;color:var(--ink)}
+.aitool:hover{border-color:#c7d5f5}
+.aitool b{display:block;font-size:17px;margin-bottom:6px}
+.aitool span{color:var(--muted);font-size:15px}
+.ainote{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  margin:18px 0 0;font-size:15px;color:#374151}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #c9d4ea;border-top-color:var(--blue);
+  border-radius:50%;animation:aispin .7s linear infinite;vertical-align:-2px;margin-inline-end:8px}
+@keyframes aispin{to{transform:rotate(360deg)}}
+@media (max-width:420px){
+  .aiwrap textarea{min-height:170px;font-size:16px}
+  .aiactions .btn{width:100%;text-align:center}
+}

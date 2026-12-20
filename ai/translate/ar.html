@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ترجم بين العربي والإنجليزي — ترجمة بنفس المعنى | مكتبة تولز</title>
+<link rel="icon" href="/assets/img/icon-64.png">
+<meta name="description" content="ترجم فقرة بين العربي والإنجليزي بموديل ذكاء اصطناعي. مجاني، من غير حساب، ومفيش نص بيتخزن على الموقع.">
+<link rel="stylesheet" href="/assets/style.css?v=2">
+<link rel="stylesheet" href="/ai/ai.css">
+<link rel="canonical" href="https://tools-library.pages.dev/ai/translate/ar">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/ai/translate/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/ai/translate/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/ai/translate/">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مكتبة تولز">
+<meta property="og:title" content="ترجم بين العربي والإنجليزي">
+<meta property="og:description" content="ترجم فقرة بين العربي والإنجليزي بموديل ذكاء اصطناعي. مجاني، من غير حساب، ومفيش نص بيتخزن.">
+<meta property="og:url" content="https://tools-library.pages.dev/ai/translate/ar">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication",
+"name":"ترجمة نص","url":"https://tools-library.pages.dev/ai/translate/ar",
+"description":"ترجم فقرة بين العربي والإنجليزي بموديل ذكاء اصطناعي.",
+"applicationCategory":"UtilitiesApplication","operatingSystem":"أي جهاز عليه متصفح حديث",
+"isAccessibleForFree":true,"inLanguage":["ar","en"],
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<div class="wrap aiwrap">
+  <header>
+    <div class="brand"><img src="/assets/img/icon-64.png" alt="مكتبة تولز">مكتبة تولز</div>
+    <a class="langbtn" href="/ai/translate/" hreflang="en" lang="en">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">كتب</a>
+<a href="/islamic-books/">كتب إسلامية</a>
+<a href="/school/">كتب مدرسة</a>
+<a href="/learn/">تعلّم</a>
+<a href="/research/">أبحاث</a>
+<a href="/templates/">نماذج</a>
+<a href="/ar/codes/">أكواد التشغيل</a>
+<a href="/audio/">صوت</a>
+<a href="/sport/">رياضة</a>
+<a href="/en/#tools">أدوات</a>
+<a href="/en/#programs">برامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/ai/ar">أدوات الذكاء الاصطناعي</a> / <span>ترجمة</span></p>
+
+  <main>
+    <h1>ترجم بين العربي والإنجليزي.</h1>
+    <p class="lead">الصق لحد ٢٠٠٠ حرف وهيرجعلك ترجمة بتحافظ على المعنى والروح، مش ترجمة
+    كلمة بكلمة. مجاني، من غير حساب، ومفيش حاجة بتتخزن على الموقع.</p>
+
+    <div class="card">
+      <form id="aiform" data-endpoint="/ai/api/translate" data-max="2000">
+        <textarea id="txt" maxlength="2400" dir="auto" placeholder="الصق النص المطلوب ترجمته هنا…" aria-label="النص المطلوب ترجمته"></textarea>
+        <div class="aimeta">
+          <label class="aicount" for="dir" style="display:flex;gap:8px;align-items:center">
+            <span>الاتجاه</span>
+            <select id="dir" aria-label="اتجاه الترجمة">
+              <option value="auto" selected>اكتشف لوحدك</option>
+              <option value="ar-en">عربي ← إنجليزي</option>
+              <option value="en-ar">إنجليزي ← عربي</option>
+            </select>
+          </label>
+          <span class="aicount" id="count">٠ / ٢٠٠٠</span>
+          <div class="aiactions">
+            <button class="btn ghost" type="button" id="clear">امسح</button>
+            <button class="btn" type="submit" id="go">ترجم</button>
+          </div>
+        </div>
+      </form>
+      <div class="aierr" id="err" hidden></div>
+    </div>
+
+    <div class="card aiout" id="out" hidden>
+      <h2 style="font-size:19px;margin:0 0 10px">الترجمة</h2>
+      <div class="res" id="res"></div>
+      <div class="aiactions" style="margin-top:16px">
+        <button class="btn ghost" type="button" id="copy">انسخ</button>
+      </div>
+    </div>
+
+    <div class="ainote">
+      <b>النص بيروح فين:</b> بيتبعت لموديل الذكاء الاصطناعي بتاع Cloudflare يترجم، ويرجع
+      للصفحة تاني. الموقع مش بيخزن أي حاجة: لا نص، ولا حساب، ولا كوكيز. والترجمة الآلية
+      مسودة، فخلي حد يراجعها قبل أي ورقة رسمية.
+    </div>
+
+    <section class="faq">
+      <h2>أسئلة الناس بتسألها</h2>
+      <details><summary>بيترجم أي لغات؟</summary><p>عربي وإنجليزي، الاتجاهين. سيب الاتجاه على "اكتشف لوحدك" والأداة تعرف اللغة من النص نفسه.</p></details>
+      <details><summary>الترجمة مضبوطة ١٠٠٪؟</summary><p>بتحافظ على المعنى والروح، وده اللي بتحتاجه في رسالة أو مقال. لكنها مش ترجمة معتمدة: عقد أو شهادة أو ورقة قانونية محتاجة مترجم بشري.</p></details>
+      <details><summary>النص يكون طوول قد إيه؟</summary><p>٢٠٠٠ حرف في المرة، يعني حوالي ٣٠٠ كلمة. لو المستند طويل، قسّمه فقرات وترجم فقرة فقرة.</p></details>
+      <details><summary>النص بيتحفظ؟</summary><p>مش على الموقع. بيروح للموديل عشان يطلع الإجابة وخلاص، ومفيش قاعدة بيانات ولا لوج بيكتبه الموقع هنا.</p></details>
+      <details><summary>ليه فيه حد يومي؟</summary><p>الموقع شغال على حصة Cloudflare المجانية. لما حصة اليوم تخلص الصفحة بتقولك، والأداة ترجع تشتغل تاني يوم.</p></details>
+    </section>
+
+    <p style="margin:22px 0 0"><b>كمان:</b> <a href="/ai/summarize/ar">لخّص نص طويل</a></p>
+  </main>
+
+  <footer>
+    <span>أدوات مجانية. <a href="/ai/ar">أدوات الذكاء الاصطناعي</a>. <a href="/privacy-ar">الخصوصية</a></span>
+  </footer>
+</div>
+<script src="/ai/ai.js"></script>
+</body>
+</html>
