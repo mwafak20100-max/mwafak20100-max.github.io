@@ -1,6 +1,7 @@
 name: publish-islamic
-# ينشر مجلد islamic/ من الحزمة islamic.zip على إصدار site-bundles،
-# ويضيف صفحاته لملف sitemap.xml لو مش موجودة.
+# ينشر مجلد islamic/ ومشروع الأندرويد android-adhkari/ من الحزمة islamic.zip
+# اللي على إصدار site-bundles. بيكوميت الملفات بتاعته بس، وبيعيد المحاولة
+# لو حد تاني كان بيكتب على الريبو في نفس اللحظة.
 on:
   workflow_dispatch:
   push:
@@ -25,38 +26,18 @@ jobs:
       - name: Unpack into the repository
         run: |
           for f in $(ls /tmp/i/*.zip | sort); do unzip -o -q "$f" -d .; done
-          ls islamic
           find islamic -name '*.html' | wc -l
+          find android-adhkari -type f | wc -l
 
-      - name: Add the new pages to the sitemap
-        run: |
-          python3 - <<'PY'
-          import os, re, datetime
-          s = open('sitemap.xml', encoding='utf-8').read()
-          have = set(re.findall(r'<loc>([^<]+)</loc>', s))
-          today = datetime.date.today().isoformat()
-          add = []
-          for root, dirs, files in os.walk('islamic'):
-              if 'index.html' not in files:
-                  continue
-              u = 'https://mwafak-tools.pages.dev/' + root.replace(os.sep, '/') + '/'
-              if u in have:
-                  continue
-              add.append('  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>' % (u, today))
-          if add:
-              s = s.replace('</urlset>', '\n'.join(add) + '\n</urlset>')
-              open('sitemap.xml', 'w', encoding='utf-8').write(s)
-          print('sitemap entries added:', len(add))
-          PY
-
-      - name: Commit
+      - name: Commit only these files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Publish the Adhkari app pages" || echo "nothing to commit"
-          for i in 1 2 3 4 5 6; do
-            if git pull --rebase --autostash origin main && git push; then echo "pushed on attempt $i"; exit 0; fi
-            sleep 10
+          git add islamic android-adhkari .github
+          git commit -m "Publish the Adhkari app pages and Android project" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
           done
-          echo "push failed after retries"; exit 1
+          echo "push failed after 5 attempts"; exit 1
