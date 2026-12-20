@@ -4,12 +4,15 @@
  * The text is read by a Workers AI model through the AI binding and is never
  * stored. Only a per-day counter is kept, see _lib.js.
  *
- * The instruction goes in the user turn, right above the text, because the
- * small models otherwise answer with the original text instead of a
- * translation. The direction is decided here, not by the model. */
+ * Two rules this file enforces on its own, because a small model will not:
+ *   - the instruction goes in the user turn, right above the text, otherwise
+ *     the model answers with the original text instead of a translation;
+ *   - a country or a nationality that the original never mentions must not
+ *     appear in the translation. When it does, the model gets one more try and
+ *     then the visitor is told to try again. */
 import {
   MAX_TRANSLATE_CHARS, cleanText, readBody, takeQuota, runModel, aiFailure,
-  originAllowed, fail, reply
+  addedPlaces, originAllowed, fail, reply
 } from "./_lib.js";
 
 /* Translation runs on the bigger OpenAI open-weights model: the small llama
@@ -23,8 +26,12 @@ const SYSTEM = [
   "You are a translator.",
   "You translate the text the user sends into the language they ask for.",
   "Never repeat the original text. Output the translation only: no notes, no title, no quotes around it.",
-  "Keep names, numbers, dates and amounts unchanged, and keep the tone of the original."
+  "Keep names, numbers, dates and amounts unchanged, and keep the tone of the original.",
+  "Translate only what the original says. Never add a fact, an explanation, a place, a country or a nationality that is not in the original.",
+  "If the original does not name a country, the translation must not name one."
 ].join(" ");
+
+const STRICT = " The last attempt named a country the original does not contain. Do not name any country, place or nationality that is not in the original text.";
 
 /* Arabic letters share of the non-space characters. Above a third, the text
    is Arabic for our purposes; below, it is treated as English. */
@@ -39,6 +46,13 @@ function targetFor(dir, text) {
   if (dir === "ar-en") return "English";
   if (dir === "en-ar") return "Arabic";
   return looksArabic(text) ? "English" : "Arabic";
+}
+
+function ask(env, text, target, strict) {
+  return runModel(env, [
+    { role: "system", content: SYSTEM + (strict ? STRICT : "") },
+    { role: "user", content: "Translate the text between the lines into " + target + ".\n\n---\n" + text + "\n---" }
+  ], 520, TRANSLATE_MODELS);
 }
 
 export async function onRequestPost(context) {
@@ -69,17 +83,24 @@ export async function onRequestPost(context) {
         : "This visitor has used today's free runs.");
   }
 
-  const result = await runModel(env, [
-    { role: "system", content: SYSTEM },
-    { role: "user", content: "Translate the text between the lines into " + target + ".\n\n---\n" + text + "\n---" }
-  ], 520, TRANSLATE_MODELS);
-
+  let result = await ask(env, text, target, false);
   if (!result.text) return aiFailure(result);
 
-  /* A model that hands the original back is not a translation: say so rather
-     than showing the visitor their own text. */
+  /* A model that hands the original back is not a translation. */
   const same = result.text.replace(/\s+/g, " ").trim() === text.replace(/\s+/g, " ").trim();
   if (same) return fail("ai", 502, "The model returned the original text.");
+
+  /* One more try when a country or a nationality was invented. */
+  let added = addedPlaces(text, result.text);
+  if (added.length) {
+    const second = await ask(env, text, target, true);
+    if (!second.text) return fail("retry", 502, "The model added a place that is not in the text.");
+    added = addedPlaces(text, second.text);
+    if (added.length) {
+      return fail("retry", 502, "The model added a place that is not in the text.");
+    }
+    result = second;
+  }
 
   return reply({ ok: true, text: result.text, dir: dir, target: target, left: quota.left });
 }

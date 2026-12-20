@@ -19,7 +19,7 @@ export const MAX_TRANSLATE_CHARS = 2000;
    free daily neurons. */
 export const LIMITS = {
   summarize: { perVisitor: 10, site: 150 },
-  translate: { perVisitor: 3, site: 40 }
+  translate: { perVisitor: 5, site: 40 }
 };
 export const MAX_BODY_BYTES = 24000;
 
@@ -188,6 +188,182 @@ function tidy(text) {
     .replace(/```$/i, "")
     .trim()
     .slice(0, 4000);
+}
+
+
+/* ---------- countries the model must not invent ---------- *
+ *
+ * The site is read in Arabic and English and it must not look as if it makes
+ * a claim about a country the original text never mentioned. A translation may
+ * keep a country the original names, in either language; it may never add one.
+ * Each row holds the English and the Arabic forms of one country. A match
+ * counts only as a whole word. */
+const COUNTRY_GROUPS = [
+  ["Egypt", "Egyptian", "مصر", "مصري"],
+  ["Saudi Arabia", "Saudi", "السعودية", "المملكة العربية السعودية", "سعودي"],
+  ["United Arab Emirates", "Emirati", "الإمارات", "الإمارات العربية المتحدة", "إماراتي"],
+  ["Qatar", "Qatari", "قطر", "قطري"],
+  ["Kuwait", "Kuwaiti", "الكويت", "كويتي"],
+  ["Bahrain", "Bahraini", "البحرين", "بحريني"],
+  ["Oman", "Omani", "عمان", "سلطنة عمان", "عماني"],
+  ["Jordan", "Jordanian", "الأردن", "أردني"],
+  ["Lebanon", "Lebanese", "لبنان", "لبناني"],
+  ["Syria", "Syrian", "سوريا", "سوري"],
+  ["Iraq", "Iraqi", "العراق", "عراقي"],
+  ["Turkey", "Turkish", "تركيا", "تركي"],
+  ["Iran", "Iranian", "إيران", "إيراني"],
+  ["Israel", "Israeli", "إسرائيل", "إسرائيلي"],
+  ["Palestine", "Palestinian", "فلسطين", "فلسطيني"],
+  ["Libya", "Libyan", "ليبيا", "ليبي"],
+  ["Sudan", "Sudanese", "السودان", "سوداني"],
+  ["South Sudan", "جنوب السودان"],
+  ["Tunisia", "Tunisian", "تونس", "تونسي"],
+  ["Algeria", "Algerian", "الجزائر", "جزائري"],
+  ["Morocco", "Moroccan", "المغرب", "مغربي"],
+  ["Yemen", "Yemeni", "اليمن", "يمني"],
+  ["United States", "USA", "America", "American", "الولايات المتحدة", "أمريكا", "أمريكي"],
+  ["United Kingdom", "UK", "Britain", "British", "بريطانيا", "بريطاني"],
+  ["England", "English", "إنجلترا", "إنجليزي"],
+  ["Scotland", "Scottish", "اسكتلندا", "اسكتلندي"],
+  ["Ireland", "Irish", "أيرلندا", "أيرلندي"],
+  ["France", "French", "فرنسا", "فرنسي"],
+  ["Germany", "German", "ألمانيا", "ألماني"],
+  ["Italy", "Italian", "إيطاليا", "إيطالي"],
+  ["Spain", "Spanish", "إسبانيا", "إسباني"],
+  ["Portugal", "Portuguese", "البرتغال", "برتغالي"],
+  ["Russia", "Russian", "روسيا", "روسي"],
+  ["Ukraine", "Ukrainian", "أوكرانيا", "أوكراني"],
+  ["Belarus", "بيلاروسيا"],
+  ["Poland", "Polish", "بولندا", "بولندي"],
+  ["Czechia", "التشيك"],
+  ["Slovakia", "سلوفاكيا"],
+  ["Hungary", "Hungarian", "المجر", "هنغاري"],
+  ["Romania", "Romanian", "رومانيا", "روماني"],
+  ["Bulgaria", "Bulgarian", "بلغاريا", "بلغاري"],
+  ["Greece", "Greek", "اليونان", "يوناني"],
+  ["Cyprus", "Cypriot", "قبرص", "قبرصي"],
+  ["Malta", "مالطا"],
+  ["Serbia", "Serbian", "صربيا", "صربي"],
+  ["Croatia", "Croatian", "كرواتيا", "كرواتي"],
+  ["Bosnia", "البوسنة"],
+  ["Albania", "ألبانيا"],
+  ["Kosovo", "كوسوفو"],
+  ["Netherlands", "Dutch", "هولندا", "هولندي"],
+  ["Belgium", "Belgian", "بلجيكا", "بلجيكي"],
+  ["Luxembourg", "لوكسمبورج"],
+  ["Switzerland", "Swiss", "سويسرا", "سويسري"],
+  ["Austria", "Austrian", "النمسا", "نمساوي"],
+  ["Sweden", "Swedish", "السويد", "سويدي"],
+  ["Norway", "Norwegian", "النرويج", "نرويجي"],
+  ["Denmark", "Danish", "الدنمارك", "دنماركي"],
+  ["Finland", "Finnish", "فنلندا", "فنلندي"],
+  ["Iceland", "أيسلندا"],
+  ["China", "Chinese", "الصين", "صيني"],
+  ["Japan", "Japanese", "اليابان", "ياباني"],
+  ["South Korea", "Korean", "كوريا الجنوبية", "كوريا", "كوري"],
+  ["North Korea", "كوريا الشمالية"],
+  ["India", "Indian", "الهند", "هندي"],
+  ["Pakistan", "Pakistani", "باكستان", "باكستاني"],
+  ["Bangladesh", "Bangladeshi", "بنغلاديش", "بنغلاديشي"],
+  ["Afghanistan", "Afghan", "أفغانستان", "أفغاني"],
+  ["Indonesia", "Indonesian", "إندونيسيا", "إندونيسي"],
+  ["Malaysia", "Malaysian", "ماليزيا", "ماليزي"],
+  ["Singapore", "سنغافورة"],
+  ["Thailand", "Thai", "تايلاند", "تايلاندي"],
+  ["Vietnam", "Vietnamese", "فيتنام", "فيتنامي"],
+  ["Philippines", "Filipino", "الفلبين", "فلبيني"],
+  ["Myanmar", "ميانمار"],
+  ["Cambodia", "كمبوديا"],
+  ["Nepal", "Nepali", "نيبال", "نيبالي"],
+  ["Sri Lanka", "سريلانكا"],
+  ["Maldives", "المالديف"],
+  ["Mongolia", "منغوليا"],
+  ["Kazakhstan", "كازاخستان"],
+  ["Uzbekistan", "أوزبكستان"],
+  ["Azerbaijan", "أذربيجان"],
+  ["Armenia", "أرمينيا"],
+  ["Georgia", "جورجيا"],
+  ["Australia", "Australian", "أستراليا", "أسترالي"],
+  ["New Zealand", "نيوزيلندا"],
+  ["Canada", "Canadian", "كندا", "كندي"],
+  ["Mexico", "Mexican", "المكسيك", "مكسيكي"],
+  ["Brazil", "Brazilian", "البرازيل", "برازيلي"],
+  ["Argentina", "Argentine", "الأرجنتين", "أرجنتيني"],
+  ["Chile", "Chilean", "تشيلي"],
+  ["Peru", "Peruvian", "بيرو", "بيروفي"],
+  ["Colombia", "Colombian", "كولومبيا", "كولومبي"],
+  ["Venezuela", "فنزويلا"],
+  ["Ecuador", "الإكوادور"],
+  ["Bolivia", "بوليفيا"],
+  ["Paraguay", "باراغواي"],
+  ["Uruguay", "أوروغواي"],
+  ["Cuba", "Cuban", "كوبا", "كوبي"],
+  ["Jamaica", "جامايكا"],
+  ["Haiti", "هايتي"],
+  ["Panama", "بنما"],
+  ["Nigeria", "Nigerian", "نيجيريا", "نيجيري"],
+  ["Ghana", "Ghanaian", "غانا", "غاني"],
+  ["Kenya", "Kenyan", "كينيا", "كيني"],
+  ["Ethiopia", "Ethiopian", "إثيوبيا", "إثيوبي"],
+  ["Eritrea", "إريتريا"],
+  ["Somalia", "Somali", "الصومال", "صومالي"],
+  ["Djibouti", "جيبوتي"],
+  ["Tanzania", "Tanzanian", "تنزانيا", "تنزاني"],
+  ["Uganda", "Ugandan", "أوغندا", "أوغندي"],
+  ["Rwanda", "رواندا"],
+  ["Senegal", "السنغال"],
+  ["Mali", "مالي"],
+  ["Niger", "النيجر"],
+  ["Chad", "تشاد"],
+  ["Cameroon", "الكاميرون"],
+  ["Zimbabwe", "زيمبابوي"],
+  ["Zambia", "زامبيا"],
+  ["Mozambique", "موزمبيق"],
+  ["Angola", "أنغولا"],
+  ["Namibia", "ناميبيا"],
+  ["Botswana", "بوتسوانا"],
+  ["Mauritania", "موريتانيا"],
+  ["Comoros", "جزر القمر"],
+  ["Mauritius", "موريشيوس"],
+  ["Madagascar", "مدغشقر"],
+  ["South Africa", "South African", "جنوب أفريقيا"],
+  ["Congo", "الكونغو"],
+  ["Gabon", "الغابون"],
+  ["Benin", "بنين"],
+  ["Togo", "توغو"],
+  ["Liberia", "ليبيريا"],
+  ["Sierra Leone", "سيراليون"],
+];
+
+function escapeTerm(term) {
+  return term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function hasTerm(text, term) {
+  try {
+    var pattern = new RegExp("(?<![\\p{L}\\p{N}])" + escapeTerm(term) + "(?![\\p{L}\\p{N}])", "iu");
+    return pattern.test(text);
+  } catch (e) {
+    return text.toLowerCase().indexOf(term.toLowerCase()) >= 0;
+  }
+}
+
+/* Country names and nationalities the output has and the original does not,
+   in either language. An empty list means the translation added nothing of
+   that kind. */
+export function addedPlaces(source, output) {
+  var found = [];
+  for (var i = 0; i < COUNTRY_GROUPS.length; i++) {
+    var group = COUNTRY_GROUPS[i];
+    var inOutput = false;
+    var inSource = false;
+    for (var j = 0; j < group.length; j++) {
+      if (!inOutput && hasTerm(output, group[j])) inOutput = true;
+      if (!inSource && hasTerm(source, group[j])) inSource = true;
+    }
+    if (inOutput && !inSource) found.push(group[0]);
+  }
+  return found;
 }
 
 /* Returns { text } or { error, detail }. */

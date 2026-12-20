@@ -12,6 +12,7 @@
       quota: "The site's free AI quota for today is used up. Try again tomorrow.",
       busy: "The AI model is busy right now. Try again in a minute.",
       ai: "The AI model did not answer. Try again, or with a shorter text.",
+      retry: "The model added something that is not in your text. Try again.",
       server: "Something went wrong on the server. Try again.",
       net: "No connection to the site. Check your internet and try again.",
       working: "Working",
@@ -26,6 +27,7 @@
       quota: "حصة الموقع المجانية من الـAI خلصت النهارده. جرب بكرة.",
       busy: "الموديل مشغول دلوقتي. جرب تاني بعد دقيقة.",
       ai: "الموديل ماردش. جرب تاني، أو بنص أقصر.",
+      retry: "الموديل ضاف حاجة مش في نصك. جرب تاني.",
       server: "حصل خطأ في السيرفر. جرب تاني.",
       net: "مفيش اتصال بالموقع. اتأكد من النت وجرب تاني.",
       working: "جاري الشغل",
@@ -99,7 +101,7 @@
   }
 
   function fail(code, fallback) {
-    var known = ["empty", "too_long", "rate", "quota", "busy", "ai", "server", "method", "origin"];
+    var known = ["empty", "too_long", "rate", "quota", "busy", "ai", "retry", "server", "method", "origin"];
     showErr(known.indexOf(code) >= 0 ? t[code] : (fallback || t.server));
   }
 
