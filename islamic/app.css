@@ -141,3 +141,20 @@ label.field span{display:block; font-size:.78em; color:var(--muted); margin-bott
 .note{font-size:.8em; color:var(--muted)}
 .hide{display:none !important}
 @media print{ .tabbar,.topbar,.adbox{display:none} }
+
+/* ---------- تقييم بالنجوم ---------- */
+.rate{margin:18px 0 0; padding:14px 16px 16px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); text-align:center}
+.rate[hidden]{display:none}
+.rate-q{margin:0 0 10px; font-weight:700; font-size:.98em}
+.stars{display:flex; justify-content:center; gap:6px; direction:ltr}
+.stars button{background:none; border:0; padding:0; font-size:34px; line-height:1; color:#d8d2c2; cursor:pointer; transition:transform .08s}
+.stars button.on{color:var(--gold)}
+.stars button:active{transform:scale(.9)}
+.stars button:disabled{cursor:default}
+.rate-thanks{margin:10px 0 0; color:var(--green-2); font-weight:700}
+.rate-feedback{margin-top:10px; text-align:start}
+.rate-lbl{display:block; font-size:.86em; color:var(--muted); margin-bottom:6px}
+.rate textarea{width:100%; font:inherit; font-size:.9em; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--cream); color:var(--ink); resize:vertical}
+.rate .note{font-size:.78em; margin:8px 0 0}
+.rate-share{margin-top:10px}
+@media (prefers-color-scheme: dark){ .stars button{color:#3a4550} }

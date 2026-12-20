@@ -406,6 +406,60 @@
     if (window.matchMedia("(display-mode: standalone)").matches) b.classList.add("hide");
   }
 
+  /* ---------- تقييم بالنجوم (محلي بالكامل) ---------- */
+  function initRating() {
+    var box = $("[data-rate]"); if (!box) return;
+    var KEY = "adhkari:rating", saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { }
+    if (saved && saved.stars) return;              /* قيّم قبل كده: مش بنسأل تاني */
+    box.hidden = false;
+    var stars = $$("[data-star]", box), after = $("[data-rate-after]", box),
+      thanks = $("[data-rate-thanks]", box), fb = $("[data-rate-feedback]", box),
+      sh = $("[data-rate-share]", box), note = $("[data-rate-note]", box),
+      saveBtn = $("[data-rate-save]", box), shareBtn = $("[data-rate-share-btn]", box);
+    function paint(n) {
+      stars.forEach(function (s) { s.classList.toggle("on", parseInt(s.getAttribute("data-star"), 10) <= n); });
+    }
+    stars.forEach(function (s) {
+      s.addEventListener("mouseenter", function () { paint(parseInt(s.getAttribute("data-star"), 10)); });
+      s.addEventListener("click", function () {
+        var n = parseInt(s.getAttribute("data-star"), 10);
+        paint(n);
+        try { localStorage.setItem(KEY, JSON.stringify({ stars: n, ts: Date.now() })); } catch (e) { }
+        stars.forEach(function (x) { x.disabled = true; });
+        after.hidden = false;
+        thanks.textContent = n >= 4
+          ? (AR ? "شكرًا لك! يسعدنا إن التطبيق عجبك." : "Thank you! Glad you like it.")
+          : (AR ? "شكرًا لك، ملاحظتك بتساعدنا نحسّن التطبيق." : "Thank you. Your note helps us improve.");
+        if (n >= 4) sh.hidden = false; else fb.hidden = false;
+      });
+    });
+    if (saveBtn) saveBtn.addEventListener("click", function () {
+      var v = note && note.value ? note.value.slice(0, 500) : "";
+      try {
+        var o = JSON.parse(localStorage.getItem(KEY) || "{}");
+        o.note = v; o.ts = Date.now();
+        localStorage.setItem(KEY, JSON.stringify(o));
+      } catch (e) { }
+      saveBtn.textContent = AR ? "✓ اتحفظت" : "✓ Saved";
+      saveBtn.disabled = true;
+    });
+    if (shareBtn) shareBtn.addEventListener("click", function () {
+      var url = location.origin + (AR ? "/islamic/" : "/islamic/en/");
+      var data = {
+        title: document.title,
+        text: AR ? "أذكار الصباح والمساء — تطبيق بيشتغل بدون إنترنت" : "Morning and Evening Adhkar — works offline",
+        url: url
+      };
+      if (navigator.share) { navigator.share(data).catch(function () { }); }
+      else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () {
+          shareBtn.textContent = AR ? "✓ اتنسخ اللينك" : "✓ Link copied";
+        }).catch(function () { });
+      }
+    });
+  }
+
   /* ---------- service worker ---------- */
   function initSW() {
     if ("serviceWorker" in navigator && location.protocol === "https:") {
@@ -414,7 +468,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    initFont(); initAzkar(); initTasbih(); initNames(); initQibla(); initInstall(); initSW();
+    initFont(); initAzkar(); initTasbih(); initNames(); initQibla(); initInstall(); initRating(); initSW();
     $$("[data-share-text]").forEach(function (b) {
       b.addEventListener("click", function () { share(b.getAttribute("data-share-title") || "", b.getAttribute("data-share-text") || ""); });
     });
