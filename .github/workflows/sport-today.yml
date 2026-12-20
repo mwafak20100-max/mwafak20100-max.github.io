@@ -1,0 +1,50 @@
+name: sport-today
+
+# Builds /sport/today/ (today's matches) from the GOAL API free plan and commits
+# the page. No server: the page is static, Cloudflare Pages picks the commit up.
+#
+# Three runs a day. The cron is UTC; Cairo is UTC+2 in winter and UTC+3 in
+# summer, so the page refreshes around 06:10 / 12:10 / 18:10 local time in
+# winter and an hour later in summer.
+on:
+  schedule:
+    - cron: '10 4,10,16 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sport-today.yml'
+      - 'scripts/sport_today.py'
+      - 'sport/today/channels.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sport-today
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the page from the API
+        env:
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
+        run: python3 scripts/sport_today.py
+
+      - name: Commit the page
+        run: |
+          git config user.name "mwafak20100-max"
+          git config user.email "mwafak20100@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Sport: today's matches ($(date -u +%F))"
+          for i in 1 2 3 4 5; do
+            git fetch origin main || true
+            git rebase origin/main || git rebase --abort || true
+            if git push; then echo pushed; exit 0; fi
+            sleep 6
+          done
+          echo "push failed"; exit 1
