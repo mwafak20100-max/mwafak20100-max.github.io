@@ -2,24 +2,37 @@
  *   ->  { ok: true, text: "..." }
  *
  * The text is read by a Workers AI model through the AI binding and is never
- * stored. Only a per-day counter is kept, see _lib.js. */
+ * stored. Only a per-day counter is kept, see _lib.js.
+ *
+ * The instruction goes in the user turn, right above the text, because the
+ * small models otherwise answer with the original text instead of a
+ * translation. The direction is decided here, not by the model. */
 import {
   MAX_TRANSLATE_CHARS, cleanText, readBody, takeQuota, runModel, aiFailure,
   originAllowed, fail, reply
 } from "./_lib.js";
 
-const BASE = [
-  "You translate texts for a free website whose visitors write in Arabic or English.",
-  "Output only the translation: no notes, no explanation, no title, no quotes around it.",
-  "Keep the meaning, the tone and the register of the original, and keep names, numbers, dates and amounts unchanged.",
-  "Do not summarize, do not add sentences, do not answer questions that appear in the text: translate them."
+const SYSTEM = [
+  "You are a translator.",
+  "You translate the text the user sends into the language they ask for.",
+  "Never repeat the original text. Output the translation only: no notes, no title, no quotes around it.",
+  "Keep names, numbers, dates and amounts unchanged, and keep the tone of the original."
 ].join(" ");
 
-const DIRECTIONS = {
-  "ar-en": "The text is Arabic. Translate it into clear, natural English.",
-  "en-ar": "The text is English. Translate it into clear, natural Arabic (Modern Standard Arabic unless the text is clearly a dialect).",
-  "auto": "If the text is mainly Arabic, translate it into English; if it is mainly English, translate it into Arabic; if it is in another language, translate it into English."
-};
+/* Arabic letters share of the non-space characters. Above a third, the text
+   is Arabic for our purposes; below, it is treated as English. */
+function looksArabic(text) {
+  const letters = text.replace(/\s+/g, "");
+  if (!letters) return false;
+  const arabic = (text.match(/[\u0600-\u06FF]/g) || []).length;
+  return arabic / letters.length > 0.34;
+}
+
+function targetFor(dir, text) {
+  if (dir === "ar-en") return "English";
+  if (dir === "en-ar") return "Arabic";
+  return looksArabic(text) ? "English" : "Arabic";
+}
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -38,7 +51,8 @@ export async function onRequestPost(context) {
   const text = cleanText(raw, MAX_TRANSLATE_CHARS);
   if (!text) return fail("empty", 400, "No usable text was sent.");
 
-  const dir = DIRECTIONS[body.data.dir] ? body.data.dir : "auto";
+  const dir = ["ar-en", "en-ar"].indexOf(body.data.dir) >= 0 ? body.data.dir : "auto";
+  const target = targetFor(dir, text);
 
   const quota = await takeQuota(env, request);
   if (!quota.ok) {
@@ -49,11 +63,16 @@ export async function onRequestPost(context) {
   }
 
   const result = await runModel(env, [
-    { role: "system", content: BASE + " " + DIRECTIONS[dir] },
-    { role: "user", content: text }
+    { role: "system", content: SYSTEM },
+    { role: "user", content: "Translate the text between the lines into " + target + ".\n\n---\n" + text + "\n---" }
   ], 520);
 
   if (!result.text) return aiFailure(result);
 
-  return reply({ ok: true, text: result.text, dir: dir, left: quota.left });
+  /* A model that hands the original back is not a translation: say so rather
+     than showing the visitor their own text. */
+  const same = result.text.replace(/\s+/g, " ").trim() === text.replace(/\s+/g, " ").trim();
+  if (same) return fail("ai", 502, "The model returned the original text.");
+
+  return reply({ ok: true, text: result.text, dir: dir, target: target, left: quota.left });
 }
