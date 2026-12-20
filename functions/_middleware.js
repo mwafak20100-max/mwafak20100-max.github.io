@@ -396,7 +396,7 @@ ${options.scripts || ""}
 
 const COPY = {
   en: {
-    title: "Shorten a link — one ad page on the way",
+    title: "Shorten a link — one ad page on the way | Tools Library",
     description: "Paste a link and get a short link on this domain. The short link opens a small page that shows where it goes and one ad, then sends the visitor on.",
     h1: "A short link, and one ad page on the way.",
     lead: "Paste a link and get a short one on this domain. When someone opens the short link, they see a small page that says where they are going and shows one ad, then they land on your link. That ad is what keeps this free.",
@@ -422,7 +422,7 @@ const COPY = {
     note: "This site counts visits anonymously with Cloudflare Web Analytics. It uses no cookies and stores no personal data.",
   },
   ar: {
-    title: "مختصر اللينكات — صفحة إعلان واحدة في الطريق",
+    title: "مختصر اللينكات — صفحة إعلان واحدة في الطريق | مكتبة تولز",
     description: "الصق لينك وهات لينك قصير على نفس الدومين. اللينك القصير بيفتح صفحة صغيرة بتقول رايح فين وفيها إعلان واحد، وبعدها بيوصل للينك الأصلي.",
     h1: "لينك قصير، وصفحة إعلان واحدة في الطريق.",
     lead: "الصق لينك وهات لينك قصير على نفس الدومين. اللي يفتح اللينك القصير بيشوف صفحة صغيرة بتقول رايح فين وفيها إعلان واحد، وبعدها بيوصل للينك بتاعك. الإعلان ده هو اللي مخلي الخدمة مجانية.",
