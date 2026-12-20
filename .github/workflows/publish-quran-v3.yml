@@ -1,0 +1,42 @@
+name: publish-quran-v3
+# يثبّت نسخة القرآن الكريم الجديدة (صفحة مصحف كاملة بالخط) اللي جاية في
+# quran3.zip على إصدار site-bundles. قابل للتشغيل أكتر من مرة.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-quran-v3.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/q
+          gh release download site-bundles -R "$GITHUB_REPOSITORY" -p 'quran3.zip' -D /tmp/q --clobber
+          ls -la /tmp/q
+      - name: Unpack it
+        run: |
+          unzip -o -q /tmp/q/quran3.zip -d . -x '.github/*'
+          ls -la quran quran/fonts
+          wc -c quran/index.html quran/app.js quran/sw.js quran/fonts/amiri-quran.woff2
+      - name: Cache the font
+        run: |
+          grep -q '/quran/fonts/' _headers || printf '\n/quran/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n' >> _headers
+          tail -8 _headers
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Quran: full mushaf page layout, Amiri Quran font, new title" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 8
+          done
+          echo "push failed"; exit 1
