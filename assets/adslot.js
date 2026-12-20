@@ -17,11 +17,10 @@
  * The zone also loads only on the Cloudflare Pages host. GitHub Pages
  * keeps serving the same files with no ads at all.
  *
- * NO ADS ON RELIGIOUS PAGES. The Quran page, the prayer times page and
- * every page of the Islamic books section carry no ad at all: Adsterra
- * has no gambling filter, so a betting banner can land there, and a
- * religious page is the last place that may happen. Not a path in the
- * lists below, so nothing is mounted there.
+ * RELIGIOUS PAGES GET THE SMALL BANNER ONLY. The Quran page, the prayer
+ * times page, the adhkar app pages and the Islamic books section carry a
+ * single 320x50 unit, placed at the end of the content: never under the
+ * title, never over the mushaf text, never fixed to the screen.
  *
  * ONE BOX PER PAGE. The site carries a single banner on a page, never two:
  * the box under the title is the whole ad load of a content page. A second
@@ -52,6 +51,22 @@ var AD_PREFIXES = [
   "/school/"
 ];
 
+/* Religious pages carry one banner and it is the small one: 320x50, at the
+   end of the content, never under the title, never over the mushaf text,
+   never fixed to the screen. */
+var RELIGIOUS_PATHS = ["/quran/", "/prayer-times/"];
+var RELIGIOUS_PREFIXES = ["/islamic/", "/islamic-books/"];
+
+function isReligiousPath(p) {
+  for (var i = 0; i < RELIGIOUS_PATHS.length; i++) {
+    if (RELIGIOUS_PATHS[i] === p + "/" || RELIGIOUS_PATHS[i] === p) return true;
+  }
+  for (var j = 0; j < RELIGIOUS_PREFIXES.length; j++) {
+    if ((p + "/").indexOf(RELIGIOUS_PREFIXES[j]) === 0) return true;
+  }
+  return false;
+}
+
 /* Two zones, one per screen size: the 728x90 banner on a wide screen and
    the 320x50 banner on a phone. A zone only serves the size it was made
    for, so the size and the key have to be picked together. */
@@ -64,8 +79,8 @@ var AD_ZONE = {
   mobileHeight: 50
 };
 
-function adZoneFor(viewWidth) {
-  if (viewWidth < 780) {
+function adZoneFor(viewWidth, religious) {
+  if (religious || viewWidth < 780) {
     return { key: AD_ZONE.mobileKey, width: AD_ZONE.mobileWidth, height: AD_ZONE.mobileHeight };
   }
   return { key: AD_ZONE.key, width: AD_ZONE.width, height: AD_ZONE.height };
@@ -90,6 +105,9 @@ function adZoneFor(viewWidth) {
   if (!allowed && here.indexOf("/research/") === 0) allowed = true;
   /* The templates section (/templates/...) is content too: same one banner. */
   if (!allowed && here.indexOf("/templates/") === 0) allowed = true;
+  /* Religious pages are allowed, but only for the small end-of-page banner. */
+  var religious = isReligiousPath(here);
+  if (!allowed && religious) allowed = true;
   if (!allowed) return;
   AD_ENABLED = true;
 
@@ -134,6 +152,19 @@ function adZoneFor(viewWidth) {
     box.appendChild(slot);
 
     var host = document.querySelector("main") || document.querySelector(".wrap") || document.body;
+
+    /* Religious page: the box goes at the end of the content, under the last
+       ayah or the last dhikr, and stays put (hoist() leaves data-fixed boxes
+       alone). It is never placed under the title and never covers the text. */
+    if (religious) {
+      box.setAttribute("data-fixed", "1");
+      box.style.cssText = "max-width:320px;margin:26px auto 8px;padding:0 4px;text-align:center";
+      var foot = host.querySelector ? host.querySelector("footer") : null;
+      if (foot && foot.parentNode === host) host.insertBefore(box, foot);
+      else host.appendChild(box);
+      return true;
+    }
+
     var spot = slotAnchor(host);
     if (spot) spot.parent.insertBefore(box, spot.ref);
     else host.insertBefore(box, host.firstChild);
@@ -166,7 +197,7 @@ function adZoneFor(viewWidth) {
     if (slot.getAttribute("data-ad") === "on") return true;
     slot.setAttribute("data-ad", "on");
 
-    var zone = adZoneFor(window.innerWidth);
+    var zone = adZoneFor(window.innerWidth, religious);
 
     /* The Adsterra tag goes straight into the page, inside the slot:
        Adsterra's terms do not allow their tag inside an iframe we build. */
