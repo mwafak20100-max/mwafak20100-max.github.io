@@ -41,4 +41,4 @@ jobs:
           gh release upload adhkari-apk android-adhkari/adhkari.apk -R "$GITHUB_REPOSITORY" --clobber
           ls -l android-adhkari/adhkari.apk
 
-# rebuild v7: star rating on the home page
+# rebuild v8: contact link in the rating widget
