@@ -31,7 +31,7 @@ jobs:
         run: |
           gh release view library-pdfs -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create library-pdfs -R "$GITHUB_REPOSITORY" --title "Free library PDFs" \
-              --notes "Public-domain PDFs served to mwafak-tools.pages.dev/books"
+              --notes "Public-domain PDFs served to tools-library.pages.dev/books"
           cd /tmp/pdf
           n=0
           for f in *.pdf; do

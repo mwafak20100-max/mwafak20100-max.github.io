@@ -3,7 +3,7 @@ Warcraft II: Tides of Darkness
 
 المنصات: PC · Battle.net Edition
 آخر تحديث: ١٨ ديسمبر ٢٠٢٦
-الصفحة: https://mwafak-tools.pages.dev/ar/game-codes/warcraft-2/
+الصفحة: https://tools-library.pages.dev/ar/game-codes/warcraft-2/
 
 ==============================================
 طريقة إدخال الكود
@@ -91,4 +91,4 @@ day
 - Warcraft Wiki — Warcraft II cheat codes: https://warcraft.fandom.com/wiki/Warcraft_II_cheat_codes
 
 كل الأكواد في هذا الملف ثابتة وجزء من اللعبة، مش أكواد برومو.
-المصدر: https://mwafak-tools.pages.dev/ar/game-codes/
+المصدر: https://tools-library.pages.dev/ar/game-codes/

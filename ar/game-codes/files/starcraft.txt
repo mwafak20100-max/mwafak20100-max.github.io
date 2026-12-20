@@ -3,7 +3,7 @@ StarCraft / Brood War
 
 المنصات: PC · Brood War · Remastered
 آخر تحديث: ١٨ ديسمبر ٢٠٢٦
-الصفحة: https://mwafak-tools.pages.dev/ar/game-codes/starcraft/
+الصفحة: https://tools-library.pages.dev/ar/game-codes/starcraft/
 
 ==============================================
 طريقة إدخال الكود
@@ -84,4 +84,4 @@ ophelia
 - StarCraft Wiki — List of single player cheats: https://starcraft.fandom.com/wiki/List_of_single_player_cheats
 
 كل الأكواد في هذا الملف ثابتة وجزء من اللعبة، مش أكواد برومو.
-المصدر: https://mwafak-tools.pages.dev/ar/game-codes/
+المصدر: https://tools-library.pages.dev/ar/game-codes/

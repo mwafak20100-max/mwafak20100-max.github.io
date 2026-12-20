@@ -3,7 +3,7 @@ Counter-Strike 2
 
 المنصات: PC (Steam)
 آخر تحديث: ١٨ ديسمبر ٢٠٢٦
-الصفحة: https://mwafak-tools.pages.dev/ar/game-codes/counter-strike-2/
+الصفحة: https://tools-library.pages.dev/ar/game-codes/counter-strike-2/
 
 ==============================================
 طريقة إدخال الكود
@@ -120,4 +120,4 @@ cl_radar_scale 0.3
 - Total CS — قائمة أوامر CS2 (بشرح كل أمر وقيمته): https://totalcsgo.com/commands
 
 كل الأكواد في هذا الملف ثابتة وجزء من اللعبة، مش أكواد برومو.
-المصدر: https://mwafak-tools.pages.dev/ar/game-codes/
+المصدر: https://tools-library.pages.dev/ar/game-codes/

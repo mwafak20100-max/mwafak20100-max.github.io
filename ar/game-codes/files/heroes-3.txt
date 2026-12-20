@@ -3,7 +3,7 @@ Heroes of Might and Magic III
 
 المنصات: PC · Complete · Horn of the Abyss
 آخر تحديث: ١٨ ديسمبر ٢٠٢٦
-الصفحة: https://mwafak-tools.pages.dev/ar/game-codes/heroes-3/
+الصفحة: https://tools-library.pages.dev/ar/game-codes/heroes-3/
 
 ==============================================
 طريقة إدخال الكود
@@ -87,4 +87,4 @@ gosolo
 - Heroes 3 Wiki — Cheats (جدول كامل لكل نسخة): http://heroes.thelazy.net/index.php/Cheats
 
 كل الأكواد في هذا الملف ثابتة وجزء من اللعبة، مش أكواد برومو.
-المصدر: https://mwafak-tools.pages.dev/ar/game-codes/
+المصدر: https://tools-library.pages.dev/ar/game-codes/

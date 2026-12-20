@@ -1,11 +1,11 @@
-/* Service worker for mwafak-tools.pages.dev
+/* Service worker for tools-library.pages.dev
  *
  * The site changes every day, so nothing is ever served from the cache while
  * the network answers: every request goes to the server first and the cache is
  * only a fallback for when the visitor is offline. Pages are never precached,
  * so a returning visitor always gets the page the server has now.
  */
-const CACHE = "mwafak-tools-offline-v2";
+const CACHE = "tools-library-offline-v2";
 const PRECACHE = ["/manifest.json", "/assets/img/pwa-192.png", "/assets/img/pwa-512.png"];
 
 const OFFLINE_HTML =

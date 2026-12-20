@@ -15,7 +15,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view library-pdfs -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create library-pdfs -R "$GITHUB_REPOSITORY" --title "Free library PDFs" --notes "Public-domain PDFs served to mwafak-tools.pages.dev/books"
+          gh release view library-pdfs -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create library-pdfs -R "$GITHUB_REPOSITORY" --title "Free library PDFs" --notes "Public-domain PDFs served to tools-library.pages.dev/books"
           mkdir -p /tmp/b /tmp/pdf
           gh release download library-bundles -R "$GITHUB_REPOSITORY" -p 'libz-*' -D /tmp/b --clobber || true
           for f in /tmp/b/*.zip; do [ -e "$f" ] && unzip -o -q "$f" -d /tmp/pdf; done

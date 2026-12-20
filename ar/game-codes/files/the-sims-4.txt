@@ -3,7 +3,7 @@ The Sims 4
 
 المنصات: PC · Mac · PS4/PS5 · Xbox
 آخر تحديث: ١٨ ديسمبر ٢٠٢٦
-الصفحة: https://mwafak-tools.pages.dev/ar/game-codes/the-sims-4/
+الصفحة: https://tools-library.pages.dev/ar/game-codes/the-sims-4/
 
 ==============================================
 طريقة إدخال الكود
@@ -98,4 +98,4 @@ headlineeffects off
 - The Sims Wiki — Cheats (طريقة فتح خانة الأكواد): https://sims.fandom.com/wiki/Cheats
 
 كل الأكواد في هذا الملف ثابتة وجزء من اللعبة، مش أكواد برومو.
-المصدر: https://mwafak-tools.pages.dev/ar/game-codes/
+المصدر: https://tools-library.pages.dev/ar/game-codes/

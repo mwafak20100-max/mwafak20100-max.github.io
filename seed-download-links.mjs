@@ -3,7 +3,7 @@
  * Generate idempotent bulk SQL for the site's Cloudflare D1 `links` table.
  * Run with: node seed-download-links.mjs --out-dir /tmp/download-link-seed
  * Execute each generated seed-N.sql in the Cloudflare D1 console for
- * `mwafak-tools-links`. Use --with-clickmate-test only for a test download.
+ * `tools-library-links`. Use --with-clickmate-test only for a test download.
  * Target URLs are allowlisted to this repository's book releases and the
  * site's own books/templates files; rerunning skips URLs already in D1.
  */
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { randomInt } from 'node:crypto';
 import { tmpdir } from 'node:os';
 
-const SITE = 'https://mwafak-tools.pages.dev';
+const SITE = 'https://tools-library.pages.dev';
 const CODE_ALPHABET = '23456789abcdefghijkmnpqrstuvwxyz';
 const CODE_LENGTH = 7;
 const BATCH_SIZE = 250;
@@ -58,7 +58,7 @@ function allowedDownload(url) {
     return url.pathname.startsWith('/mwafak20100-max/mwafak20100-max.github.io/releases/download/library-pdfs/')
       && ext === '.pdf';
   }
-  if (url.hostname === 'mwafak-tools.pages.dev') {
+  if (url.hostname === 'tools-library.pages.dev') {
     return /^\/(?:books|templates)\/files\/[a-z0-9._-]+\.(?:pdf|docx|xlsx)$/i.test(url.pathname);
   }
   return false;

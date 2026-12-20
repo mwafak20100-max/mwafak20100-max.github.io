@@ -3,7 +3,7 @@ Minecraft (Java & Bedrock)
 
 المنصات: PC (Java) · Bedrock · موبايل
 آخر تحديث: ١٨ ديسمبر ٢٠٢٦
-الصفحة: https://mwafak-tools.pages.dev/ar/game-codes/minecraft/
+الصفحة: https://tools-library.pages.dev/ar/game-codes/minecraft/
 
 ==============================================
 طريقة إدخال الكود
@@ -121,4 +121,4 @@ Minecraft (Java & Bedrock)
 - Minecraft Wiki — قائمة الأوامر الرسمية: https://minecraft.wiki/w/Commands
 
 كل الأكواد في هذا الملف ثابتة وجزء من اللعبة، مش أكواد برومو.
-المصدر: https://mwafak-tools.pages.dev/ar/game-codes/
+المصدر: https://tools-library.pages.dev/ar/game-codes/

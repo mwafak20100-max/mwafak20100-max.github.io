@@ -20,7 +20,7 @@ jobs:
               d=root[2:]
               if d and not (d.startswith('learn') or d.startswith('books')): continue
               if d in ('books/files','learn/files'): continue
-              u='https://mwafak-tools.pages.dev/'+(d+'/' if d else '')
+              u='https://tools-library.pages.dev/'+(d+'/' if d else '')
               if u in have: continue
               add.append('  <url>\n    <loc>%s</loc>\n    <lastmod>2026-12-15</lastmod>\n  </url>'%u)
           s=s.replace('</urlset>','\n'.join(add)+'\n</urlset>')

@@ -3,7 +3,7 @@ Doom / Doom II (النسخ الكلاسيكية)
 
 المنصات: PC · Doom + Doom II · موبايل (Doom Classic)
 آخر تحديث: ١٨ ديسمبر ٢٠٢٦
-الصفحة: https://mwafak-tools.pages.dev/ar/game-codes/doom/
+الصفحة: https://tools-library.pages.dev/ar/game-codes/doom/
 
 ==============================================
 طريقة إدخال الكود
@@ -78,4 +78,4 @@ fhshh
 - DoomWiki — Cheat codes (كل كود ورسالة التأكيد): https://doomwiki.org/wiki/Doom_cheat_codes
 
 كل الأكواد في هذا الملف ثابتة وجزء من اللعبة، مش أكواد برومو.
-المصدر: https://mwafak-tools.pages.dev/ar/game-codes/
+المصدر: https://tools-library.pages.dev/ar/game-codes/

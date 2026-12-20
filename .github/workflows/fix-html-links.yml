@@ -20,7 +20,7 @@ jobs:
 
           def fix(m):
               p, tail = m.group(1), m.group(2)
-              if re.match(r'^(?:https?:)?//', p) and 'mwafak-tools.pages.dev' not in p:
+              if re.match(r'^(?:https?:)?//', p) and 'tools-library.pages.dev' not in p:
                   return m.group(0)
               d, base = posixpath.split(p)
               if base.lower() == 'index.html':

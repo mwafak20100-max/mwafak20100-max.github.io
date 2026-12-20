@@ -111,7 +111,7 @@ jobs:
           assert old_cb in s, 'replace callback not found'
           new_cb = '''    const key = downloadTargetKey(raw.replace(/&amp;/gi, "&"), baseUrl);
               if (!key) return whole;
-              const program = /^https?:\\/\\/mwafak-tools\\.pages\\.dev\\/([a-z0-9-]+)\\/[A-Za-z0-9._-]+\\.(?:exe|msi|zip|apk)$/i.exec(key);
+              const program = /^https?:\\/\\/tools-library\\.pages\\.dev\\/([a-z0-9-]+)\\/[A-Za-z0-9._-]+\\.(?:exe|msi|zip|apk)$/i.exec(key);
               if (program) return `${prefix}${quote}https://${SELF_HOST}/s/p-${program[1].toLowerCase()}${quote}`;
               const code = byUrl.get(key);
               return code ? `${prefix}${quote}https://${SELF_HOST}/s/${code}${quote}` : whole;'''

@@ -32,7 +32,7 @@ jobs:
           for base in ('research','templates'):
               for root,dirs,files in os.walk(base):
                   if 'index.html' not in files: continue
-                  u='https://mwafak-tools.pages.dev/'+root.replace(os.sep,'/')+'/'
+                  u='https://tools-library.pages.dev/'+root.replace(os.sep,'/')+'/'
                   if u in have: continue
                   add.append('  <url>\n    <loc>%s</loc>\n    <lastmod>2026-12-16</lastmod>\n  </url>'%u)
           if add:

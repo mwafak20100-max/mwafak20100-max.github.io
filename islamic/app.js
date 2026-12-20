@@ -75,7 +75,7 @@
       x.fillText(title, W / 2, H - 170);
     }
     x.fillStyle = "#8a7a4a"; x.font = "400 26px 'Noto Naskh Arabic','Amiri',serif";
-    x.fillText(foot || "mwafak-tools.pages.dev/islamic", W / 2, H - 110);
+    x.fillText(foot || "tools-library.pages.dev/islamic", W / 2, H - 110);
     return c;
   }
   function share(title, body, foot) {

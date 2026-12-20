@@ -21,8 +21,8 @@ jobs:
               except FileNotFoundError:
                   pass
           urls = sorted(set(urls))
-          payload = {"host": "mwafak-tools.pages.dev", "key": key,
-                     "keyLocation": "https://mwafak-tools.pages.dev/%s.txt" % key,
+          payload = {"host": "tools-library.pages.dev", "key": key,
+                     "keyLocation": "https://tools-library.pages.dev/%s.txt" % key,
                      "urlList": urls[:10000]}
           req = urllib.request.Request("https://api.indexnow.org/indexnow",
                                        data=json.dumps(payload).encode(),

@@ -27,7 +27,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re
-          BASE = "https://mwafak-tools.pages.dev"
+          BASE = "https://tools-library.pages.dev"
           changed = 0
           for root, dirs, files in os.walk("."):
               if "/.git" in root or root.startswith("./.github") or root.startswith("./functions"):
@@ -62,7 +62,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re, subprocess
-          BASE = "https://mwafak-tools.pages.dev"
+          BASE = "https://tools-library.pages.dev"
           SKIP = {"/ar"}  # /ar now 301s to /
           def read(p):
               return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
@@ -175,8 +175,8 @@ jobs:
           for f in ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml"):
               urls += re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
           urls = sorted(set(urls))
-          payload = {"host": "mwafak-tools.pages.dev", "key": key,
-                     "keyLocation": "https://mwafak-tools.pages.dev/%s.txt" % key,
+          payload = {"host": "tools-library.pages.dev", "key": key,
+                     "keyLocation": "https://tools-library.pages.dev/%s.txt" % key,
                      "urlList": urls[:10000]}
           req = urllib.request.Request("https://api.indexnow.org/indexnow",
                                        data=json.dumps(payload).encode(),

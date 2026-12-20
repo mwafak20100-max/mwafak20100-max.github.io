@@ -460,7 +460,7 @@
 
   /* ---------- المشاركة ---------- */
 
-  function pageUrl() { return 'https://mwafak-tools.pages.dev/quran/#p=' + cur; }
+  function pageUrl() { return 'https://tools-library.pages.dev/quran/#p=' + cur; }
   function shareText() {
     return 'القرآن الكريم\nبالصوت وبدون إعلانات\n٦٠٤ صفحات بشكل مصحف المدينة، تلاوة آية آية من ٣٠ قارئًا، وبيشتغل بدون إنترنت بعد التحميل.\nمن نشر الخير كفاعله — ولك الأجر والثواب.\n' + pageUrl();
   }

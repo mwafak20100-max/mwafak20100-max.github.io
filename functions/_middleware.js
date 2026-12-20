@@ -1,4 +1,4 @@
-/* Link shortener for mwafak-tools.pages.dev
+/* Link shortener for tools-library.pages.dev
  *
  * Everything lives in this one file: the create API, the short links
  * (/s/xxxx), the ad page on the way to the destination, and the click
@@ -15,7 +15,11 @@
  * the query string, so there is no open redirect.
  */
 
-const SELF_HOST = "mwafak-tools.pages.dev";
+const SELF_HOST = "tools-library.pages.dev";
+/* The site used to live on mwafak-tools.pages.dev. Every request that still
+   arrives on the old host goes to the same path on the new one with a
+   permanent redirect, so old links, bookmarks and search results keep working. */
+const OLD_HOSTS = new Set(["mwafak-tools.pages.dev"]);
 const MAX_URL_LENGTH = 2048;
 const MAX_LINKS_PER_DAY = 5000;
 const CODE_ALPHABET = "23456789abcdefghijkmnpqrstuvwxyz";
@@ -226,7 +230,7 @@ async function looksMalicious(url, env) {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          client: { clientId: "mwafak-tools", clientVersion: "1.0" },
+          client: { clientId: "tools-library", clientVersion: "1.0" },
           threatInfo: {
             threatTypes: ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE", "POTENTIALLY_HARMFUL_APPLICATION"],
             platformTypes: ["ANY_PLATFORM"],
@@ -373,14 +377,14 @@ ${options.head || ""}
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><img src="/assets/img/icon-64.png" alt="Browser Tools">Browser Tools</div>
+    <div class="brand"><img src="/assets/img/icon-64.png" alt="${lang === "ar" ? "مكتبة تولز" : "Tools Library"}">${lang === "ar" ? "مكتبة تولز" : "Tools Library"}</div>
     ${options.langSwitch || ""}
   </header>
 ${options.body}
   <footer>
     <span>${lang === "ar"
       ? 'أدوات مجانية. <a href="/privacy-ar">الخصوصية</a>'
-      : 'Free tools. <a href="/privacy">Privacy</a>'}</span>
+      : 'Tools Library · <a href="/privacy">Privacy</a>'}</span>
   </footer>
 </div>
 ${options.scripts || ""}
@@ -630,9 +634,9 @@ async function redirectPage(lang, target, code, kind) {
         ? (isTool ? "كمّل ونزّل الملف" : "كمّل دلوقتي") : (isTool ? "Continue and download" : "Continue to download")}</a>
     </div>
     <p class="lead" style="margin-top:22px;font-size:14px">${isTool
-      ? (ar ? "صفحة التحميل على mwafak-tools.pages.dev" : "Download page on mwafak-tools.pages.dev")
-      : (ar ? `لينك قصير <code>${esc(code)}</code> على mwafak-tools.pages.dev`
-            : `Short link <code>${esc(code)}</code> on mwafak-tools.pages.dev`)}</p>
+      ? (ar ? "صفحة التحميل على tools-library.pages.dev" : "Download page on tools-library.pages.dev")
+      : (ar ? `لينك قصير <code>${esc(code)}</code> على tools-library.pages.dev`
+            : `Short link <code>${esc(code)}</code> on tools-library.pages.dev`)}</p>
   </main>`;
 
   const adBlock = AD_ON_REDIRECT ? `
@@ -903,7 +907,7 @@ async function rewriteDownloadLinks(html, baseUrl, db) {
   return html.replace(/(\bhref\s*=\s*)(["'])(.*?)\2/gi, (whole, prefix, quote, raw) => {
     const key = downloadTargetKey(raw.replace(/&amp;/gi, "&"), baseUrl);
     if (!key) return whole;
-    const program = /^https?:\/\/mwafak-tools\.pages\.dev\/([a-z0-9-]+)\/[A-Za-z0-9._-]+\.(?:exe|msi|zip|apk)$/i.exec(key);
+    const program = /^https?:\/\/tools-library\.pages\.dev\/([a-z0-9-]+)\/[A-Za-z0-9._-]+\.(?:exe|msi|zip|apk)$/i.exec(key);
     if (program) return `${prefix}${quote}https://${SELF_HOST}/s/p-${program[1].toLowerCase()}${quote}`;
     const code = byUrl.get(key);
     return code ? `${prefix}${quote}https://${SELF_HOST}/s/${code}${quote}` : whole;
@@ -999,6 +1003,16 @@ export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
   const path = url.pathname;
+
+  if (OLD_HOSTS.has(url.hostname.toLowerCase())) {
+    return new Response(null, {
+      status: 301,
+      headers: {
+        location: "https://" + SELF_HOST + path + url.search,
+        "cache-control": "no-store"
+      }
+    });
+  }
 
   try {
     if (path === "/api/book-request") return await handleBookRequest(request, env);

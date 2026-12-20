@@ -688,7 +688,7 @@ GAMES_C = [
 },
 ]
 # -*- coding: utf-8 -*-
-"""Build the game-cheat-codes section on mwafak-tools.pages.dev.
+"""Build the game-cheat-codes section on tools-library.pages.dev.
 
 Usage: python3 game-codes/gen.py <repo-root>
 Writes the section pages, TXT downloads and cover images, then patches
@@ -698,7 +698,7 @@ Idempotent: safe to run again after editing the data above.
 import json, os, re, sys, unicodedata
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
-SITE = "https://mwafak-tools.pages.dev"
+SITE = "https://tools-library.pages.dev"
 SECTION = "/ar/game-codes/"
 TODAY_AR = "١٨ ديسمبر ٢٠٢٦"
 TODAY_ISO = "2026-12-18"
@@ -966,7 +966,7 @@ NAV = """<div class="sitebar"><nav class="sitenav" aria-label="أقسام الم
 """
 
 
-def head(title, desc, url, ld, ogimg, ogalt="أكواد ألعاب ثابتة — Browser Tools", ogw=1200, ogh=630):
+def head(title, desc, url, ld, ogimg, ogalt="أكواد ألعاب ثابتة — مكتبة تولز", ogw=1200, ogh=630):
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -981,7 +981,7 @@ def head(title, desc, url, ld, ogimg, ogalt="أكواد ألعاب ثابتة �
 <link rel="alternate" hreflang="x-default" href="{url}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Browser Tools">
+<meta property="og:site_name" content="مكتبة تولز">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
@@ -1003,7 +1003,7 @@ def head(title, desc, url, ld, ogimg, ogalt="أكواد ألعاب ثابتة �
 <body class="reading">
 <div class="wrap">
   <header>
-    <a class="brand" href="/ar" style="text-decoration:none;color:inherit"><img src="/assets/img/icon-64.png" alt="Browser Tools">Browser Tools</a>
+    <a class="brand" href="/ar" style="text-decoration:none;color:inherit"><img src="/assets/img/icon-64.png" alt="مكتبة تولز">مكتبة تولز</a>
     <a class="langbtn" href="/ar/game-codes/">كل الألعاب</a>
   </header>
 {NAV}"""
@@ -1042,7 +1042,7 @@ def cover_svg(g):
 <text x="600" y="330" text-anchor="end" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="{size}" font-weight="800" fill="#ffffff" fill-opacity="0.16">{esc(mono)}</text>
 <text x="44" y="70" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="20" font-weight="700" fill="#ffffff" fill-opacity="0.72" letter-spacing="3">CHEAT CODES</text>
 <text x="44" y="316" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="34" font-weight="800" fill="#ffffff">{esc(en)}</text>
-<text x="44" y="352" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="17" fill="#ffffff" fill-opacity="0.8">{esc(g['tag'])} · mwafak-tools.pages.dev</text>
+<text x="44" y="352" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="17" fill="#ffffff" fill-opacity="0.8">{esc(g['tag'])} · tools-library.pages.dev</text>
 </svg>
 """
 
@@ -1108,7 +1108,7 @@ CARD_JS = r"""<script>
     ctx.textAlign = 'left';
     ctx.font = '600 30px ' + fam;
     ctx.fillStyle = 'rgba(255,255,255,.85)';
-    ctx.fillText('mwafak-tools.pages.dev', 72, 84);
+    ctx.fillText('tools-library.pages.dev', 72, 84);
 
     ctx.direction = 'rtl';
     ctx.textAlign = 'right';
@@ -1219,7 +1219,7 @@ CARD_JS = r"""<script>
     busy = true;
     if (!overlay) build();
     drawCard(code, effect, note);
-    var name = 'mwafak-tools-' + (slug || 'code') + '-' + code.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png';
+    var name = 'tools-library-' + (slug || 'code') + '-' + code.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png';
     dlLink.setAttribute('download', name);
     if (cv.toBlob){
       cv.toBlob(function(blob){
@@ -1281,8 +1281,8 @@ def game_page(g, idx):
                 "isPartOf": {"@id": SITE + "/#website"},
                 "mainEntityOfPage": url,
                 "about": {"@id": url + "#videogame"},
-                "author": {"@type": "Organization", "name": "Browser Tools"},
-                "publisher": {"@type": "Organization", "name": "Browser Tools"},
+                "author": {"@type": "Organization", "name": "مكتبة تولز"},
+                "publisher": {"@type": "Organization", "name": "مكتبة تولز"},
                 "image": SITE + ogimg,
             },
             {
@@ -1633,7 +1633,7 @@ def games_cover_svg(g):
 <text x="44" y="64" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="19" font-weight="700" fill="#ffffff" fill-opacity="0.75" letter-spacing="3">FREE BROWSER GAME</text>
 <text x="44" y="292" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="40" font-weight="800" fill="#ffffff">{esc(g['en'])}</text>
 <text x="596" y="344" text-anchor="end" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.92">{esc(g['ar'])}</text>
-<text x="44" y="376" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" fill="#ffffff" fill-opacity="0.72">mwafak-tools.pages.dev</text>
+<text x="44" y="376" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" fill="#ffffff" fill-opacity="0.72">tools-library.pages.dev</text>
 </svg>
 """
 
@@ -1704,7 +1704,7 @@ def games_page():
 <link rel="alternate" hreflang="ar" href="{url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Browser Tools">
+<meta property="og:site_name" content="مكتبة تولز">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
@@ -1720,7 +1720,7 @@ def games_page():
 <body class="reading">
 <div class="wrap">
   <header>
-    <a class="brand" href="/ar" style="text-decoration:none;color:inherit"><img src="/assets/img/icon-64.png" alt="Browser Tools">Browser Tools</a>
+    <a class="brand" href="/ar" style="text-decoration:none;color:inherit"><img src="/assets/img/icon-64.png" alt="مكتبة تولز">مكتبة تولز</a>
     <a class="langbtn" href="/ar/game-codes/">أكواد الألعاب</a>
   </header>
 {NAV}
@@ -1804,7 +1804,7 @@ body{{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;
 <div class="grid"></div><div class="veil"></div>
 <div class="wrap">
   <div class="top">
-    <div class="site">mwafak-tools.pages.dev</div>
+    <div class="site">tools-library.pages.dev</div>
     <div class="pill">أكواد ألعاب ثابتة</div>
   </div>
   <div class="mid">
@@ -1916,7 +1916,7 @@ td.nt{{color:#6b7280;font-size:9pt}}
     <h1>أكواد {esc(ar_short)}</h1>
     <p class="sub">{esc(en_short)} — كل الأكواد الثابتة في ملف واحد</p>
   </div>
-  <div class="site">mwafak-tools.pages.dev</div>
+  <div class="site">tools-library.pages.dev</div>
 </div>
 <div class="meta">
   <span>شرح الأكواد ومصادرها</span>
