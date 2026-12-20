@@ -14,8 +14,13 @@
 
 export const MAX_SUMMARY_CHARS = 4000;
 export const MAX_TRANSLATE_CHARS = 2000;
-export const PER_VISITOR_DAILY = 10;
-export const SITE_DAILY = 150;
+/* Each tool has its own daily caps. The summary is cheap, the translation
+   runs on a bigger model, so it gets a much smaller share of the account's
+   free daily neurons. */
+export const LIMITS = {
+  summarize: { perVisitor: 10, site: 150 },
+  translate: { perVisitor: 3, site: 40 }
+};
 export const MAX_BODY_BYTES = 24000;
 
 const SITE_HOSTS = ["tools-library.pages.dev", "mwafak-tools.pages.dev"];
@@ -123,41 +128,43 @@ async function bump(db, day, who) {
 }
 
 /* Returns { ok: true, left } or { ok: false, error: "rate" | "quota" }. */
-export async function takeQuota(env, request) {
+export async function takeQuota(env, request, kind = "summarize") {
+  const caps = LIMITS[kind] || LIMITS.summarize;
   const day = dayKey();
   const ip = clientIp(request) || "unknown";
-  const who = await visitorKey(ip, day);
+  const who = kind + ":" + (await visitorKey(ip, day));
+  const siteWho = kind + ":*";
   const db = env && env.DB;
 
   if (!db) {
-    const site = memCounters.get(day + "|*") || 0;
-    if (site >= SITE_DAILY) return { ok: false, error: "quota" };
+    const site = memCounters.get(day + "|" + siteWho) || 0;
+    if (site >= caps.site) return { ok: false, error: "quota" };
     const mine = memCounters.get(day + "|" + who) || 0;
-    if (mine >= PER_VISITOR_DAILY) return { ok: false, error: "rate" };
-    memCounters.set(day + "|*", site + 1);
+    if (mine >= caps.perVisitor) return { ok: false, error: "rate" };
+    memCounters.set(day + "|" + siteWho, site + 1);
     memCounters.set(day + "|" + who, mine + 1);
-    return { ok: true, left: PER_VISITOR_DAILY - mine - 1 };
+    return { ok: true, left: caps.perVisitor - mine - 1 };
   }
 
   try {
     await ensureSchema(db);
-    const site = await count(db, day, "*");
-    if (site >= SITE_DAILY) return { ok: false, error: "quota" };
+    const site = await count(db, day, siteWho);
+    if (site >= caps.site) return { ok: false, error: "quota" };
     const mine = await count(db, day, who);
-    if (mine >= PER_VISITOR_DAILY) return { ok: false, error: "rate" };
+    if (mine >= caps.perVisitor) return { ok: false, error: "rate" };
     await bump(db, day, who);
-    await bump(db, day, "*");
-    return { ok: true, left: PER_VISITOR_DAILY - mine - 1 };
+    await bump(db, day, siteWho);
+    return { ok: true, left: caps.perVisitor - mine - 1 };
   } catch (e) {
     /* A storage hiccup must not take the tool down: fall back to this
        instance's memory, which is a weaker but working limit. */
-    const site = memCounters.get(day + "|*") || 0;
-    if (site >= SITE_DAILY) return { ok: false, error: "quota" };
+    const site = memCounters.get(day + "|" + siteWho) || 0;
+    if (site >= caps.site) return { ok: false, error: "quota" };
     const mine = memCounters.get(day + "|" + who) || 0;
-    if (mine >= PER_VISITOR_DAILY) return { ok: false, error: "rate" };
-    memCounters.set(day + "|*", site + 1);
+    if (mine >= caps.perVisitor) return { ok: false, error: "rate" };
+    memCounters.set(day + "|" + siteWho, site + 1);
     memCounters.set(day + "|" + who, mine + 1);
-    return { ok: true, left: PER_VISITOR_DAILY - mine - 1 };
+    return { ok: true, left: caps.perVisitor - mine - 1 };
   }
 }
 
@@ -184,18 +191,18 @@ function tidy(text) {
 }
 
 /* Returns { text } or { error, detail }. */
-export async function runModel(env, messages, maxTokens) {
+export async function runModel(env, messages, maxTokens, models = MODELS) {
   if (!env || !env.AI) return { error: "no_binding" };
   let detail = "";
-  for (let i = 0; i < MODELS.length; i++) {
+  for (let i = 0; i < models.length; i++) {
     try {
-      const result = await env.AI.run(MODELS[i], {
+      const result = await env.AI.run(models[i], {
         messages: messages,
         max_tokens: maxTokens,
         temperature: 0.25
       });
       const text = tidy(pickText(result));
-      if (text) return { text: text, model: MODELS[i] };
+      if (text) return { text: text, model: models[i] };
       detail = "empty answer";
     } catch (e) {
       const message = String((e && e.message) || e).slice(0, 300);

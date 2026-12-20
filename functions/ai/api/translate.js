@@ -12,6 +12,13 @@ import {
   originAllowed, fail, reply
 } from "./_lib.js";
 
+/* Translation runs on the bigger OpenAI open-weights model: the small llama
+   mixed foreign words into Arabic. The llama model stays as a last resort. */
+const TRANSLATE_MODELS = [
+  "@cf/openai/gpt-oss-20b",
+  "@cf/meta/llama-3.1-8b-instruct"
+];
+
 const SYSTEM = [
   "You are a translator.",
   "You translate the text the user sends into the language they ask for.",
@@ -54,7 +61,7 @@ export async function onRequestPost(context) {
   const dir = ["ar-en", "en-ar"].indexOf(body.data.dir) >= 0 ? body.data.dir : "auto";
   const target = targetFor(dir, text);
 
-  const quota = await takeQuota(env, request);
+  const quota = await takeQuota(env, request, "translate");
   if (!quota.ok) {
     return fail(quota.error, quota.error === "quota" ? 503 : 429,
       quota.error === "quota"
@@ -65,7 +72,7 @@ export async function onRequestPost(context) {
   const result = await runModel(env, [
     { role: "system", content: SYSTEM },
     { role: "user", content: "Translate the text between the lines into " + target + ".\n\n---\n" + text + "\n---" }
-  ], 520);
+  ], 520, TRANSLATE_MODELS);
 
   if (!result.text) return aiFailure(result);
 
