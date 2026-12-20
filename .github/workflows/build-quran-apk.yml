@@ -1,7 +1,7 @@
 name: build-quran-apk
-# يبني تطبيق أندرويد للمصحف من مجلد android/، ويحطّ ملف APK على إصدار
-# quran-apk عشان صفحة /quran/ تنزّله. الصفحات بتتحمّل من نفس المصدر
-# المثبّت اللي بيستخدمه الموقع وبتتقارن بالـ sha256.
+# يبني تطبيق أندرويد للقرآن الكريم من مجلد android/ ويحطّ ملف APK على إصدار
+# quran-apk عشان صفحة /quran/ تنزّله. التطبيق بيقدّم ملفات الواجهة والنص من
+# الـ assets من غير إنترنت، والتلاوة بتتحمّل مرة واحدة وتتخزن على الجهاز.
 on:
   workflow_dispatch:
   push:
@@ -15,23 +15,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Get the page images and the web files
+      - name: Copy the web files into the app
         run: |
-          SRC="https://raw.githubusercontent.com/Five-Prayers/quran-pages/a04bc4e91149f01991c246101ca0343bf7ac69aa/quran_pages"
           rm -rf android/assets
-          mkdir -p android/assets/quran/pages android/assets/assets/img
-          cp -r quran/index.html quran/app.js quran/sw.js quran/data android/assets/quran/
+          mkdir -p android/assets/quran android/assets/assets/img
+          cp -r quran/index.html quran/app.js quran/sw.js quran/data quran/fonts android/assets/quran/
           cp assets/style.css android/assets/assets/style.css
           cp assets/img/icon-64.png android/assets/assets/img/icon-64.png
-          cp assets/adslot.js android/assets/adslot.js
-          seq 1 604 | xargs -P 8 -I{} curl -sSfL "$SRC/{}.png" -o "android/assets/quran/pages/{}.png"
-          echo "pages: $(ls android/assets/quran/pages | wc -l)"
-
-      - name: Check the pages against the recorded hashes
-        run: |
-          cd android/assets/quran/pages
-          sha256sum -c ../../quran/data/pages.sha256 --strict --quiet
-          echo "all 604 pages match"
+          echo "files: $(find android/assets -type f | wc -l)"
+          du -sh android/assets
 
       - name: Build the APK
         run: |
@@ -45,7 +37,7 @@ jobs:
         run: |
           gh release view quran-apk -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
             || gh release create quran-apk -R "$GITHUB_REPOSITORY" \
-                 --title "تطبيق المصحف (أندرويد)" \
-                 --notes "تطبيق المصحف كامل: ٦٠٤ صفحة مصحف المدينة بالصور مع التلاوة، وبيشتغل من غير إنترنت."
+                 --title "تطبيق القرآن الكريم (أندرويد)" \
+                 --notes "القرآن الكريم كتطبيق: ٦٠٤ صفحات بشكل مصحف المدينة مع التلاوة، وبيشتغل من غير إنترنت."
           gh release upload quran-apk android/quran.apk -R "$GITHUB_REPOSITORY" --clobber
           ls -l android/quran.apk
