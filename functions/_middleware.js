@@ -1098,8 +1098,6 @@ export async function onRequest(context) {
   try {
     if (request.method !== "GET") return response;
     if (!response || response.status !== 200) return response;
-    /* Religious pages and apps never load ad scripts. Return their HTML untouched. */
-    if (/^\/(quran|prayer-times|islamic|islamic-books)(\/|$)/.test(path)) return response;
     const staticContentPath = /^\/(books|learn|research|templates|school|ar\/game-codes)\//.test(path);
     const downloadContentPath = /^\/(books|templates)\//.test(path);
     const analyticsPath = /^\/(books|learn|spin|shortener|ar\/game-codes)\//.test(path);
