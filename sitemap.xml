@@ -1621,114 +1621,6 @@
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://tools-library.pages.dev/templates/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/cover-letter-english/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/cover-letter-french/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/cover-letter/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/cv-arabic/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/cv-english/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/cv-french/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/declaration/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/invoice/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/power-of-attorney/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/receipt-book/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/receipt-english/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/receipt-french/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/receipt/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/recommendation-english/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/recommendation-french/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/recommendation/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/rental-contract/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/resignation-english/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/resignation-french/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/templates/resignation/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
     <loc>https://tools-library.pages.dev/toneclip/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
@@ -1805,11 +1697,5 @@
     <loc>https://tools-library.pages.dev/yandex_e0881c248262723d</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/today/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>
