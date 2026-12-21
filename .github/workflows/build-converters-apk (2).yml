@@ -1,0 +1,80 @@
+name: build-converters-apk
+# يبني تطبيق أندرويد «PDF ↔ Word» من مجلد android-converters/، بيحطّ فيه
+# صفحتي التحويل من الموقع ومكتباتهم، وبيطلع APK على إصدار converters-apk.
+# التطبيق بيقدّم الصفحات من جوه الجهاز، فبيشتغل بدون إنترنت.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android-converters/**'
+      - '.github/workflows/build-converters-apk.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Put the pages and their libraries into the app
+        run: |
+          set -e
+          rm -rf android-converters/assets
+          A=android-converters/assets
+          mkdir -p "$A/assets/vendor/pdfjs" "$A/assets/img"
+          cp -r pdf-to-word "$A/pdf-to-word"
+          cp -r word-to-pdf "$A/word-to-pdf"
+          cp assets/vendor/docx.umd.js assets/vendor/mammoth.browser.min.js \
+             assets/vendor/jspdf.umd.min.js assets/vendor/html2canvas.min.js "$A/assets/vendor/"
+          cp assets/vendor/pdfjs/pdf.min.js assets/vendor/pdfjs/pdf.worker.min.js "$A/assets/vendor/pdfjs/"
+          cp assets/nav.css "$A/assets/nav.css"
+          cp assets/img/icon-64.png "$A/assets/img/icon-64.png"
+
+      - name: Strip the site navigation and write the app home page
+        run: |
+          python3 scripts/app_pages.py
+          find android-converters/assets -type f | wc -l
+
+      - name: Make the launcher icon in every density
+        run: |
+          set -e
+          if ! command -v convert >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends imagemagick >/dev/null
+          fi
+          R=android-converters/res
+          mkdir -p "$R"/mipmap-mdpi "$R"/mipmap-hdpi "$R"/mipmap-xhdpi "$R"/mipmap-xxhdpi "$R"/mipmap-xxxhdpi "$R"/mipmap-anydpi-v26 "$R"/values
+          SRC=android-converters/icon/icon-512.png
+          for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            n="${pair%%:*}"; s="${pair##*:}"
+            fg=$(( s * 108 / 48 ))
+            convert "$SRC" -resize "${s}x${s}" "$R/mipmap-$n/ic_launcher.png"
+            convert "$SRC" -resize "$(( fg * 60 / 100 ))x$(( fg * 60 / 100 ))" \
+              -background none -gravity center -extent "${fg}x${fg}" "$R/mipmap-$n/ic_launcher_fg.png"
+          done
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' \
+            '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">' \
+            '  <background android:drawable="@color/icon_bg" />' \
+            '  <foreground android:drawable="@mipmap/ic_launcher_fg" />' \
+            '</adaptive-icon>' > "$R/mipmap-anydpi-v26/ic_launcher.xml"
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' \
+            '<resources><color name="icon_bg">#2563eb</color></resources>' > "$R/values/colors.xml"
+          find "$R" -type f | sort
+
+      - name: Build the APK
+        run: |
+          cd android-converters
+          chmod +x build.sh
+          KEYSTORE="$PWD/../android/quran-key.jks" KS_PASS=QuranApp2026Key \
+          VERSION_CODE="${{ github.run_number }}" VERSION_NAME="1.0.${{ github.run_number }}" ./build.sh
+
+      - name: Publish the APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view converters-apk -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create converters-apk -R "$GITHUB_REPOSITORY" \
+                 --title "تطبيق PDF ↔ Word (أندرويد)" \
+                 --notes "تحويل PDF لملف Word قابل للتعديل، وتحويل Word لـPDF، من غير رفع ولا إنترنت."
+          gh release upload converters-apk android-converters/converters.apk -R "$GITHUB_REPOSITORY" --clobber
+          ls -l android-converters/converters.apk
