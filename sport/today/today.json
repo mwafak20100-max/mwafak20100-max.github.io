@@ -1,33 +1,57 @@
 {
- "generated_at": "2026-12-21T13:26:31Z",
- "date": "2026-12-21",
+ "generated_at": "2026-12-21T22:58:59Z",
+ "date": "2026-12-22",
  "timezone": "Africa/Cairo",
- "count": 2,
+ "count": 4,
  "failed_leagues": [],
  "matches": [
   {
-   "league": "epl",
-   "label": "البريميرليج",
-   "home": "Chelsea",
-   "away": "Aston Villa",
-   "kickoff_utc": "2026-12-21T20:00:00Z",
-   "kickoff_local": "22:00",
+   "league": "local",
+   "label": "الدوري المحلي",
+   "home": "Asyut Petroleum",
+   "away": "Al Sharkeyah-ENPPI",
+   "kickoff_utc": "2026-12-22T15:00:00Z",
+   "kickoff_local": "17:00",
    "status": "not_started",
    "score": "",
-   "channel": "بي إن سبورت",
-   "page": "/sport/premier-league/"
+   "channel": "أون سبورت",
+   "page": "/sport/egyptian-league/"
   },
   {
-   "league": "laliga",
-   "label": "الليجا",
-   "home": "Athletic Club",
-   "away": "Real Betis",
-   "kickoff_utc": "2026-12-21T20:00:00Z",
-   "kickoff_local": "22:00",
+   "league": "local",
+   "label": "الدوري المحلي",
+   "home": "Abo Qir Semad",
+   "away": "Wadi Degla FC",
+   "kickoff_utc": "2026-12-22T15:00:00Z",
+   "kickoff_local": "17:00",
    "status": "not_started",
    "score": "",
-   "channel": "بي إن سبورت",
-   "page": "/sport/laliga/"
+   "channel": "أون سبورت",
+   "page": "/sport/egyptian-league/"
+  },
+  {
+   "league": "local",
+   "label": "الدوري المحلي",
+   "home": "National Bank",
+   "away": "Olympic El Qanah FC",
+   "kickoff_utc": "2026-12-22T18:00:00Z",
+   "kickoff_local": "20:00",
+   "status": "not_started",
+   "score": "",
+   "channel": "أون سبورت",
+   "page": "/sport/egyptian-league/"
+  },
+  {
+   "league": "local",
+   "label": "الدوري المحلي",
+   "home": "Ghazl Al Mahalla",
+   "away": "Al Mokawloon Al Arab",
+   "kickoff_utc": "2026-12-22T18:00:00Z",
+   "kickoff_local": "20:00",
+   "status": "not_started",
+   "score": "",
+   "channel": "أون سبورت",
+   "page": "/sport/egyptian-league/"
   }
  ]
 }
