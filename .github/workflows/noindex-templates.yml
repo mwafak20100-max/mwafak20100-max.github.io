@@ -1,0 +1,42 @@
+name: noindex-templates
+# Adds a robots noindex,follow tag to every /templates/ page that does not have one.
+# Runs once when this file is pushed; safe to re-run, it skips pages that already have the tag.
+on:
+  push:
+    paths:
+      - '.github/workflows/noindex-templates.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add noindex to template pages
+        run: |
+          python3 - <<'PY'
+          import os, re
+          tag = '<meta name="robots" content="noindex,follow">'
+          changed = 0
+          for root, dirs, files in os.walk('templates'):
+              if 'index.html' not in files:
+                  continue
+              p = os.path.join(root, 'index.html')
+              s = open(p, encoding='utf-8').read()
+              if 'name="robots"' in s:
+                  continue
+              if '</head>' not in s:
+                  continue
+              s = s.replace('</head>', tag + '\n</head>', 1)
+              open(p, 'w', encoding='utf-8').write(s)
+              changed += 1
+          print('tagged', changed)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Noindex the template pages" || echo "nothing to commit"
+          git push || echo "nothing to push"
