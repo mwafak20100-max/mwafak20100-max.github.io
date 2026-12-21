@@ -1110,10 +1110,20 @@ export async function onRequest(context) {
     /* The home page carries its own static ad tag, so without this it kept
        an old ?v= of adslot.js and never got the fixes. */
     const homePath = path === "/" || path === "/en" || path === "/en/";
-    if (!staticContentPath && !analyticsPath && !downloadContentPath && !programPath && !religiousPath && !sportPath && !homePath) return response;
     const type = response.headers.get("content-type") || "";
     if (type.indexOf("text/html") === -1) return response;
+    const relevantPath = staticContentPath || analyticsPath || downloadContentPath || programPath || religiousPath || sportPath || homePath;
     let patched = await response.text();
+    /* Mondiad site-ownership check. One meta tag in the head of every page:
+       no script, no network call, nothing else. Deleting these lines removes it. */
+    if (patched.indexOf('name="mnd-ver"') === -1) {
+      patched = patched.replace(/<\/head>/i, '<meta name="mnd-ver" content="nllsvyfdjfdk8lfm1mgla">\n</head>');
+    }
+    if (!relevantPath) {
+      const plainHeaders = new Headers(response.headers);
+      plainHeaders.delete("content-length");
+      return new Response(patched, { status: response.status, headers: plainHeaders });
+    }
     if ((downloadContentPath || programPath) && env.DB) patched = await rewriteDownloadLinks(patched, url.href, env.DB);
     if (staticContentPath && patched.indexOf('rel="canonical"') === -1) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
