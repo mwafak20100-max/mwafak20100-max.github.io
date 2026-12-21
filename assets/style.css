@@ -72,3 +72,5 @@ footer [dir="ltr"], .ar [dir="ltr"] { white-space: nowrap; }
   /* Calculator tables are pinned to 420px, so the box around them scrolls. */
   .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
+
+.crumbs a{text-decoration:underline}
