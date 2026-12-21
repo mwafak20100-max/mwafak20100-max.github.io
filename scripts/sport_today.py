@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build /sport/today/ (today's matches) from the GOAL API free plan.
+"""Build /sport/today/ (today's matches) from the PitchAPI free plan.
 
 Runs from GitHub Actions (.github/workflows/sport-today.yml) three times a day.
 Writes sport/today/index.html and sport/today/today.json, keeps the sport hub,
@@ -9,7 +9,7 @@ page when the API cannot be reached, so the last good page stays live.
 The competition list and the broadcaster map live in sport/today/channels.json,
 so a channel can be corrected by hand without touching this script.
 
-Env: GOAL_API_KEY (required).
+Env: PITCH_API_KEY (required).
 """
 
 import json
@@ -32,7 +32,7 @@ HUB_PAGE = os.path.join(ROOT, "sport", "index.html")
 SITEMAPS = [os.path.join(ROOT, "sitemap-sport.xml"), os.path.join(ROOT, "sitemap.xml")]
 
 SITE = "https://tools-library.pages.dev"
-API = "https://api.goal-api.com/v1"
+API = "https://api.pitchapi.dev"
 TZ = ZoneInfo("Africa/Cairo")
 UA = "tools-library-sport-today/1.0 (+https://tools-library.pages.dev/sport/today/)"
 
@@ -116,7 +116,7 @@ def api_get(path, key, tries=3):
     last = None
     for attempt in range(tries):
         req = urllib.request.Request(url, headers={
-            "Authorization": "Bearer " + key,
+            "X-API-KEY": key,
             "User-Agent": UA,
             "Accept": "application/json",
         })
@@ -134,35 +134,61 @@ def load_map():
     return [lg for lg in data["leagues"]]
 
 
+def league_id_of(row):
+    league = row.get("league")
+    if isinstance(league, dict):
+        return league.get("id") or league.get("league_id")
+    if isinstance(league, str):
+        return league
+    return row.get("league_id") or row.get("leagueId")
+
+
+def team_name(row, side):
+    for key in (side + "_team", side + "Team", side):
+        value = row.get(key)
+        if isinstance(value, dict):
+            name = value.get("name") or value.get("short_name")
+            if name:
+                return name
+        elif isinstance(value, str) and value:
+            return value
+    return ""
+
+
 def collect(leagues, key, today):
-    """Every fixture of every tracked competition whose Cairo date is today."""
+    """Every fixture of every tracked competition whose Cairo date is today.
+
+    One request per UTC day covers the whole catalogue, so the map only has to
+    translate a league id into the label and the channel we show.
+    """
+    by_id = {lg["id"]: lg for lg in leagues if lg.get("id")}
     dates = [today - timedelta(days=1), today, today + timedelta(days=1)]
     matches, failed = {}, []
-    for league in leagues:
-        rows = []
+    for day in dates:
         try:
-            for day in dates:
-                payload = api_get("/fixtures/date/%s?leagueId=%s&limit=100" % (day.isoformat(), league["id"]), key)
-                rows += payload.get("data") or []
+            payload = api_get("/v1/date/%s?status=all" % day.isoformat(), key)
         except RuntimeError as exc:
             print("warn: %s" % exc)
-            failed.append(league["label"])
+            failed.append(day.isoformat())
             continue
-        for row in rows:
-            kickoff = row.get("kickoffUtc")
+        for row in (payload.get("data") or {}).get("matches") or []:
+            league = by_id.get(league_id_of(row))
+            if not league:
+                continue
+            kickoff = row.get("time_utc") or row.get("kickoff_utc")
             if not kickoff:
                 continue
             local = datetime.fromisoformat(kickoff.replace("Z", "+00:00")).astimezone(TZ)
             if local.date() != today:
                 continue
-            matches[row["id"]] = {
+            matches[row.get("id")] = {
                 "league": league["key"],
                 "label": league["label"],
-                "home": row.get("homeTeamName") or "",
-                "away": row.get("awayTeamName") or "",
+                "home": team_name(row, "home"),
+                "away": team_name(row, "away"),
                 "kickoff_utc": kickoff,
                 "kickoff_local": local.strftime("%H:%M"),
-                "status": row.get("matchStatus") or "",
+                "status": row.get("status") or "",
                 "score": score_of(row),
                 "channel": league.get("channel") or "",
                 "page": league.get("page") or "",
@@ -248,8 +274,8 @@ def render(matches, leagues, generated, failed):
     ]
     faq_html = "".join('<h3 style="font-size:17px;margin:16px 0 4px">%s</h3><p style="margin:0">%s</p>' % q for q in faq)
 
-    sources = ('<ul class="src"><li>بيانات الماتشات والمواعيد: <a href="https://goal-api.com/" rel="nofollow noopener" '
-               'target="_blank">GOAL API</a> — آخر تحديث %s</li>'
+    sources = ('<ul class="src"><li>بيانات الماتشات والمواعيد: <a href="https://pitchapi.dev/" rel="nofollow noopener" '
+               'target="_blank">PitchAPI</a> — آخر تحديث %s</li>'
                '<li>القنوات الناقلة: صفحات البطولات في القسم دي، وكل صفحة فيها مصدرها الرسمي وتاريخ التحقق.</li></ul>'
                % stamp)
 
@@ -383,9 +409,9 @@ def ensure_sitemap(path, today):
 
 
 def main():
-    key = os.environ.get("GOAL_API_KEY", "").strip()
+    key = os.environ.get("PITCH_API_KEY", "").strip()
     if not key:
-        print("error: GOAL_API_KEY is not set", file=sys.stderr)
+        print("error: PITCH_API_KEY is not set", file=sys.stderr)
         return 2
 
     # The nav, the hub card and the sitemaps go in first: the page's own nav is
@@ -400,8 +426,8 @@ def main():
         ensure_sitemap(path, now.date())
 
     matches, failed = collect(leagues, key, now.date())
-    if failed and len(failed) == len(leagues):
-        print("error: every competition failed, keeping the last page", file=sys.stderr)
+    if failed:
+        print("error: the API did not answer for %s, keeping the last page" % failed, file=sys.stderr)
         return 1
 
     write_if_changed(PAGE_FILE, render(matches, leagues, now, failed))
