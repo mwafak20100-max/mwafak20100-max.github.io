@@ -904,7 +904,7 @@ async function rewriteDownloadLinks(html, baseUrl, db) {
   for (const row of (result && result.results) || []) {
     if (row && row.code && row.url && !byUrl.has(row.url)) byUrl.set(row.url, row.code);
   }
-  return html.replace(/(\bhref\s*=\s*)(["'])(.*?)\2/gi, (whole, prefix, quote, raw) => {
+  const rewritten = html.replace(/(\bhref\s*=\s*)(["'])(.*?)\2/gi, (whole, prefix, quote, raw) => {
     const key = downloadTargetKey(raw.replace(/&amp;/gi, "&"), baseUrl);
     if (!key) return whole;
     const program = /^https?:\/\/tools-library\.pages\.dev\/([a-z0-9-]+)\/[A-Za-z0-9._-]+\.(?:exe|msi|zip|apk)$/i.exec(key);
@@ -912,6 +912,13 @@ async function rewriteDownloadLinks(html, baseUrl, db) {
     const code = byUrl.get(key);
     return code ? `${prefix}${quote}https://${SELF_HOST}/s/${code}${quote}` : whole;
   });
+  // A link that now points at the /s/ page must not keep its download
+  // attribute: the browser would save that HTML page instead of showing it,
+  // and the visitor would never reach the real file behind the button.
+  return rewritten.replace(/<a\b[^>]*>/gi, (tag) =>
+    /href\s*=\s*["'][^"']*\/s\/[A-Za-z0-9_-]+["']/i.test(tag) && /\sdownload(?:=""|=)?(?=[\s>])/i.test(tag)
+      ? tag.replace(/\sdownload(?:=""|=)?(?=[\s>])/i, "")
+      : tag);
 }
 
 /* ---------- school book requests ------------------------------------ */
