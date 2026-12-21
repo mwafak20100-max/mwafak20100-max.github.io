@@ -20,6 +20,8 @@ Nothing on this site needs an account. The browser tools do their work locally: 
 - [Page numbers](https://tools-library.pages.dev/pdf-number/): add page numbers or a watermark.
 - [Sign a PDF](https://tools-library.pages.dev/pdf-sign/): put your signature on a page.
 - [PDF text](https://tools-library.pages.dev/pdf-text/): extract the text from a PDF.
+- [PDF to Word](https://tools-library.pages.dev/pdf-to-word/): turn a text PDF into an editable .docx in the browser.
+- [Word to PDF](https://tools-library.pages.dev/word-to-pdf/): turn a .docx into a PDF in the browser.
 - [PDF to images](https://tools-library.pages.dev/pdf-to-images/): every page as a picture.
 - [Images to PDF](https://tools-library.pages.dev/images-to-pdf/): pictures into one PDF.
 
