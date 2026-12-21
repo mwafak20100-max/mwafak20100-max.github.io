@@ -34,7 +34,7 @@ var AD_ENABLED = false;
 /* The religious banner stays off while Hilltop 300x100 returns an empty
    frame: a reserved white box is worse than no banner. Turn it on once
    that zone paints a real creative. */
-var RELIGIOUS_AD = false;
+var RELIGIOUS_AD = true;
 var AD_PRO_BUTTON = false;
 
 var AD_PATHS = [
@@ -143,6 +143,11 @@ function adZoneFor(viewWidth, religious) {
   var religious = isReligiousPath(here);
   if (!allowed && religious) allowed = true;
   if (!allowed) return;
+
+  /* The Quran page stays ad-free: the owner's rule. The other religious
+     pages carry the one small 300x100 banner at the end of the content. */
+  if (here === "/quran") return;
+
   AD_ENABLED = true;
 
   var ar = (document.documentElement.lang || "en").indexOf("ar") === 0;
