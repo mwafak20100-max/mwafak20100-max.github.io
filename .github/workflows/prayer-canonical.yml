@@ -1,0 +1,48 @@
+name: prayer-canonical
+# Cloudflare Pages 308s /prayer-times/x.html to /prayer-times/x, so the .html
+# canonical made every governorate page report itself as a redirect.
+# Points each canonical at the URL the site actually serves.
+on:
+  push:
+    paths:
+      - '.github/workflows/prayer-canonical.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point prayer canonicals at the served URL
+        run: |
+          python3 - <<'PY'
+          import os, re
+          d = 'prayer-times'
+          n = 0
+          for f in sorted(os.listdir(d)):
+              if not f.endswith('.html') or f == 'index.html':
+                  continue
+              p = os.path.join(d, f)
+              s = open(p, encoding='utf-8').read()
+              new = re.sub(r'(<link rel="canonical" href="[^"]*/prayer-times/[^"]+?)\.html"', r'\1"', s)
+              if new != s:
+                  open(p, 'w', encoding='utf-8').write(new)
+                  n += 1
+          print('canonicals fixed', n)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+            exit 0
+          fi
+          git commit -m "Prayer pages: canonical to the extensionless URL"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            git push && break
+            sleep 5
+          done
