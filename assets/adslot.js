@@ -240,7 +240,7 @@ function adZoneFor(viewWidth, religious) {
     var timer = setInterval(function () {
       if (slot.querySelector("iframe, img, ins, object, embed")) { clearInterval(timer); return; }
       waited += 500;
-      if (waited < 4000) return;
+      if (waited < 2500) return;
       clearInterval(timer);
       onFail();
     }, 500);
@@ -317,6 +317,10 @@ function adZoneFor(viewWidth, religious) {
        the first look, and hiding a box that is about to fill would hide a
        real ad. */
     var box = slot.closest(".adbox");
+    /* Nothing from Adsterra is on screen yet: an empty tag leaves a white
+       about:blank frame, so the box stays hidden until a real creative
+       paints and the watcher below shows it. */
+    if (box) box.style.display = "none";
     var looks = 0;
     /* An empty Adsterra tag leaves an iframe with src about:blank. That is
        not an ad, so it must not count as one. */
@@ -336,7 +340,7 @@ function adZoneFor(viewWidth, religious) {
         return;
       }
       looks += 1;
-      if (looks === 5 && box) box.style.display = "none";
+      if (looks === 2 && box) box.style.display = "none";
       if (looks >= 85) clearInterval(watcher);
     }, 700);
 
