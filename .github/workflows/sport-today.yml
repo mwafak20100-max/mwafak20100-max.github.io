@@ -1,62 +1,17 @@
 name: sport-today
 
-# Builds /sport/today/ (today's matches) from the GOAL API free plan, and on the
-# morning run posts the day's fixtures to the Telegram channel. No server: the
-# page is static and Cloudflare Pages picks the commit up.
-#
-# The crons are UTC. Cairo is UTC+2 in winter and UTC+3 in summer, so the page
-# refreshes around 06:10 / 12:10 / 18:10 local time in winter, an hour later in
-# summer. Only the first one posts.
+# Paused 2026-12-21: the previous feed published fixtures that were not real
+# (teams that are not in the competition, with scores). Nothing runs until the
+# page is rebuilt on the new data source and tested.
 on:
-  schedule:
-    - cron: '10 4 * * *'
-    - cron: '10 10 * * *'
-    - cron: '10 16 * * *'
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/sport-today.yml'
-      - 'scripts/sport_today.py'
-      - 'scripts/sport_telegram.py'
-      - 'sport/today/channels.json'
 
 permissions:
   contents: write
 
-concurrency:
-  group: sport-today
-  cancel-in-progress: false
-
 jobs:
-  update:
+  paused:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Build the page from the API
-        env:
-          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
-        run: python3 scripts/sport_today.py
-
-      - name: Post the day's matches to Telegram
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '10 4 * * *'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 scripts/sport_telegram.py
-
-      - name: Commit the page
-        if: always()
-        run: |
-          git config user.name "mwafak20100-max"
-          git config user.email "mwafak20100@gmail.com"
-          git add -A
-          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "Sport: today's matches ($(date -u +%F))"
-          for i in 1 2 3 4 5; do
-            git fetch origin main || true
-            git rebase origin/main || git rebase --abort || true
-            if git push; then echo pushed; exit 0; fi
-            sleep 6
-          done
-          echo "push failed"; exit 1
+      - name: Paused
+        run: echo "sport-today is paused while the data source is replaced"
