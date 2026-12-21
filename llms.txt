@@ -1,6 +1,6 @@
 # مكتبة تولز (Tools Library)
 
-> Free tools that run in your browser without uploading anything, portable Windows programs, a free PDF book library, study and research guides, Arabic templates, and Egyptian mobile-network codes with a source for each one. English and Arabic.
+> Free tools that run in your browser without uploading anything, portable Windows programs, a free PDF and Islamic book library, a Quran reader, prayer times, study and research guides, Arabic templates, and mobile-network codes with a source for each one. Arabic and English.
 
 Nothing on this site needs an account. The browser tools do their work locally: the file you pick is never uploaded, and the tool pages load no third-party scripts.
 
@@ -16,6 +16,8 @@ Nothing on this site needs an account. The browser tools do their work locally: 
 - [JSON formatter](https://tools-library.pages.dev/json-formatter/): format and validate JSON.
 - [Merge PDF](https://tools-library.pages.dev/merge-pdf/): join several PDFs into one file.
 - [Split PDF](https://tools-library.pages.dev/split-pdf/): cut a PDF into separate files.
+- [Compress PDF](https://tools-library.pages.dev/compress-pdf/): make a PDF smaller without losing readable text.
+- [Redact a PDF](https://tools-library.pages.dev/redact-pdf/): black out any part of a page; the exported file carries no text under the black boxes.
 - [PDF pages](https://tools-library.pages.dev/pdf-pages/): rotate, reorder and delete pages.
 - [Page numbers](https://tools-library.pages.dev/pdf-number/): add page numbers or a watermark.
 - [Sign a PDF](https://tools-library.pages.dev/pdf-sign/): put your signature on a page.
@@ -24,6 +26,15 @@ Nothing on this site needs an account. The browser tools do their work locally: 
 - [Word to PDF](https://tools-library.pages.dev/word-to-pdf/): turn a .docx into a PDF in the browser.
 - [PDF to images](https://tools-library.pages.dev/pdf-to-images/): every page as a picture.
 - [Images to PDF](https://tools-library.pages.dev/images-to-pdf/): pictures into one PDF.
+- [Password generator](https://tools-library.pages.dev/password-generator/): strong random passwords made on the device.
+- [Unit converter](https://tools-library.pages.dev/unit-converter/): length, weight, temperature and more.
+- [Word counter](https://tools-library.pages.dev/word-counter/): words, characters and reading time.
+- [Age calculator](https://tools-library.pages.dev/age-calculator/): your age in years, months and days.
+- [BMI calculator](https://tools-library.pages.dev/bmi-calculator/): body mass index from height and weight.
+- [Percentage calculator](https://tools-library.pages.dev/percentage-calculator/): percentages, increases and decreases.
+- [Pregnancy calculator](https://tools-library.pages.dev/pregnancy-calculator/): due date and week-by-week dates.
+
+Most of these have an Arabic twin: add `/ar` to the tool URL, for example [دمج PDF](https://tools-library.pages.dev/merge-pdf/ar).
 
 ## Windows programs (portable, no install)
 
@@ -54,13 +65,34 @@ Nothing on this site needs an account. The browser tools do their work locally: 
 - [VideoGif](https://tools-library.pages.dev/videogif/): turn a video clip into a GIF.
 - [CueShift](https://tools-library.pages.dev/cueshift/): shift, edit and convert SRT and VTT subtitles.
 
+## Quran, prayer and Islamic tools
+
+- [Quran reader](https://tools-library.pages.dev/quran/): the whole Quran in Madinah page layout, with verse-by-verse recitation and offline reading.
+- [Prayer times](https://tools-library.pages.dev/prayer-times/): today's times for every governorate, with the Hijri date.
+- [Adhkar](https://tools-library.pages.dev/islamic/azkar/): morning and evening remembrances with a counter.
+- [Duas](https://tools-library.pages.dev/islamic/dua/): supplications from the Quran and the Sunnah.
+- [99 names](https://tools-library.pages.dev/islamic/names/): the names of Allah in order with meanings.
+- [Qibla](https://tools-library.pages.dev/islamic/qibla/): the qibla direction from where you are.
+- [Tasbih](https://tools-library.pages.dev/islamic/tasbih/): a digital counter that works offline.
+- [Forty hadith](https://tools-library.pages.dev/islamic/arbaeen/): an-Nawawi's forty with a short commentary.
+- [Islamic books](https://tools-library.pages.dev/islamic-books/): classical works as ready-to-download PDF.
+- [Quran audio](https://tools-library.pages.dev/audio/quran/): recitations to listen to or download.
+
+The Islamic tools have English versions under `/islamic/en/`, for example [Adhkar in English](https://tools-library.pages.dev/islamic/en/azkar/).
+
+## AI tools
+
+- [AI tools](https://tools-library.pages.dev/ai/): summarize a long text and translate between Arabic and English, with an English page for each under `/ai/en/`.
+
 ## Library and guides
 
 - [Books](https://tools-library.pages.dev/books/): public-domain books as ready-to-download PDF, in English and Arabic.
+- [School books](https://tools-library.pages.dev/school/): school material by grade.
 - [Learn](https://tools-library.pages.dev/learn/): free study material by field (medicine, engineering, pharmacy, accounting, computing).
 - [Research](https://tools-library.pages.dev/research/): choosing a research topic or a graduation project, free legal sources, and how to write it.
 - [Templates](https://tools-library.pages.dev/templates/): Arabic Word and PDF templates (CV, cover letter, cash receipt).
 - [Mobile codes (Arabic)](https://tools-library.pages.dev/ar/codes/): Vodafone, Etisalat, Orange and WE codes, each with the operator's own source and a last-checked date.
+- [Sport](https://tools-library.pages.dev/sport/): satellite receivers, channels and match schedules, with today's matches at [/sport/today/](https://tools-library.pages.dev/sport/today/).
 - [How to open HEIC on Windows](https://tools-library.pages.dev/heic-windows/): what to install and what to avoid.
 - [WebP or JPG](https://tools-library.pages.dev/webp-vs-jpg/): which format to use and when.
 - [Make a photo smaller for an upload limit](https://tools-library.pages.dev/compress-photo/): without ruining it.
@@ -70,7 +102,13 @@ Nothing on this site needs an account. The browser tools do their work locally: 
 - [Why your JSON is invalid](https://tools-library.pages.dev/json-errors/): how to find the line.
 - [Wi-Fi QR codes](https://tools-library.pages.dev/qr-wifi/): how to make one that actually connects.
 
+## Articles
+
+- [Articles (Arabic)](https://tools-library.pages.dev/blog/): how to compress a PDF without losing quality, merge PDFs on a phone, open HEIC photos on Windows, and turn a Word file into a PDF.
+- [Articles (English)](https://tools-library.pages.dev/blog/en/): the same guides in English.
+
 ## Index
 
-- [Sitemap](https://tools-library.pages.dev/sitemap.xml): every page on the site (138 URLs).
-- Arabic version of the site: [tools-library.pages.dev/ar](https://tools-library.pages.dev/ar)
+- [Sitemap](https://tools-library.pages.dev/sitemap.xml): the main index of the site.
+- [All pages](https://tools-library.pages.dev/all/): every page on one list, in Arabic and English.
+- [English home](https://tools-library.pages.dev/en/): the English front page. The Arabic front page is [tools-library.pages.dev](https://tools-library.pages.dev/).
