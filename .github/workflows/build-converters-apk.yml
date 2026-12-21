@@ -38,6 +38,10 @@ jobs:
       - name: Make the launcher icon in every density
         run: |
           set -e
+          if ! command -v convert >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends imagemagick >/dev/null
+          fi
           R=android-converters/res
           mkdir -p "$R"/mipmap-mdpi "$R"/mipmap-hdpi "$R"/mipmap-xhdpi "$R"/mipmap-xxhdpi "$R"/mipmap-xxxhdpi "$R"/mipmap-anydpi-v26 "$R"/values
           SRC=android-converters/icon/icon-512.png
