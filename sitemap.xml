@@ -795,18 +795,6 @@
     <priority>0.8</priority>
   </url>
 <url>
-    <loc>https://tools-library.pages.dev/pdf-to-word/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/word-to-pdf/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url>
     <loc>https://tools-library.pages.dev/pdf-text/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -815,6 +803,12 @@
 <url>
     <loc>https://tools-library.pages.dev/pdf-to-images/</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/pdf-to-word/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1650,6 +1644,12 @@
     <loc>https://tools-library.pages.dev/word-counter/ar</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/word-to-pdf/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/yandex_7f51d16a3631d5fa</loc>
