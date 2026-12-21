@@ -48,15 +48,15 @@ jobs:
           for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             n="${pair%%:*}"; s="${pair##*:}"
             fg=$(( s * 108 / 48 ))
-            convert "$SRC" -resize "${s}x${s}" "$R/mipmap-$n/ic_launcher.png"
+            convert "$SRC" -resize "${s}x${s}" "$R/mipmap-$n/ic_launcher_conv.png"
             convert "$SRC" -resize "$(( fg * 60 / 100 ))x$(( fg * 60 / 100 ))" \
-              -background none -gravity center -extent "${fg}x${fg}" "$R/mipmap-$n/ic_launcher_fg.png"
+              -background none -gravity center -extent "${fg}x${fg}" "$R/mipmap-$n/ic_launcher_conv_fg.png"
           done
           printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' \
             '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">' \
             '  <background android:drawable="@color/icon_bg" />' \
-            '  <foreground android:drawable="@mipmap/ic_launcher_fg" />' \
-            '</adaptive-icon>' > "$R/mipmap-anydpi-v26/ic_launcher.xml"
+            '  <foreground android:drawable="@mipmap/ic_launcher_conv_fg" />' \
+            '</adaptive-icon>' > "$R/mipmap-anydpi-v26/ic_launcher_conv.xml"
           printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' \
             '<resources><color name="icon_bg">#2563eb</color></resources>' > "$R/values/colors.xml"
           find "$R" -type f | sort
