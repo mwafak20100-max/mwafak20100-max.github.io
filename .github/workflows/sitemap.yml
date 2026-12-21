@@ -103,6 +103,9 @@ jobs:
                   if p.startswith("_partials/"):
                       continue  # fragments, not pages
                   s = open(p, encoding="utf-8", errors="ignore").read()
+                  # a noindexed page must not be advertised in the sitemap
+                  if re.search(r'name="robots"[^>]*noindex', s):
+                      continue
                   m = re.search(r'<link[^>]+rel="canonical"[^>]+href="([^"]+)"', s)
                   if m and m.group(1).startswith(BASE):
                       u = m.group(1).replace(BASE, "") or "/"
