@@ -9,7 +9,7 @@
 
   <application
       android:label="PDF ↔ Word"
-      android:icon="@mipmap/ic_launcher"
+      android:icon="@mipmap/ic_launcher_conv"
       android:supportsRtl="true"
       android:allowBackup="true"
       android:hardwareAccelerated="true"
