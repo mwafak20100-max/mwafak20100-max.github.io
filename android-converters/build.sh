@@ -21,10 +21,8 @@ OUT=build
 rm -rf "$OUT"
 mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
 
-# The launcher icons and the shared strings come from the adhkar app; this app
-# adds its own network security config.
-"$BT/aapt2" compile --dir ../android-adhkari/res -o "$OUT/res.zip"
-"$BT/aapt2" compile --dir res -o "$OUT/res-app.zip"
+# This app carries its own icon and network security config.
+"$BT/aapt2" compile --dir res -o "$OUT/res.zip"
 "$BT/aapt2" link \
   -o "$OUT/base.apk" \
   -I "$JAR" \
@@ -34,7 +32,7 @@ mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
   --min-sdk-version 21 \
   --target-sdk-version 34 \
   --version-code "${VERSION_CODE:-1}" --version-name "${VERSION_NAME:-1.0}" \
-  "$OUT/res.zip" "$OUT/res-app.zip"
+  "$OUT/res.zip"
 
 javac -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$JAR" -classpath "$JAR" \
   -d "$OUT/classes" $(find src "$OUT/gen" -name '*.java')
