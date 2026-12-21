@@ -1107,7 +1107,10 @@ export async function onRequest(context) {
     const religiousPath = /^\/(quran|prayer-times|islamic|islamic-books)(\/|$)/.test(path);
     /* The sport section is a content section: same banner as the other pages. */
     const sportPath = /^\/sport(\/|$)/.test(path);
-    if (!staticContentPath && !analyticsPath && !downloadContentPath && !programPath && !religiousPath && !sportPath) return response;
+    /* The home page carries its own static ad tag, so without this it kept
+       an old ?v= of adslot.js and never got the fixes. */
+    const homePath = path === "/" || path === "/en" || path === "/en/";
+    if (!staticContentPath && !analyticsPath && !downloadContentPath && !programPath && !religiousPath && !sportPath && !homePath) return response;
     const type = response.headers.get("content-type") || "";
     if (type.indexOf("text/html") === -1) return response;
     let patched = await response.text();
