@@ -1,14 +1,15 @@
 {
   "_note": "البطولات اللي بتظهر في صفحة ماتشات النهاردة، والقناة الناقلة الرسمية لكل واحدة. سيب channel فاضية لو مش متأكد: الصفحة هتعرض شرطة بدل ما تخمّن. القنوات هنا متطابقة مع صفحات البطولات في نفس القسم، وكل صفحة فيها مصدرها الرسمي وتاريخ التحقق. app مكان التطبيق الرسمي اللي بيبث، وسيبه فاضي لحد ما يتأكد.",
-  "updated": "2026-12-20",
+  "_note_afcon": "كأس الأمم مش موجودة في المصدر الحالي (PitchAPI)، فمش بتظهر في الجدول لحد ما نلاقي مصدر يغطيها.",
+  "_source": "PitchAPI league ids (api.pitchapi.dev/v1/leagues), checked 2026-12-21",
+  "updated": "2026-12-21",
   "leagues": [
-    {"key": "local", "id": "cmr77dwd000irrx06go0ax033", "label": "الدوري المحلي", "page": "/sport/egyptian-league/", "channel": "أون سبورت", "app": ""},
-    {"key": "epl", "id": "cmr77dvkr005nrx06lp7rvp49", "label": "البريميرليج", "page": "/sport/premier-league/", "channel": "بي إن سبورت", "app": ""},
-    {"key": "laliga", "id": "cmr77dvnt006nrx063v3w622e", "label": "الليجا", "page": "/sport/laliga/", "channel": "بي إن سبورت", "app": ""},
-    {"key": "seriea", "id": "cmr77dvpd006yrx06zig7907g", "label": "السيري آ", "page": "/sport/italian-league/", "channel": "STARZPLAY", "app": ""},
-    {"key": "bundesliga", "id": "cmr77dvgm0002rx06rt2uqxii", "label": "البوندسليجا", "page": "/sport/bundesliga/", "channel": "", "app": ""},
-    {"key": "ucl", "id": "cmr77dw3900f5rx06j05wgzv4", "label": "دوري الأبطال", "page": "/sport/champions-league/", "channel": "بي إن سبورت", "app": ""},
-    {"key": "afcon", "id": "cmr77dvhf0015rx069i57rsbo", "label": "كأس الأمم", "page": "/sport/afcon/", "channel": "", "app": ""},
-    {"key": "wc", "id": "cmr77dw4s00fmrx069yvhf8ce", "label": "كأس العالم", "page": "/sport/world-cup/", "channel": "", "app": ""}
+    {"key": "local", "id": "l_46aZMC", "label": "الدوري المحلي", "page": "/sport/egyptian-league/", "channel": "أون سبورت", "app": ""},
+    {"key": "epl", "id": "l_4WFCIZ", "label": "البريميرليج", "page": "/sport/premier-league/", "channel": "بي إن سبورت", "app": ""},
+    {"key": "laliga", "id": "l_0ErfuF", "label": "الليجا", "page": "/sport/laliga/", "channel": "بي إن سبورت", "app": ""},
+    {"key": "seriea", "id": "l_0ALvwF", "label": "السيري آ", "page": "/sport/italian-league/", "channel": "STARZPLAY", "app": ""},
+    {"key": "bundesliga", "id": "l_1Isor4", "label": "البوندسليجا", "page": "/sport/bundesliga/", "channel": "", "app": ""},
+    {"key": "ucl", "id": "l_0bfbkO", "label": "دوري الأبطال", "page": "/sport/champions-league/", "channel": "بي إن سبورت", "app": ""},
+    {"key": "wc", "id": "l_1XLtP0", "label": "كأس العالم", "page": "/sport/world-cup/", "channel": "", "app": ""}
   ]
 }
