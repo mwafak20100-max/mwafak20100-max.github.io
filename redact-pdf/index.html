@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redact a PDF in your browser: black out anything, nothing is uploaded | Tools Library</title>
-<link rel="canonical" href="https://tools-library.pages.dev/redact-pdf/">
 <meta name="description" content="اسحب مستطيل أسود على أي جزء من ملف PDF ونزّل نسخة جديدة. الملف الناتج صور، فالنص اللي تحته بيتشال خلاص. مفيش رفع ولا حساب — كله جوه المتصفح.">
 <link rel="icon" href="../assets/img/icon-64.png">
 <style>
@@ -215,7 +214,7 @@
     setStatus('بنعمل الملف الجديد…');
     var PDFLib = window.PDFLib;
     if (!PDFLib) { setStatus('مكتبة إنشاء PDF مش اتحمّلت. حدّث الصفحة.', 'err'); goBtn.disabled = false; return; }
-    var out = PDFLib.PDFDocument.create();
+    Promise.resolve(PDFLib.PDFDocument.create()).then(function(out){
     var chain = Promise.resolve();
     state.pages.forEach(function(p){
       chain = chain.then(function(){
@@ -232,7 +231,8 @@
         });
       });
     });
-    chain.then(function(){ return out.save(); }).then(function(bytes){
+    return chain.then(function(){ return out.save(); });
+    }).then(function(bytes){
       var blob = new Blob([bytes], { type: 'application/pdf' });
       var url = URL.createObjectURL(blob);
       var sizeMb = (bytes.length / (1024 * 1024)).toFixed(2);
