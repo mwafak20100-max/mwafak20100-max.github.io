@@ -1,0 +1,68 @@
+name: i18n-fix
+# 1) /redact-pdf/ is an Arabic page carrying an English <title>.
+# 2) the Arabic/English Islamic pairs list hreflang ar+en but no x-default.
+# Idempotent: re-running changes nothing once applied.
+on:
+  push:
+    paths:
+      - '.github/workflows/i18n-fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arabic title for the redaction page
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'redact-pdf/index.html'
+          s = io.open(p, encoding='utf-8').read()
+          old = '<title>Redact a PDF in your browser: black out anything, nothing is uploaded | Tools Library</title>'
+          new = '<title>حجب النص في PDF وتظليل أي جزء — من غير رفع | مكتبة تولز</title>'
+          if old in s:
+              io.open(p, 'w', encoding='utf-8').write(s.replace(old, new, 1))
+              print('title rewritten')
+          else:
+              print('title already arabic or missing')
+          PY
+      - name: x-default on the Arabic/English Islamic pairs
+        run: |
+          python3 - <<'PY'
+          import io, os, re
+          n = 0
+          for root, dirs, files in os.walk('islamic'):
+              if 'index.html' not in files:
+                  continue
+              p = os.path.join(root, 'index.html')
+              s = io.open(p, encoding='utf-8').read()
+              if 'hreflang="x-default"' in s:
+                  continue
+              m = re.search(r'<link rel="alternate" hreflang="ar" href="([^"]+)">', s)
+              if not m:
+                  continue
+              ar = m.group(1)
+              e = re.search(r'<link rel="alternate" hreflang="en" href="[^"]+">', s)
+              anchor = e.group(0) if e else m.group(0)
+              s = s.replace(anchor, anchor + '\n<link rel="alternate" hreflang="x-default" href="%s">' % ar, 1)
+              io.open(p, 'w', encoding='utf-8').write(s)
+              n += 1
+          print('x-default added to', n, 'files')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+            exit 0
+          fi
+          git commit -m "i18n: Arabic title on the redaction page, x-default on the Islamic pairs"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            git push && break
+            sleep 5
+          done
