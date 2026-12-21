@@ -1,0 +1,56 @@
+name: program-download-fix
+# The program buttons point at the /s/ interstitial but also carry the download
+# attribute, so the browser saved the interstitial HTML instead of the program.
+# Dropping the attribute makes the click open the interstitial, and Continue
+# serves the real .exe.
+on:
+  push:
+    paths:
+      - '.github/workflows/program-download-fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drop download from short-link program buttons
+        run: |
+          python3 - <<'PY'
+          import io, os, re
+          def fix_tag(m):
+              t = m.group(0)
+              if '/s/p-' not in t:
+                  return t
+              return re.sub(r'\s+download(?:=""|=)?(?=[\s>/])', '', t, count=1)
+          changed = 0
+          for root, dirs, files in os.walk('.'):
+              if '/.git' in root or root.startswith('./.github') or root.startswith('./functions'):
+                  continue
+              for f in files:
+                  if not f.endswith('.html'):
+                      continue
+                  p = os.path.join(root, f)
+                  s = io.open(p, encoding='utf-8').read()
+                  n = re.sub(r'<a\b[^>]*>', fix_tag, s)
+                  if n != s:
+                      io.open(p, 'w', encoding='utf-8').write(n)
+                      changed += 1
+          print('pages changed', changed)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+            exit 0
+          fi
+          git commit -m "Program downloads: open the short link instead of saving its HTML"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            git push && break
+            sleep 5
+          done
