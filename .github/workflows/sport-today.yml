@@ -5,13 +5,18 @@ name: sport-today
 # page is static and Cloudflare Pages picks the commit up.
 #
 # The crons are UTC. Cairo is UTC+2 in winter and UTC+3 in summer, so the page
-# refreshes around 06:10 / 12:10 / 18:10 local time in winter, an hour later in
-# summer. Only the first one posts.
+# refreshes through the day. GitHub delays or drops scheduled runs, so there are
+# seven slots and the page only changes when the fixtures change. Only the first
+# one posts to Telegram.
 on:
   schedule:
     - cron: '10 4 * * *'
+    - cron: '10 6 * * *'
+    - cron: '10 8 * * *'
     - cron: '10 10 * * *'
+    - cron: '10 13 * * *'
     - cron: '10 16 * * *'
+    - cron: '10 19 * * *'
   workflow_dispatch:
   push:
     paths:
