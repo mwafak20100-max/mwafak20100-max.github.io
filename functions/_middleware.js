@@ -897,6 +897,25 @@ function downloadTargetKey(raw, baseUrl) {
 }
 
 
+
+/* A search box in the header of every page. It posts to /search/, which reads
+   the prebuilt index and matches in the browser: no external service. */
+const searchFormHTML = '<form class="tl-sf" action="/search/" method="get" role="search">' +
+  '<input type="search" name="q" aria-label="{L}" placeholder="{P}" autocomplete="off">' +
+  '<button type="submit" aria-label="{L}">\u2315</button></form>' +
+  '<style>header{flex-wrap:wrap}.tl-sf{flex:1 1 100%;order:9;display:flex;gap:8px;margin:8px 0 0}' +
+  '.tl-sf input{flex:1 1 auto;min-width:0;height:40px;border:1px solid #d7dbe3;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#1f2328}' +
+  '.tl-sf button{height:40px;width:44px;border:1px solid #d7dbe3;border-radius:10px;background:#f6f7fb;color:#1f2328;font-size:17px;cursor:pointer}</style>';
+
+function injectSearchForm(html) {
+  if (html.indexOf('class="tl-sf"') !== -1) return html;
+  const ar = /<html[^>]+lang="ar"/i.test(html);
+  const block = searchFormHTML
+    .replace(/\{L\}/g, ar ? "\u0627\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639" : "Search the site")
+    .replace(/\{P\}/g, ar ? "\u0627\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639" : "Search the site");
+  return html.replace(/<\/header>/i, block + '</header>');
+}
+
 /* Every content page gets one clear way home and one way to share. The five
    hundred static pages are built by many different workflows, so the control
    is injected here instead of being copied into every file. */
@@ -1150,6 +1169,7 @@ export async function onRequest(context) {
     }
     /* One way home and one way to share on every content page. The Quran reader
        carries its own controls in its top bar, so it is left alone. */
+    if (!/^\/s\//.test(path)) patched = injectSearchForm(patched);
     if (!/^\/s\//.test(path) && !/^\/quran(\/|$)/.test(path) && patched.indexOf('id="tl-ns"') === -1) {
       patched = injectNavShare(patched);
     }
