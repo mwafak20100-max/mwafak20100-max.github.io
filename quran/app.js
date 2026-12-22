@@ -20,6 +20,8 @@
   var quarterStart = [];   /* أول آية في كل ربع حزب (0-based) */
   var texts = {};          /* نصوص الصفحات اللي اتفتحت */
   var cur = 1, lastDir = 'next';
+  var pendingTurn = null;   /* 'next' | 'prev': الورقة اللي بتتقلب */
+  var TURN_MS = 300;
   var gi = 0;              /* الآية الحالية في ترتيب المصحف (0-based) */
   var playing = false;
   var detached = false;    /* المستخدم ساب صفحة التلاوة */
@@ -101,6 +103,7 @@
         'مش قادر أحمّل الصفحة. اتأكد من الإنترنت وجرّب تاني.</p>';
       return;
     }
+    var sheet = pendingTurn ? captureSheet() : null;
     var first = list[0];
     var g0 = offsets[first[0] - 1] + first[1] - 1;
     var sname = 'سورة ' + idx.surahs[first[0] - 1].name;
@@ -108,9 +111,6 @@
     $('topsurah').textContent = sname;
     $('headjuz').textContent = 'الجزء ' + ar(juzOfGi(g0)) + ' · الحزب ' + ar(hizbOfGi(g0));
     $('headpg').textContent = ar(n);
-    body.classList.remove('pt-next', 'pt-prev');
-    void body.offsetWidth;
-    body.classList.add(lastDir === 'next' ? 'pt-next' : 'pt-prev');
 
     var html = '';
     var jz = juzOfGi(offsets[first[0] - 1] + first[1] - 1);
@@ -135,12 +135,75 @@
     body.innerHTML = html;
     fitText();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
+    if (sheet) { playTurn(sheet, pendingTurn); pendingTurn = null; }
+  }
+
+  /* صورة من الورقة الحالية قبل تغيير المحتوى: الورقة دي هي اللي بتتحرك. */
+  function captureSheet() {
+    var host = $('page');
+    if (!host) return null;
+    var live = host.querySelector('.mp-frame');
+    if (!live) return null;
+    var box = live.getBoundingClientRect();
+    if (!box.width || !box.height) return null;
+    var stale = host.querySelector('.flip-sheet');
+    if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
+    var sheet = document.createElement('div');
+    sheet.className = 'flip-sheet';
+    sheet.setAttribute('aria-hidden', 'true');
+    var clone = live.cloneNode(true);
+    var ids = clone.querySelectorAll('[id]');
+    for (var i = 0; i < ids.length; i++) ids[i].removeAttribute('id');
+    sheet.appendChild(clone);
+    var hb = host.getBoundingClientRect();
+    sheet.style.top = (box.top - hb.top) + 'px';
+    sheet.style.left = (box.left - hb.left) + 'px';
+    sheet.style.width = box.width + 'px';
+    sheet.style.height = box.height + 'px';
+    return sheet;
+  }
+
+  /* تقليب الورقة: الكعب على اليمين في العربي، فالورقة بتلف لليمين لما نتقدّم
+     وبترجع من اليمين لما نرجع. الاتجاه من اتجاه المستند مش ثابت. */
+  function playTurn(sheet, dir) {
+    var host = $('page');
+    if (!host || !sheet) return;
+    var live = host.querySelector('.mp-frame');
+    if (!live) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+    var hingeRight = rtl;
+    if (dir !== 'next') {
+      var fresh = live.cloneNode(true);
+      var ids = fresh.querySelectorAll('[id]');
+      for (var i = 0; i < ids.length; i++) ids[i].removeAttribute('id');
+      sheet.innerHTML = '';
+      sheet.appendChild(fresh);
+    }
+    var shade = document.createElement('div');
+    shade.className = 'fs-shade';
+    sheet.appendChild(shade);
+    sheet.style.transformOrigin = hingeRight ? '100% 50%' : '0% 50%';
+    host.appendChild(sheet);
+    var folded = 'perspective(900px) translateX(' + (hingeRight ? 7 : -7) + '%) rotateY(' + (hingeRight ? -92 : 92) + 'deg)';
+    var flat = 'perspective(900px) translateX(0%) rotateY(0deg)';
+    var from = dir === 'next' ? flat : folded;
+    var to = dir === 'next' ? folded : flat;
+    var ease = dir === 'next' ? 'cubic-bezier(.45,0,.75,1)' : 'cubic-bezier(.25,0,.55,1)';
+    var a = sheet.animate([{ transform: from }, { transform: to }],
+                          { duration: TURN_MS, easing: ease, fill: 'forwards' });
+    shade.animate([{ opacity: dir === 'next' ? 0 : 1 }, { opacity: dir === 'next' ? 1 : 0 }],
+                  { duration: TURN_MS, easing: ease, fill: 'forwards' });
+    var done = function () { if (sheet.parentNode) sheet.parentNode.removeChild(sheet); };
+    if (a && a.finished && a.finished.then) a.finished.then(done, done); else a.onfinish = done;
+    setTimeout(done, TURN_MS + 500);
   }
 
   function goPage(n, fromAudio, pushHistory) {
     n = Math.max(1, Math.min(PAGE_MAX, parseInt(n, 10) || 1));
     /* اتجاه تقليب الصفحة: في المصحف العربي الصفحة بتتقلب لليمين */
     lastDir = (n >= cur) ? 'next' : 'prev';
+    if (n !== cur) pendingTurn = lastDir;
     cur = n;
     $('pgnum').textContent = ar(n);
     if ($('toppg')) $('toppg').setAttribute('aria-label', 'صفحة ' + ar(n) + ' من ٦٠٤');
