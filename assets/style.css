@@ -78,17 +78,16 @@ footer [dir="ltr"], .ar [dir="ltr"] { white-space: nowrap; }
 
 /* Quran reader: page-turn animation. Every selector is scoped to the reader's
    own container (#mpbody inside .q-wrap) so nothing else on the site is touched. */
-@keyframes qp-turn-next {
-  from { transform: translateX(-6%); opacity: .35; }
-  to   { transform: none; opacity: 1; }
-}
-@keyframes qp-turn-prev {
-  from { transform: translateX(6%); opacity: .35; }
-  to   { transform: none; opacity: 1; }
-}
-.q-wrap #mpbody.pt-next { animation: qp-turn-next .22s ease-out both; }
-.q-wrap #mpbody.pt-prev { animation: qp-turn-prev .22s ease-out both; }
-@media (prefers-reduced-motion: reduce) {
-  .q-wrap #mpbody.pt-next,
-  .q-wrap #mpbody.pt-prev { animation: none; }
-}
+/* الورقة اللي بتتقلب: في المصحف العربي الكعب على اليمين، فالورقة بتلف لليمين
+   لما نتقدّم وترجع من اليمين لما نرجع. كل المحددات جوّه قارئ القرآن بس. */
+.q-wrap .mp { position: relative; overflow: hidden; }
+.q-wrap .flip-sheet { position: absolute; z-index: 3; pointer-events: none;
+  background: var(--mp-frame-bg, #f9f2df); border-radius: 5px;
+  will-change: transform; backface-visibility: hidden;
+  box-shadow: 0 2px 10px rgba(120,90,30,.18); }
+.q-wrap .flip-sheet .mp-frame { height: 100%; min-height: 0; border: 0; padding: 3px 5px 4px; }
+.q-wrap .flip-sheet .fs-shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 5px; pointer-events: none;
+  background: linear-gradient(to left, rgba(74,50,12,.42), rgba(74,50,12,.08) 58%, rgba(74,50,12,0)); }
+.q-wrap .flip-sheet:before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 16px;
+  background: linear-gradient(to left, rgba(60,40,8,.22), rgba(60,40,8,0)); border-radius: 5px 0 0 5px; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .q-wrap .flip-sheet { display: none; } }
