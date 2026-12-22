@@ -890,9 +890,10 @@ function downloadTargetKey(raw, baseUrl) {
     /^\/mwafak20100-max\/mwafak20100-max\.github\.io\/releases\/download\/library-pdfs\/[^/]+\.pdf$/i.test(path);
   const localDownload = target.hostname === SELF_HOST &&
     /^\/(?:books|templates)\/files\/[a-z0-9._-]+\.(?:pdf|docx|xlsx)$/i.test(path);
-  const programFile = target.hostname === SELF_HOST &&
-    /^\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(?:exe|msi|zip|apk)$/i.test(path);
-  return bookRelease || localDownload || programFile ? target.href : null;
+  // A program installer is served straight from its own page: no short link
+  // and no ad page in front of it. The ad script on that page was sending
+  // visitors off-site instead of handing them the file.
+  return bookRelease || localDownload ? target.href : null;
 }
 
 async function rewriteDownloadLinks(html, baseUrl, db) {
@@ -907,8 +908,6 @@ async function rewriteDownloadLinks(html, baseUrl, db) {
   const rewritten = html.replace(/(\bhref\s*=\s*)(["'])(.*?)\2/gi, (whole, prefix, quote, raw) => {
     const key = downloadTargetKey(raw.replace(/&amp;/gi, "&"), baseUrl);
     if (!key) return whole;
-    const program = /^https?:\/\/tools-library\.pages\.dev\/([a-z0-9-]+)\/[A-Za-z0-9._-]+\.(?:exe|msi|zip|apk)$/i.exec(key);
-    if (program) return `${prefix}${quote}https://${SELF_HOST}/s/p-${program[1].toLowerCase()}${quote}`;
     const code = byUrl.get(key);
     return code ? `${prefix}${quote}https://${SELF_HOST}/s/${code}${quote}` : whole;
   });
