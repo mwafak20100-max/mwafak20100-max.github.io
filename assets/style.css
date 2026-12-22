@@ -74,3 +74,21 @@ footer [dir="ltr"], .ar [dir="ltr"] { white-space: nowrap; }
 }
 
 .crumbs a{text-decoration:underline}
+
+
+/* Quran reader: page-turn animation. Every selector is scoped to the reader's
+   own container (#mpbody inside .q-wrap) so nothing else on the site is touched. */
+@keyframes qp-turn-next {
+  from { transform: translateX(-6%); opacity: .35; }
+  to   { transform: none; opacity: 1; }
+}
+@keyframes qp-turn-prev {
+  from { transform: translateX(6%); opacity: .35; }
+  to   { transform: none; opacity: 1; }
+}
+.q-wrap #mpbody.pt-next { animation: qp-turn-next .22s ease-out both; }
+.q-wrap #mpbody.pt-prev { animation: qp-turn-prev .22s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .q-wrap #mpbody.pt-next,
+  .q-wrap #mpbody.pt-prev { animation: none; }
+}
