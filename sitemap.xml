@@ -279,16 +279,31 @@
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/audiomate/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/audioshift/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/audioshift/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/auto-clicker/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/auto-clicker/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/blog/</loc>
@@ -350,6 +365,11 @@
     <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/clickmate/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/clickmate/privacy</loc>
     <lastmod>2026-12-14</lastmod>
@@ -359,6 +379,11 @@
     <loc>https://tools-library.pages.dev/collagekit/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/collagekit/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/compress-pdf/</loc>
@@ -382,6 +407,11 @@
     <loc>https://tools-library.pages.dev/compress-photo/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/compress-photo/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/compress/</loc>
@@ -410,21 +440,41 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/cueshift/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/dupfinder/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/dupfinder/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/duplicate-files/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/duplicate-files/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/dupshift/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/dupshift/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/en/</loc>
@@ -438,6 +488,11 @@
     <loc>https://tools-library.pages.dev/gridsplit/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/gridsplit/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/heic-to-jpg/</loc>
@@ -460,11 +515,21 @@
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/heic-windows/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/image-compress/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/image-compress/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/image-convert/</loc>
@@ -472,16 +537,31 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/image-convert/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/image-crop/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/image-crop/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/imagemate/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/imagemate/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/images-to-pdf/</loc>
@@ -505,6 +585,11 @@
     <loc>https://tools-library.pages.dev/invoicemate/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/invoicemate/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/</loc>
@@ -741,10 +826,20 @@
     <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/jpg2pdf/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/json-errors/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/json-errors/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/json-formatter/</loc>
@@ -821,6 +916,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/nameshift/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/password-generator/</loc>
     <lastmod>2026-12-19</lastmod>
@@ -837,11 +937,21 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/pdf-number/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-pages/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/pdf-pages/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-sign/</loc>
@@ -849,11 +959,21 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/pdf-sign/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-text/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/pdf-text/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-to-images/</loc>
@@ -861,16 +981,31 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/pdf-to-images/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-to-word/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/pdf-to-word/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/pdfmate/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/pdfmate/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdfpages/</loc>
@@ -878,21 +1013,41 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/pdfpages/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/pdfslim/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/pdfslim/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdftarget/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/pdftarget/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/pdftoimages/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/pdftoimages/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/percentage-calculator/</loc>
@@ -904,11 +1059,21 @@
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/photos-to-pdf/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/picstopdf/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/picstopdf/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/</loc>
@@ -1091,6 +1256,11 @@
     <loc>https://tools-library.pages.dev/qr-wifi/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/qr-wifi/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/quran/</loc>
@@ -1489,6 +1659,11 @@
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/resizemate/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/shortener</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/shortener"/>
@@ -1510,10 +1685,20 @@
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/shredmate/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/sizefit/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/sizefit/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/spin/</loc>
@@ -1670,10 +1855,20 @@
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/squeezemate/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/toneclip/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/toneclip/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/unit-converter/</loc>
@@ -1691,20 +1886,40 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/videogif/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/videosqueeze/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/videosqueeze/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/videotrim/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/videotrim/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/webp-vs-jpg/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/webp-vs-jpg/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/webp/</loc>
@@ -1737,6 +1952,11 @@
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/word-to-pdf/ar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/yandex_7f51d16a3631d5fa</loc>
