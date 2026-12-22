@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T15:50:19Z",
+ "generated_at": "2026-12-22T17:32:19Z",
  "date": "2026-12-22",
  "timezone": "Africa/Cairo",
  "count": 4,
@@ -8,11 +8,11 @@
   {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "Asyut Petroleum",
-   "away": "Al Sharkeyah-ENPPI",
+   "home": "Abo Qir Semad",
+   "away": "Wadi Degla FC",
    "kickoff_utc": "2026-12-22T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
@@ -20,11 +20,11 @@
   {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "Abo Qir Semad",
-   "away": "Wadi Degla FC",
+   "home": "Asyut Petroleum",
+   "away": "Al Sharkeyah-ENPPI",
    "kickoff_utc": "2026-12-22T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
