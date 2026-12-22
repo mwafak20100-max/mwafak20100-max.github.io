@@ -1,0 +1,41 @@
+# Cloudflare Pages only. GitHub Pages ignores this file.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/clickmate/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/clickmate/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ar/game-codes/files/*
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/ar/game-codes/pdf/*
+  Content-Type: application/pdf
+  Cache-Control: public, max-age=3600
+
+/quran/pages/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/quran/data/*
+  Cache-Control: public, max-age=604800
+
+/quran/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/quran/*.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; media-src 'self' https: blob:; frame-src 'self' https:; worker-src 'self' blob:; object-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
