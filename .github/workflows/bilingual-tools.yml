@@ -1,0 +1,143 @@
+name: bilingual tool pages
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate the Arabic page for every English tool page that lacks one
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/gen_ar.py <<'PYEOF'
+          import re, sys, html
+          from pathlib import Path
+
+          ROOT = Path('.')
+          BASE = 'https://tools-library.pages.dev'
+
+          AR_NAV = '''<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+          <a href="/books/">الكتب</a>
+          <a href="/islamic-books/">كتب دين</a>
+          <a href="/school/">المدرسة</a>
+          <a href="/learn/">التعلّم</a>
+          <a href="/research/">الأبحاث</a>
+          <a href="/templates/">القوالب</a>
+          <a href="/ar/codes/">أكواد المشغلين</a>
+          <a href="/audio/">الصوتيات</a>
+          <a href="/sport/">الرياضة</a>
+          <a href="/sport/today/">ماتشات النهاردة</a>
+          <a href="/#tools">الأدوات</a>
+          <a href="/ai/">أدوات AI</a>
+          <a href="/#programs">البرامج</a>
+          </nav></div>'''
+
+          def find_block(s, start_idx):
+              """given index of an opening tag, return (end_index_of_matching_close) for main/nav style blocks"""
+              return None
+
+          def strip_main(raw, open_pat):
+              m = re.search(open_pat, raw)
+              if not m:
+                  return raw, None
+              start = m.start()
+              end = raw.find('</main>', start)
+              if end == -1:
+                  return raw, None
+              end += len('</main>')
+              return raw[:start] + raw[end:], raw[start:end]
+
+          def gen(tool_dir: Path):
+              idx = tool_dir / 'index.html'
+              raw = idx.read_text(encoding='utf-8', errors='replace')
+              if 'class="ar"' not in raw:
+                  return None, 'no arabic main'
+              # arabic main content
+              m = re.search(r'<main class="ar"[^>]*>(.*?)</main>', raw, re.S)
+              if not m:
+                  return None, 'no ar main match'
+              ar_inner = m.group(1)
+              h1 = re.search(r'<h1[^>]*>(.*?)</h1>', ar_inner, re.S)
+              lead = re.search(r'<p class="lead"[^>]*>(.*?)</p>', ar_inner, re.S)
+              h1_txt = html.unescape(re.sub(r'<[^>]+>', '', h1.group(1))).strip() if h1 else None
+              lead_txt = html.unescape(re.sub(r'<[^>]+>', '', lead.group(1))).strip() if lead else None
+              if not h1_txt:
+                  return None, 'no ar h1'
+              out = raw
+              # 1) html tag
+              out = re.sub(r'<html\b[^>]*>', '<html lang="ar" dir="rtl">', out, count=1)
+              # 2) remove english main (the first plain <main ...>), keep arabic one
+              out, removed = strip_main(out, r'<main(?![^>]*class="ar")[^>]*>')
+              if removed is None:
+                  return None, 'no english main'
+              # 3) arabic main becomes the only main
+              out = out.replace('<main class="ar">', '<main>', 1)
+              out = re.sub(r'<main class="ar"[^>]*>', '<main>', out, count=1)
+              # 4) header: all tools + English toggle
+              out = re.sub(r'<a class="langbtn"[^>]*>\s*All tools\s*</a>',
+                           '<a class="langbtn" href="/#tools" style="text-decoration:none;margin-inline-start:auto">كل الأدوات</a>', out, count=1)
+              out = re.sub(r'<button class="langbtn" id="langbtn"[^>]*>[^<]*</button>',
+                           f'<a class="langbtn" href="/{tool_dir.name}/" hreflang="en" lang="en" style="margin-inline-start:0">English</a>', out, count=1)
+              # 5) nav
+              out = re.sub(r'<div class="sitebar">.*?</nav></div>', AR_NAV, out, count=1, flags=re.S)
+              # 6) crumbs
+              out = re.sub(r'<p class="crumbs">.*?</p>',
+                           f'<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>{h1_txt[:70]}</span></p>',
+                           out, count=1, flags=re.S)
+              # 7) title + description
+              title = f'{h1_txt} | مكتبة تولز'
+              out = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', out, count=1, flags=re.S)
+              if lead_txt:
+                  if re.search(r'<meta name="description"', out):
+                      out = re.sub(r'<meta name="description" content="[^"]*"',
+                                   f'<meta name="description" content="{lead_txt[:300]}"', out, count=1)
+                  else:
+                      out = out.replace('</title>', f'</title>\n<meta name="description" content="{lead_txt[:300]}">', 1)
+              # 8) canonical + hreflang
+              links = (f'<link rel="canonical" href="{BASE}/{tool_dir.name}/ar">\n'
+                       f'<link rel="alternate" hreflang="en" href="{BASE}/{tool_dir.name}/">\n'
+                       f'<link rel="alternate" hreflang="ar" href="{BASE}/{tool_dir.name}/ar">\n'
+                       f'<link rel="alternate" hreflang="x-default" href="{BASE}/{tool_dir.name}/">\n')
+              out = re.sub(r'<link rel="canonical"[^>]*>\s*', '', out, count=1)
+              out = re.sub(r'<link rel="alternate" hreflang="[^"]*"[^>]*>\s*', '', out)
+              out = out.replace('</head>', links + '</head>', 1)
+              # 9) drop the langbtn toggle script
+              out = re.sub(r'<script>\s*var btn = document\.getElementById\(\'langbtn\'\);.*?</script>', '', out, flags=re.S)
+              (tool_dir / 'ar.html').write_text(out, encoding='utf-8')
+              # 10) add hreflang to the english page
+              eng = raw
+              if 'hreflang="ar"' not in eng:
+                  e_links = (f'<link rel="alternate" hreflang="en" href="{BASE}/{tool_dir.name}/">\n'
+                             f'<link rel="alternate" hreflang="ar" href="{BASE}/{tool_dir.name}/ar">\n'
+                             f'<link rel="alternate" hreflang="x-default" href="{BASE}/{tool_dir.name}/">\n')
+                  if re.search(r'<link rel="canonical"', eng):
+                      eng = re.sub(r'(<link rel="canonical"[^>]*>)', r'\1\n' + e_links, eng, count=1)
+                  else:
+                      eng = eng.replace('</head>', f'<link rel="canonical" href="{BASE}/{tool_dir.name}/">\n' + e_links + '</head>', 1)
+                  idx.write_text(eng, encoding='utf-8')
+              return title, None
+
+
+          tools = []
+          for d in sorted(ROOT.iterdir()):
+              if not d.is_dir() or d.name.startswith(('.', '_', 'assets', 'functions', 'scripts', 'en', 'ar')):
+                  continue
+              if not (d / 'index.html').exists() or (d / 'ar.html').exists():
+                  continue
+              t, err = gen(d)
+              tools.append((d.name, 'ok' if t else err))
+          print('generated:', sum(1 for t in tools if t[1] == 'ok'))
+          PYEOF
+          python3 /tmp/gen_ar.py
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+          else
+            git commit -q -m "Bilingual tools: Arabic page plus hreflang for every English tool page"
+            git push
+          fi
