@@ -19,7 +19,7 @@
   var juzStart = [];       /* أول آية في كل جزء (0-based) */
   var quarterStart = [];   /* أول آية في كل ربع حزب (0-based) */
   var texts = {};          /* نصوص الصفحات اللي اتفتحت */
-  var cur = 1;             /* الصفحة الحالية */
+  var cur = 1, lastDir = 'next';
   var gi = 0;              /* الآية الحالية في ترتيب المصحف (0-based) */
   var playing = false;
   var detached = false;    /* المستخدم ساب صفحة التلاوة */
@@ -108,6 +108,9 @@
     $('topsurah').textContent = sname;
     $('headjuz').textContent = 'الجزء ' + ar(juzOfGi(g0)) + ' · الحزب ' + ar(hizbOfGi(g0));
     $('headpg').textContent = ar(n);
+    body.classList.remove('pt-next', 'pt-prev');
+    void body.offsetWidth;
+    body.classList.add(lastDir === 'next' ? 'pt-next' : 'pt-prev');
 
     var html = '';
     var jz = juzOfGi(offsets[first[0] - 1] + first[1] - 1);
@@ -136,6 +139,8 @@
 
   function goPage(n, fromAudio, pushHistory) {
     n = Math.max(1, Math.min(PAGE_MAX, parseInt(n, 10) || 1));
+    /* اتجاه تقليب الصفحة: في المصحف العربي الصفحة بتتقلب لليمين */
+    lastDir = (n >= cur) ? 'next' : 'prev';
     cur = n;
     $('pgnum').textContent = ar(n);
     if ($('toppg')) $('toppg').setAttribute('aria-label', 'صفحة ' + ar(n) + ' من ٦٠٤');
@@ -589,14 +594,15 @@
       var dy = e.changedTouches[0].clientY - y0;
       x0 = null;
       if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-      goPage(dx < 0 ? cur + 1 : cur - 1);
+      /* المصحف العربي: السحب لليمين = الصفحة اللي بعدها، وللشمال = اللي قبلها */
+      goPage(dx > 0 ? cur + 1 : cur - 1);
       window.scrollTo({ top: 0, behavior: 'auto' });
     }, { passive: true });
 
     document.addEventListener('keydown', function (e) {
       if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
-      if (e.key === 'ArrowLeft') goPage(cur + 1);
-      else if (e.key === 'ArrowRight') goPage(cur - 1);
+      if (e.key === 'ArrowRight') goPage(cur + 1);
+      else if (e.key === 'ArrowLeft') goPage(cur - 1);
       else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
       else if (e.key === 'Escape') closeSheets();
     });
