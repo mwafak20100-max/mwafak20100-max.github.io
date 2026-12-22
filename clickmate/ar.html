@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أوتو كليكر صغير ومحمول لويندوز. | مكتبة تولز</title>
+<meta name="description" content="ملف واحد، ٦٣ كيلوبايت. من غير تثبيت، من غير خدمة في الخلفية، ومن غير تتبّع. اضغط F6 يبدأ ويوقف من أي نافذة.">
+<link rel="icon" href="img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  img.shot{width:100%;height:auto;border-radius:12px;display:block}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+</style>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Library">
+<meta property="og:title" content="ClickMate - a small, portable auto clicker for Windows | Tools Library">
+<meta property="og:description" content="ClickMate is a free portable auto clicker for Windows. One 61 KB .exe, no install, no tracking. Press F6 to start and stop. English and Arabic.">
+<meta property="og:url" content="https://tools-library.pages.dev/clickmate/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/clickmate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClickMate - a small, portable auto clicker for Windows | Tools Library">
+<meta name="twitter:description" content="ClickMate is a free portable auto clicker for Windows. One 61 KB .exe, no install, no tracking. Press F6 to start and stop. English and Arabic.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/clickmate.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://tools-library.pages.dev/clickmate/#app",
+   "name": "ClickMate",
+   "url": "https://tools-library.pages.dev/clickmate/",
+   "description": "ClickMate is a free portable auto clicker for Windows. One 61 KB .exe, no install, no tracking. Press F6 to start and stop. English and Arabic.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "softwareVersion": "1.2",
+   "fileSize": "64512",
+   "downloadUrl": "https://tools-library.pages.dev/clickmate/ClickMate.exe",
+   "inLanguage": [
+    "en",
+    "ar"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Tools Library",
+    "url": "https://tools-library.pages.dev/"
+   }
+  }
+ ]
+}
+</script>
+
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/clickmate/ar">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/clickmate/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/clickmate/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/clickmate/">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="img/icon-128.png" alt="">
+    <span class="brand">ClickMate</span>
+    <a class="langbtn" href="/clickmate/" hreflang="en" lang="en" style="margin-inline-start:0">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>أوتو كليكر صغير ومحمول لويندوز.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">أوتو كليكر صغير ومحمول لويندوز.</p>
+    <p class="t2">ملف واحد، ٦٣ كيلوبايت. من غير تثبيت، من غير خدمة في الخلفية، ومن غير تتبّع. اضغط F6 يبدأ ويوقف من أي نافذة.</p>
+  </div>
+
+  <!-- ================= ENGLISH ================= -->
+  
+
+  <!-- ================= ARABIC ================= -->
+  <main>
+    <h1>أوتو كليكر صغير ومحمول لويندوز.</h1>
+    <p class="lead">ملف واحد، ٦٣ كيلوبايت. من غير تثبيت، من غير خدمة في الخلفية، ومن غير تتبّع. اضغط F6 يبدأ ويوقف من أي نافذة.</p>
+
+    <div class="cta">
+      <a class="btn" href="ClickMate.exe" download>نزّل البرنامج</a>
+      <span class="meta"><b>٦٣ كيلوبايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت</span>
+    </div>
+    <p class="meta">النسخة المجانية فيها شريط إعلان واحد صغير. من غير حساب ولا إيميل ولا تسجيل.</p>
+
+    <img class="shot" src="img/final-ar-idle-card.png" alt="واجهة ClickMate بالعربي: الفاصل الزمني بالمللي ثانية، وضع متكرر أو نقرة واحدة، زر البدء، وعداد النقرات">
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="step"><div class="num">1</div><div><b>حدّد الفاصل الزمني.</b> الرقم بالمللي ثانية بين كل نقرة والتانية. ١٠٠ مللي ثانية يعني حوالي ١٠ نقرات في الثانية، والرقم اللي على الشمال بيتحدّث وأنت بتكتب.</div></div>
+    <div class="step"><div class="num">2</div><div><b>اختار الوضع.</b> <i>متكرر</i> بيفضل ينقر لحد ما توقفه. <i>نقرة واحدة لكل ضغطة</i> بيبعت نقرة واحدة بس في كل مرة تدوس F6.</div></div>
+    <div class="step"><div class="num">3</div><div><b>اضغط F6.</b> شغال من أي نافذة، حتى البرامج اللي على الشاشة الكاملة. اضغط F6 تاني عشان توقف. العدّاد بيوريك عدد النقرات اللي اتبعتت.</div></div>
+
+    <h2>اللي البرنامج مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li><b>مفيش شبكة.</b> الملف مش بيستورد أي مكتبة شبكة، يعني مستحيل يبعت حاجة في أي مكان.</li>
+        <li><b>مفيش تثبيت.</b> مفيش كتابة في مجلد البرامج ولا الريجستري ولا مجلد بدء التشغيل. امسح الملف وخلاص.</li>
+        <li><b>مفيش حسابات ولا تتبّع،</b> ومفيش إعلانات غير شريط ثابت واحد في النسخة المجانية.</li>
+        <li><b>مفيش هوكس ولا حقن مكتبات.</b> النقر بيتبعت بأمر ويندوز القياسي <code>SendInput</code>، نفس اللي بيستخدمه الماوس الحقيقي.</li>
+      </ul>
+      <p class="meta">اقرأ <a href="privacy">سياسة الخصوصية</a> كاملة.</p>
+    </div>
+
+    <p style="margin:18px 0 0"><b>دليل:</b> <a href="../auto-clicker/?lang=ar">الأوتو كليكر: الاستخدام الآمن وإمتى تبطّل</a></p>
+
+    <h2>أسئلة بتتكرر</h2>
+
+    <h3>ويندوز بيقول رسالة حماية</h3>
+    <p>الرسالة اللي بتظهر: <span class="ltr">Windows protected your PC</span></p>
+    <p>ده SmartScreen: ملف الـexe اللي على الصفحة دي مش موقّع رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من tools-library.pages.dev نفسه، الصفحة دي مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة فوق. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
+    <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً. توقيع متجر مايكروسوفت بيخص حزمة MSIX اللي بتتثبت من المتجر، وبيغطي الحزمة دي بس، مش الـexe اللي بيتنزّل من الصفحة دي.</p>
+
+    <h3>مفتاح F6 مستخدم في برنامج تاني</h3>
+    <p>البرنامج بيقولك لو ده حصل. اقفل البرنامج التاني وافتح البرنامج تاني، أو استخدم زرار البدء بدل الهوت كي.</p>
+
+    <h3>بينقر فين؟</h3>
+    <p>بينقر مكان الماوس الحالي، فحرّك المؤشر على الهدف قبل ما تبدأ. والبرنامج مش بينقر على نافذته هو، فلو دست زرار البدء والماوس لسه على الزر مش هيوقف نفسه بالغلط.</p>
+
+    <h3>الأنتي فيرس هيشتكي؟</h3>
+    <p>برامج الأوتو كليكر أحياناً بتتعلّم عليها علامة من أنظمة السمعة لأنها جديدة ومش موقّعة. البرنامج مفيش فيه هوكس ولا حقن ولا شبكة. ولو برنامج الحماية عندك نبّه عليه، ابعتلي التقرير من رابط المشاكل في صفحة التحميل وأنا أبص عليه.</p>
+
+    <h3>أمسحه إزاي؟</h3>
+    <p>امسح ملف <code>ClickMate.exe</code>. ده كل عملية الإزالة.</p>
+
+    <h2>شاركه</h2>
+    <p>في البرنامج زرار المشاركة فيه اللينك ووصف قصير، وأزرار لواتساب وتيليجرام والإيميل وإكس. مفيش أي حاجة بتتبعت إلا لما تدوس بنفسك.</p>
+
+    <img class="shot" src="img/final-ar-share-card.png" alt="شاشة المشاركة في ClickMate: نص المشاركة، زر النسخ، وأزرار القنوات">
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>ClickMate.exe</code> &middot; إصدار ١٫٢ &middot; ٦٤٬٥١٢ بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0" class="meta">SHA-256<br><code>7471988e0a953d980f6c0f49bcfd8a44fae5831928d25da15f238739fa41b3ac</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">
+      ClickMate 1.2 &middot; <a href="privacy">Privacy</a> &middot; The program makes no network connection. The page may carry one ad.
+    </div>
+    <div class="ar">
+      ClickMate 1.2 &middot; <a href="privacy">الخصوصية</a> &middot; البرنامج نفسه مش بيعمل اتصال بالنت. الصفحة ممكن يكون فيها إعلان واحد.
+    </div>
+  </footer>
+</div>
+
+
+<script src="../assets/adslot.js?v=11"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حرّك صفحات الـPDF زي ما تحب، وامسح اللي مش عايزه. | مكتبة تولز</title>
+<meta name="description" content="ملف واحد صغير. تفتح الـPDF، الصفحات تظهر في ليستة، ترفعها وتنزّلها أو تمسحها، وتدوس Save فيطلعلك ملف جديد بالترتيب ده. الملف الأصلي مش بيتلمس.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="PdfPages - move and delete PDF pages | Tools Library">
+<meta property="og:description" content="PdfPages is a free portable Windows tool that reorders and deletes pages in a PDF: move any page anywhere in the list, drop the ones you do not want, and…">
+<meta property="og:url" content="https://tools-library.pages.dev/pdfpages/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/pdfpages.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PdfPages - move and delete PDF pages | Tools Library">
+<meta name="twitter:description" content="PdfPages is a free portable Windows tool that reorders and deletes pages in a PDF: move any page anywhere in the list, drop the ones you do not want, and save a new file. No upload, no install, no account.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/pdfpages.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://tools-library.pages.dev/pdfpages/#app",
+   "name": "PdfPages",
+   "url": "https://tools-library.pages.dev/pdfpages/",
+   "description": "PdfPages is a free portable Windows tool that reorders and deletes pages in a PDF: move any page anywhere in the list, drop the ones you do not want, and save a new file. No upload, no install, no account.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "fileSize": "240640",
+   "softwareVersion": "1.0",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "downloadUrl": "https://tools-library.pages.dev/pdfpages/PdfPages.exe",
+   "screenshot": "https://tools-library.pages.dev/assets/img/og/pdfpages.png",
+   "featureList": ["Move any page anywhere", "Delete pages", "Keeps the original file", "Works offline"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tools-library.pages.dev/pdfpages/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Does PdfPages need internet or an account?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. There is no network code in the program. No account, no install, no upload. Delete the .exe and it is gone."}},
+    {"@type": "Question", "name": "What if it cannot reach the size I asked for?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It says so and writes nothing. A PDF that is mostly text has almost no images to shrink, so a hard limit may not be reachable without splitting the file."}},
+    {"@type": "Question", "name": "Does it keep all the pages?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every page stays, in the same order, with the same size. Only the pictures inside them are re-encoded."}},
+    {"@type": "Question", "name": "How much does the quality drop?",
+     "acceptedAnswer": {"@type": "Answer", "text": "As little as possible. It starts at high quality and steps down only until the file fits your limit, then stops."}},
+    {"@type": "Question", "name": "How big is the download?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The .exe is 230,912 bytes. Nothing is packed inside it and nothing unpacks: it uses the image codec that is already in Windows."}},
+    {"@type": "Question", "name": "Windows says Windows protected your PC",
+     "acceptedAnswer": {"@type": "Answer", "text": "That is SmartScreen: the .exe on this page is not code-signed, so Windows warns about any new .exe from the internet. Check that you downloaded the file from tools-library.pages.dev itself, then match its SHA-256 against the fingerprint printed on this page, and only then click More info, then Run anyway. The .exe downloads on this site are unsigned; the Microsoft Store signature covers the MSIX installed from the Store only, not the .exe downloaded from this page."}}
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/pdfpages/ar">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/pdfpages/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/pdfpages/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/pdfpages/">
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">PdfPages</span>
+    <a class="langbtn" href="/#tools" style="text-decoration:none;margin-inline-start:auto">كل الأدوات</a>
+    <a class="langbtn" href="/pdfpages/" hreflang="en" lang="en" style="margin-inline-start:0">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>حرّك صفحات الـPDF زي ما تحب، وامسح اللي مش عايزه.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">حرّك صفحات الـPDF زي ما تحب، وامسح اللي مش عايزه.</p>
+    <p class="t2">ملف واحد صغير. تفتح الـPDF، الصفحات تظهر في ليستة، ترفعها وتنزّلها أو تمسحها، وتدوس Save فيطلعلك ملف جديد بالترتيب ده. الملف الأصلي مش بيتلمس.</p>
+  </div>
+
+  
+
+  <main>
+    <h1>حرّك صفحات الـPDF زي ما تحب، وامسح اللي مش عايزه.</h1>
+    <p class="lead">ملف واحد صغير. تفتح الـPDF، الصفحات تظهر في ليستة، ترفعها وتنزّلها أو تمسحها، وتدوس Save فيطلعلك ملف جديد بالترتيب ده. الملف الأصلي مش بيتلمس.</p>
+
+    <div class="cta">
+      <a class="btn" href="PdfPages.exe" download>نزّل PdfPages 1.0</a>
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>240,640 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>تفتح الـPDF فتظهر كل صفحة بمقاسها: <code>2.  was page 2  -  400 x 300 pt</code>.</li>
+        <li>تختار صفحة وتدوس <b>Move up</b> أو <b>Move down</b>. الليستة هي ترتيب الملف الجديد.</li>
+        <li><b>Delete page</b> بتشيلها من الملف الجديد بس. و<b>Reset order</b> بترجّع كل صفحة لمكانها.</li>
+        <li>الصفحات بتتنقل زي ما هي: نفس الجودة ونفس المقاس ونفس النص، من غير أي ضغط تاني.</li>
+        <li>النتيجة بتتحفظ بالاسم اللي تختاره. الملف الأصلي بيتقرأ بس.</li>
+        <li>شريط الحالة والرسالة بيعرضوا اللي حصل: <code>Saved 3 of 3 pages, 11 KB</code>.</li>
+        <li>اسحب الـPDF على الشباك أو استخدم Browse وبعدها Load pages.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>افتح الـPDF.</b> اسحبه على الشباك، أو Browse وبعدين Load pages.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>حرّك الصفحات.</b> دوس على صفحة في الليستة، وبعدين Move up أو Move down قد ما تحتاج.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>امسح اللي مش عايزه.</b> الصفحة بتخرج من الملف الجديد بس، والأصل بيفضل زي ما هو.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>احفظ الـPDF الجديد.</b> اختار اسم مختلف ودوس Save.</div></div>
+    </div>
+
+    <h2>مين محتاجه</h2>
+    <div class="card">
+      <ul>
+        <li>سكان طلعت فيه صفحة مقلوبة أو في مكان غلط.</li>
+        <li>عقد محتاج صفحة التوقيع تبقى في الآخر.</li>
+        <li>استمارة جاية بصفحة فاضية أو غلاف زيادة عايز تشيله.</li>
+        <li>أي حد مش عايز يرفع المستند على موقع عشان يظبط الترتيب.</li>
+      </ul>
+    </div>
+
+    <h2>مش بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>مش بيدمج ملفين في واحد، ولا بيقسّم ملف لملفات.</li>
+        <li>مش بيعدّل محتوى الصفحة: لا نص ولا رسم ولا قص.</li>
+        <li>مش بيلفّ الصفحة لوحدها، ومش بيفتح ملف محمي بكلمة سر.</li>
+        <li>مش موقّع رقميًا لسه، فـSmartScreen بينبّه أول مرة.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>بيغيّر الملف الأصلي؟</h3>
+      <p>لأ. بيكتب ملف جديد بالاسم اللي تختاره، والأصل بيتقرأ بس.</p>
+      <h3>الجودة بتنزل؟</h3>
+      <p>لأ. الصفحات بتتنقل زي ما هي من غير ضغط تاني. ملف ١٠ صفحات بيفضل بنفس الحجم، ناقص أي صفحة شلتها.</p>
+      <h3>أقدر أرجّع الحركة؟</h3>
+      <p>أيوه، في الليستة وقبل الحفظ. Reset order بترجّع كل صفحة مكانها، ومفيش أي حاجة بتتغير على الديسك غير لما تدوس Save.</p>
+      <h3>حجم التحميل؟</h3>
+      <p>الـexe بـ240,640 بايت. مفيش حاجة مضغوطة جواه ومفيش حاجة بتتفك: هو بيقرا ويكتب الـPDF بنفسه.</p>
+      <h3>ويندوز بيقول "Windows protected your PC"</h3>
+      <p>ده SmartScreen: ملف الـexe اللي على الصفحة دي مش موقّع رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من tools-library.pages.dev نفسه، الصفحة دي مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة فوق. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
+    <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً. توقيع متجر مايكروسوفت بيخص حزمة MSIX اللي بتتثبت من المتجر، وبيغطي الحزمة دي بس، مش الـexe اللي بيتنزّل من الصفحة دي.</p>
+    </div>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>PdfPages.exe</b> &middot; إصدار 1.0 &middot; 240,640 بايت &middot; ويندوز 64 بت</p>
+      <p style="margin:0" class="meta">SHA-256 لـPdfPages.exe<br><code>abadaa64e76212866bd11090ca1aaa4144067edfa8e228235e79748cba144194</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">PdfPages 1.0 &middot; <a href="../privacy">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">PdfPages 1.0 &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+
+<script src="../assets/adslot.js?v=11"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

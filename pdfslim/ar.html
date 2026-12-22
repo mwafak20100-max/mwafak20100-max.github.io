@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صغّر ملف PDF، وطلّع صفحاته صور. | مكتبة تولز</title>
+<meta name="description" content="ملف واحد صغير فيه شغلتين: يعيد كتابة الصور اللي جوه الـ PDF فيصغر الملف، ويحفظ صفحات الـ PDF الممسوح ضوئيًا كصور JPG. مفيش رفع لأي سيرفر.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+</style>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Library">
+<meta property="og:title" content="PdfSlim - make a PDF smaller and save its pages as JPG on Windows | Tools Library">
+<meta property="og:description" content="PdfSlim is a free portable Windows tool: it rewrites the images inside a PDF so the file gets smaller, and saves the pages of a scanned PDF as JPG files.">
+<meta property="og:url" content="https://tools-library.pages.dev/pdfslim/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/pdfslim.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PdfSlim - make a PDF smaller and save its pages as JPG on Windows | Tools Library">
+<meta name="twitter:description" content="PdfSlim is a free portable Windows tool: it rewrites the images inside a PDF so the file gets smaller, and saves the pages of a scanned PDF as JPG files. Nothing is uploaded.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/pdfslim.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://tools-library.pages.dev/pdfslim/#app",
+   "name": "PdfSlim",
+   "url": "https://tools-library.pages.dev/pdfslim/",
+   "description": "PdfSlim is a free portable Windows tool: it rewrites the images inside a PDF so the file gets smaller, and saves the pages of a scanned PDF as JPG files. Nothing is uploaded.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "softwareVersion": "1.0",
+   "fileSize": "215040",
+   "downloadUrl": "https://tools-library.pages.dev/pdfslim/PdfSlim.exe",
+   "inLanguage": [
+    "en"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Tools Library",
+    "url": "https://tools-library.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tools-library.pages.dev/pdfslim/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much smaller does a PDF get?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on what is inside. A scanned document or a photo-heavy brochure usually drops to a fifth or less of its size, because the pages are big images and those are what get rewritten. A PDF that is only text and vector drawing barely changes, because there is no image to touch. The program tells you how many images it found and how many it rewrote, so you see why a file did or did not shrink."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it change the text or the layout?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Text, fonts, drawings and the page order are copied byte for byte. Only the image streams are decoded, scaled down and written back as JPEG. The page still looks the same, just with smaller pictures inside it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to the original file?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is only read. You choose a new name for the result, and the program refuses to use the original's name as the output."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which images does it rewrite?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "JPEG images and uncompressed (Flate) images at 8 bits per channel, which is what almost every scan and photo in a PDF is. Images it cannot read safely are copied exactly as they were, never guessed at."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can it turn a text page into a picture?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, and it says so instead of pretending. Saving pages as JPG works by pulling out the image a page is made of, which is exactly what a scanned PDF has. A page that is only text or drawn shapes has no such image, so it is skipped and the program reports how many pages it saved."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What about password protected PDFs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are reported with a clear message and nothing is written. Remove the password in a reader first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it need internet or an account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. There is no network code in the program, no account, no install. Delete the .exe and it is gone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Windows says \"Windows protected your PC\"",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is SmartScreen: the .exe on this page is not code-signed, so Windows warns about any new .exe from the internet. Check that you downloaded the file from tools-library.pages.dev itself, then match its SHA-256 against the fingerprint printed on this page, and only then click More info, then Run anyway. The .exe downloads on this site are unsigned; the Microsoft Store signature covers the MSIX installed from the Store only, not the .exe downloaded from this page."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/pdfslim/ar">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/pdfslim/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/pdfslim/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/pdfslim/">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">PdfSlim</span>
+    <a class="langbtn" href="/#tools" style="text-decoration:none;margin-inline-start:auto">كل الأدوات</a>
+    <a class="langbtn" href="/pdfslim/" hreflang="en" lang="en" style="margin-inline-start:0">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>صغّر ملف PDF، وطلّع صفحاته صور.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">صغّر ملف PDF، وطلّع صفحاته صور.</p>
+    <p class="t2">ملف واحد صغير فيه شغلتين: يعيد كتابة الصور اللي جوه الـ PDF فيصغر الملف، ويحفظ صفحات الـ PDF الممسوح ضوئيًا كصور JPG. مفيش رفع لأي سيرفر.</p>
+  </div>
+
+  
+
+  <main>
+    <h1>صغّر ملف PDF، وطلّع صفحاته صور.</h1>
+    <p class="lead">ملف واحد صغير فيه شغلتين: يعيد كتابة الصور اللي جوه الـ PDF فيصغر الملف، ويحفظ صفحات الـ PDF الممسوح ضوئيًا كصور JPG. مفيش رفع لأي سيرفر.</p>
+
+    <div class="cta">
+      <a class="btn" href="PdfSlim.exe" download>نزّل PdfSlim 1.0</a>
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>231,936 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li><b>التصغير:</b> كل صورة جوه الملف بتتفك وتتصغّر لأطول ضلع تختاره، وتتكتب تاني JPEG بالجودة اللي تختارها.</li>
+        <li>ولو الصورة الجديدة مش أصغر من الأصلية، الأصلية بتتحفظ زي ما هي. مفيش تخريب على الفاضي.</li>
+        <li>النصوص والخطوط والرسومات وترتيب الصفحات بتتنقل زي ما هي بالظبط. اللي بيتغير الصور بس.</li>
+        <li>اختياري: شيل بيانات المستند (المؤلف والعنوان وتاريخ الإنشاء).</li>
+        <li><b>الصفحات صور:</b> كل صفحة عبارة عن صورة بتتحفظ <code>page-01.jpg</code> و<code>page-02.jpg</code> وهكذا، بدقة الصورة الأصلية.</li>
+        <li>بيقولك كام صورة لقى، وكام واحدة أعاد كتابتها، وكام صفحة حفظها. مفيش تخمين في السر.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="step"><div class="num">١</div><div><b>اختار ملف الـ PDF</b> من الشمال، والمكان اللي الملف الأصغر يتحفظ فيه.</div></div>
+    <div class="step"><div class="num">٢</div><div><b>اختار مقاس الصور وجودتها.</b> 2000 بكسل وجودة 75 اختيار كويس لمستند بيتقرا على شاشة أو بيتطبع A4.</div></div>
+    <div class="step"><div class="num">٣</div><div><b>دوس Shrink it.</b> هتشوف الحجم قبل وبعد بالكيلوبايت، وكام صورة اتعادت كتابتها.</div></div>
+    <div class="step"><div class="num">٤</div><div><b>أو استخدم الناحية اليمين:</b> اختار ملف وفولدر، دوس Save the pages، وكل صفحة صورة بتتحفظ JPG هناك.</div></div>
+
+    <h2>مين محتاجه</h2>
+    <p>أي حد ملفه كبير على حد الرفع: عقد ممسوح رجع ١٢ ميجا، بروشور لازم يتبعت بالإيميل، عرض اتّصدّر PDF بدقة طباعة. والنص التاني ناس محتاجة الصفحات صور: سكان تحطه في شات، صفحة تحطها في عرض، فورم تبعته صورة. الأدوات الأونلاين للشغلتين بترفع المستند على سيرفر، وده غالبًا بالظبط المستند اللي تفضّل يفضل على جهازك.</p>
+
+    <h2>اللي مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li><b>مفيش تصيير.</b> مش بيحوّل صفحة نص لصورة. حفظ الصفحات شغال باستخراج الصورة اللي الصفحة متكوّنة منها، وده اللي الملف الممسوح فيه.</li>
+        <li><b>مفيش شبكة.</b> البرنامج مش بيعمل أي اتصال ومش بيجمع أي حاجة.</li>
+        <li><b>مفيش تثبيت.</b> ملف exe واحد، مفيش كتابة في Program Files ولا في الريجستري.</li>
+        <li><b>مفيش كتابة على الأصل.</b> بيرفض يكتب على نفس الملف اللي دخلته.</li>
+      </ul>
+      <p class="meta">اقرا <a href="../privacy-ar">سياسة الخصوصية</a>.</p>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <h3>بيصغّر الملف قد إيه؟</h3>
+    <p>على حسب اللي جواه. مستند ممسوح أو بروشور فيه صور عادة بينزل لخمس حجمه أو أقل، لأن صفحاته صور كبيرة وهي اللي بتتعاد كتابتها. أما ملف نص ورسومات بس فبيتغير بالكاد، لأن مفيش صورة تتلمس. والبرنامج بيقولك كام صورة لقى وكام واحدة كتبها، فبتفهم ليه الملف صغر أو ما صغرش.</p>
+    <h3>بيغيّر النص أو الشكل؟</h3>
+    <p>لا. النصوص والخطوط والرسومات وترتيب الصفحات بتتنقل بايت ببايت. الصور بس هي اللي بتتفك وتتصغّر وتتكتب JPEG. الصفحة بتفضل شكلها نفسه بصور أصغر.</p>
+    <h3>والملف الأصلي؟</h3>
+    <p>بيتقرا بس. انت بتختار اسم جديد للناتج، والبرنامج بيرفض يستخدم اسم الأصل كمخرج.</p>
+    <h3>بيعيد كتابة أنهي صور؟</h3>
+    <p>صور JPEG والصور غير المضغوطة (Flate) بـ 8 بت لكل قناة، وده اللي كل السكانات والصور في ملفات PDF تقريبًا. أي صورة مش قادر يقراها بأمان بتتنقل زي ما هي، من غير تخمين.</p>
+    <h3>بيحوّل صفحة نص لصورة؟</h3>
+    <p>لا، وبيقول كده بدل ما يوهمك. حفظ الصفحات شغال باستخراج الصورة اللي الصفحة متكوّنة منها، وده اللي الملف الممسوح فيه. الصفحة اللي نص أو رسومات بس مالهاش صورة، فبتتخطى والبرنامج بيقولك كام صفحة حفظ.</p>
+    <h3>والملفات المشفّرة بكلمة سر؟</h3>
+    <p>بتتعرض برسالة واضحة ومفيش أي ملف بيتكتب. شيل كلمة السر من أي قاري الأول.</p>
+    <h3>محتاج نت أو حساب؟</h3>
+    <p>لا. مفيش كود شبكة، مفيش حساب، مفيش تثبيت. امسح الـ exe ويختفي.</p>
+    <h3>ويندوز بيقول "Windows protected your PC"</h3>
+    <p>ده SmartScreen: ملف الـexe اللي على الصفحة دي مش موقّع رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من tools-library.pages.dev نفسه، الصفحة دي مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة فوق. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
+    <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً. توقيع متجر مايكروسوفت بيخص حزمة MSIX اللي بتتثبت من المتجر، وبيغطي الحزمة دي بس، مش الـexe اللي بيتنزّل من الصفحة دي.</p>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>PdfSlim.exe</code> &middot; إصدار ١٫٠ &middot; 231,936 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>b5eab169352dfcdd640e07eb569094254beea35aa6f28f14f0c8831d6738778c</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">PdfSlim 1.0 &middot; <a href="../privacy">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">PdfSlim 1.0 &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+
+<script src="../assets/adslot.js?v=11"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

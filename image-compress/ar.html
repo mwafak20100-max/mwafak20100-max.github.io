@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحت ٢٠٠ كيلو، أي كانت الصورة. | مكتبة تولز</title>
+<meta name="description" content="اسحب الصور، اكتب الحجم اللي محتاجه، ودوس الزرار. الصفحة بتنزّل الجودة وتصغّر الصورة لحد ما الملف يبقى تحت الحجم، وبتوريك الحجم قبل وبعد، والمقاس اللي وقفت عنده، والجودة اللي استعملتها. كله على جهازك: مفيش رفع.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+.row .name{flex:1;font-size:15px;word-break:break-all}
+.row .size{color:var(--muted);font-size:14px;white-space:nowrap}
+button.mini{border:1px solid var(--line);background:#f8fafc;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;line-height:1}
+button.mini:disabled{opacity:.35;cursor:default}
+#drop{border:2px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;background:#fbfcfe;margin:6px 0 10px}
+#drop.over{border-color:var(--brand);background:#eef4ff}
+#drop p{margin:0 0 10px;color:var(--muted)}
+.empty{color:var(--muted);margin:10px 0}
+button.btn{border:0;font:inherit;cursor:pointer}
+button.btn:disabled{opacity:.5;cursor:default}
+#result .btn{display:inline-block;margin-top:12px}
+html[dir="rtl"] .en-i{display:none}
+html:not([dir="rtl"]) .ar-i{display:none}
+.en-i,.ar-i{display:inline}
+
+.f{display:block;margin-top:14px}
+.f span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.f input[type=number]{padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit;min-width:120px}
+#result .row .size{white-space:normal;text-align:end}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Squeeze a picture under a size you choose, in your browser | Tools Library">
+<meta property="og:description" content="Name a size like 200 KB. The page lowers the quality and shrinks the picture until it fits, and shows the size before and after. Nothing is uploaded.">
+<meta property="og:url" content="https://tools-library.pages.dev/image-compress/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/image-compress.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Squeeze a picture under a size you choose, in your browser | Tools Library">
+<meta name="twitter:description" content="Name a size like 200 KB. The page lowers the quality and shrinks the picture until it fits, and shows the size before and after. Nothing is uploaded.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/image-compress.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://tools-library.pages.dev/image-compress/#app",
+   "name": "Picture size squeeze",
+   "url": "https://tools-library.pages.dev/image-compress/",
+   "description": "Make pictures smaller than a size you name, in the browser. Nothing is uploaded.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "browserRequirements": "Needs JavaScript",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "featureList": ["A size you name", "A whole batch at once", "The size before and after", "The quality and the pixels it ended at", "No upload"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tools-library.pages.dev/image-compress/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Are my pictures uploaded?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Everything happens in the browser tab on your own device, and the tool has no network code."}},
+    {"@type": "Question", "name": "What does it do to reach the size?",
+     "acceptedAnswer": {"@type": "Answer", "text": "First it lowers the JPEG quality, then it makes the picture smaller, and it stops as soon as the file fits under the size you named."}},
+    {"@type": "Question", "name": "Does it change my file?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. You download a new file and the original stays as it is."}},
+    {"@type": "Question", "name": "What comes out?",
+     "acceptedAnswer": {"@type": "Answer", "text": "A JPG. A picture with transparency gets a white background, because JPEG has no transparency."}}
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/image-compress/ar">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/image-compress/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/image-compress/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/image-compress/">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-64.png" alt="">
+    <span class="brand">Picture squeeze</span>
+    <a class="langbtn" href="/#tools" style="text-decoration:none;margin-inline-start:auto">كل الأدوات</a>
+    <a class="langbtn" href="/image-compress/" hreflang="en" lang="en" style="margin-inline-start:0">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>تحت ٢٠٠ كيلو، أي كانت الصورة.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">صغّر أي صورة لحد الحجم اللي تحدده، على جهازك انت.</p>
+    <p class="t2">اكتب ٢٠٠ كيلو مثلًا، والأداة بتنزّل الجودة وتصغّر لحد ما توصل، وبتوريك الحجم قبل وبعد — مفيش رفع ولا حساب.</p>
+  </div>
+
+  <div class="card" id="tool">
+    <div id="drop">
+      <p><b><span class="en-i">Drop pictures here</span><span class="ar-i">اسحب الصور هنا</span></b>
+         <span class="en-i">or choose them below. JPG, PNG, WebP, BMP.</span>
+         <span class="ar-i">أو اختارهم من الزرار. JPG وPNG وWebP وBMP.</span></p>
+      <label class="btn" style="display:inline-block;cursor:pointer">
+        <span class="en-i">Choose pictures</span><span class="ar-i">اختار صور</span>
+        <input type="file" id="file" accept="image/*" multiple style="display:none">
+      </label>
+    </div>
+
+    <div id="list"></div>
+
+    <label class="f">
+      <span class="en-i">Keep every picture under (KB)</span>
+      <span class="ar-i">خلي كل صورة تحت (كيلو بايت)</span>
+      <input type="number" id="target" value="200" min="20" max="20000" step="10">
+    </label>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="go" type="button" disabled>
+        <span class="en-i">Squeeze them</span><span class="ar-i">صغّرهم</span>
+      </button>
+      <button class="btn alt" id="clear" type="button">
+        <span class="en-i">Clear the list</span><span class="ar-i">فضّي اللستة</span>
+      </button>
+    </div>
+
+    <p class="meta" id="status" style="margin-top:14px">No pictures yet.</p>
+    <div id="result"></div>
+  </div>
+
+  
+
+  <main>
+    <h1>تحت ٢٠٠ كيلو، أي كانت الصورة.</h1>
+    <p class="lead">اسحب الصور، اكتب الحجم اللي محتاجه، ودوس الزرار. الصفحة بتنزّل الجودة وتصغّر الصورة لحد ما الملف يبقى تحت الحجم، وبتوريك الحجم قبل وبعد، والمقاس اللي وقفت عنده، والجودة اللي استعملتها. كله على جهازك: مفيش رفع.</p>
+
+    <h2>بيشتغل إزاي</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حط الصور.</b> دفعة كاملة عادي.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>اكتب الحجم.</b> ٢٠٠ كيلو هو اللي معظم النماذج بتطلبه، و٥٠ كيلو كفاية لصورة بروفايل.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>دوس صغّرهم.</b> كل صورة بيبقى لها تنزيل وأرقامها.</div></div>
+    </div>
+
+    <h2>بتطلع إيه</h2>
+    <div class="card">
+      <ul>
+        <li>كل صورة JPG تحت الحجم اللي كتبته.</li>
+        <li>الحجم قبل وبعد جانب بعض، عشان تشوف كلّفك إيه.</li>
+        <li>مقاس البكسل والجودة اللي وقفت عندها.</li>
+        <li>الملفات الأصلية بتتقرا بس، ومش بتتغير.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>بيوصل الحجم إزاي؟</h3>
+      <p>بينزّل جودة JPEG الأول، ولما مش يكفي بيصغّر الصورة. وبيقف أول ما الملف يبقى تحت الحجم.</p>
+      <h3>ليه الناتج دايمًا JPG؟</h3>
+      <p>لأن JPEG هو الصيغة اللي بتصغّر. الصورة اللي فيها شفافية بتاخد خلفية بيضا، لأن JPEG مفيهوش شفافية.</p>
+      <h3>ولو مش قادر يوصّل للحجم؟</h3>
+      <p>بيقف عند أصغر حاجة يقدر يعملها وبيوريك الحجم اللي وصله، وتقرر إذا كانت الصورة تستاهل تفضل بالمقاس ده.</p>
+      <h3>صوري بتترفع؟</h3>
+      <p>لأ. الصفحة بتعمل ده على جهازك.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">Picture squeeze &middot; <a href="../privacy">Privacy</a> &middot; Your pictures never leave your device.</div>
+    <div class="ar">تصغير الصور &middot; <a href="../privacy-ar">الخصوصية</a> &middot; صورك مش بتسيب جهازك.</div>
+  </footer>
+</div>
+
+<script src="../assets/image-compress.js"></script>
+
+</body>
+</html>

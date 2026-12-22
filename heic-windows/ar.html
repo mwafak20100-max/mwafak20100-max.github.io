@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تفتح صور HEIC على ويندوز إزاي. | مكتبة تولز</title>
+<meta name="description" content="ويندوز بيوريك أيقونة فاضية لصور الآيفون. قدامك طريقين: تدّي ويندوز الكوديك، أو تحوّل الصور JPG.
+    وده اللي كل طريق بيكلفك.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+</style>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tools Library">
+<meta property="og:title" content="How to open HEIC photos on Windows (and convert them to JPG) | Tools Library">
+<meta property="og:description" content="Why Windows shows a blank icon for iPhone HEIC photos, the two ways to fix it, and how to convert a whole folder to JPG in the browser without uploading…">
+<meta property="og:url" content="https://tools-library.pages.dev/heic-windows/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/heic-to-jpg.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to open HEIC photos on Windows (and convert them to JPG) | Tools Library">
+<meta name="twitter:description" content="Why Windows shows a blank icon for iPhone HEIC photos, the two ways to fix it, and how to convert a whole folder to JPG in the browser without uploading anything.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/heic-to-jpg.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://tools-library.pages.dev/heic-windows/#article",
+   "headline": "How to open HEIC photos on Windows (and convert them to JPG)",
+   "description": "Why Windows shows a blank icon for iPhone HEIC photos, the two ways to fix it, and how to convert a whole folder to JPG in the browser without uploading anything.",
+   "url": "https://tools-library.pages.dev/heic-windows/",
+   "inLanguage": "en",
+   "about": {
+    "@type": "Thing",
+    "name": "HEIC photos on Windows"
+   },
+   "isPartOf": {
+    "@id": "https://tools-library.pages.dev/#website"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Tools Library",
+    "url": "https://tools-library.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tools-library.pages.dev/heic-windows/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why can't Windows open my iPhone photos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An iPhone saves photos as HEIC, which is an HEVC-coded image. Windows 10 and 11 do not ship an HEVC decoder, so Photos and File Explorer show a blank or generic icon until the codec is added. Current Chrome, Edge and Firefox cannot decode HEIC either; Safari can."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does converting to JPG lose quality?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It re-encodes the picture once. At high quality the difference is invisible on a screen or in a normal print, and the file is usually smaller. Keep the originals until you have checked the results."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do the date and location stay in the JPG?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not with this tool. The photo is redrawn on a canvas before it is saved, so camera model, date and GPS position are dropped. If you need the metadata, keep the original HEIC file."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I convert a whole folder at once?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Drop the files together, or select many at a time, and every photo is converted in the same run."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I do it on the phone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The tool runs in the browser on iPhone and Android too, but on an iPhone you can also change the camera setting so new photos are saved as JPG."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it upload my photos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The page has no server side: the files are read by your own browser and converted on your device. The only download is the HEIC decoder (about 2 MB), once, the first time you open a HEIC file."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/heic-windows/ar">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/heic-windows/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/heic-windows/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/heic-windows/">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">Tools Library</span>
+    <a class="langbtn" href="/heic-windows/" hreflang="en" lang="en" style="margin-inline-start:0">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>تفتح صور HEIC على ويندوز إزاي.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">تفتح صور HEIC على ويندوز إزاي.</p>
+    <p class="t2">ويندوز بيوريك أيقونة فاضية لصور الآيفون. قدامك طريقين: تدّي ويندوز الكوديك، أو تحوّل الصور JPG. وده اللي كل طريق بيكلفك.</p>
+  </div>
+
+  
+
+  <main>
+    <h1>تفتح صور HEIC على ويندوز إزاي.</h1>
+    <p class="lead">ويندوز بيوريك أيقونة فاضية لصور الآيفون. قدامك طريقين: تدّي ويندوز الكوديك، أو تحوّل الصور JPG.
+    وده اللي كل طريق بيكلفك.</p>
+
+    <div class="cta">
+      <a class="btn" href="../heic-to-jpg/ar">حوّل HEIC إلى JPG دلوقتي</a>
+    </div>
+    <p class="meta">مجاني، في المتصفح، ومفيش أي رفع.</p>
+
+    <h2>ليه ويندوز مش بيفتحها</h2>
+    <p>من iOS 11 والآيفون بيحفظ الصور <b>HEIC</b>: صورة جوه حاوية HEIF ومشفّرة بـHEVC. ويندوز ١٠ و ١١ مش بينزل
+    معاه مفكك ترميز HEVC، فبرنامج الصور ومستكشف الملفات بيوريك أيقونة عامة لحد ما تضيف واحد. وكروم وإيدج
+    وفايرفوكس الحاليين مش بيفكوها كمان؛ سفاري هو اللي بيفكها.</p>
+
+    <h2>الطريق الأول: علّم ويندوز يفتحها</h2>
+    <div class="step"><div class="num">1</div><div>افتح متجر مايكروسوفت ونزّل <b class="ltr">HEIF Image Extensions</b>.</div></div>
+    <div class="step"><div class="num">2</div><div>ونزّل كمان <b class="ltr">HEVC Video Extensions</b>. ده مدفوع في أغلب البلاد ومربوط بحساب مايكروسوفت.</div></div>
+    <div class="step"><div class="num">3</div><div>دوس على الصورة تاني: بتفتح في برنامج الصور، ومستكشف الملفات بيعرض الصورة المصغّرة.</div></div>
+    <p class="meta">ده الاختيار الصح لو عايز تفضل تفتح ملفات HEIC زي ما هي على الجهاز ده.</p>
+
+    <h2>الطريق التاني: حوّل مرة واحدة وخلصت</h2>
+    <p>JPG بتفتح في أي مكان: ويندوز وأندرويد وكل متصفح وكل طابعة وكل فورم رفع ملفات. صفحة
+    <a href="../heic-to-jpg/ar">تحويل HEIC إلى JPG</a> بتحوّل مجلد كامل في المتصفح.</p>
+    <div class="step"><div class="num">1</div><div>ارمي الصور على الصفحة أو اختارهم. ملفات كتير مرة واحدة عادي.</div></div>
+    <div class="step"><div class="num">2</div><div>اختار الجودة. للصور العادية ٨٥ لـ٩٠ كفاية.</div></div>
+    <div class="step"><div class="num">3</div><div>نزّل ملفات JPG. والأصل بيفضل مكانه.</div></div>
+    <p>مفيش أي رفع: المتصفح بيقرا الملف ويحوّله على جهازك. أول ملف HEIC بتفتحه بينزّل مفكك الترميز مرة واحدة
+    (حوالي ٢ ميجا)، وبعد كده بيتحفظ في الكاش.</p>
+    <p class="note">التحويل بيعيد ضغط الصورة مرة واحدة وبيشيل بيانات الكاميرا والتاريخ والموقع. سيب ملفات
+    HEIC الأصلية معاك لحد ما تتأكد من النتيجة.</p>
+
+    <h2>توقف إن الآيفون يعمل HEIC جديدة</h2>
+    <p>من الآيفون: <b>الإعدادات &rarr; الكاميرا &rarr; الصيغ &rarr; الأكثر توافقًا</b>. الصور الجديدة بتتحفظ JPG
+    بدل HEIC، والثمن إن الملفات تبقى أكبر على الموبايل.</p>
+
+    <h2>أسئلة بتتكرر</h2>
+    <h3>ليه ويندوز مش بيفتح صور الآيفون؟</h3>
+    <p>الآيفون بيحفظ الصور HEIC، وهي صورة مشفّرة بـHEVC. ويندوز ١٠ و ١١ مش بينزل معاه مفكك ترميز HEVC، فبرنامج الصور ومستكشف الملفات بيوريك أيقونة فاضية لحد ما تضيف الكوديك. وكروم وإيدج وفايرفوكس الحاليين مش بيفكوها كمان؛ سفاري بس هو اللي بيفكها.</p>
+    <h3>التحويل لـJPG بيقلل الجودة؟</h3>
+    <p>بيفك ويضغط الصورة مرة واحدة. بجودة عالية الفرق مش باين على الشاشة ولا في طباعة عادية، والملف بيطلع أصغر في الغالب. سيب الأصل معاك لحد ما تشوف النتيجة.</p>
+    <h3>تاريخ الصورة ومكانها بيفضلوا في الـJPG؟</h3>
+    <p>مش مع الأداة دي. الصورة بتترسم على canvas قبل الحفظ، فبيانات الكاميرا والتاريخ والموقع بتتشال. لو محتاج البيانات دي، سيب ملف HEIC الأصلي.</p>
+    <h3>أقدر أحوّل مجلد كامل مرة واحدة؟</h3>
+    <p>أيوة. ارمي الملفات مع بعض أو اختار كتير منهم، وكل الصور بتتحول في نفس المرة.</p>
+    <h3>أقدر أعملها من الموبايل؟</h3>
+    <p>أيوة. الأداة بتشتغل في المتصفح على الآيفون والأندرويد، وفي الآيفون كمان تقدر تغيّر إعداد الكاميرا عشان الصور الجديدة تتحفظ JPG.</p>
+    <h3>صوري بتترفع؟</h3>
+    <p>لأ. الصفحة مالهاش سيرفر: المتصفح بيقرا الملفات ويحولها على جهازك. التنزيل الوحيد هو مفكك ترميز HEIC (حوالي ٢ ميجا)، مرة واحدة، أول ما تفتح ملف HEIC.</p>
+
+    <h2>اعملها دلوقتي</h2>
+    <p><a href="../heic-to-jpg/ar">افتح محوّل HEIC إلى JPG</a> &middot; <a href="../compress/ar">اضغط الصور</a>
+    &middot; <a href="../webp/ar">حوّلها WebP</a></p>
+  </main>
+
+  <footer>
+    <div class="en">
+      Tools Library &middot; <a href="../privacy">Privacy</a> &middot; This page loads nothing from other servers.
+    </div>
+    <div class="ar">
+      مكتبة تولز &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.
+    </div>
+  </footer>
+</div>
+
+
+<script src="../assets/adslot.js?v=11"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

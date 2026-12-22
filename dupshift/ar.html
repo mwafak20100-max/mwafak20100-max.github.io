@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لاقي الملفات اللي هي هي، وخد المساحة اللي بتضيع. | مكتبة تولز</title>
+<meta name="description" content="ملف واحد صغير. تحدد المجلد، وهو يقارن كل ملف باللي جواه مش باسمه. النسخ المتكررة بتتجمع في مجموعات، وكل مجموعة بتقولك نسخة واحدة هتوفر كام، والنسخ الزيادة بتروح Recycle Bin بعد ما تأكد.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="DupShift - find duplicate files by content and get the space back | Tools Library">
+<meta property="og:description" content="DupShift is a free portable Windows tool that finds duplicate files by their contents, not their names: it groups the copies, shows how much space one copy…">
+<meta property="og:url" content="https://tools-library.pages.dev/dupshift/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/dupshift.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DupShift - find duplicate files by content and get the space back | Tools Library">
+<meta name="twitter:description" content="DupShift is a free portable Windows tool that finds duplicate files by their contents, not their names: it groups the copies, shows how much space one copy of each group would free, and moves the extra copies to the Recycle Bin only after you confirm. No upload, no install, no account.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/dupshift.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://tools-library.pages.dev/dupshift/#app",
+   "name": "DupShift",
+   "url": "https://tools-library.pages.dev/dupshift/",
+   "description": "DupShift is a free portable Windows tool that finds duplicate files by their contents, not their names: it groups the copies, shows how much space one copy of each group would free, and moves the extra copies to the Recycle Bin only after you confirm. No upload, no install, no account.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "fileSize": "183808",
+   "softwareVersion": "1.0",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "downloadUrl": "https://tools-library.pages.dev/dupshift/DupShift.exe",
+   "screenshot": "https://tools-library.pages.dev/assets/img/og/dupshift.png",
+   "featureList": ["Finds duplicates by content", "SHA-256 comparison", "Shows the space that can be freed", "Preview before deleting", "Sends extras to the Recycle Bin", "Works offline"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tools-library.pages.dev/dupshift/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Does DupShift need internet or an account?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. There is no network code in the program. No account, no install, no upload. Delete the .exe and it is gone."}},
+    {"@type": "Question", "name": "Does it delete anything by itself?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. It shows the groups first, and the confirmation says how many files and how much space. The files it removes go to the Recycle Bin, so they can be restored."}},
+    {"@type": "Question", "name": "Does it find copies that were renamed?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every file is compared by its contents with SHA-256, so a renamed copy is found and two different files with the same name are not treated as duplicates."}},
+    {"@type": "Question", "name": "What happens on a network drive?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It scans it like any other folder. If Windows cannot move a file to the Recycle Bin there, the program says so and deletes nothing."}},
+    {"@type": "Question", "name": "Does it find similar photos?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Only files that are exactly the same. A resized or re-saved photo is a different file and is not reported."}},
+    {"@type": "Question", "name": "Windows says Windows protected your PC",
+     "acceptedAnswer": {"@type": "Answer", "text": "That is SmartScreen: the .exe on this page is not code-signed, so Windows warns about any new .exe from the internet. Check that you downloaded the file from tools-library.pages.dev itself, then match its SHA-256 against the fingerprint printed on this page, and only then click More info, then Run anyway. The .exe downloads on this site are unsigned; the Microsoft Store signature covers the MSIX installed from the Store only, not the .exe downloaded from this page."}}
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/dupshift/ar">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/dupshift/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/dupshift/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/dupshift/">
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">DupShift</span>
+    <a class="langbtn" href="/#tools" style="text-decoration:none;margin-inline-start:auto">كل الأدوات</a>
+    <a class="langbtn" href="/dupshift/" hreflang="en" lang="en" style="margin-inline-start:0">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>لاقي الملفات اللي هي هي، وخد المساحة اللي بتضيع.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">لاقي الملفات المكررة بالمحتوى مش بالاسم، وشوف هتوفر كام.</p>
+    <p class="t2">بيقرا كل ملف ويقارن الهاش، ويجمع النسخ المتكررة في مجموعات، وبيقولك كل مجموعة هتوفر كام — والحذف بيتم بعد تأكيد ولـRecycle Bin.</p>
+  </div>
+
+  
+
+  <main>
+    <h1>لاقي الملفات اللي هي هي، وخد المساحة اللي بتضيع.</h1>
+    <p class="lead">ملف واحد صغير. تحدد المجلد، وهو يقارن كل ملف باللي جواه مش باسمه. النسخ المتكررة بتتجمع في مجموعات، وكل مجموعة بتقولك نسخة واحدة هتوفر كام، والنسخ الزيادة بتروح Recycle Bin بعد ما تأكد.</p>
+
+    <div class="cta">
+      <a class="btn" href="DupShift.exe" download>نزّل DupShift 1.0</a>
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>183,808 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>بيقارن الملفات بمحتواها بـSHA-256، فالنسخة اللي اتغيّر اسمها بتتلاقي، وملفين مختلفين بنفس الاسم مش بيتحسبوا مكررين.</li>
+        <li>بيجمّع بالمقاس الأول وبيقرا بس اللي ممكن يكون نسخة، فمجلد كبير مش بياخد دهر.</li>
+        <li>بينزل جوه المجلدات الفرعية لو عايز، وبيتخطى الملفات الأصغر من الحجم اللي تحدده.</li>
+        <li>بيعرض كل مجموعة: كام نسخة، وحجم النسخة، وكام ممكن يتوفر.</li>
+        <li>بيسيب نسخة واحدة من كل مجموعة: أول ملف في اللستة أو آخرها، اللي تختاره.</li>
+        <li>رسالة التأكيد بتقول بالظبط كام ملف وكام مساحة قبل أي حاجة تتحرك.</li>
+        <li>الملفات اللي بتتشال بتروح Recycle Bin، فينفع ترجّعها.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>اختار المجلد.</b> علّم على Include sub-folders لو النسخ متفرقة.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>دوس Scan.</b> اللستة بتوري كل مجموعة بنسخها والمساحة اللي ممكن تتوفر.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>اختار تسيب إيه.</b> أول ملف في كل مجموعة، أو آخرها.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>دوس Delete the extra copies.</b> اقرا العدد وبعدين أكّد.</div></div>
+    </div>
+
+    <h2>مين محتاجه</h2>
+    <div class="card">
+      <ul>
+        <li>مجلد موبايل ومجلد كاميرا فيهم نفس الصور بأسماء مختلفة.</li>
+        <li>مجلد تحميلات وصل فيه نفس الـPDF تلات مرات: <code>report.pdf</code> و<code>report (1).pdf</code> و<code>report copy.pdf</code>.</li>
+        <li>هارد خارجي محتاج يتنضف قبل ما الباكاب يدخل فيه.</li>
+        <li>مجلد مشروع فيه نفس الصور متكررة في أربع مجلدات فرعية.</li>
+      </ul>
+    </div>
+
+    <h2>مش بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>مش بيلاقي صور متشابهة. الملفات اللي هي هي بالظبط بس؛ الصورة اللي اتغير مقاسها أو اتحفظت تاني ملف تاني.</li>
+        <li>مش بيبص جوه الأرشيف: ملف جوه .zip مش بيتقارن بنسخة برّه.</li>
+        <li>مفيش Undo جواه: الـRecycle Bin هو الـUndo.</li>
+        <li>لازم يقرا الملفات اللي بيقارنها، فأول مسح لمجلد كبير بياخد وقت.</li>
+        <li>لو ويندوز مش قادر ينقل ملف لـRecycle Bin (بعض درايفات الشبكة)، البرنامج بيقول كده ومش بيحذف حاجة.</li>
+        <li>مش موقّع رقميًا لسه، فـSmartScreen بينبّه أول مرة.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>بيحذف حاجة من نفسه؟</h3>
+      <p>لأ. مفيش حاجة بتتحرك قبل ما تدوس Delete the extra copies وتأكد، والتأكيد بيقولك كام ملف وكام مساحة.</p>
+      <h3>بيعرف منين إن الملفين هما هما؟</h3>
+      <p>بيقرا الاتنين ويقارن هاش SHA-256 للمحتوى. والملفات اللي مقاساتها مختلفة مش بتتقرا أصلًا.</p>
+      <h3>أقدر أرجّع ملف اتحذف؟</h3>
+      <p>أيوه، من الـRecycle Bin، طول ما مفرّغتوش.</p>
+      <h3>والملفات الفاضية؟</h3>
+      <p>الملفات الأصغر من خانة "Smallest" بتتخطى. بتبدأ من 1 بايت، فالملفات الفاضية مش بتتلمس.</p>
+      <h3>حجم التحميل؟</h3>
+      <p>الـexe بـ183,808 بايت. مفيش حاجة متعبّية جواه ومفيش حاجة بتتفك.</p>
+      <h3>ويندوز بيقول "Windows protected your PC"</h3>
+      <p>ده SmartScreen: ملف الـexe اللي على الصفحة دي مش موقّع رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من tools-library.pages.dev نفسه، الصفحة دي مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة فوق. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
+    <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً. توقيع متجر مايكروسوفت بيخص حزمة MSIX اللي بتتثبت من المتجر، وبيغطي الحزمة دي بس، مش الـexe اللي بيتنزّل من الصفحة دي.</p>
+    </div>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>DupShift.exe</b> &middot; إصدار 1.0 &middot; 183,808 بايت &middot; ويندوز 64 بت</p>
+      <p style="margin:0" class="meta">SHA-256 لـDupShift.exe<br><code>c72e7b578d06579d284d7688f59ab3e6d6838eead865db75837be74f881c61d4</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">DupShift 1.0 &middot; <a href="../privacy">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">DupShift 1.0 &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+
+<script src="../assets/adslot.js?v=11"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اقصصها، لفّها، وخلي البكسلات. | مكتبة تولز</title>
+<meta name="description" content="حمّل الصورة، اسحب المربع على الجزء اللي عايزه، اسحب الأركان لتظبيط المقاس، ولفّ الصورة ربع لفة لو طالعة بالعرض. اللي بتنزّله مقصوص من الصورة بمقاسها الأصلي، مش تصوير للشاشة.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+.row .name{flex:1;font-size:15px;word-break:break-all}
+.row .size{color:var(--muted);font-size:14px;white-space:nowrap}
+button.mini{border:1px solid var(--line);background:#f8fafc;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;line-height:1}
+button.mini:disabled{opacity:.35;cursor:default}
+#drop{border:2px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;background:#fbfcfe;margin:6px 0 10px}
+#drop.over{border-color:var(--brand);background:#eef4ff}
+#drop p{margin:0 0 10px;color:var(--muted)}
+.empty{color:var(--muted);margin:10px 0}
+button.btn{border:0;font:inherit;cursor:pointer}
+button.btn:disabled{opacity:.5;cursor:default}
+#result .btn{display:inline-block;margin-top:12px}
+html[dir="rtl"] .en-i{display:none}
+html:not([dir="rtl"]) .ar-i{display:none}
+.en-i,.ar-i{display:inline}
+
+#wrap{position:relative;display:inline-block;line-height:0;max-width:100%;margin-top:14px}
+#view{display:block;max-width:100%;border:1px solid var(--line);border-radius:6px}
+#crop{position:absolute;border:2px dashed #2563eb;box-shadow:0 0 0 9999px rgba(15,23,42,.35);cursor:move;touch-action:none;display:none}
+#crop .h{position:absolute;width:14px;height:14px;background:#2563eb;border:2px solid #fff;border-radius:50%}
+#crop .h[data-h="nw"]{left:-8px;top:-8px;cursor:nwse-resize}
+#crop .h[data-h="ne"]{right:-8px;top:-8px;cursor:nesw-resize}
+#crop .h[data-h="sw"]{left:-8px;bottom:-8px;cursor:nesw-resize}
+#crop .h[data-h="se"]{right:-8px;bottom:-8px;cursor:nwse-resize}
+.f{display:block;margin-top:14px}
+.f span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.f select{padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit;min-width:180px}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crop and turn a picture in your browser, at its own size | Tools Library">
+<meta property="og:description" content="Drag the box over the part you want, turn the picture a quarter at a time, and download it at its own resolution. Nothing is uploaded.">
+<meta property="og:url" content="https://tools-library.pages.dev/image-crop/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/image-crop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crop and turn a picture in your browser, at its own size | Tools Library">
+<meta name="twitter:description" content="Drag the box over the part you want, turn the picture a quarter at a time, and download it at its own resolution. Nothing is uploaded.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/image-crop.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://tools-library.pages.dev/image-crop/#app",
+   "name": "Picture crop and turn",
+   "url": "https://tools-library.pages.dev/image-crop/",
+   "description": "Crop and rotate a picture in the browser at its own resolution. Nothing is uploaded.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "browserRequirements": "Needs JavaScript",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "featureList": ["Drag the crop box", "Four corners to size it", "Turn a quarter at a time", "The pixels you cropped, not a copy of the screen", "PNG or JPG", "No upload"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tools-library.pages.dev/image-crop/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Does cropping lose quality?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The part you keep is cut out of the picture at its own resolution. A PNG stays pixel for pixel, and a JPG is saved once at 95 percent."}},
+    {"@type": "Question", "name": "Are my pictures uploaded?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Everything happens in the browser tab on your own device."}},
+    {"@type": "Question", "name": "Can I turn the picture by a small angle?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Only a quarter turn at a time, left or right, which is what a photo taken sideways needs."}},
+    {"@type": "Question", "name": "Is the original changed?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. You download a new file and the original stays as it is."}}
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/image-crop/ar">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/image-crop/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/image-crop/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/image-crop/">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-64.png" alt="">
+    <span class="brand">Picture crop</span>
+    <a class="langbtn" href="/#tools" style="text-decoration:none;margin-inline-start:auto">كل الأدوات</a>
+    <a class="langbtn" href="/image-crop/" hreflang="en" lang="en" style="margin-inline-start:0">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>اقصصها، لفّها، وخلي البكسلات.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">اقصص أي جزء من الصورة ولفّها، على جهازك انت.</p>
+    <p class="t2">اسحب المربع على الجزء اللي عايزه، لفّ الصورة ربع لفة، ونزّلها بمقاسها الأصلي — مفيش رفع ولا حساب.</p>
+  </div>
+
+  <div class="card" id="tool">
+    <div id="drop">
+      <p><b><span class="en-i">Drop a picture here</span><span class="ar-i">اسحب صورة هنا</span></b>
+         <span class="en-i">or choose it below. JPG, PNG, WebP, BMP.</span>
+         <span class="ar-i">أو اختارها من الزرار. JPG وPNG وWebP وBMP.</span></p>
+      <label class="btn" style="display:inline-block;cursor:pointer">
+        <span class="en-i">Choose a picture</span><span class="ar-i">اختار صورة</span>
+        <input type="file" id="file" accept="image/*" style="display:none">
+      </label>
+    </div>
+
+    <div id="wrap">
+      <canvas id="view"></canvas>
+      <div id="crop">
+        <span class="h" data-h="nw"></span><span class="h" data-h="ne"></span>
+        <span class="h" data-h="sw"></span><span class="h" data-h="se"></span>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <button class="btn alt" id="left" type="button">
+        <span class="en-i">Turn left</span><span class="ar-i">لفّ شمال</span>
+      </button>
+      <button class="btn alt" id="right" type="button">
+        <span class="en-i">Turn right</span><span class="ar-i">لفّ يمين</span>
+      </button>
+      <button class="btn alt" id="reset" type="button">
+        <span class="en-i">Back to the whole picture</span><span class="ar-i">رجّع الصورة كلها</span>
+      </button>
+      <label class="f" style="margin-top:0">
+        <span class="en-i">Save as</span><span class="ar-i">احفظ كـ</span>
+        <select id="format">
+          <option value="png" selected>PNG (no loss)</option>
+          <option value="jpg">JPG (smaller)</option>
+        </select>
+      </label>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="go" type="button" disabled>
+        <span class="en-i">Crop and download</span><span class="ar-i">اقصص ونزّل</span>
+      </button>
+    </div>
+
+    <p class="meta" id="status" style="margin-top:14px">No picture yet.</p>
+    <div id="result"></div>
+  </div>
+
+  
+
+  <main>
+    <h1>اقصصها، لفّها، وخلي البكسلات.</h1>
+    <p class="lead">حمّل الصورة، اسحب المربع على الجزء اللي عايزه، اسحب الأركان لتظبيط المقاس، ولفّ الصورة ربع لفة لو طالعة بالعرض. اللي بتنزّله مقصوص من الصورة بمقاسها الأصلي، مش تصوير للشاشة.</p>
+
+    <h2>بيشتغل إزاي</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حمّل الصورة.</b> بتظهر ومعاها مربع.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>اسحب المربع</b> عشان تحرّكه، واسحب ركن عشان تظبط مقاسه. الجزء الغامق اللي بره المربع هو اللي هيتشال.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>لفّها</b> شمال أو يمين لو الصورة بالعرض.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>دوس اقصص ونزّل.</b> السطر اللي تحتها بيوري البكسلات والحجم اللي طلع.</div></div>
+    </div>
+
+    <h2>بتطلع إيه</h2>
+    <div class="card">
+      <ul>
+        <li>الجزء اللي جوه المربع بس، بمقاس الصورة الأصلي.</li>
+        <li>PNG بيحفظ كل بكسل زي ما هو؛ JPG أصغر وبيتحفظ مرة واحدة بجودة ٩٥٪.</li>
+        <li>الملف الأصلي بيتقرا بس، ومش بيتغير.</li>
+        <li>مفيش رفع خالص. الأداة مفيهاش أي كود شبكة.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>القص بينزّل الجودة؟</h3>
+      <p>لأ. الجزء اللي بتسيبه بيتقص من الأصل بمقاسه، مش بيتصوّر من الشاشة.</p>
+      <h3>أقدر ألفّها بزاوية صغيرة؟</h3>
+      <p>ربع لفة بس كل مرة، وده اللي صورة طالعة بالعرض محتاجاه.</p>
+      <h3>ليه الصورة على الشاشة أصغر من حجمها الحقيقي؟</h3>
+      <p>عشان بتتصغّر على قد الشاشة بس. الملف اللي بتاخده بيحتفظ بالبكسلات الحقيقية.</p>
+      <h3>صوري بتترفع؟</h3>
+      <p>لأ. كله بيحصل على جهازك.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">Picture crop &middot; <a href="../privacy">Privacy</a> &middot; Your pictures never leave your device.</div>
+    <div class="ar">قص الصور &middot; <a href="../privacy-ar">الخصوصية</a> &middot; صورك مش بتسيب جهازك.</div>
+  </footer>
+</div>
+
+<script src="../assets/image-crop.js"></script>
+
+</body>
+</html>

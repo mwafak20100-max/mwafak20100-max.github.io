@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فواتير على جهازك. | مكتبة تولز</title>
+<meta name="description" content="ملف واحد صغير. تكتب العميل، تضيف البنود، تحدد الضريبة والخصم، وتطلع PDF مرتب مقاس A4. مفيش حساب، مفيش سحابة، مفيش اشتراك شهري.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+</style>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Library">
+<meta property="og:title" content="InvoiceMate - offline invoice and receipt maker for Windows | Tools Library">
+<meta property="og:description" content="InvoiceMate is a free portable Windows program for invoices and receipts: customers, line items, tax and discount, numbering that keeps counting, PDF export.">
+<meta property="og:url" content="https://tools-library.pages.dev/invoicemate/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/invoicemate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="InvoiceMate - offline invoice and receipt maker for Windows | Tools Library">
+<meta name="twitter:description" content="InvoiceMate is a free portable Windows program for invoices and receipts: customers, line items, tax and discount, numbering that keeps counting, PDF export. No account, no cloud, no network.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/invoicemate.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://tools-library.pages.dev/invoicemate/#app",
+   "name": "InvoiceMate",
+   "url": "https://tools-library.pages.dev/invoicemate/",
+   "description": "InvoiceMate is a free portable Windows program for invoices and receipts: customers, line items, tax and discount, numbering that keeps counting, PDF export. No account, no cloud, no network.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "softwareVersion": "1.0",
+   "fileSize": "206848",
+   "downloadUrl": "https://tools-library.pages.dev/invoicemate/InvoiceMate.exe",
+   "inLanguage": [
+    "en"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Tools Library",
+    "url": "https://tools-library.pages.dev/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tools-library.pages.dev/invoicemate/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do I need an account or an internet connection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. There is no account, no login, no sync and no network code at all. The program writes one text file next to itself and that is the whole system."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where does my data live?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In invoices.dat, next to the .exe. It is plain UTF-8 text: your company details, currency, default tax, invoice prefix, saved customers, saved items and the counter. You can open it in Notepad, and copying the whole folder to another machine copies your invoices setup with it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the invoice numbering really continue after a restart?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The number is stored in the data file and moves on when you save or export, so the next invoice you make, tomorrow or next month, carries the next number. You can change the prefix in the data file."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can it print an Arabic customer name?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The page is drawn with the Windows font engine, and the program shapes Arabic itself: contextual letter forms, the lam-alef ligature and right-to-left order. An Arabic name or line item comes out connected and in the right direction, in the PDF and on paper."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How are tax and discount calculated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The discount is taken off the subtotal, first as a percentage or as a fixed amount, and the tax percentage is applied to what is left. The invoice shows the subtotal, the discount, the tax and the total, so the arithmetic is visible to the person paying."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I change how the invoice looks?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Three layouts ship with it: a blue header, a minimal one and a green stripe. Your company name, address, phone and email are printed from the data file, so they appear on every invoice without typing them again."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the exported PDF a real PDF?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes: one A4 page with the invoice drawn at 200 dpi, which is why Arabic and every other script come out exactly as on screen. Any reader opens it and it prints at full quality."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Windows says \"Windows protected your PC\"",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is SmartScreen: the .exe on this page is not code-signed, so Windows warns about any new .exe from the internet. Check that you downloaded the file from tools-library.pages.dev itself, then match its SHA-256 against the fingerprint printed on this page, and only then click More info, then Run anyway. The .exe downloads on this site are unsigned; the Microsoft Store signature covers the MSIX installed from the Store only, not the .exe downloaded from this page."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/invoicemate/ar">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/invoicemate/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/invoicemate/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/invoicemate/">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../assets/img/icon-128.png" alt="">
+    <span class="brand">InvoiceMate</span>
+    <a class="langbtn" href="/#tools" style="text-decoration:none;margin-inline-start:auto">كل الأدوات</a>
+    <a class="langbtn" href="/invoicemate/" hreflang="en" lang="en" style="margin-inline-start:0">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>فواتير على جهازك.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">فواتير على جهازك.</p>
+    <p class="t2">ملف واحد صغير. تكتب العميل، تضيف البنود، تحدد الضريبة والخصم، وتطلع PDF مرتب مقاس A4. مفيش حساب، مفيش سحابة، مفيش اشتراك شهري.</p>
+  </div>
+
+  
+
+  <main>
+    <h1>فواتير على جهازك.</h1>
+    <p class="lead">ملف واحد صغير. تكتب العميل، تضيف البنود، تحدد الضريبة والخصم، وتطلع PDF مرتب مقاس A4. مفيش حساب، مفيش سحابة، مفيش اشتراك شهري.</p>
+    <div class="cta">
+      <a class="btn" href="InvoiceMate.exe" download>نزّل InvoiceMate 1.0</a>
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>223,744 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>العميل والبنود والكمية وسعر الوحدة، والإجماليات بتتحدث وانت بتكتب.</li>
+        <li>الخصم نسبة أو مبلغ ثابت، والضريبة بتتحسب على الصافي بعد الخصم.</li>
+        <li>ترقيم الفواتير بيكمّل من نفسه بعد ما تقفل البرنامج: INV-2026-0001 ثم 0002 ثم 0003.</li>
+        <li>عملاء محفوظين وأصناف محفوظة، فالفاتورة الجديدة بتتعمل بكام كليك.</li>
+        <li>تصدير PDF صفحة واحدة مقاس A4، أو طباعة من البرنامج مباشرة.</li>
+        <li>تلات قوالب نضيفة: هيدر أزرق، بسيط، وخط أخضر.</li>
+        <li>الأسماء والبنود العربية بتطلع متصلة ومن اليمين للشمال، مش حروف مقطّعة.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="step"><div class="num">١</div><div><b>اختار أو اكتب العميل.</b> العميل المحفوظ بيملا الاسم والعنوان والتليفون والإيميل.</div></div>
+    <div class="step"><div class="num">٢</div><div><b>ضيف البنود.</b> الوصف والكمية والوحدة والسعر. ولو علّمت «Remember this item» هتستخدمه تاني.</div></div>
+    <div class="step"><div class="num">٣</div><div><b>حدد الخصم والضريبة</b> وشوف الإجمالي بيتغير.</div></div>
+    <div class="step"><div class="num">٤</div><div><b>احفظ أو صدّر PDF أو اطبع.</b> والرقم بيكمّل لوحده للفاتورة اللي بعدها.</div></div>
+
+    <h2>مين محتاجه</h2>
+    <p>الفريلانسر والمحلات الصغيرة اللي بتبعت كام فاتورة في الشهر ومش عايزة تدفع اشتراك شهري عشانها، ولا تسلّم لستة عملائها لموقع. وكمان أي حد بيشتغل بالعربي: أغلب مواقع الفواتير بتخرّب الأسماء العربية في الـ PDF، وده لأ. وكل حاجة في فولدر واحد تقدر تنقله أو تاخد منه نسخة أو تمسحه.</p>
+
+    <h2>اللي مش بيعمله</h2>
+    <div class="card">
+      <ul>
+        <li><b>مفيش حساب ولا سحابة ولا مزامنة.</b> مفيش أي كود شبكة في البرنامج.</li>
+        <li><b>مفيش متابعة دفعات.</b> بيكتب الفاتورة ومش بيجري وراها.</li>
+        <li><b>مفيش أرشيف فواتير.</b> ملف البيانات فيه الإعدادات والعملاء والأصناف والعدّاد، مش نسخة من كل PDF صدّرته.</li>
+        <li><b>مفيش تثبيت.</b> ملف exe وملف نصي. امسح الفولدر ويختفي.</li>
+      </ul>
+      <p class="meta">اقرا <a href="../privacy-ar">سياسة الخصوصية</a>.</p>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <h3>محتاج حساب أو نت؟</h3>
+    <p>لا. مفيش حساب ولا تسجيل ولا مزامنة ولا أي كود شبكة. البرنامج بيكتب ملف نصي واحد جنبه وده كل النظام.</p>
+    <h3>بياناتي فين؟</h3>
+    <p>في ملف invoices.dat جنب الـ exe، نص UTF-8 عادي: بيانات شركتك والعملة والضريبة الافتراضية وبادئة الترقيم والعملاء والأصناف والعدّاد. تفتحه في Notepad، وتنقل الفولدر لجهاز تاني وتاخد إعداداتك معاك.</p>
+    <h3>الترقيم بيكمّل فعلًا بعد ما أقفل البرنامج؟</h3>
+    <p>أيوه. الرقم محفوظ في ملف البيانات وبيزيد وقت الحفظ أو التصدير، فالفاتورة الجاية بكرة أو الشهر الجاي بتاخد الرقم اللي بعده. وتقدر تغيّر البادئة من ملف البيانات.</p>
+    <h3>بيطبع اسم عميل عربي؟</h3>
+    <p>أيوه. الصفحة بتترسم بمحرك خطوط ويندوز، والبرنامج بيشكّل العربي بنفسه: أشكال الحروف حسب موقعها، ولام ألف، وترتيب من اليمين للشمال. فالاسم أو البند العربي بيطلع متصل وفي الاتجاه الصح، في الـ PDF وعلى الورق.</p>
+    <h3>الضريبة والخصم بيتحسبوا إزاي؟</h3>
+    <p>الخصم بيتخصم من الإجمالي الأول، نسبة أو مبلغ، والضريبة بتتحسب على الباقي. والفاتورة بتوري الإجمالي والخصم والضريبة والمجموع، فالحساب واضح للي بيدفع.</p>
+    <h3>أقدر أغيّر شكل الفاتورة؟</h3>
+    <p>فيه تلات قوالب: هيدر أزرق، بسيط، وخط أخضر. وبيانات شركتك (الاسم والعنوان والتليفون والإيميل) بتتطبع من ملف البيانات، فبتظهر في كل فاتورة من غير كتابة تاني.</p>
+    <h3>الـ PDF حقيقي؟</h3>
+    <p>أيوه: صفحة A4 واحدة والفاتورة مرسومة بدقة 200 dpi، عشان كده العربي وأي لغة تانية بيطلعوا زي الشاشة بالظبط. وأي قاري بيفتحه وبيطبع بجودة كاملة.</p>
+    <h3>ويندوز بيقول "Windows protected your PC"</h3>
+    <p>ده SmartScreen: ملف الـexe اللي على الصفحة دي مش موقّع رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من tools-library.pages.dev نفسه، الصفحة دي مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة فوق. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
+    <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً. توقيع متجر مايكروسوفت بيخص حزمة MSIX اللي بتتثبت من المتجر، وبيغطي الحزمة دي بس، مش الـexe اللي بيتنزّل من الصفحة دي.</p>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><code>InvoiceMate.exe</code> &middot; إصدار ١٫٠ &middot; 223,744 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>494d5812cf6860a4c5e6e109627f5658ca334df45da6cd0c47cf803cb31e33b5</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">InvoiceMate 1.0 &middot; <a href="../privacy">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">InvoiceMate 1.0 &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+
+<script src="../assets/adslot.js?v=11"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
