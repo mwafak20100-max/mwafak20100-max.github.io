@@ -1,0 +1,48 @@
+name: gsc-verify-file
+# The second Google Search Console verification file is served as a 308 to the
+# extensionless URL, so the token never comes back at the address Google asks
+# for. The first file already has a rewrite; this gives the second one the same.
+on:
+  push:
+    paths:
+      - '.github/workflows/gsc-verify-file.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the missing rewrite
+        run: |
+          python3 - <<'PY'
+          import io
+          p = '_redirects'
+          s = io.open(p, encoding='utf-8').read()
+          rule = '/google9e200be5aff2150d.html  /google9e200be5aff2150d  200'
+          if rule in s:
+              print('already present')
+          else:
+              anchor = '/google0be5aff2150d.html  /google0be5aff2150d  200'
+              if anchor not in s:
+                  raise SystemExit('anchor rule not found')
+              s = s.replace(anchor, anchor + '\n' + rule, 1)
+              io.open(p, 'w', encoding='utf-8').write(s)
+              print('rule added')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _redirects
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+            exit 0
+          fi
+          git commit -m "Serve the second Google verification file at the address Google asks for"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            git push && break
+            sleep 5
+          done
