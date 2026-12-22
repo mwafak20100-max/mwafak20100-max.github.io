@@ -1,0 +1,35 @@
+name: arabic status text
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arabic first status line on the Arabic tool pages
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/st.py <<'PYEOF'
+          import re
+          from pathlib import Path
+          changed = []
+          for p in sorted(Path(".").glob("*/ar.html")):
+              raw = p.read_text(encoding="utf-8")
+              new = re.sub(r'(<p class="meta" id="status"[^>]*>)\s*No file yet\.\s*(</p>)',
+                           r'\1مفيش ملف لسه.\2', raw)
+              if new != raw:
+                  p.write_text(new, encoding="utf-8")
+                  changed.append(p.name)
+          print("patched:", len(changed))
+          PYEOF
+          python3 /tmp/st.py
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; else
+            git commit -q -m "Arabic tool pages: Arabic status line"
+            git push
+          fi
