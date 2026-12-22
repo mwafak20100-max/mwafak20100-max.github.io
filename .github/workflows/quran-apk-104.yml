@@ -1,0 +1,41 @@
+name: quran apk 1.0.4
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point download at 1.0.4 and drop older APKs
+        run: |
+          python3 - <<'PY'
+          import re, glob, pathlib, subprocess, sys
+          apk = "quran-1.0.4-29f48185.apk"
+          if not pathlib.Path("quran", apk).exists():
+              print("apk not present yet; nothing to do")
+              sys.exit(0)
+          p = pathlib.Path("quran/index.html")
+          html = p.read_text(encoding="utf-8")
+          new = re.sub(r'href="/quran/quran-[0-9][^"]*\.apk"', 'href="/quran/' + apk + '"', html)
+          new = re.sub(r'الإصدار\s*[0-9][0-9.]*', 'الإصدار 1.0.4', new)
+          changed = new != html
+          if changed:
+              p.write_text(new, encoding="utf-8")
+          removed = []
+          for f in sorted(glob.glob("quran/quran-*.apk")):
+              if pathlib.Path(f).name != apk:
+                  subprocess.run(["git", "rm", "-q", f], check=True)
+                  removed.append(f)
+          if changed or removed:
+              subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+              subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], check=True)
+              subprocess.run(["git", "add", "-A"], check=True)
+              subprocess.run(["git", "commit", "-q", "-m", "Point the Quran download at 1.0.4 and remove older APKs [skip ci]"], check=True)
+              subprocess.run(["git", "push"], check=True)
+              print("changed:", changed, "removed:", removed)
+          else:
+              print("nothing to change")
+          PY
