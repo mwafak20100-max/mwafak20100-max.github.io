@@ -1,0 +1,40 @@
+name: quran apk headers fix
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drop the stray upload and keep one apk header rule
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -e "_headers (3)" ]; then git rm -q -- "_headers (3)"; fi
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path("_headers")
+          src = p.read_text(encoding="utf-8")
+          src = re.sub(r'/quran/[^\n]*\.apk\n(  [^\n]*\n)*\n?', '', src)
+          block = ("/quran/*.apk\n"
+                   "  Content-Type: application/vnd.android.package-archive\n"
+                   "  Content-Disposition: attachment\n"
+                   "  Cache-Control: public, max-age=0, must-revalidate\n\n")
+          marker = "/*\n  Strict-Transport-Security"
+          i = src.index(marker)
+          out = src[:i] + block + src[i:]
+          if out != p.read_text(encoding="utf-8"):
+              p.write_text(out, encoding="utf-8")
+              print("rewrote _headers")
+          PY
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+          else
+            git commit -q -m "APK: one attachment header rule for quran apks, drop the stray upload"
+            git push
+          fi
