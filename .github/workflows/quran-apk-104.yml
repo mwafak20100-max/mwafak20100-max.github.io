@@ -39,3 +39,5 @@ jobs:
           else:
               print("nothing to change")
           PY
+
+# rebuild trigger: no skip-ci on this push
