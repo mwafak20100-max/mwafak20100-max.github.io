@@ -1,0 +1,49 @@
+name: arabic first hreflang
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Declare the Arabic pages as Arabic
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/hl.py <<'PYEOF'
+          import re
+          from pathlib import Path
+          BASE = "https://tools-library.pages.dev"
+          targets = {
+              "quran/index.html": "/quran/",
+              "school/index.html": "/school/",
+              "islamic-books/index.html": "/islamic-books/",
+          }
+          changed = []
+          for rel, url in targets.items():
+              p = Path(rel)
+              if not p.exists():
+                  print("missing", rel); continue
+              raw = p.read_text(encoding="utf-8")
+              if 'hreflang="ar"' in raw:
+                  print("already", rel); continue
+              links = (f'<link rel="alternate" hreflang="ar" href="{BASE}{url}">\n'
+                       f'<link rel="alternate" hreflang="x-default" href="{BASE}{url}">\n')
+              if re.search(r'<link rel="canonical"[^>]*>', raw):
+                  raw = re.sub(r'(<link rel="canonical"[^>]*>)', r'\1\n' + links.rstrip(), raw, count=1)
+              else:
+                  raw = raw.replace("</head>", links + "</head>", 1)
+              p.write_text(raw, encoding="utf-8")
+              changed.append(rel)
+          print("changed:", changed)
+          PYEOF
+          python3 /tmp/hl.py
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; else
+            git commit -q -m "Declare the Arabic-first indexes as Arabic with hreflang"
+            git push
+          fi
