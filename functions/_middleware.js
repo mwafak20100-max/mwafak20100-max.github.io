@@ -896,6 +896,29 @@ function downloadTargetKey(raw, baseUrl) {
   return bookRelease || localDownload ? target.href : null;
 }
 
+
+/* Every content page gets one clear way home and one way to share. The five
+   hundred static pages are built by many different workflows, so the control
+   is injected here instead of being copied into every file. */
+const navShareCSS = "<style>#tl-ns{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;gap:6px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.12)}#tl-ns a,#tl-ns button{min-width:44px;height:44px;padding:0 14px;border:0;border-radius:999px;background:#f6f7fb;color:#1f2328;font:600 13.5px/1 system-ui,-apple-system,\"Segoe UI\",Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-decoration:none}#tl-ns a:active,#tl-ns button:active{background:#e8ecf5}#tl-ns-t{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:2147483001;background:#1f2328;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}#tl-ns-t.on{opacity:1}</style>";
+
+function injectNavShare(html) {
+  const ar = /<html[^>]+lang="ar"/i.test(html);
+  const home = ar ? "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629" : "Home";
+  const share = ar ? "\u0645\u0634\u0627\u0631\u0643\u0629" : "Share";
+  const okMsg = ar ? "\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0644\u064a\u0646\u0643 \u2713" : "Link copied \u2713";
+  const failMsg = ar ? "\u0627\u0646\u0633\u062e \u0627\u0644\u0644\u064a\u0646\u0643 \u0645\u0646 \u0634\u0631\u064a\u0637 \u0627\u0644\u0639\u0646\u0648\u0627\u0646" : "Copy the link from the address bar";
+  const block = navShareCSS +
+    '<div id="tl-ns"><a href="/" aria-label="' + home + '" title="' + home + '">\u2302 ' + home + '</a>' +
+    '<button type="button" id="tl-ns-share" aria-label="' + share + '" title="' + share + '">\u2197 ' + share + '</button></div>' +
+    '<p id="tl-ns-t" role="status" aria-live="polite"></p>' +
+    '<script>(function(){var b=document.getElementById("tl-ns-share");if(!b)return;' +
+    'function toast(m){var t=document.getElementById("tl-ns-t");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2600)}' +
+    'function fb(){var a=document.createElement("textarea");a.value=location.href;a.style.position="fixed";a.style.top="-1000px";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("' + okMsg + '")}catch(e){toast("' + failMsg + '")}document.body.removeChild(a)}' +
+    'b.addEventListener("click",function(){var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast("' + okMsg + '")}).catch(fb)}else{fb()}})})();<\/script>';
+  return html.replace(/<\/body>/i, block + "\n</body>");
+}
+
 async function rewriteDownloadLinks(html, baseUrl, db) {
   if (!db) return html;
   const hasDownloads = /href\s*=\s*(["'])(?:https?:\/\/github\.com\/mwafak20100-max\/mwafak20100-max\.github\.io\/releases\/download\/library-pdfs\/[^"']+\.pdf|\/(?:books|templates)\/files\/[^"']+\.(?:pdf|docx|xlsx)|[^"']*\.(?:exe|msi|zip|apk))["']/i.test(html);
@@ -1124,6 +1147,11 @@ export async function onRequest(context) {
        no script, no network call, nothing else. Deleting these lines removes it. */
     if (patched.indexOf('name="mnd-ver"') === -1) {
       patched = patched.replace(/<\/head>/i, '<meta name="mnd-ver" content="nllsvyfdjfdk8lfm1mgla">\n</head>');
+    }
+    /* One way home and one way to share on every content page. The Quran reader
+       carries its own controls in its top bar, so it is left alone. */
+    if (!/^\/s\//.test(path) && !/^\/quran(\/|$)/.test(path) && patched.indexOf('id="tl-ns"') === -1) {
+      patched = injectNavShare(patched);
     }
     if (!relevantPath) {
       const plainHeaders = new Headers(response.headers);

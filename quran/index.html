@@ -56,6 +56,9 @@
 .q-home{width:36px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;
   border:1px solid #d9be8a;background:#fff8e6;color:#6b4a16;text-decoration:none;font-size:17px;line-height:1;flex:0 0 auto}
 .q-home:active{background:#f3e6c6}
+/* الرئيسية والمشاركة كلمة واضحة، مش رمز غامض */
+.q-home{width:auto;min-width:0;padding:0 10px;font-size:13.5px;font-weight:700;cursor:pointer;gap:4px}
+
 .in-app .q-home{display:none!important}
 /* وضع القراءة: العنوان والمسار والإحصائيات والأدوات بتختفي على الموبايل */
 @media (max-width:639px){
@@ -184,7 +187,8 @@
   <button type="button" class="q-menu-btn" id="menubtn" aria-label="القائمة والأدوات" title="القائمة">☰</button>
   <span class="q-top-surah" id="topsurah">سورة الفاتحة</span>
   <button type="button" class="q-top-pg" id="toppg" aria-label="انتقل لصفحة"><b id="pgnum">١</b> / ٦٠٤</button>
-  <a class="q-home" id="homebtn" href="https://tools-library.pages.dev/" aria-label="الرئيسية" title="رجوع لموقع الأدوات">⌂</a>
+  <a class="q-home" id="homebtn" href="https://tools-library.pages.dev/" aria-label="الرئيسية" title="رجوع لموقع الأدوات">⌂ الرئيسية</a>
+  <button type="button" class="q-home" id="sharetop" aria-label="مشاركة الصفحة" title="شارك الصفحة">↗ مشاركة</button>
 </div>
 
 <main class="q-stage" id="stage">
@@ -355,6 +359,44 @@ if ("serviceWorker" in navigator) {
     location.reload();
   });
 }
+</script>
+
+<style>
+#qt{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:200;background:#1f2328;color:#fff;
+ font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+#qt.on{opacity:1}
+</style>
+<p id="qt" role="status" aria-live="polite"></p>
+<script>
+(function () {
+  var b = document.getElementById('sharetop');
+  if (!b) return;
+  function toast(m) {
+    var t = document.getElementById('qt');
+    t.textContent = m; t.classList.add('on');
+    setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+  function copy() {
+    var u = location.href;
+    function fb() {
+      var a = document.createElement('textarea');
+      a.value = u; a.style.position = 'fixed'; a.style.top = '-1000px';
+      document.body.appendChild(a); a.select();
+      try { document.execCommand('copy'); toast('تم نسخ اللينك ✓ ابعته لأي حد تحبه.'); }
+      catch (e) { toast('انسخ اللينك من شريط العنوان.'); }
+      document.body.removeChild(a);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(u).then(function () { toast('تم نسخ اللينك ✓ ابعته لأي حد تحبه.'); }).catch(fb);
+    } else { fb(); }
+  }
+  b.addEventListener('click', function () {
+    var u = location.href;
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: 'القرآن الكريم', url: u }).catch(function () {});
+    } else { copy(); }
+  });
+})();
 </script>
 </body>
 </html>
