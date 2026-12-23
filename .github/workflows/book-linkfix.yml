@@ -1,0 +1,55 @@
+name: point the book index at the pages we keep
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repoint the 16 internal links
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/linkfix.py <<'PYEOF'
+          import pathlib, re
+
+          MAP = """book-49 book-11
+          book-50 book-12
+          book-39 book-13
+          book-48 book-14
+          book-34 book-15
+          book-41 book-16
+          book-46 book-17
+          book-47 book-18
+          book-38 book-19
+          book-36 book-20
+          book-45 book-21
+          book-40 book-22
+          book-37 book-23
+          book-5 book-35
+          book-7 book-42
+          book-43 book-6"""
+
+          p = pathlib.Path('books/index.html')
+          s = p.read_text(encoding='utf-8')
+          before = s
+          changed = 0
+          for line in MAP.strip().splitlines():
+              old, new = line.split()
+              src = 'href="/books/%s/"' % old
+              dst = 'href="/books/%s/"' % new
+              n = s.count(src)
+              if n:
+                  s = s.replace(src, dst)
+                  changed += n
+          p.write_text(s, encoding='utf-8')
+          print('links repointed:', changed)
+          PYEOF
+          python3 /tmp/linkfix.py
+          git add -A
+          git commit -m "Books: the index links straight at the page we keep" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash && git push)
