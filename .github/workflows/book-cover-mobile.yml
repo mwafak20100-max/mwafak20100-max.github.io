@@ -1,0 +1,41 @@
+name: book cover on a phone
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the cover clear of the download button
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/cover_mobile.py <<'PYEOF'
+import pathlib
+
+RULE = ('<style>@media (max-width:600px){img.bkcover{float:none!important;display:block;'
+        'margin:14px auto!important;max-width:150px;height:auto}}</style>')
+
+n = 0
+for page in sorted(pathlib.Path('books').glob('*/index.html')):
+    if page.parent.name == 'authors':
+        continue
+    s = page.read_text(encoding='utf-8', errors='ignore')
+    if 'class="bkcover"' not in s or 'img.bkcover' in s:
+        continue
+    if '</head>' in s:
+        s = s.replace('</head>', RULE + '</head>', 1)
+    else:
+        s = RULE + s
+    page.write_text(s, encoding='utf-8')
+    n += 1
+print('pages given the phone rule:', n)
+PYEOF
+          python3 /tmp/cover_mobile.py
+          git add -A
+          git commit -m "Covers: on a phone the cover sits above the button, not over it" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash && git push)
