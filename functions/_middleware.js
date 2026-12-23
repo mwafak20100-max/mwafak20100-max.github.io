@@ -1155,12 +1155,14 @@ export async function onRequest(context) {
     const religiousPath = /^\/(quran|prayer-times|islamic|islamic-books)(\/|$)/.test(path) || /^\/audio\/quran(\/|$)/.test(path);
     /* The sport section is a content section: same banner as the other pages. */
     const sportPath = /^\/sport(\/|$)/.test(path);
+    /* The router guides are content pages too: same one banner under the title. */
+    const routerPath = /^\/router(\/|$)/.test(path);
     /* The home page carries its own static ad tag, so without this it kept
        an old ?v= of adslot.js and never got the fixes. */
     const homePath = path === "/" || path === "/en" || path === "/en/";
     const type = response.headers.get("content-type") || "";
     if (type.indexOf("text/html") === -1) return response;
-    const relevantPath = staticContentPath || analyticsPath || downloadContentPath || programPath || religiousPath || sportPath || homePath;
+    const relevantPath = staticContentPath || analyticsPath || downloadContentPath || programPath || religiousPath || sportPath || routerPath || homePath;
     let patched = await response.text();
     /* Mondiad site-ownership check. One meta tag in the head of every page:
        no script, no network call, nothing else. Deleting these lines removes it. */
@@ -1194,7 +1196,7 @@ export async function onRequest(context) {
       patched = patched.replace(/\/assets\/adslot\.js\?v=(\d+)/g, function (m, n) {
         return parseInt(n, 10) < 29 ? "/assets/adslot.js?v=29" : m;
       });
-      if ((staticContentPath || sportPath) && patched.indexOf("/assets/adslot.js") === -1) {
+      if ((staticContentPath || sportPath || routerPath) && patched.indexOf("/assets/adslot.js") === -1) {
         patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=29"></script>\n</body>');
       }
     }
