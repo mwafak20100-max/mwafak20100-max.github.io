@@ -1,0 +1,50 @@
+name: nav versioned three
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  n:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: nav.css v1 on every page with the site nav
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin main && git reset --hard origin/main
+          cat > /tmp/nav4.py <<'PYEOF'
+          import pathlib, re
+          LINK = '<link rel="stylesheet" href="/assets/nav.css?v=1">'
+          STYLE = re.compile(r'<link[^>]*href="/assets/style\.css[^"]*"[^>]*>', re.I)
+          added = fixed = skipped = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts: continue
+              s = p.read_text(encoding='utf-8', errors='ignore')
+              if 'class="sitenav"' not in s: continue
+              if '/assets/nav.css?v=' in s: continue
+              if '/assets/nav.css' in s:
+                  s = re.sub(r'<link[^>]*href="/assets/nav\.css(?:\?[^"]*)?"[^>]*>', LINK, s)
+                  p.write_text(s, encoding='utf-8'); fixed += 1; continue
+              m = STYLE.search(s)
+              if m:
+                  s = s[:m.end()] + LINK + s[m.end():]
+              elif '</head>' in s:
+                  s = s.replace('</head>', LINK + '</head>', 1)
+              else:
+                  skipped += 1; continue
+              p.write_text(s, encoding='utf-8'); added += 1
+          print('added', added, 'upgraded', fixed, 'skipped', skipped)
+          PYEOF
+          python3 /tmp/nav4.py
+          git add -A
+          git commit -m "nav.css v1 on every page with the site nav" || echo "nothing to commit"
+          ok=0
+          for i in $(seq 1 8); do
+            if git push origin HEAD:main; then ok=1; break; fi
+            git fetch origin main && git reset --hard origin/main && python3 /tmp/nav4.py && git add -A && git commit -m "nav.css v1 on every page with the site nav" || true
+            sleep 8
+          done
+          test "$ok" = "1"
