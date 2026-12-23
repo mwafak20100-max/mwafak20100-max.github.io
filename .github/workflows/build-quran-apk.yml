@@ -15,6 +15,9 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'quran/**'
+      - 'assets/style.css'
+      - 'assets/img/icon-64.png'
 permissions:
   contents: read
 jobs:
@@ -27,7 +30,8 @@ jobs:
         run: |
           rm -rf android/assets
           mkdir -p android/assets/quran android/assets/assets/img
-          cp -r quran/index.html quran/app.js quran/sw.js quran/data quran/fonts android/assets/quran/
+          cp -r quran/index.html quran/app.js quran/sw.js quran/flip.css quran/manifest.json quran/data quran/fonts android/assets/quran/
+          cp quran/icon-192.png quran/icon-512.png quran/apple-touch-icon.png android/assets/quran/
           cp assets/style.css android/assets/assets/style.css
           cp assets/img/icon-64.png android/assets/assets/img/icon-64.png
           echo "files: $(find android/assets -type f | wc -l)"
