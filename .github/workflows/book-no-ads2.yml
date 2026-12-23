@@ -1,0 +1,52 @@
+name: no ads on religious book pages
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  noads:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the ad request off the religious pages
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/write_list.py <<'PYEOF'
+          import json, pathlib
+          data = {'note': 'book pages with religious content: no ad slot on these, ever', 'count': 34, 'slugs': ['al-adab-al-mufrad', 'book-2', 'book-3', 'book-4', 'book-6', 'book-12', 'book-17', 'book-18', 'book-24', 'book-25', 'book-26', 'book-27', 'book-28', 'book-29', 'book-30', 'book-31', 'book-32', 'book-33', 'book-46', 'book-47', 'ihya-ulum-al-din', 'ilam-al-muwaqqiin', 'mukhtasar-sahih-muslim', 'sahih-ibn-hibban', 'sahih-ibn-khuzaymah', 'sunan-abu-dawud', 'sunan-al-tirmidhi', 'sunan-darimi', 'zad-al-maad', 'summa-theologica-part-i-prima-pars', 'summa-theologica-part-ii-ii-secunda-secundae', 'the-bible-douay-rheims-book-20-job-the-challoner-revision', 'the-king-james-version-of-the-bible', 'three-translations-of-the-koran-al-qur-an-side-by-side']}
+          pathlib.Path('books-religious.json').write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+          print('list written:', len(data['slugs']))
+          PYEOF
+          python3 /tmp/write_list.py
+          cat > /tmp/no_ads.py <<'PYEOF'
+          import json, pathlib, re
+
+          data = json.loads(pathlib.Path('books-religious.json').read_text(encoding='utf-8'))
+          slugs = data['slugs'] if isinstance(data, dict) else [r['slug'] for r in data]
+
+          MARK = '<!-- no ad slot on this page: religious content -->'
+          INERT = '<!-- <script src="/assets/adslot.js?v=26"></script> -->'
+
+          done = 0
+          for slug in slugs:
+              page = pathlib.Path('books') / slug / 'index.html'
+              if not page.exists():
+                  print('missing page:', slug)
+                  continue
+              s = page.read_text(encoding='utf-8')
+              s = re.sub(r'\s*<script[^>]*src="/assets/adslot\.js[^"]*"[^>]*></script>', '', s)
+              s = re.sub(r'<div class="adbox".*?</div>\s*</div>', '', s, flags=re.S)
+              s = re.sub(r'<div id="ad-slot".*?</div>', '', s, flags=re.S)
+              if MARK not in s:
+                  s = s.replace('</body>', MARK + '\n' + INERT + '\n</body>', 1)
+              page.write_text(s, encoding='utf-8')
+              done += 1
+          print('religious pages with no ad request:', done)
+          PYEOF
+          python3 /tmp/no_ads.py
+          git add -A
+          git commit -m "Books: the 34 religious pages carry no ad request at all" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash && git push)
