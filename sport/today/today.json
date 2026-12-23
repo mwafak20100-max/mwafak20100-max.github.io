@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T19:33:12Z",
+ "generated_at": "2026-12-23T21:17:36Z",
  "date": "2026-12-23",
  "timezone": "Africa/Cairo",
  "count": 3,
@@ -24,7 +24,7 @@
    "away": "Pyramids FC",
    "kickoff_utc": "2026-12-23T18:00:00Z",
    "kickoff_local": "20:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
@@ -36,7 +36,7 @@
    "away": "Tala'ea El Gaish",
    "kickoff_utc": "2026-12-23T18:00:00Z",
    "kickoff_local": "20:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
