@@ -1194,10 +1194,10 @@ export async function onRequest(context) {
       patched = patched.replace(/<script[^>]*\/assets\/adslot\.js[^>]*>\s*<\/script>\s*/g, "");
     } else {
       patched = patched.replace(/\/assets\/adslot\.js\?v=(\d+)/g, function (m, n) {
-        return parseInt(n, 10) < 29 ? "/assets/adslot.js?v=29" : m;
+        return parseInt(n, 10) < 30 ? "/assets/adslot.js?v=30" : m;
       });
       if ((staticContentPath || sportPath || routerPath) && patched.indexOf("/assets/adslot.js") === -1) {
-        patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=29"></script>\n</body>');
+        patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=30"></script>\n</body>');
       }
     }
     if (analyticsPath) patched = addAnalyticsBeacon(patched);
