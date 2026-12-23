@@ -870,7 +870,7 @@ async function handleDelete(request, env) {
 /* ---------- router --------------------------------------------------- */
 
 /* Reuse the site's existing Cloudflare Web Analytics beacon only on the requested pages. */
-const analyticsBeacon = "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"b7903adb534d43debfe998e05844c17d\"}'></script><!-- End Cloudflare Web Analytics -->";
+const analyticsBeacon = "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"939889a9d0994c92aea3a07f983f42c7\"}'></script><!-- End Cloudflare Web Analytics -->";
 
 function addAnalyticsBeacon(html) {
   if (html.includes("static.cloudflareinsights.com/beacon.min.js")) return html;
@@ -1207,7 +1207,9 @@ export async function onRequest(context) {
         patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=32"></script>\n</body>');
       }
     }
-    if (analyticsPath) patched = addAnalyticsBeacon(patched);
+    /* Cloudflare Pages injects the Web Analytics beacon on static pages, so the
+       middleware only adds it to the pages this function renders itself. */
+    if (path.indexOf("/shortener") === 0) patched = addAnalyticsBeacon(patched);
     const headers = new Headers(response.headers);
     headers.delete("content-length");
     return new Response(patched, { status: response.status, headers });
