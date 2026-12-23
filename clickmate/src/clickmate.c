@@ -23,7 +23,7 @@ enum {
   ID_CHK_POINTS, ID_BTN_UPDATE, ID_BTN_DEL, ID_BTN_CLEAR, ID_POINTS_HINT,
   ID_BTN_START, ID_LBL_STATUS, ID_LBL_CLICKS, ID_HOT_HINT,
   ID_COMBO, ID_BTN_SAVE, ID_BTN_SAVEAS, ID_BTN_DELPROF,
-  ID_AD_TXT, ID_AD_BTN, ID_TITLE, ID_SUB,
+  ID_AD_TXT, ID_AD_BTN, ID_TITLE, ID_SUB, ID_BTN_SHARE,
   ID_WAIT_FROM_LBL, ID_TO_LBL, ID_MS_LBL, ID_MS2_LBL, ID_RAND_LBL, ID_REPEAT_LBL,
   ID_INF_LBL, ID_CLICKS_LBL, ID_CD_LBL, ID_SEC_LBL, ID_X_LBL, ID_Y_LBL, ID_WAIT_LBL,
   ID_USEPTS_LBL, ID_AD_LBL,
@@ -39,7 +39,7 @@ enum {
   S_G_PROFILE, S_SAVE, S_SAVEAS, S_DELPROF, S_AD, S_PRO,
   S_HK_BUSY, S_NO_POINTS, S_PROFILE_SAVED, S_PROFILE_NEED_NAME, S_PROFILE_LOADED,
   S_DONE_N, S_POINT_FMT, S_ERR_WRITE, S_NAME_PROMPT, S_ASK_DELETE, S_APP_TITLE,
-  S_STATUS_READY, S_COUNT
+  S_STATUS_READY, S_SHARE, S_SHARE_TITLE, S_COUNT
 };
 
 static const wchar_t *STR[S_COUNT][2] = {
@@ -94,7 +94,9 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"Profile name", L"اسم ملف الإعدادات"},
   {L"Delete this profile?", L"تحذف ملف الإعدادات ده؟"},
   {L"ClickMate 2.0", L"ClickMate 2.0"},
-  {L"Ready.", L"جاهز."}
+  {L"Ready.", L"جاهز."},
+  {L"Share", L"شارك"},
+  {L"Link copied to the clipboard:\n%s\n\nSend it to anyone who needs a portable auto clicker.", L"اللينك اتنسخ:\n%s\n\nابعته لأي حد محتاج أوتو كليكر محمول."}
 };
 
 static int g_lang = 0;   /* 0 = en, 1 = ar */
@@ -110,7 +112,7 @@ static struct {
   wchar_t profile[64];
 } S;
 
-static HWND hMain, hLang, hMin, hMax, hRate, hRand, hInf, hRepeat, hCount,
+static HWND hMain, hLang, hShare, hMin, hMax, hRate, hRand, hInf, hRepeat, hCount,
     hX, hY, hWait, hAdd, hList, hUsePts, hUpd, hDel, hClear, hPtsHint,
     hStart, hStatus, hClicks, hHot, hCombo, hSave, hDelProf, hAdTxt, hAdBtn,
     hTitle, hSub;
@@ -398,6 +400,7 @@ static void ApplyLang(void) {
   SetWindowTextW(hTitle, T(S_TITLE));
   SetWindowTextW(hSub, T(S_SUB));
   SetWindowTextW(hLang, T(S_LANG));
+  SetWindowTextW(hShare, T(S_SHARE));
   /* group boxes carry their captions */
   HWND g1 = GetDlgItem(hMain, 200), g2 = GetDlgItem(hMain, 201), g3 = GetDlgItem(hMain, 202), g4 = GetDlgItem(hMain, 203);
   SetWindowTextW(g1, T(S_G_TIMING)); SetWindowTextW(g2, T(S_G_POINTS));
@@ -439,6 +442,7 @@ static void CreateUI(void) {
   hTitle = Mk(L"Static", SS_LEFT, ID_TITLE, T(S_TITLE), fTitle);
   hSub   = Mk(L"Static", SS_LEFT, ID_SUB, T(S_SUB), fSmall);
   hLang  = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_LANG, T(S_LANG), fNorm);
+  hShare = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_BTN_SHARE, T(S_SHARE), fNorm);
 
   HWND g1 = Mk(L"BUTTON", BS_GROUPBOX, 200, T(S_G_TIMING), fNorm);
   HWND l1 = Mk(L"Static", SS_LEFT, ID_WAIT_FROM_LBL, T(S_WAIT_FROM), fNorm);
@@ -490,6 +494,7 @@ static void CreateUI(void) {
   /* geometry (LTR base; mirrored for Arabic) */
   AddL(hTitle, 24, 16, 240, 30);
   AddL(hLang, 470, 16, 66, 30);
+  AddL(hShare, 392, 16, 70, 30);
   AddL(hSub, 24, 50, 500, 20);
 
   AddL(g1, 16, 84, 528, 140);
@@ -798,6 +803,22 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         ListProfiles();
         SetWindowTextW(hCombo, L"");
       }
+      return 0;
+    }
+    case ID_BTN_SHARE: {
+      const wchar_t *url = L"https://tools-library.pages.dev/clickmate/";
+      if (OpenClipboard(h)) {
+        EmptyClipboard();
+        size_t n = wcslen(url) + 1;
+        HGLOBAL g = GlobalAlloc(GMEM_MOVEABLE, n * sizeof(wchar_t));
+        if (g) {
+          void *dst = GlobalLock(g);
+          if (dst) { memcpy(dst, url, n * sizeof(wchar_t)); GlobalUnlock(g); SetClipboardData(CF_UNICODETEXT, g); }
+        }
+        CloseClipboard();
+      }
+      wchar_t msg[512]; _snwprintf(msg, 511, T(S_SHARE_TITLE), url);
+      MessageBoxW(h, msg, APP_NAME, MB_ICONINFORMATION);
       return 0;
     }
     case ID_AD_BTN:
