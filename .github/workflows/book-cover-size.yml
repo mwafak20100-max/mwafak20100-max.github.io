@@ -1,0 +1,39 @@
+name: book cover size on a phone
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Small enough to keep the button on screen
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/cover_size.py <<'PYEOF'
+          import pathlib
+
+          OLD = ('<style>@media (max-width:600px){img.bkcover{float:none!important;display:block;'
+                 'margin:14px auto!important;max-width:150px;height:auto}}</style>')
+          NEW = ('<style>@media (max-width:600px){img.bkcover{float:none!important;display:block;'
+                 'margin:10px auto!important;max-width:76px;height:auto}}</style>')
+
+          n = 0
+          for page in sorted(pathlib.Path('books').glob('*/index.html')):
+              if page.parent.name == 'authors':
+                  continue
+              s = page.read_text(encoding='utf-8', errors='ignore')
+              if OLD not in s:
+                  continue
+              page.write_text(s.replace(OLD, NEW, 1), encoding='utf-8')
+              n += 1
+          print('pages tightened:', n)
+          PYEOF
+          python3 /tmp/cover_size.py
+          git add -A
+          git commit -m "Covers: smaller on a phone so the download button stays on screen" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash && git push)
