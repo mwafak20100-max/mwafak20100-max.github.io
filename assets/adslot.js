@@ -174,16 +174,48 @@ function adZoneFor(viewWidth, religious) {
      and in the same place: at the top of the content. */
   /* The ad sits under the page title and its intro line, not above them:
      on a phone the first thing a visitor reads should be the page itself. */
-  function slotAnchor(host) {
+  /* The first block of real content under the title. The ad goes after it and
+     never before it, so the visitor meets the page first and the ad second. */
+  function firstContentBlock(host) {
     var h1 = host.querySelector ? host.querySelector("h1") : null;
     if (!h1) h1 = document.querySelector("h1");
-    if (!h1 || !h1.parentNode) return null;
-    var ref = h1.nextElementSibling;
-    if (ref && ref.tagName === "P") {
-      var t = (ref.textContent || "").trim();
-      if (t.length > 0 && t.length < 700) ref = ref.nextElementSibling;
+    var nodes = host.children ? Array.prototype.slice.call(host.children) : [];
+    var started = !h1;
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el === h1) { started = true; continue; }
+      if (!started) continue;
+      if (/^(SCRIPT|STYLE|HEADER|NAV|FOOTER|NOSCRIPT|BR|HR)$/.test(el.tagName)) continue;
+      if (el.className && String(el.className).indexOf("adbox") !== -1) continue;
+      if (el.className && String(el.className).indexOf("sitebar") !== -1) continue;
+      if (!/^(UL|OL|SECTION|TABLE|PRE|BLOCKQUOTE|FORM|DIV|P|ARTICLE)$/.test(el.tagName)) continue;
+      var txt = (el.textContent || "").trim();
+      var kids = el.children ? el.children.length : 0;
+      if (txt.length >= 120 || kids >= 2) return el;
     }
-    return { parent: h1.parentNode, ref: ref || h1.nextSibling };
+    return null;
+  }
+
+  function slotAnchor(host) {
+    var block = firstContentBlock(host);
+    if (block && block.parentNode) return { parent: block.parentNode, ref: block.nextSibling };
+    var h1 = host.querySelector ? host.querySelector("h1") : null;
+    if (!h1 || !h1.parentNode) return null;
+    return { parent: h1.parentNode, ref: h1.nextSibling };
+  }
+
+  /* Nothing that looks like a button of ours may sit next to the ad: a
+     download button 300px or closer is a trap for the visitor. */
+  function nearCta(box) {
+    var r = box.getBoundingClientRect();
+    var ctas = document.querySelectorAll("a.btn.cta, a.btn.dl, a[download], a.btn");
+    for (var i = 0; i < ctas.length; i++) {
+      var c = ctas[i].getBoundingClientRect();
+      if (!c.height) continue;
+      var gap = c.top >= r.bottom ? c.top - r.bottom : (r.top - c.bottom);
+      if (gap < 300) return true;
+    }
+    return false;
   }
 
   function mount() {
@@ -222,19 +254,25 @@ function adZoneFor(viewWidth, religious) {
       return true;
     }
 
-    /* One download button on the page: the banner goes under it, so the
-       button is never pushed below the fold by the ad. Pages with many
-       buttons (the library index) keep the normal placement. */
-    var ctas = document.querySelectorAll("a.btn.cta, a.btn.dl");
-    if (ctas.length === 1 && ctas[0].parentNode) {
-      box.style.marginTop = "22px";
-      ctas[0].parentNode.insertBefore(box, ctas[0].nextSibling);
-      return true;
-    }
+    /* A hard ceiling on the box: 250px on a wide screen, 100px on a phone.
+       A creative larger than that is clipped, never allowed to own the
+       screen or to look like part of the page. */
+    box.setAttribute("data-fixed", "1");
+    box.style.maxHeight = (window.innerWidth >= 780 ? 250 : 100) + "px";
+    box.style.overflow = "hidden";
 
     var spot = slotAnchor(host);
     if (spot) spot.parent.insertBefore(box, spot.ref);
     else host.insertBefore(box, host.firstChild);
+    /* Then walk the box down until it is clear of every download and CTA
+       button by 300px, so nobody mistakes the ad for our own button. */
+    var guard = 0;
+    while (nearCta(box) && guard < 8) {
+      guard++;
+      var next = box.nextElementSibling;
+      if (!next || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(next.tagName)) break;
+      next.parentNode.insertBefore(box, next.nextSibling);
+    }
     return true;
   }
 
@@ -505,4 +543,3 @@ function adZoneFor(viewWidth, religious) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
-
