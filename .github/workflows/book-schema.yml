@@ -1,0 +1,76 @@
+name: book schema and indexnow
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cover in the schema, and tell IndexNow
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/book_schema.py <<'PYEOF'
+          import json, pathlib, re, urllib.request
+
+          BASE = 'https://tools-library.pages.dev'
+          n_img = n_url = 0
+
+          for page in sorted(pathlib.Path('books').glob('*/index.html')):
+              if page.parent.name == 'authors':
+                  continue
+              s = page.read_text(encoding='utf-8', errors='ignore')
+              m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+              if not m:
+                  continue
+              try:
+                  data = json.loads(m.group(1))
+              except Exception:
+                  continue
+              if not isinstance(data, dict) or data.get('@type') != 'Book':
+                  continue
+              slug = page.parent.name
+              changed = False
+              cov = re.search(r'class="bkcover" src="([^"]+)"', s)
+              if cov and 'image' not in data:
+                  data['image'] = BASE + cov.group(1)
+                  changed = True
+                  n_img += 1
+              if 'url' not in data:
+                  data['url'] = '%s/books/%s/' % (BASE, slug)
+                  changed = True
+                  n_url += 1
+              if changed:
+                  s = s.replace(m.group(1), json.dumps(data, ensure_ascii=False), 1)
+                  page.write_text(s, encoding='utf-8')
+
+          print('schema image added:', n_img, '| schema url added:', n_url)
+
+          # --- IndexNow: submit every URL in the sitemaps ---
+          urls = []
+          for f in ('sitemap.xml', 'sitemap-books.xml'):
+              try:
+                  urls += re.findall(r'<loc>([^<]+)</loc>', pathlib.Path(f).read_text(encoding='utf-8'))
+              except FileNotFoundError:
+                  pass
+          urls = sorted(set(urls))
+          key = pathlib.Path('indexnow_key.txt').read_text(encoding='utf-8').strip()
+          payload = {'host': 'tools-library.pages.dev', 'key': key,
+                     'keyLocation': '%s/%s.txt' % (BASE, key), 'urlList': urls[:10000]}
+          req = urllib.request.Request('https://api.indexnow.org/indexnow',
+                                       data=json.dumps(payload).encode(),
+                                       headers={'Content-Type': 'application/json; charset=utf-8'})
+          try:
+              r = urllib.request.urlopen(req, timeout=30)
+              print('indexnow status', r.status, 'urls', len(urls))
+          except Exception as e:
+              print('indexnow error', e)
+          PYEOF
+          python3 /tmp/book_schema.py
+          git add -A
+          git commit -m "Books: the cover goes into the Book schema, and IndexNow hears about every page" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash && git push)
