@@ -144,3 +144,5 @@ jobs:
             git commit -q -m "Books: a page behind every card"
             git push
           fi
+
+# rebuild trigger
