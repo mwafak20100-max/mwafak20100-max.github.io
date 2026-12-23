@@ -1152,7 +1152,7 @@ export async function onRequest(context) {
     const programPath = /^\/[a-z0-9-]+\/?$/.test(path);
     /* Religious pages carry the one small banner too, so they get the script
        injected even though they are not program or static-content pages. */
-    const religiousPath = /^\/(quran|prayer-times|islamic|islamic-books)(\/|$)/.test(path);
+    const religiousPath = /^\/(quran|prayer-times|islamic|islamic-books)(\/|$)/.test(path) || /^\/audio\/quran(\/|$)/.test(path);
     /* The sport section is a content section: same banner as the other pages. */
     const sportPath = /^\/sport(\/|$)/.test(path);
     /* The home page carries its own static ad tag, so without this it kept
@@ -1183,9 +1183,20 @@ export async function onRequest(context) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
     }
-    patched = patched.replace(/\/assets\/adslot\.js\?v=\d+/g, "/assets/adslot.js?v=27");
-    if ((staticContentPath || religiousPath || sportPath) && patched.indexOf("/assets/adslot.js?v=27") === -1) {
-      patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=27"></script>\n</body>');
+    /* The ad script version is the page's own: an older ?v= is bumped to the
+       current one, and a page that already asks for this version or a newer
+       one keeps exactly what it asked for. */
+    if (religiousPath) {
+      /* Religious pages carry no ad at all. The loader is taken out of the
+         page rather than hidden with CSS, and it is never added to them. */
+      patched = patched.replace(/<script[^>]*\/assets\/adslot\.js[^>]*>\s*<\/script>\s*/g, "");
+    } else {
+      patched = patched.replace(/\/assets\/adslot\.js\?v=(\d+)/g, function (m, n) {
+        return parseInt(n, 10) < 28 ? "/assets/adslot.js?v=28" : m;
+      });
+      if ((staticContentPath || sportPath) && patched.indexOf("/assets/adslot.js") === -1) {
+        patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=28"></script>\n</body>');
+      }
     }
     if (analyticsPath) patched = addAnalyticsBeacon(patched);
     const headers = new Headers(response.headers);
