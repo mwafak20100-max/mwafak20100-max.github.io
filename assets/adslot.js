@@ -61,7 +61,20 @@ var AD_PREFIXES = [
 /* Religious pages carry one banner and it is the small one: 320x50, at the
    end of the content, never under the title, never over the mushaf text,
    never fixed to the screen. */
-var RELIGIOUS_PATHS = ["/quran/", "/prayer-times/", "/audio/quran/"];
+var RELIGIOUS_PATHS = [
+  "/quran/", "/prayer-times/", "/audio/quran/",
+  /* The religious books that live under /books/: 34 pages, listed one by
+     one so they are religious by name and not by luck. They carry no ad. */
+  "/books/al-adab-al-mufrad/", "/books/book-2/", "/books/book-3/", "/books/book-4/",
+  "/books/book-6/", "/books/book-12/", "/books/book-17/", "/books/book-18/",
+  "/books/book-24/", "/books/book-25/", "/books/book-26/", "/books/book-27/",
+  "/books/book-28/", "/books/book-29/", "/books/book-30/", "/books/book-31/",
+  "/books/book-32/", "/books/book-33/", "/books/book-46/", "/books/book-47/",
+  "/books/ihya-ulum-al-din/", "/books/ilam-al-muwaqqiin/", "/books/mukhtasar-sahih-muslim/", "/books/sahih-ibn-hibban/",
+  "/books/sahih-ibn-khuzaymah/", "/books/sunan-abu-dawud/", "/books/sunan-al-tirmidhi/", "/books/sunan-darimi/",
+  "/books/zad-al-maad/", "/books/summa-theologica-part-i-prima-pars/", "/books/summa-theologica-part-ii-ii-secunda-secundae/", "/books/the-bible-douay-rheims-book-20-job-the-challoner-revision/",
+  "/books/the-king-james-version-of-the-bible/", "/books/three-translations-of-the-koran-al-qur-an-side-by-side/"
+];
 var RELIGIOUS_PREFIXES = ["/islamic/", "/islamic-books/"];
 
 function isReligiousPath(p) {
@@ -142,6 +155,7 @@ function adZoneFor(viewWidth, religious) {
   if (!allowed && here.indexOf("/templates/") === 0) allowed = true;
   /* Religious pages are allowed, but only for the small end-of-page banner. */
   var religious = isReligiousPath(here);
+  if (religious) document.documentElement.setAttribute("data-ad-religious", "1");
   if (!allowed && religious) allowed = true;
   if (!allowed) return;
 
@@ -489,3 +503,4 @@ function adZoneFor(viewWidth, religious) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
