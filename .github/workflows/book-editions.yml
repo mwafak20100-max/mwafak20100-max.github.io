@@ -1,0 +1,73 @@
+name: tell the two editions apart
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  editions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Different title, description and a line saying what differs
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
+          cat > /tmp/editions.py <<'PYEOF'
+          import html, pathlib, re
+
+          PLAN = {
+              'book-2': {
+                  'title': 'تحميل كتاب إحياء علوم الدين PDF مجانًا — النسخة الكاملة 858 صفحة',
+                  'desc': 'إحياء علوم الدين للغزالي — النسخة الكاملة 858 صفحة، ومصدر نصها ويكي مصدر. على الموقع نسخة تانية في 785 صفحة.',
+                  'note': 'النسخة دي 858 صفحة، ومصدر نصها ويكي مصدر. فيه على الموقع نسخة تانية أقصر في 785 صفحة: '
+                          '<a href="/books/book-28/">إحياء علوم الدين — 785 صفحة</a>.',
+              },
+              'book-28': {
+                  'title': 'تحميل كتاب إحياء علوم الدين PDF مجانًا — نسخة 785 صفحة',
+                  'desc': 'إحياء علوم الدين للغزالي — نسخة 785 صفحة. على الموقع نسخة تانية كاملة في 858 صفحة لو عايز النص الأطول.',
+                  'note': 'النسخة دي 785 صفحة. فيه على الموقع نسخة تانية كاملة في 858 صفحة: '
+                          '<a href="/books/book-2/">إحياء علوم الدين — 858 صفحة</a>.',
+              },
+              'king-lear': {
+                  'title': 'تحميل كتاب King Lear PDF مجانًا — نسخة Gutenberg 2266',
+                  'desc': 'King Lear لشكسبير — 49 صفحة، نصها من Gutenberg رقم 2266. على الموقع نسخة تانية من نص رقم 1128.',
+                  'note': 'النسخة دي 49 صفحة ونصها من Gutenberg رقم 2266. فيه على الموقع نسخة تانية من نص رقم 1128: '
+                          '<a href="/books/king-lear-2/">King Lear — نسخة 1128</a>.',
+              },
+              'king-lear-2': {
+                  'title': 'تحميل كتاب King Lear PDF مجانًا — نسخة Gutenberg 1128',
+                  'desc': 'King Lear لشكسبير — 49 صفحة، نصها من Gutenberg رقم 1128. على الموقع نسخة تانية من نص رقم 2266.',
+                  'note': 'النسخة دي 49 صفحة ونصها من Gutenberg رقم 1128. فيه على الموقع نسخة تانية من نص رقم 2266: '
+                          '<a href="/books/king-lear/">King Lear — نسخة 2266</a>.',
+              },
+          }
+
+          done = 0
+          for slug, p in PLAN.items():
+              page = pathlib.Path('books') / slug / 'index.html'
+              if not page.exists():
+                  print('missing:', slug)
+                  continue
+              s = page.read_text(encoding='utf-8')
+              s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(p['title']), s, count=1, flags=re.S)
+              s = re.sub(r'<meta name="description" content="[^"]*">',
+                         '<meta name="description" content="%s">' % html.escape(p['desc'], quote=True), s, count=1)
+              if 'data-edition-note' not in s:
+                  note = '<p class="ednote" data-edition-note="1">%s</p>' % p['note']
+                  m = re.search(r'(<p class="lead">.*?</p>)', s, re.S)
+                  if m:
+                      s = s.replace(m.group(1), m.group(1) + '\n' + note, 1)
+                  else:
+                      s = s.replace('</h1>', '</h1>\n' + note, 1)
+              page.write_text(s, encoding='utf-8')
+              done += 1
+              print(slug, '| title chars:', len(p['title']))
+          print('pages differentiated:', done)
+          PYEOF
+          python3 /tmp/editions.py
+          git add -A
+          git commit -m "Books: two editions of the same work now say what is different" || echo "nothing to commit"
+          for i in 1 2 3; do git push && break; git pull --rebase --autostash origin main || true; sleep 3; done
