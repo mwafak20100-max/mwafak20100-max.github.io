@@ -55,7 +55,9 @@ var AD_PATHS = [
 var AD_PREFIXES = [
   "/ai/",
   "/research/", "/books/", "/learn/", "/ar/codes/", "/ar/game-codes/", "/ar/games/",
-  "/school/", "/sport/"
+  "/school/", "/sport/",
+  /* The router guides: content pages like the rest, one banner under the title. */
+  "/router/"
 ];
 
 /* Religious pages carry one banner and it is the small one: 320x50, at the
