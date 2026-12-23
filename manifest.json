@@ -2,7 +2,7 @@
   "id": "/",
   "name": "مكتبة تولز",
   "short_name": "مكتبة تولز",
-  "description": "Tools Library — free online tools that run in your browser: images, PDF, QR codes, JSON, calculators and a free Arabic books library. Everything runs on your own device.",
+  "description": "Tools Library — free online tools that run in your browser: images, PDF, QR codes, JSON, calculators and a free Arabic books library. Most tools run on your own device; the AI tools send text to a model.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
