@@ -67,7 +67,7 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"Delete", L"حذف"},
   {L"Clear all", L"مسح الكل"},
   {L"Click the saved points in order (otherwise: click where the cursor is)", L"ينقر النقاط المحفوظة بالترتيب (وإلا: ينقر مكان المؤشر)"},
-  {L"Each point keeps its own wait after the click. With randomise on, each wait is ±20%.", L"كل نقطة ليها وقت انتظار بعد الضغط. مع العشوائي، الوقت ±٢٠٪."},
+  {L"Each point keeps its own wait. With randomise on, each wait is ±20%.", L"كل نقطة ليها وقت انتظار. مع العشوائي، الوقت ±٢٠٪."},
   {L"Run", L"التشغيل"},
   {L"Start  (F6)", L"ابدأ  (F6)"},
   {L"Stop  (F6)", L"قف  (F6)"},
@@ -395,6 +395,8 @@ static void SaveUI(void) {
   S.use_points = IsDlgButtonChecked(hMain, ID_CHK_POINTS) == BST_CHECKED;
 }
 
+static void SetStatusText(int clicks, int state);
+
 static void ApplyLang(void) {
   SetWindowTextW(hMain, T(S_APP_TITLE));
   SetWindowTextW(hTitle, T(S_TITLE));
@@ -409,9 +411,9 @@ static void ApplyLang(void) {
   SetWindowTextW(GetDlgItem(hMain, ID_TO_LBL), T(S_TO));
   SetWindowTextW(GetDlgItem(hMain, ID_MS_LBL), T(S_MS));
   SetWindowTextW(GetDlgItem(hMain, ID_MS2_LBL), T(S_MS));
-  SetWindowTextW(GetDlgItem(hMain, ID_RAND_LBL), T(S_RAND));
+  SetWindowTextW(hRand, T(S_RAND));
   SetWindowTextW(GetDlgItem(hMain, ID_REPEAT_LBL), T(S_REPEAT));
-  SetWindowTextW(GetDlgItem(hMain, ID_INF_LBL), T(S_INF));
+  SetWindowTextW(hInf, T(S_INF));
   SetWindowTextW(GetDlgItem(hMain, ID_CLICKS_LBL), T(S_CLICKS));
   SetWindowTextW(GetDlgItem(hMain, ID_CD_LBL), T(S_COUNTDOWN));
   SetWindowTextW(GetDlgItem(hMain, ID_SEC_LBL), T(S_SEC));
@@ -422,9 +424,9 @@ static void ApplyLang(void) {
   SetWindowTextW(hUpd, T(S_UPDATE));
   SetWindowTextW(hDel, T(S_DELETE));
   SetWindowTextW(hClear, T(S_CLEAR));
-  SetWindowTextW(GetDlgItem(hMain, ID_USEPTS_LBL), T(S_USE_POINTS));
+  SetWindowTextW(hUsePts, T(S_USE_POINTS));
   SetWindowTextW(hPtsHint, T(S_POINTS_HINT));
-  SetWindowTextW(hStatus, T(S_STATUS));
+  SetStatusText(g_clicks, g_running ? 1 : 0);
   SetWindowTextW(hHot, T(S_HOT_HINT));
   SetWindowTextW(hSave, T(S_SAVE));
   SetWindowTextW(hDelProf, T(S_DELPROF));
@@ -611,7 +613,7 @@ static void ReadLastProfile(wchar_t *out, int n) {
 
 /* ---------- screenshots ---------- */
 static int SaveHwndBmp(HWND h, const wchar_t *path) {
-  RECT r; GetClientRect(h, &r);
+  RECT r; GetWindowRect(h, &r);
   int w = r.right - r.left, hh = r.bottom - r.top;
   if (w <= 0 || hh <= 0) return 0;
   HDC sdc = GetDC(h);
