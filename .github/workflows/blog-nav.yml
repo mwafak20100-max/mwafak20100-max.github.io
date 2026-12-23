@@ -1,0 +1,38 @@
+name: blog nav styles
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  nav:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The posts need the nav stylesheet
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
+          cat > /tmp/blognav.py <<'PYEOF'
+          import pathlib, re
+
+          ADD = '<link rel="stylesheet" href="/assets/nav.css?v=2">'
+          n = 0
+          for page in sorted(pathlib.Path('blog').glob('router-*/index.html')):
+              s = page.read_text(encoding='utf-8')
+              if 'nav.css' in s:
+                  continue
+              if '<link rel="stylesheet" href="/assets/style.css' in s:
+                  s = re.sub(r'(<link rel="stylesheet" href="/assets/style\.css[^"]*">)', r'\1' + ADD, s, count=1)
+              elif '</head>' in s:
+                  s = s.replace('</head>', ADD + '</head>', 1)
+              page.write_text(s, encoding='utf-8')
+              n += 1
+          print('posts given the nav stylesheet:', n)
+          PYEOF
+          python3 /tmp/blognav.py
+          git add -A
+          git commit -m "Blog: the router posts load the nav stylesheet" || echo "nothing to commit"
+          for i in 1 2 3; do git push && break; git pull --rebase --autostash origin main || true; sleep 3; done
