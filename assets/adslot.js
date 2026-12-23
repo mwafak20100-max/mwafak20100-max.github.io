@@ -205,6 +205,16 @@ function adZoneFor(viewWidth, religious) {
       return true;
     }
 
+    /* One download button on the page: the banner goes under it, so the
+       button is never pushed below the fold by the ad. Pages with many
+       buttons (the library index) keep the normal placement. */
+    var ctas = document.querySelectorAll("a.btn.cta, a.btn.dl");
+    if (ctas.length === 1 && ctas[0].parentNode) {
+      box.style.marginTop = "22px";
+      ctas[0].parentNode.insertBefore(box, ctas[0].nextSibling);
+      return true;
+    }
+
     var spot = slotAnchor(host);
     if (spot) spot.parent.insertBefore(box, spot.ref);
     else host.insertBefore(box, host.firstChild);
