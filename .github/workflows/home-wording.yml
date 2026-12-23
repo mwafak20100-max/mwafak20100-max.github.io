@@ -1,0 +1,58 @@
+name: home wording
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Home page and root manifest wording
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
+          cat > /tmp/pairs2.json <<'JSONEOF'
+          [
+           [
+            "index.html",
+            "ومنسّق JSON. مفيش رفع، مفيش تثبيت، ومفيش حساب.\",",
+            "ومنسّق JSON. الملفات بتفضل على جهازك، مفيش تثبيت، ومفيش حساب.\","
+           ],
+           [
+            "index.html",
+            "مفيش رفع، مفيش تثبيت، ومفيش حساب.\">",
+            "أغلب الأدوات بتشتغل جوه المتصفح والملف ما بيتسيبش عندنا. أدوات الذكاء الاصطناعي بتبعت النص لنموذج مش عندنا، وما بيتخزنش. مفيش تثبيت، ومفيش حساب.\">"
+           ],
+           [
+            "index.html",
+            "مفيش رفع، مفيش تثبيت، ومفيش حساب.</p>",
+            "أغلب الأدوات بتشتغل جوه المتصفح والملف ما بيتسيبش عندنا. أدوات الذكاء الاصطناعي بتبعت النص لنموذج مش عندنا، وما بيتخزنش. مفيش تثبيت، ومفيش حساب.</p>"
+           ],
+           [
+            "manifest.json",
+            "Everything runs on your own device.",
+            "Most tools run on your own device; the AI tools send text to a model."
+           ]
+          ]
+          JSONEOF
+          cat > /tmp/fix2.py <<'PYEOF'
+          import json, pathlib
+          pairs = json.loads(open('/tmp/pairs2.json', encoding='utf-8').read())
+          for f, old, new in pairs:
+              p = pathlib.Path(f); s = p.read_text(encoding='utf-8')
+              n = s.count(old)
+              if n == 0:
+                  print('skip', f, old[:30]); continue
+              p.write_text(s.replace(old, new), encoding='utf-8'); print(f, n)
+          s = pathlib.Path('index.html').read_text(encoding='utf-8')
+          print('leftover ar:', 'مفيش رفع، مفيش تثبيت' in s)
+          print('root manifest has old:', 'Everything runs on your own device.' in pathlib.Path('manifest.json').read_text(encoding='utf-8'))
+          PYEOF
+          python3 /tmp/fix2.py
+          git add -A
+          git commit -m "Home page and root manifest: the privacy sentence matches the AI tools" || echo "nothing to commit"
+          for i in 1 2 3; do git push && break; git pull --rebase --autostash origin main || true; sleep 3; done
