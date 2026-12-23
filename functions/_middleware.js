@@ -1169,6 +1169,13 @@ export async function onRequest(context) {
     if (patched.indexOf('name="mnd-ver"') === -1) {
       patched = patched.replace(/<\/head>/i, '<meta name="mnd-ver" content="nllsvyfdjfdk8lfm1mgla">\n</head>');
     }
+    /* Some page generators rewrite the header and drop the nav stylesheet, so
+       the bar renders unstyled. Put the one line back: only where a sitenav
+       exists, only when the page does not already ask for nav.css, and never
+       twice. */
+    if (patched.indexOf('class="sitenav"') !== -1 && patched.indexOf('nav.css') === -1) {
+      patched = patched.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/nav.css?v=1">\n</head>');
+    }
     /* One way home and one way to share on every content page. The Quran reader
        carries its own controls in its top bar, so it is left alone. */
     if (!/^\/s\//.test(path)) patched = injectSearchForm(patched);
