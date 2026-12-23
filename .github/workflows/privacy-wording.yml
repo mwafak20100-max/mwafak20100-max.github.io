@@ -1,0 +1,88 @@
+name: privacy wording
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the privacy wording match what the AI tools do
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
+          cat > /tmp/pairs.json <<'JSONEOF'
+          [
+           [
+            "en/manifest.json",
+            "\"description\": \"Free browser-based tools for PDF, images, QR codes and JSON. Nothing is uploaded.\",",
+            "\"description\": \"Free browser tools for PDF, images, QR codes and JSON.\","
+           ],
+           [
+            "en/index.html",
+            "Nothing is uploaded, nothing is installed, no account needed.\">",
+            "Most tools run in your browser and the file is never kept on our side; the AI tools send text to a model that is not ours. No install and no account.\">"
+           ],
+           [
+            "en/index.html",
+            "compress images. Nothing is uploaded, nothing is installed, no account needed.",
+            "compress images. The files stay on your device, nothing is installed, no account needed."
+           ],
+           [
+            "en/index.html",
+            "Nothing is uploaded, nothing is installed, and there is no account.",
+            "Most tools run inside your browser, and your file is never kept on our side. The AI tools send your text to a model that is not ours, and it is not stored. Nothing to install, no account."
+           ],
+           [
+            "index.html",
+            "ومنسّق JSON. مفيش رفع، مفيش تثبيت، ومفيش حساب.\",",
+            "ومنسّق JSON. الملفات بتفضل على جهازك، مفيش تثبيت، ومفيش حساب.\","
+           ],
+           [
+            "index.html",
+            "مفيش رفع، مفيش تثبيت، ومفيش حساب.\">",
+            "أغلب الأدوات بتشتغل جوه المتصفح والملف ما بيتسيبش عندنا. أدوات الذكاء الاصطناعي بتبعت النص لنموذج مش عندنا، وما بيتخزنش. مفيش تثبيت، ومفيش حساب.\">"
+           ],
+           [
+            "index.html",
+            "مفيش رفع، مفيش تثبيت، ومفيش حساب.</p>",
+            "أغلب الأدوات بتشتغل جوه المتصفح والملف ما بيتسيبش عندنا. أدوات الذكاء الاصطناعي بتبعت النص لنموذج مش عندنا، وما بيتخزنش. مفيش تثبيت، ومفيش حساب.</p>"
+           ],
+           [
+            "manifest.json",
+            "Everything runs on your own device.",
+            "Most tools run on your own device; the AI tools send text to a model."
+           ]
+          ]
+          JSONEOF
+          cat > /tmp/fix.py <<'PYEOF'
+          import json, pathlib
+
+          pairs = json.loads(open('/tmp/pairs.json', encoding='utf-8').read())
+          touched = {}
+          for f, old, new in pairs:
+              p = pathlib.Path(f)
+              s = p.read_text(encoding='utf-8')
+              n = s.count(old)
+              assert n > 0, 'missing anchor in ' + f + ': ' + old[:40]
+              s = s.replace(old, new)
+              p.write_text(s, encoding='utf-8')
+              touched[f] = touched.get(f, 0) + n
+              print(f, n)
+
+          for f in touched:
+              s = pathlib.Path(f).read_text(encoding='utf-8')
+              assert 'Nothing is uploaded' not in s, 'leftover in ' + f
+              assert 'مفيش رفع، مفيش تثبيت' not in s, 'leftover in ' + f
+          json.loads(pathlib.Path('en/manifest.json').read_text(encoding='utf-8'))
+          json.loads(pathlib.Path('manifest.json').read_text(encoding='utf-8'))
+          print('json ok', touched)
+          PYEOF
+          python3 /tmp/fix.py
+          git add -A
+          git commit -m "Privacy wording: most tools stay in the browser, the AI tools send text to a model" || echo "nothing to commit"
+          for i in 1 2 3; do git push && break; git pull --rebase --autostash origin main || true; sleep 3; done
