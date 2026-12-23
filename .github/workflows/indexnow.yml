@@ -31,7 +31,7 @@ jobs:
 
           def sitemap_urls():
               urls = []
-              for f in ("sitemap.xml", "sitemap-books.xml"):
+              for f in ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml", "sitemap-sport.xml"):
                   try:
                       urls += re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
                   except FileNotFoundError:
