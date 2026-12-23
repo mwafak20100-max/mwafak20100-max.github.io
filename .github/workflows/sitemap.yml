@@ -74,7 +74,7 @@ jobs:
               m = re.search(r"<loc>([^<]+)</loc>", b)
               return m.group(1) if m else ""
           have = {}
-          for f in ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml"):
+          for f in ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml", "sitemap-sport.xml"):
               for b in blocks(read(f)):
                   u = loc(b).replace(BASE, "") or "/"
                   have.setdefault(u, b)
@@ -150,16 +150,18 @@ jobs:
               have[u] = ("  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n"
                          "    <priority>%s</priority>\n  </url>" % (BASE, u, lastmod(pages[u]), prio(u)))
               new += 1
-          main = [have[u] for u in sorted(have) if not u.startswith("/books") and not u.startswith("/school")]
+          main = [have[u] for u in sorted(have) if not u.startswith("/books") and not u.startswith("/school") and not u.startswith("/sport")]
           books = [have[u] for u in sorted(have) if u.startswith("/books")]
           school = [have[u] for u in sorted(have) if u.startswith("/school")]
+          sport = [have[u] for u in sorted(have) if u.startswith("/sport")]
           head = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
                   '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
           open("sitemap.xml", "w", encoding="utf-8").write(head + "\n".join(main) + "\n</urlset>\n")
           open("sitemap-books.xml", "w", encoding="utf-8").write(head + "\n".join(books) + "\n</urlset>\n")
           open("sitemap-school.xml", "w", encoding="utf-8").write(head + "\n".join(school) + "\n</urlset>\n")
-          print("pages", len(pages), "added", new, "main", len(main), "books", len(books), "school", len(school))
+          open("sitemap-sport.xml", "w", encoding="utf-8").write(head + "\n".join(sport) + "\n</urlset>\n")
+          print("pages", len(pages), "added", new, "main", len(main), "books", len(books), "school", len(school), "sport", len(sport))
           PY
       - name: Commit
         run: |
@@ -177,11 +179,12 @@ jobs:
             sleep 5
           done
           python3 - <<'PY'
-          import json, re, urllib.request
+          import json, os, re, urllib.request
           key = open("indexnow_key.txt", encoding="utf-8").read().strip()
           urls = []
-          for f in ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml"):
-              urls += re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
+          for f in ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml", "sitemap-sport.xml", "audio/sitemap.xml"):
+              if os.path.exists(f):
+                  urls += re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
           urls = sorted(set(urls))
           payload = {"host": "tools-library.pages.dev", "key": key,
                      "keyLocation": "https://tools-library.pages.dev/%s.txt" % key,
