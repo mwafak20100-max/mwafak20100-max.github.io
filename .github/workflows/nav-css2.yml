@@ -1,0 +1,47 @@
+name: nav css again
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  n:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every page with the site nav loads nav.css
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
+          cat > /tmp/nav.py <<'PYEOF'
+          import pathlib, re
+          LINK = '<link rel="stylesheet" href="/assets/nav.css">'
+          n = 0
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts: continue
+              s = p.read_text(encoding='utf-8', errors='ignore')
+              if 'class="sitenav"' not in s: continue
+              if '/assets/nav.css' in s: continue
+              m = re.search(r'<link rel="stylesheet" href="/assets/style\.css[^"]*">', s)
+              if m:
+                  s = s[:m.end()] + LINK + s[m.end():]
+              elif '</head>' in s:
+                  s = s.replace('</head>', LINK + '</head>', 1)
+              else:
+                  continue
+              p.write_text(s, encoding='utf-8')
+              n += 1
+          print('pages fixed', n)
+          PYEOF
+          python3 /tmp/nav.py
+          git add -A
+          git commit -m "Every page with the site nav loads nav.css" || echo "nothing to commit"
+          ok=0
+          for i in $(seq 1 8); do
+            if git push; then ok=1; break; fi
+            git pull --rebase --autostash origin main || true
+            sleep 8
+          done
+          test "$ok" = "1"
