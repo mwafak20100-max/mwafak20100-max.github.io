@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T17:14:35Z",
+ "generated_at": "2026-12-23T19:33:12Z",
  "date": "2026-12-23",
  "timezone": "Africa/Cairo",
  "count": 3,
@@ -12,7 +12,7 @@
    "away": "El Gouna FC",
    "kickoff_utc": "2026-12-23T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
