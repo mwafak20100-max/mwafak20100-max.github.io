@@ -1,0 +1,43 @@
+name: no floating bar over the download button
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hide the floating bar on book pages
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/book_bar.py <<'PYEOF'
+          import pathlib
+
+          RULE = ('<style>/* the floating home/share bar sits over the download button on a '
+                  'book page: the page has its own back link and the site header */'
+                  '#tl-ns{display:none!important}'
+                  'body.reading{padding-bottom:12px}</style>')
+
+          n = 0
+          for page in sorted(pathlib.Path('books').glob('*/index.html')):
+              if page.parent.name == 'authors':
+                  continue
+              s = page.read_text(encoding='utf-8', errors='ignore')
+              if '#tl-ns{display:none' in s:
+                  continue
+              if '</head>' in s:
+                  s = s.replace('</head>', RULE + '</head>', 1)
+              else:
+                  s = RULE + s
+              page.write_text(s, encoding='utf-8')
+              n += 1
+          print('book pages with the bar hidden:', n)
+          PYEOF
+          python3 /tmp/book_bar.py
+          git add -A
+          git commit -m "Books: the floating bar no longer covers the download button" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash && git push)
