@@ -802,6 +802,119 @@
     }
   }
 
+  /* ---------- البحث في النص (كله من الملفات المحفوظة في التطبيق) ---------- */
+  var sIndex = null, sLoading = false, sWaiters = [];
+  function normAr(s) {
+    return s.replace(MARKS_G, '')
+      .replace(/[\u0622\u0623\u0625\u0671\u0672\u0673]/g, '\u0627')
+      .replace(/[\u0649\u0626]/g, '\u064A')
+      .replace(/\u0624/g, '\u0648')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/[\u0621\u0640]/g, '')
+      .replace(/[^\u0621-\u064A\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function buildIndex(cb) {
+    if (sIndex) { cb(); return; }
+    sWaiters.push(cb);
+    if (sLoading) return;
+    sLoading = true;
+    var out = [], n = 1;
+    function batch() {
+      if (n > PAGE_MAX) {
+        out.sort(function (x, y) { return x.g - y.g; });
+        sIndex = out; sLoading = false;
+        var w = sWaiters; sWaiters = [];
+        for (var i = 0; i < w.length; i++) w[i]();
+        return;
+      }
+      var list = [], end = Math.min(PAGE_MAX, n + 39);
+      for (; n <= end; n++) list.push(n);
+      Promise.all(list.map(function (p) {
+        return loadPageText(p).then(function (rows) {
+          for (var k = 0; k < rows.length; k++) {
+            var sq = rows[k][0], a = rows[k][1], t = rows[k][2];
+            out.push({ g: offsets[sq - 1] + a - 1, s: sq, a: a, p: p, t: t, n: normAr(t) });
+          }
+        });
+      })).then(batch).catch(batch);
+    }
+    batch();
+  }
+  var sBound = false;
+  function openSearch() {
+    openSheet('sheetsearch');
+    var inp = $('qsearchinput');
+    if (!sBound && inp) {
+      sBound = true;
+      inp.addEventListener('input', function () {
+        if (!sIndex) { buildIndex(runSearch); return; }
+        runSearch();
+      });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (sIndex) runSearch(); } });
+      var box = $('qsearchres');
+      if (box) {
+        box.addEventListener('click', function (e) {
+          var b = e.target.closest ? e.target.closest('button[data-page]') : null;
+          if (!b) return;
+          e.stopPropagation();
+          goHit(parseInt(b.getAttribute('data-g'), 10), parseInt(b.getAttribute('data-page'), 10));
+        });
+      }
+    }
+    if (inp && !inp.value) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
+    if (!sIndex) $('qsearchhint').textContent = 'بجهّز الفهرس… لحظة واحدة.';
+    buildIndex(function () {
+      $('qsearchhint').textContent = 'البحث بيشتغل من غير إنترنت. مثال: الرحمن · الصبر · يوسف';
+      if (inp && inp.value.trim()) runSearch();
+    });
+  }
+  function runSearch() {
+    var box = $('qsearchres');
+    var q = normAr($('qsearchinput').value || '');
+    if (!box) return;
+    if (!q) { box.innerHTML = ''; return; }
+    var words = q.split(' '), hits = [], i, k, ok;
+    for (i = 0; i < sIndex.length && hits.length < 200; i++) {
+      var it = sIndex[i];
+      ok = true;
+      for (k = 0; k < words.length; k++) {
+        if (words[k] && it.n.indexOf(words[k]) === -1) { ok = false; break; }
+      }
+      if (ok) hits.push(it);
+    }
+    if (!hits.length) {
+      box.innerHTML = '<p class="q-search-hint">مفيش نتايج لـ «' + esc($('qsearchinput').value) + '». جرّب كلمة أقصر.</p>';
+      return;
+    }
+    var html = '';
+    for (i = 0; i < hits.length; i++) {
+      var h = hits[i], t = h.t;
+      if (t.length > 150) t = t.slice(0, 150) + '…';
+      html += '<button type="button" data-g="' + h.g + '" data-page="' + h.p + '">' +
+        '<span class="qs-t">' + t + '</span>' +
+        '<span class="qs-m">سورة ' + idx.surahs[h.s - 1].name + ' · آية ' + ar(h.a) + ' · صفحة ' + ar(h.p) + '</span></button>';
+    }
+    box.innerHTML = html;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function goHit(g, p) {
+    hideSheets();
+    goPage(p).then(function () {
+      var tries = 0;
+      (function find() {
+        var el = document.querySelector('[data-g="' + g + '"]');
+        if (!el && tries++ < 20) { setTimeout(find, 50); return; }
+        if (!el) return;
+        el.classList.add('q-hit');
+        try { el.scrollIntoView({ block: 'center', behavior: 'auto' }); } catch (e) {}
+        setTimeout(function () { el.classList.remove('q-hit'); }, 3000);
+      })();
+    });
+  }
+  if ($('searchbtn')) $('searchbtn').addEventListener('click', openSearch);
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
