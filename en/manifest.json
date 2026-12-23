@@ -1,7 +1,7 @@
 {
   "name": "Tools Library",
   "short_name": "Tools Library",
-  "description": "Free browser-based tools for PDF, images, QR codes and JSON. Nothing is uploaded.",
+  "description": "Free browser tools for PDF, images, QR codes and JSON.",
   "start_url": "/en/",
   "scope": "/en/",
   "display": "standalone",
