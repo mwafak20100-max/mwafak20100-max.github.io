@@ -1,0 +1,66 @@
+name: concurrency two
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Serialise every workflow that writes to main
+        run: |
+          set -e
+          python3 -c "import yaml" 2>/dev/null || pip install -q pyyaml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
+          cat > /tmp/conc2.py <<'PYEOF'
+          import pathlib, re, subprocess
+          try:
+              import yaml
+          except ImportError:
+              yaml = None
+
+          BLOCK = "concurrency:\n  group: main-writes\n  cancel-in-progress: false\n"
+          changed = []
+          skipped = []
+          for p in sorted(pathlib.Path('.github/workflows').glob('*.yml')):
+              s = p.read_text(encoding='utf-8')
+              writes = ('contents: write' in s) or ('git push' in s)
+              if not writes:
+                  skipped.append(p.name); continue
+              if re.search(r'^concurrency:', s, re.M):
+                  skipped.append(p.name); continue
+              lines = s.splitlines(keepends=True)
+              idx = next((i for i, ln in enumerate(lines) if ln.startswith('jobs:')), None)
+              if idx is None:
+                  skipped.append(p.name + '(no jobs)'); continue
+              lines.insert(idx, BLOCK)
+              new = ''.join(lines)
+              if yaml is not None:
+                  d = yaml.safe_load(new)
+                  assert d['concurrency']['group'] == 'main-writes', p.name
+                  assert d['concurrency']['cancel-in-progress'] is False, p.name
+              p.write_text(new, encoding='utf-8')
+              changed.append(p.name)
+          print('CHANGED', len(changed))
+          print('SKIPPED', len(skipped))
+          PYEOF
+          python3 /tmp/conc2.py
+          git rm -q -f .github/workflows/concurrency.yml || true
+          git add -A
+          git commit -m "Workflows that write to main now share one queue" || echo "nothing to commit"
+          ok=0
+          for i in $(seq 1 10); do
+            if git push origin HEAD:main; then ok=1; break; fi
+            git pull --rebase --autostash origin main || true
+            sleep 10
+          done
+          echo "PUSH_OK=$ok"
+          git log --oneline -1
+          test "$ok" = "1"
