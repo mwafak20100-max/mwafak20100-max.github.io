@@ -2,6 +2,7 @@ name: build-adhkari-apk
 # يبني تطبيق أندرويد «أذكار الصباح والمساء» من مجلد android-adhkari/،
 # وبيحطّ ملف APK على إصدار adhkari-apk عشان الصفحة تنزّله.
 # التطبيق بيقدّم صفحات /islamic/ من جوه الجهاز، فبيشتغل بدون إنترنت.
+# مفتاح التوقيع في GitHub Secrets: ADHKARI_KEYSTORE_B64 و ADHKARI_KS_PASS.
 on:
   workflow_dispatch:
   push:
@@ -24,11 +25,24 @@ jobs:
           cp -r islamic android-adhkari/assets/islamic
           find android-adhkari/assets/islamic -type f | wc -l
 
-      - name: Build the APK
+      - name: Unpack the signing keystore
+        env:
+          KS_B64: ${{ secrets.ADHKARI_KEYSTORE_B64 }}
         run: |
+          set -euo pipefail
+          if [ -z "${KS_B64}" ]; then echo "ADHKARI_KEYSTORE_B64 is missing" >&2; exit 1; fi
+          umask 077
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/adhkari-key.jks"
+
+      - name: Build the APK
+        env:
+          KS_PASS: ${{ secrets.ADHKARI_KS_PASS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KS_PASS}" ]; then echo "ADHKARI_KS_PASS is missing" >&2; exit 1; fi
           cd android-adhkari
           chmod +x build.sh
-          KEYSTORE="$PWD/../android/quran-key.jks" KS_PASS=QuranApp2026Key ./build.sh
+          KEYSTORE="$RUNNER_TEMP/adhkari-key.jks" KS_PASS="$KS_PASS" ./build.sh
 
       - name: Publish the APK
         env:
