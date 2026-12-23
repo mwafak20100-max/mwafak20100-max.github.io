@@ -1,0 +1,54 @@
+name: canonical for the islamic book pages
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  canonical:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the duplicate copy at the /books/ page
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/canon.py <<'PYEOF'
+          import pathlib, re
+
+          BASE = 'https://tools-library.pages.dev'
+          n = skipped = 0
+          missing = []
+
+          for page in sorted(pathlib.Path('islamic-books').glob('*/index.html')):
+              slug = page.parent.name
+              target = pathlib.Path('books') / slug / 'index.html'
+              if not target.exists():
+                  missing.append(slug)
+                  continue
+              s = page.read_text(encoding='utf-8', errors='ignore')
+              url = '%s/books/%s/' % (BASE, slug)
+              tag = '<link rel="canonical" href="%s">' % url
+              if re.search(r'<link rel="canonical"[^>]*>', s):
+                  s2 = re.sub(r'<link rel="canonical"[^>]*>', tag, s, count=1)
+              elif '</head>' in s:
+                  s2 = s.replace('</head>', tag + '\n</head>', 1)
+              else:
+                  s2 = tag + '\n' + s
+              if s2 == s:
+                  skipped += 1
+                  continue
+              page.write_text(s2, encoding='utf-8')
+              n += 1
+
+          print('islamic-books pages given the /books/ canonical:', n)
+          print('already correct:', skipped)
+          print('no matching /books/ page (left alone):', len(missing))
+          for m in missing:
+              print('  ', m)
+          PYEOF
+          python3 /tmp/canon.py
+          git add -A
+          git commit -m "Islamic books: canonical points at the /books/ page, only where it exists" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash && git push)
