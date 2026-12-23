@@ -276,6 +276,29 @@ function adZoneFor(viewWidth, religious) {
     return true;
   }
 
+  /* Boxes the pages build themselves (common.js) get the same three rules:
+     never taller than 250px on a wide screen or 100px on a phone, never
+     before the first block of content, never within 300px of a button. */
+  function normalise(box) {
+    if (!box || box.nodeType !== 1) return;
+    var cap = window.innerWidth >= 780 ? 250 : 100;
+    box.style.maxHeight = cap + "px";
+    box.style.overflow = "hidden";
+    var host = box.parentNode;
+    if (!host) return;
+    var block = firstContentBlock(host);
+    if (block && block.parentNode === host && block.nextElementSibling !== box) {
+      host.insertBefore(box, block.nextSibling);
+    }
+    var guard = 0;
+    while (nearCta(box) && guard < 8) {
+      guard++;
+      var next = box.nextElementSibling;
+      if (!next || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(next.tagName)) break;
+      next.parentNode.insertBefore(box, next.nextSibling);
+    }
+  }
+
   /* The ad sits above the content, right under the header, so a visitor
      sees it without scrolling. Boxes built by common.js or by the older
      ads.js land at the end of the block, so lift them to the top. This runs
@@ -328,13 +351,10 @@ function adZoneFor(viewWidth, religious) {
       return true;
     }
 
-    /* Phones: Hilltop first, because the Adsterra mobile zone never fills.
-       Adsterra stays as the fallback in the same slot. */
+    /* Phones: Adsterra only. Hilltop serves a 300x250 on a 390px screen,
+       which is four times the height a phone ad is allowed to take. */
     if (window.innerWidth < 780) {
-      hilltopTry(slot, HILLTOP.mobile, function () {
-        slot.innerHTML = "";
-        adsterraFill(slot, ADSTERRA_MOBILE);
-      });
+      adsterraFill(slot, ADSTERRA_MOBILE);
       return true;
     }
 
@@ -419,7 +439,17 @@ function adZoneFor(viewWidth, religious) {
     var tries = 0;
     var timer = setInterval(function () {
       hoist();
-      if (fill() || ++tries > 40) clearInterval(timer);
+      var done = fill();
+      Array.prototype.forEach.call(document.querySelectorAll(".adbox"), normalise);
+      if (done || ++tries > 40) {
+        clearInterval(timer);
+        setTimeout(function () {
+          Array.prototype.forEach.call(document.querySelectorAll(".adbox"), normalise);
+        }, 2500);
+        setTimeout(function () {
+          Array.prototype.forEach.call(document.querySelectorAll(".adbox"), normalise);
+        }, 6000);
+      }
     }, 100);
   }
 
