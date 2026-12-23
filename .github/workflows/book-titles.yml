@@ -1,0 +1,136 @@
+name: search phrase titles for book pages
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  titles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Title and description in search form
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/retitle.py <<'PYEOF'
+          import html
+          import json
+          import pathlib
+          import re
+
+          LIMIT = 65
+          PREFIX = 'تحميل كتاب '
+          SUFFIX = ' PDF مجانًا'
+          AR = re.compile(r'[\u0600-\u06FF]')
+
+          changed = 0
+          lens = []
+          samples = []
+
+          for page in sorted(pathlib.Path('books').glob('*/index.html')):
+              if page.parent.name == 'authors':
+                  continue
+              s = page.read_text(encoding='utf-8', errors='ignore')
+
+              m = re.search(r'<h1>(.*?)</h1>', s, re.S)
+              if not m:
+                  continue
+              h1 = m.group(1)
+              ltr = re.search(r'<span class="ltr">\((.*?)\)</span>', h1)
+              english = html.unescape(ltr.group(1)).strip() if ltr else ''
+              arabic = re.sub(r'<span class="ltr">.*?</span>', '', h1)
+              arabic = html.unescape(re.sub(r'<[^>]+>', '', arabic))
+              arabic = re.sub(r'\s+', ' ', arabic).strip()
+              if arabic.startswith(PREFIX):
+                  arabic = arabic[len(PREFIX):]
+              arabic = re.sub(r'\s*PDF مجانًا\s*$', '', arabic).strip()
+
+              # a page whose heading is only the English title: use it as the name
+              if not AR.search(arabic):
+                  if not arabic:
+                      arabic = english
+                  english = '' if english == arabic else english
+
+              if not arabic:
+                  continue
+
+              # a name that is itself Latin may be shortened word by word to fit
+              if not AR.search(arabic):
+                  words = arabic.split()
+                  while words and len(PREFIX + ' '.join(words) + SUFFIX) > LIMIT:
+                      words.pop()
+                  while words and words[-1].lower().strip(',.;:') in (
+                          'the', 'a', 'an', 'of', 'in', 'on', 'and', 'during', 'for', 'to', 'with'):
+                      words.pop()
+                  if len(words) >= 1:
+                      arabic = ' '.join(words)
+
+              title = PREFIX + arabic + SUFFIX
+              if english and english.strip().lower() != arabic.strip().lower():
+                  room = LIMIT - len(title) - 3  # the dash and spaces
+                  words = english.split()
+                  while words and len(' '.join(words)) > room:
+                      words.pop()
+                  while words and words[-1].lower().strip(',.;:') in (
+                          'the', 'a', 'an', 'of', 'in', 'on', 'and', 'during', 'for', 'to', 'with'):
+                      words.pop()
+                  if len(words) >= 1 and (len(words) > 1 or room >= 12):
+                      title = title + ' — ' + ' '.join(words)
+
+              # description: one short line, with the author and the year when known
+              author = ''
+              am = re.search(r'لـ([^<\n]{2,40})', s)
+              if am:
+                  author = html.unescape(am.group(1)).strip()
+              if not author:
+                  jm = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+                  if jm:
+                      try:
+                          d = json.loads(jm.group(1))
+                          a = d.get('author')
+                          if isinstance(a, dict):
+                              author = a.get('name', '')
+                      except Exception:
+                          pass
+              year = ''
+              ym = re.search(r'"datePublished":\s*"(\d{4})"', s)
+              if ym:
+                  year = ym.group(1)
+
+              desc = arabic + ' — تحميل PDF مجانًا.'
+              if author:
+                  desc += ' المؤلف: ' + author + '.'
+              if year:
+                  desc += ' صدرت سنة ' + year + '.'
+              desc += ' النص كامل من Project Gutenberg.'
+
+              before = s
+              s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(title), s, count=1, flags=re.S)
+              s = re.sub(r'<meta name="description" content="[^"]*">',
+                         '<meta name="description" content="%s">' % html.escape(desc, quote=True), s, count=1)
+              if 'property="og:title"' in s:
+                  s = re.sub(r'<meta property="og:title" content="[^"]*">',
+                             '<meta property="og:title" content="%s">' % html.escape(title, quote=True), s, count=1)
+              elif '</head>' in s:
+                  s = s.replace('</head>', '<meta property="og:title" content="%s">\n</head>'
+                                % html.escape(title, quote=True), 1)
+
+              if s != before:
+                  page.write_text(s, encoding='utf-8')
+                  changed += 1
+                  lens.append(len(title))
+                  if len(samples) < 5:
+                      samples.append((page.parent.name, title, len(title)))
+
+          print('pages retitled:', changed)
+          print('longest title with the site suffix:', max(lens) if lens else 0)
+          print('over 65:', sum(1 for x in lens if x > 65))
+          for slug, t, n in samples:
+              print('  ', slug, '|', n, '|', t)
+          PYEOF
+          python3 /tmp/retitle.py
+          git add -A
+          git commit -m "Books: titles in the shape people search for, capped at 65 characters" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash && git push)
