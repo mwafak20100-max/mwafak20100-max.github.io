@@ -17,10 +17,10 @@
  * The zone also loads only on the Cloudflare Pages host. GitHub Pages
  * keeps serving the same files with no ads at all.
  *
- * RELIGIOUS PAGES GET THE SMALL BANNER ONLY. The Quran page, the prayer
- * times page, the adhkar app pages and the Islamic books section carry a
- * single 320x50 unit, placed at the end of the content: never under the
- * title, never over the mushaf text, never fixed to the screen.
+ * RELIGIOUS PAGES CARRY NO AD. The Quran pages, the prayer times page, the
+ * adhkar app pages and the Islamic books section get no banner at all: the
+ * box is never built there, and the middleware does not add this script to
+ * those pages.
  *
  * ONE BOX PER PAGE. The site carries a single banner on a page, never two:
  * the box under the title is the whole ad load of a content page. A second
@@ -31,10 +31,11 @@
  */
 var AD_ENABLED = false;
 
-/* The religious banner stays off while Hilltop 300x100 returns an empty
-   frame: a reserved white box is worse than no banner. Turn it on once
-   that zone paints a real creative. */
-var RELIGIOUS_AD = true;
+/* Religious pages carry no ad at all: not a banner, not an empty box.
+   The loader is not even added to those pages by the middleware, and this
+   switch is the second lock, so a page that still loads the script builds
+   nothing. */
+var RELIGIOUS_AD = false;
 var AD_PRO_BUTTON = false;
 
 var AD_PATHS = [
@@ -60,7 +61,7 @@ var AD_PREFIXES = [
 /* Religious pages carry one banner and it is the small one: 320x50, at the
    end of the content, never under the title, never over the mushaf text,
    never fixed to the screen. */
-var RELIGIOUS_PATHS = ["/quran/", "/prayer-times/"];
+var RELIGIOUS_PATHS = ["/quran/", "/prayer-times/", "/audio/quran/"];
 var RELIGIOUS_PREFIXES = ["/islamic/", "/islamic-books/"];
 
 function isReligiousPath(p) {
@@ -77,10 +78,10 @@ function isReligiousPath(p) {
    the 320x50 banner on a phone. A zone only serves the size it was made
    for, so the size and the key have to be picked together. */
 var AD_ZONE = {
-  key: "fb7d16e1cf41b5620476c60b5db81935",
+  key: "dbee80c9fe026558659b90b60a28ed2a",
   width: 728,
   height: 90,
-  mobileKey: "21950d481f07bec2c03ace3a24223dc7",
+  mobileKey: "2b019b735a52c1726fef1cb8e91ead0f",
   mobileWidth: 320,
   mobileHeight: 50
 };
@@ -90,7 +91,7 @@ var AD_ZONE = {
    can be taken off the screen instead of leaving a white box. Hilltop's
    empty frame comes from another origin and cannot be read, so Hilltop is
    desktop only. */
-var ADSTERRA_MOBILE = { key: "21950d481f07bec2c03ace3a24223dc7", width: 320, height: 50 };
+var ADSTERRA_MOBILE = { key: "2b019b735a52c1726fef1cb8e91ead0f", width: 320, height: 50 };
 
 
 /* HilltopAds banners: 300x250 on a wide screen and 300x100 on a phone.
