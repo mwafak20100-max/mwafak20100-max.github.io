@@ -1,153 +1,130 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
     <loc>https://tools-library.pages.dev/sport/</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/nilesat-frequencies/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/receiver-setup/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/receiver-types/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/fta-channels/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/sports-channels/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/egyptian-league/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/laliga/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/champions-league/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/premier-league/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/italian-league/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/bundesliga/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
+<url>
     <loc>https://tools-library.pages.dev/sport/afcon/</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/world-cup/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
+<url>
     <loc>https://tools-library.pages.dev/sport/arabsat/</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/watch-online/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/watch-online-setup/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/streaming-speed/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/match-schedule/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/common-problems/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/dish-alignment/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/dish-sizes/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/remote-codes/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
+<url>
     <loc>https://tools-library.pages.dev/sport/beginner-guide/</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/bundesliga/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/champions-league/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/common-problems/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/dish-alignment/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/dish-sizes/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/egyptian-league/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/fta-channels/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/italian-league/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/laliga/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/match-schedule/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/nilesat-frequencies/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/premier-league/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/receiver-setup/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/receiver-types/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/remote-codes/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/sports-channels/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/streaming-speed/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://tools-library.pages.dev/sport/today/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/watch-online-setup/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/watch-online/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/sport/world-cup/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>
