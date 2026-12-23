@@ -1,14 +1,22 @@
 name: build-quran-apk
-# يبني تطبيق أندرويد للقرآن الكريم من مجلد android/ ويحطّ ملف APK على إصدار
-# quran-apk عشان صفحة /quran/ تنزّله. التطبيق بيقدّم ملفات الواجهة والنص من
-# الـ assets من غير إنترنت، والتلاوة بتتحمّل مرة واحدة وتتخزن على الجهاز.
+# يبني تطبيق أندرويد للقرآن الكريم من مجلد android/.
+# التطبيق بيقدّم ملفات الواجهة والنص من الـ assets من غير إنترنت، والتلاوة
+# بتتحمّل مرة واحدة وتتخزن على الجهاز.
+#
+# مفتاح التوقيع مش في الريبو: الـkeystore محفوظ في GitHub Secrets
+# (QURAN_KEYSTORE_B64) والباسورد في (QURAN_KS_PASS)، والـworkflow بيفكّهم وقت البناء.
+#
+# مهم: التطبيق اللي على إصدار quran-apk (com.mwafaktools.quran 1.0.9) اتبنى من
+# مصدر تاني مش موجود في الريبو، فمش هو نفس التطبيق اللي بيتولد هنا (com.mwafak.quran).
+# عشان كده الـworkflow ده بيسيب الـAPK كـartifact ومش بيرفعه على الإصدار، لحد ما
+# الاتنين يتوحّدوا.
 on:
   workflow_dispatch:
   push:
     paths:
       - 'android/**'
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,19 +33,28 @@ jobs:
           echo "files: $(find android/assets -type f | wc -l)"
           du -sh android/assets
 
-      - name: Build the APK
+      - name: Unpack the signing keystore
+        env:
+          KS_B64: ${{ secrets.QURAN_KEYSTORE_B64 }}
         run: |
+          set -euo pipefail
+          if [ -z "${KS_B64}" ]; then echo "QURAN_KEYSTORE_B64 is missing" >&2; exit 1; fi
+          umask 077
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/quran-key.jks"
+
+      - name: Build the APK
+        env:
+          KS_PASS: ${{ secrets.QURAN_KS_PASS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KS_PASS}" ]; then echo "QURAN_KS_PASS is missing" >&2; exit 1; fi
           cd android
           chmod +x build.sh
-          KEYSTORE="$PWD/quran-key.jks" KS_PASS=QuranApp2026Key ./build.sh
+          KEYSTORE="$RUNNER_TEMP/quran-key.jks" KS_PASS="$KS_PASS" ./build.sh
+          sha256sum quran.apk
 
-      - name: Publish the APK
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release view quran-apk -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-            || gh release create quran-apk -R "$GITHUB_REPOSITORY" \
-                 --title "تطبيق القرآن الكريم (أندرويد)" \
-                 --notes "القرآن الكريم كتطبيق: ٦٠٤ صفحات بشكل مصحف المدينة مع التلاوة، وبيشتغل من غير إنترنت."
-          gh release upload quran-apk android/quran.apk -R "$GITHUB_REPOSITORY" --clobber
-          ls -l android/quran.apk
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: quran-apk
+          path: android/quran.apk
