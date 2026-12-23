@@ -2,6 +2,7 @@ name: build-converters-apk
 # يبني تطبيق أندرويد «PDF ↔ Word» من مجلد android-converters/، بيحطّ فيه
 # صفحتي التحويل من الموقع ومكتباتهم، وبيطلع APK على إصدار converters-apk.
 # التطبيق بيقدّم الصفحات من جوه الجهاز، فبيشتغل بدون إنترنت.
+# مفتاح التوقيع في GitHub Secrets: CONVERTERS_KEYSTORE_B64 و CONVERTERS_KS_PASS.
 on:
   workflow_dispatch:
   push:
@@ -61,11 +62,24 @@ jobs:
             '<resources><color name="icon_bg">#2563eb</color></resources>' > "$R/values/colors.xml"
           find "$R" -type f | sort
 
-      - name: Build the APK
+      - name: Unpack the signing keystore
+        env:
+          KS_B64: ${{ secrets.CONVERTERS_KEYSTORE_B64 }}
         run: |
+          set -euo pipefail
+          if [ -z "${KS_B64}" ]; then echo "CONVERTERS_KEYSTORE_B64 is missing" >&2; exit 1; fi
+          umask 077
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/converters-key.jks"
+
+      - name: Build the APK
+        env:
+          KS_PASS: ${{ secrets.CONVERTERS_KS_PASS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KS_PASS}" ]; then echo "CONVERTERS_KS_PASS is missing" >&2; exit 1; fi
           cd android-converters
           chmod +x build.sh
-          KEYSTORE="$PWD/../android/quran-key.jks" KS_PASS=QuranApp2026Key \
+          KEYSTORE="$RUNNER_TEMP/converters-key.jks" KS_PASS="$KS_PASS" \
           VERSION_CODE="${{ github.run_number }}" VERSION_NAME="1.0.${{ github.run_number }}" ./build.sh
 
       - name: Publish the APK
