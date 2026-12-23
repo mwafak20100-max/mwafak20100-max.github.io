@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-23T21:17:36Z",
- "date": "2026-12-23",
+ "generated_at": "2026-12-23T23:42:12Z",
+ "date": "2026-12-24",
  "timezone": "Africa/Cairo",
  "count": 3,
  "failed_leagues": [],
@@ -8,11 +8,11 @@
   {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "Al Masry SC",
-   "away": "El Gouna FC",
-   "kickoff_utc": "2026-12-23T15:00:00Z",
+   "home": "Al Ittihad Alexandria",
+   "away": "ZED FC",
+   "kickoff_utc": "2026-12-24T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "finished",
+   "status": "not_started",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
@@ -20,11 +20,11 @@
   {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "Smouha SC",
-   "away": "Pyramids FC",
-   "kickoff_utc": "2026-12-23T18:00:00Z",
+   "home": "Ceramica Cleopatra",
+   "away": "Al Ahly SC",
+   "kickoff_utc": "2026-12-24T18:00:00Z",
    "kickoff_local": "20:00",
-   "status": "finished",
+   "status": "not_started",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
@@ -32,11 +32,11 @@
   {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "Zamalek SC",
-   "away": "Tala'ea El Gaish",
-   "kickoff_utc": "2026-12-23T18:00:00Z",
+   "home": "Suez Petrojet",
+   "away": "Modern Sport FC",
+   "kickoff_utc": "2026-12-24T18:00:00Z",
    "kickoff_local": "20:00",
-   "status": "finished",
+   "status": "not_started",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
