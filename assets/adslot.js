@@ -338,11 +338,10 @@ function adZoneFor(viewWidth, religious) {
       return true;
     }
 
-    /* Desktop: HilltopAds first, Adsterra as the fallback. */
-    hilltopTry(slot, HILLTOP.desktop, function () {
-      slot.innerHTML = "";
-      adsterraFill(slot, adZoneFor(window.innerWidth, false));
-    });
+    /* Desktop: Adsterra only. Hilltop's loader puts its creative outside the
+       slot and drags a horizontal scrollbar across the page, so it is gone
+       from the desktop entirely: no loader, no iframe, no script. */
+    adsterraFill(slot, adZoneFor(window.innerWidth, false));
     return true;
   }
 
