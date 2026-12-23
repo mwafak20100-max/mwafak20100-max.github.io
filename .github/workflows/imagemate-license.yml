@@ -1,0 +1,44 @@
+name: imagemate license
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the licence lines to the ImageMate page
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B main origin/main
+          cat > /tmp/lic.py <<'PYEOF'
+          import pathlib
+          p = pathlib.Path('imagemate/index.html')
+          s = p.read_text(encoding='utf-8')
+          if 'License</h2>' in s or 'الرخصة</h2>' in s:
+              print('license already present')
+              raise SystemExit(0)
+          EN = '    <h2>License</h2>\n    <div class="card">\n      <p style="margin:0 0 8px"><b>Freeware.</b> ImageMate is free to use for personal and commercial work.</p>\n      <p style="margin:0 0 8px">The installer file may be redistributed as it is, with no modification.</p>\n      <p style="margin:0">It is provided as it is, without any warranty.</p>\n    </div>\n'
+          AR = '    <h2>الرخصة</h2>\n    <div class="card">\n      <p style="margin:0 0 8px"><b>برنامج مجاني.</b> ImageMate مجاني للاستخدام الشخصي والتجاري.</p>\n      <p style="margin:0 0 8px">يجوز توزيع ملف التثبيت كما هو، بدون أي تعديل.</p>\n      <p style="margin:0">بيتقدّم كما هو، من غير أي ضمان.</p>\n    </div>\n'
+          en_anchor = '      <p style="margin:0" class="meta">SHA-256 of ImageMate.exe<br><code>23c85aaab65ed600dc50a5db167bf2259115fc45f8a81273c573dc2c2bbb9c59</code></p>\n    </div>\n'
+          ar_anchor = '      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>23c85aaab65ed600dc50a5db167bf2259115fc45f8a81273c573dc2c2bbb9c59</code></p>\n    </div>\n'
+          assert en_anchor in s and ar_anchor in s, 'anchor missing'
+          s = s.replace(en_anchor, en_anchor + EN, 1)
+          s = s.replace(ar_anchor, ar_anchor + AR, 1)
+          p.write_text(s, encoding='utf-8')
+          print('license added')
+          PYEOF
+          python3 /tmp/lic.py
+          git add -A
+          git commit -m "ImageMate: the licence the page was missing" || echo "nothing to commit"
+          ok=0
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then ok=1; break; fi
+            git pull --rebase --autostash origin main || true
+            sleep 5
+          done
+          [ "$ok" = "1" ]
