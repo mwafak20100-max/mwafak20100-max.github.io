@@ -1,0 +1,95 @@
+name: fix book descriptions
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  desc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Author and year only, nothing from the body text
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/fixdesc.py <<'PYEOF'
+
+          import html, json, pathlib, re
+
+          LIMIT = 65
+          PREFIX = 'تحميل كتاب '
+          SUFFIX = ' PDF مجانًا'
+          AR = re.compile(r'[\u0600-\u06FF]')
+
+          fixed_desc = fixed_title = 0
+
+          for page in sorted(pathlib.Path('books').glob('*/index.html')):
+              if page.parent.name == 'authors':
+                  continue
+              s = page.read_text(encoding='utf-8', errors='ignore')
+
+              m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+              name = author = year = ''
+              if m:
+                  try:
+                      d = json.loads(m.group(1))
+                      name = (d.get('alternateName') or '') if AR.search(d.get('alternateName') or '') else ''
+                      if not name:
+                          n2 = d.get('name') or ''
+                          name = n2 if not AR.search(n2) else ''
+                      a = d.get('author')
+                      if isinstance(a, dict):
+                          author = (a.get('name') or '').strip()
+                      year = str(d.get('datePublished') or '')[:4]
+                      if not re.fullmatch(r'\d{4}', year):
+                          year = ''
+                  except Exception:
+                      pass
+
+              tm = re.search(r'<title>(.*?)</title>', s, re.S)
+              title = html.unescape(tm.group(1)) if tm else ''
+              if not title:
+                  continue
+
+              # a truncated name can leave an unclosed bracket: drop that tail
+              if title.count('(') > title.count(')'):
+                  title = title[:title.rfind('(')].rstrip(' —-')
+              if 'PDF' not in title:
+                  title = title.rstrip(' —-') + SUFFIX
+
+              # the visible name, taken from the title we already have
+              body = title
+              if body.startswith(PREFIX):
+                  body = body[len(PREFIX):]
+              body = re.sub(r'\s*PDF مجانًا.*$', '', body).strip()
+              body = re.sub(r'\s+—\s+.*$', '', body).strip()
+
+              desc = body + ' — تحميل PDF مجانًا.'
+              if author:
+                  desc += ' المؤلف: ' + author + '.'
+              if year:
+                  desc += ' صدرت سنة ' + year + '.'
+              desc += ' النص كامل من Project Gutenberg.'
+
+              before = s
+              s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(title), s, count=1, flags=re.S)
+              s = re.sub(r'<meta name="description" content="[^"]*">',
+                         '<meta name="description" content="%s">' % html.escape(desc, quote=True), s, count=1)
+              if 'property="og:title"' in s:
+                  s = re.sub(r'<meta property="og:title" content="[^"]*">',
+                             '<meta property="og:title" content="%s">' % html.escape(title, quote=True), s, count=1)
+              if s != before:
+                  page.write_text(s, encoding='utf-8')
+                  if title != html.unescape(tm.group(1)):
+                      fixed_title += 1
+                  fixed_desc += 1
+
+          print('descriptions rewritten:', fixed_desc)
+          print('titles cleaned:', fixed_title)
+          PYEOF
+          python3 /tmp/fixdesc.py
+          git add -A
+          git commit -m "Books: descriptions carry the author from the schema only" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash && git push)
