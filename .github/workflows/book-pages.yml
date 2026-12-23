@@ -1,0 +1,146 @@
+name: book pages for every card
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Give every card on the books page a page behind it
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/gen_book_pages.py <<'PYEOF'
+          import re, html, json, unicodedata
+          from pathlib import Path
+
+          ROOT = Path('.')
+          BASE = 'https://tools-library.pages.dev'
+          NAV = '''<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+          <a href="/books/" aria-current="page">الكتب</a>
+          <a href="/islamic-books/">كتب دين</a>
+          <a href="/school/">المدرسة</a>
+          <a href="/learn/">التعلّم</a>
+          <a href="/research/">الأبحاث</a>
+          <a href="/templates/">القوالب</a>
+          <a href="/ar/codes/">أكواد المشغلين</a>
+          <a href="/audio/">الصوتيات</a>
+          <a href="/sport/">الرياضة</a>
+          <a href="/sport/today/">ماتشات النهاردة</a>
+          <a href="/#tools">الأدوات</a>
+          <a href="/ai/">أدوات AI</a>
+          <a href="/#programs">البرامج</a>
+          </nav></div>'''
+
+          def slugify(t):
+              t = unicodedata.normalize('NFKD', t)
+              t = ''.join(c for c in t if not unicodedata.combining(c))
+              t = t.lower()
+              t = re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+              t = re.sub(r'-{2,}', '-', t)
+              return t[:60].strip('-') or 'book'
+
+          def esc(s):
+              return html.escape(s, quote=True)
+
+          def page(title, author, cat, pages, code, slug, cover):
+              ar_title = f'تحميل كتاب {title} PDF مجانًا'
+              desc = f'{title} — تحميل PDF مجانًا.' + (f' المؤلف: {author}.' if author else '') + (f' {pages} صفحة.' if pages and pages.isdigit() and pages != '0' else '') + ' النص كامل من Project Gutenberg، والكتاب في الملك العام.'
+              schema = {
+                  "@context": "https://schema.org",
+                  "@type": "Book",
+                  "name": title,
+                  "author": {"@type": "Person", "name": author or "Unknown"},
+                  "inLanguage": "en",
+                  "bookFormat": "https://schema.org/EBook",
+                  "isAccessibleForFree": True,
+              }
+              if pages and pages.isdigit() and pages != '0':
+                  schema["numberOfPages"] = int(pages)
+              if code:
+                  schema["potentialAction"] = {"@type": "DownloadAction", "target": f"{BASE}{code}"}
+              meta_pages = f'<span><b>{pages}</b> صفحة</span>' if pages and pages.isdigit() and pages != '0' else ''
+              dl = f'<a class="btn cta" href="{code}" rel="noopener" target="_blank">تحميل PDF</a>' if code else ''
+              cover_html = f'<img class="bkcover" src="{cover}" alt="{esc(title)}" loading="lazy" width="96" height="150">' if cover else ''
+              return f'''<!DOCTYPE html><html lang="ar" dir="rtl">
+          <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>{esc(ar_title)} | مكتبة تولز</title>
+          <meta name="description" content="{esc(desc)}">
+          <link rel="icon" href="/assets/img/icon-64.png"><link rel="stylesheet" href="/assets/style.css?v=2">
+          <link rel="canonical" href="{BASE}/books/{slug}/">
+          <link rel="alternate" hreflang="ar" href="{BASE}/books/{slug}/">
+          <link rel="alternate" hreflang="x-default" href="{BASE}/books/{slug}/">
+          <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
+          </head>
+          <body class="reading"><div class="wrap">
+          <header><div class="brand"><img src="/assets/img/icon-64.png" alt="">مكتبة تولز</div><a class="langbtn" href="/books/">كل الكتب</a></header>
+          {NAV}
+          <p class="crumbs"><a href="/">الرئيسية</a> / <a href="/books/">كتب PDF مجانية</a> / <span>{esc(title)}</span></p>
+
+          <h1>{esc(ar_title)}</h1>
+          <p class="lead">{esc(title)}{(' — ' + esc(author)) if author else ''}</p>
+          {cover_html}
+          <div class="meta">{meta_pages}<span>PDF</span><span>النص كامل</span></div>
+          {dl}
+          <div class="body">
+          <p>«{esc(title)}»{(' لـ' + esc(author)) if author else ''} متاح هنا كملف PDF كامل، من نصوص Project Gutenberg الحرة. الملف هو النص الأصلي كما نشره المشروع، والكتاب في الملك العام.</p>
+          <p>التحميل مباشر: زرار واحد، والملف بيوصلك على جهازك. مفيش حساب ولا تثبيت ولا انتظار.</p>
+          <h2>عن النسخة</h2>
+          <p>النص كامل وغير مختصر. لو النسخة فيها مقدمة أو حواشي من محرر، فهي جزء من طبعة Gutenberg المذكورة في أول صفحة من الملف.</p>
+          </div>
+          <a class="back" href="/books/">← رجوع لكل الكتب</a>
+          <p class="footline">النص الأصلي من Project Gutenberg، والكتاب في الملك العام. النسبة والترخيص في أول صفحة من الملف.</p>
+          </div></body></html>
+          '''
+
+          def main():
+              idx = ROOT / 'books' / 'index.html'
+              raw = idx.read_text(encoding='utf-8')
+              cards = list(re.finditer(r'<div class="bk(?: catcard)?".*?(?=<div class="bk(?: catcard)?"|</main>)', raw, re.S))
+              made, linked, skipped = [], [], []
+              new_raw = raw
+              for m in cards:
+                  c = m.group(0)
+                  t = re.search(r'<div class="bkt">(.*?)</div>', c, re.S)
+                  if not t or '<a' in t.group(1):
+                      continue
+                  title = html.unescape(re.sub('<[^>]+>', '', t.group(1))).strip()
+                  if not title:
+                      continue
+                  au = re.search(r'<div class="bka">(.*?)</div>', c, re.S)
+                  author = html.unescape(re.sub('<[^>]+>', '', au.group(1))).strip() if au else ''
+                  cat = re.search(r'data-cat="([^"]*)"', c)
+                  pages = re.search(r'data-pages="([^"]*)"', c)
+                  code = re.search(r'href="(?:https://tools-library\.pages\.dev)?(/s/[a-z0-9]+)"', c)
+                  cover = re.search(r'<img src="([^"]+)"', c)
+                  slug = slugify(title)
+                  base_slug = slug
+                  n = 2
+                  while (ROOT / 'books' / slug).exists():
+                      slug = f'{base_slug}-{n}'
+                      n += 1
+                  d = ROOT / 'books' / slug
+                  d.mkdir(parents=True, exist_ok=True)
+                  (d / 'index.html').write_text(page(title, author, cat.group(1) if cat else '', pages.group(1) if pages else '',
+                                                     code.group(1) if code else None, slug, cover.group(1) if cover else None), encoding='utf-8')
+                  made.append(slug)
+                  old = t.group(0)
+                  new = f'<div class="bkt"><a href="/books/{slug}/">{t.group(1)}</a></div>'
+                  new_raw = new_raw.replace(old, new, 1)
+                  linked.append(slug)
+              idx.write_text(new_raw, encoding='utf-8')
+              print('pages made:', len(made), '| cards linked:', len(linked))
+              print(made[:5])
+
+          main()
+          PYEOF
+          python3 /tmp/gen_book_pages.py
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; else
+            git commit -q -m "Books: a page behind every card"
+            git push
+          fi
