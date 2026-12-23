@@ -1164,6 +1164,13 @@ export async function onRequest(context) {
     if (type.indexOf("text/html") === -1) return response;
     const relevantPath = staticContentPath || analyticsPath || downloadContentPath || programPath || religiousPath || sportPath || routerPath || homePath;
     let patched = await response.text();
+    /* The oldest static pages still carry a beacon for a retired analytics
+       token next to the live one Cloudflare injects itself, so those pages
+       were counted twice. The stale copy is removed here and each page keeps
+       exactly one beacon. */
+    if (patched.indexOf("b7903adb534d43debfe998e05844c17d") !== -1) {
+      patched = patched.replace(/<script\b[^>]*beacon\.min\.js[^>]*b7903adb534d43debfe998e05844c17d[^>]*>\s*<\/script>\s*/g, "");
+    }
     /* Mondiad site-ownership check. One meta tag in the head of every page:
        no script, no network call, nothing else. Deleting these lines removes it. */
     if (patched.indexOf('name="mnd-ver"') === -1) {
