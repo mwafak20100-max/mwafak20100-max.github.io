@@ -1,0 +1,70 @@
+name: mobile ads hilltop
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Phones try Hilltop first, and one cache key for the ad script
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/mobile_ads.py <<'PYEOF'
+          import re, pathlib
+
+          # 1) phones: Hilltop first (it demonstrably fills), Adsterra as fallback
+          p = pathlib.Path('assets/adslot.js')
+          s = p.read_text(encoding='utf-8')
+          old = """    /* Phones: Adsterra only, so an empty slot can be removed. */
+              if (window.innerWidth < 780) {
+                adsterraFill(slot, ADSTERRA_MOBILE);
+                return true;
+              }"""
+          new = """    /* Phones: Hilltop first, because the Adsterra mobile zone never fills.
+                 Adsterra stays as the fallback in the same slot. */
+              if (window.innerWidth < 780) {
+                hilltopTry(slot, HILLTOP.mobile, function () {
+                  slot.innerHTML = "";
+                  adsterraFill(slot, ADSTERRA_MOBILE);
+                });
+                return true;
+              }"""
+          if old in s:
+              p.write_text(s.replace(old, new), encoding='utf-8')
+              print('adslot.js: mobile now tries Hilltop first')
+          else:
+              print('adslot.js: pattern not found (already changed?)')
+
+          # 2) one cache key for the ad script, so the new file actually reaches browsers
+          n = 0
+          for f in pathlib.Path('.').rglob('*.html'):
+              if '.git' in f.parts:
+                  continue
+              try:
+                  t = f.read_text(encoding='utf-8')
+              except Exception:
+                  continue
+              if 'adslot.js?v=' in t:
+                  t2 = re.sub(r'adslot\.js\?v=\d+', 'adslot.js?v=26', t)
+                  if t2 != t:
+                      f.write_text(t2, encoding='utf-8')
+                      n += 1
+          m = pathlib.Path('functions/_middleware.js')
+          t = m.read_text(encoding='utf-8')
+          t2 = re.sub(r'adslot\.js\?v=\d+', 'adslot.js?v=26', t)
+          if t2 != t:
+              m.write_text(t2, encoding='utf-8')
+              print('middleware bumped to v=26')
+          print('html files bumped:', n)
+          PYEOF
+          python3 /tmp/mobile_ads.py
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; else
+            git commit -q -m "Ads: phones try Hilltop first, and bump the ad script cache key"
+            git push || (git pull --rebase --autostash -q && git push)
+          fi
