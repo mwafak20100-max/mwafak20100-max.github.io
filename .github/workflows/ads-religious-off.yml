@@ -1,0 +1,118 @@
+name: ads keys and religious pages
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: New Adsterra keys, and no ad on religious pages
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cat > /tmp/patch_ads.py <<'PYEOF'
+import re, pathlib
+
+p = pathlib.Path('assets/adslot.js')
+s = p.read_text(encoding='utf-8')
+before = s
+
+# 1) the zone keys now belong to tools-library.pages.dev
+s = s.replace('key: "fb7d16e1cf41b5620476c60b5db81935"', 'key: "dbee80c9fe026558659b90b60a28ed2a"')
+s = s.replace('mobileKey: "21950d481f07bec2c03ace3a24223dc7"', 'mobileKey: "2b019b735a52c1726fef1cb8e91ead0f"')
+s = s.replace('var ADSTERRA_MOBILE = { key: "21950d481f07bec2c03ace3a24223dc7"',
+              'var ADSTERRA_MOBILE = { key: "2b019b735a52c1726fef1cb8e91ead0f"')
+
+# 2) religious pages carry no ad at all
+s = s.replace(
+    'var RELIGIOUS_PREFIXES = ["/islamic/", "/islamic-books/"];',
+    'var RELIGIOUS_PREFIXES = ["/islamic/", "/islamic-books/"];\n'
+    '\n'
+    '/* Book pages whose content is religious: no ad at all on these. */\n'
+    'var RELIGIOUS_BOOKS = [\n'
+    '  "/books/al-adab-al-mufrad", "/books/ihya-ulum-al-din", "/books/ilam-al-muwaqqiin",\n'
+    '  "/books/mukhtasar-sahih-muslim", "/books/sahih-ibn-hibban", "/books/sahih-ibn-khuzaymah",\n'
+    '  "/books/sunan-abu-dawud", "/books/sunan-al-tirmidhi", "/books/sunan-darimi",\n'
+    '  "/books/the-king-james-version-of-the-bible",\n'
+    '  "/books/the-bible-douay-rheims-book-20-job-the-challoner-revision",\n'
+    '  "/books/summa-theologica-part-i-prima-pars",\n'
+    '  "/books/summa-theologica-part-ii-ii-secunda-secundae",\n'
+    '  "/books/book-2", "/books/book-17", "/books/book-18", "/books/book-24",\n'
+    '  "/books/book-25", "/books/book-28", "/books/book-29", "/books/book-31",\n'
+    '  "/books/book-32", "/books/book-33", "/books/book-46", "/books/book-47"\n'
+    '];')
+
+s = s.replace(
+    '    if ((p + "/").indexOf(RELIGIOUS_PREFIXES[j]) === 0) return true;\n'
+    '  }\n'
+    '  return false;',
+    '    if ((p + "/").indexOf(RELIGIOUS_PREFIXES[j]) === 0) return true;\n'
+    '  }\n'
+    '  for (var k = 0; k < RELIGIOUS_BOOKS.length; k++) {\n'
+    '    if (p === RELIGIOUS_BOOKS[k] || (p + "/").indexOf(RELIGIOUS_BOOKS[k] + "/") === 0) return true;\n'
+    '  }\n'
+    '  return false;')
+
+s = s.replace(
+    '  /* Religious pages are allowed, but only for the small end-of-page banner. */\n'
+    '  var religious = isReligiousPath(here);\n'
+    '  if (!allowed && religious) allowed = true;\n'
+    '  if (!allowed) return;',
+    '  /* Religious pages carry no ad at all: the owner\'s rule. A fake software\n'
+    '     banner next to a mushaf costs more trust than any rate pays for. */\n'
+    '  var religious = isReligiousPath(here);\n'
+    '  if (religious) return;\n'
+    '  if (!allowed) return;')
+
+# 3) phones: Adsterra's own key first, Hilltop takes over when nothing paints
+s = s.replace(
+    '    /* Phones: Hilltop first, because the Adsterra mobile zone never fills.\n'
+    '       Adsterra stays as the fallback in the same slot. */\n'
+    '    if (window.innerWidth < 780) {\n'
+    '      hilltopTry(slot, HILLTOP.mobile, function () {\n'
+    '        slot.innerHTML = "";\n'
+    '        adsterraFill(slot, ADSTERRA_MOBILE);\n'
+    '      });\n'
+    '      return true;\n'
+    '    }',
+    '    /* Phones: Adsterra\'s own 320x50 for this domain goes first now that we\n'
+    '       have its key. Hilltop takes the slot only when Adsterra paints\n'
+    '       nothing, so the slot is never empty. */\n'
+    '    if (window.innerWidth < 780) {\n'
+    '      adsterraFill(slot, ADSTERRA_MOBILE);\n'
+    '      setTimeout(function () {\n'
+    '        if (slot.querySelector("iframe, img, ins")) return;\n'
+    '        slot.innerHTML = "";\n'
+    '        hilltopTry(slot, HILLTOP.mobile, function () {});\n'
+    '      }, 2600);\n'
+    '      return true;\n'
+    '    }')
+
+if s == before:
+    print('adslot.js: nothing matched, left alone')
+else:
+    p.write_text(s, encoding='utf-8')
+    print('adslot.js patched')
+
+# 4) bump the cache key on every page that loads the ad script
+n = 0
+for f in pathlib.Path('.').rglob('*.html'):
+    if '.git' in str(f):
+        continue
+    t = f.read_text(encoding='utf-8', errors='ignore')
+    if 'adslot.js?v=' not in t:
+        continue
+    u = re.sub(r'adslot\.js\?v=\d+', 'adslot.js?v=28', t)
+    if u != t:
+        f.write_text(u, encoding='utf-8')
+        n += 1
+print('pages bumped to v=28:', n)
+PYEOF
+          python3 /tmp/patch_ads.py
+          git add -A
+          git commit -m "Ads: tools-library's own Adsterra keys, and no ad on religious pages" || echo "nothing to commit"
+          git push || (git pull --rebase --autostash && git push)
