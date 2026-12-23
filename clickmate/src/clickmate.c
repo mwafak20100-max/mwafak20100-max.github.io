@@ -963,15 +963,18 @@ static int RunSelfTest(const wchar_t *logpath) {
   int n = CountPadLines(padlog, xs, ys, 64);
   Log("%s target window received %d real clicks", n == 12 ? "PASS" : "FAIL", n);
   if (n != 12) failures++;
+  POINT exp[3];
+  for (int k = 0; k < 3; k++) { exp[k].x = px[k]; exp[k].y = py[k]; ScreenToClient(pad, &exp[k]); }
   int per[3] = {0, 0, 0};
   for (int i = 0; i < n; i++)
     for (int k = 0; k < 3; k++)
-      if (abs(xs[i] - (px[k] - pr.left)) <= 2 && abs(ys[i] - (py[k] - pr.top)) <= 2) per[k]++;
-  Log("point hit counts: %d / %d / %d", per[0], per[1], per[2]);
+      if (abs(xs[i] - exp[k].x) <= 2 && abs(ys[i] - exp[k].y) <= 2) per[k]++;
+  Log("point hit counts: %d / %d / %d (expected %d,%d %d,%d %d,%d in the target window)",
+      per[0], per[1], per[2], exp[0].x, exp[0].y, exp[1].x, exp[1].y, exp[2].x, exp[2].y);
   int orderOk = 1;
   for (int i = 0; i < n; i++) {
     int k = i % 3;
-    if (abs(xs[i] - (px[k] - pr.left)) > 2 || abs(ys[i] - (py[k] - pr.top)) > 2) orderOk = 0;
+    if (abs(xs[i] - exp[k].x) > 2 || abs(ys[i] - exp[k].y) > 2) orderOk = 0;
   }
   Log("%s the three points were clicked in the saved order", (per[0] == 4 && per[1] == 4 && per[2] == 4 && orderOk) ? "PASS" : "FAIL");
   if (!(per[0] == 4 && per[1] == 4 && per[2] == 4 && orderOk)) failures++;
