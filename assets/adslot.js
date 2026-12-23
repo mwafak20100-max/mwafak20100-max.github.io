@@ -263,9 +263,13 @@ function adZoneFor(viewWidth, religious) {
       return true;
     }
 
-    /* Phones: Adsterra only, so an empty slot can be removed. */
+    /* Phones: Hilltop first, because the Adsterra mobile zone never fills.
+       Adsterra stays as the fallback in the same slot. */
     if (window.innerWidth < 780) {
-      adsterraFill(slot, ADSTERRA_MOBILE);
+      hilltopTry(slot, HILLTOP.mobile, function () {
+        slot.innerHTML = "";
+        adsterraFill(slot, ADSTERRA_MOBILE);
+      });
       return true;
     }
 
