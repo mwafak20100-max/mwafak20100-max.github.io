@@ -1,0 +1,86 @@
+name: program-diag
+# Why does Windows refuse the 25 program binaries with "not a valid application
+# for this OS platform" even after the PE header is repaired? This job collects
+# the exact Win32 error code, the file state at launch time, and a full header
+# dump for a couple of samples, with ClickMate as the control that does run.
+on:
+  push:
+    paths:
+      - '.github/workflows/program-diag.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect evidence
+        shell: pwsh
+        run: |
+          python -m pip install --quiet pefile
+          New-Item -ItemType Directory -Force -Path .audit | Out-Null
+          $lines = @("# program-diag run $env:GITHUB_RUN_ID")
+          $samples = @('clickmate/ClickMate.exe','dupfinder/DupFinder.exe','pdfmate/PDFMate.exe')
+          foreach ($p in $samples) {
+            $lines += "## $p"
+            $fi = Get-Item $p
+            $bytes = [System.IO.File]::ReadAllBytes($p)
+            $lines += "length=$($fi.Length) first2=$('{0:x2}{1:x2}' -f $bytes[0],$bytes[1]) attrs=$($fi.Attributes)"
+            $lines += "zone=$((Get-Content $p -Stream Zone.Identifier -ErrorAction SilentlyContinue) -join ' ')"
+            try {
+              $psi = New-Object System.Diagnostics.ProcessStartInfo
+              $psi.FileName = (Resolve-Path $p).Path
+              $psi.UseShellExecute = $false
+              $proc = [System.Diagnostics.Process]::Start($psi)
+              Start-Sleep -Seconds 8
+              if ($proc.HasExited) { $lines += "dotnet-start: EXITED $($proc.ExitCode)" }
+              else { $lines += "dotnet-start: RUNNING"; $proc.Kill() }
+            } catch [System.ComponentModel.Win32Exception] {
+              $lines += "dotnet-start: Win32Exception NativeErrorCode=$($_.Exception.NativeErrorCode) msg=$($_.Exception.Message)"
+            } catch {
+              $lines += "dotnet-start: other $($_.Exception.GetType().FullName) $($_.Exception.Message)"
+            }
+            $tmp = Join-Path $env:RUNNER_TEMP ((Split-Path $p -Leaf))
+            Copy-Item $p $tmp -Force
+            try {
+              $pr2 = Start-Process -FilePath $tmp -PassThru -ErrorAction Stop
+              Start-Sleep -Seconds 8
+              if ($pr2.HasExited) { $lines += "copy-start: EXITED $($pr2.ExitCode)" }
+              else { $lines += "copy-start: RUNNING"; Stop-Process -Id $pr2.Id -Force }
+            } catch { $lines += "copy-start: $($_.Exception.Message)" }
+          }
+          @'
+          import pefile
+          for p in ['clickmate/ClickMate.exe','dupfinder/DupFinder.exe','pdfmate/PDFMate.exe']:
+              pe = pefile.PE(p, fast_load=True)
+              o = pe.OPTIONAL_HEADER
+              print("##", p)
+              print("  machine", hex(pe.FILE_HEADER.Machine), "chars", hex(pe.FILE_HEADER.Characteristics),
+                    "magic", hex(o.Magic), "subsys", o.Subsystem, "dllchars", hex(o.DllCharacteristics))
+              print("  entry", hex(o.AddressOfEntryPoint), "imagebase", hex(o.ImageBase), "sizeofimage", hex(o.SizeOfImage),
+                    "sizeofheaders", hex(o.SizeOfHeaders), "checksum", hex(o.CheckSum))
+              print("  warnings", pe.get_warnings())
+              print("  datadirs", [(i, hex(d.VirtualAddress), d.Size) for i, d in enumerate(pe.OPTIONAL_HEADER.DATA_DIRECTORY) if d.VirtualAddress])
+              try:
+                  pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_IMPORT']])
+                  for e in (pe.DIRECTORY_ENTRY_IMPORT or []):
+                      print("   import", e.dll)
+              except Exception as ex:
+                  print("   import parse failed:", ex)
+          '@ | Set-Content -Encoding utf8 diag.py
+          python diag.py | Tee-Object -Variable dump | Out-Null
+          $lines += $dump
+          $lines | Set-Content -Encoding utf8 .audit/program-diag.txt
+          Get-Content .audit/program-diag.txt
+      - name: Commit
+        shell: bash
+        run: |
+          rm -f diag.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Program load diagnostic" || echo "nothing to commit"
+          git pull --rebase origin main || true
+          git push || echo "push failed"
