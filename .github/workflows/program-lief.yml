@@ -9,7 +9,7 @@ name: program-smoke
 on:
   push:
     paths:
-      - '.github/workflows/program-smoke.yml'
+      - '.github/workflows/program-lief.yml'
   workflow_dispatch:
 permissions:
   contents: write
