@@ -1171,7 +1171,7 @@ export async function onRequest(context) {
       return q1 + src + "?v=2" + q2;
     });
     patched = patched.replace(/(["'])((?:[^"']*\/)?assets\/pdf-compress\.js)(["'])/g, function (m, q1, src, q2) {
-      return q1 + src + "?v=2" + q2;
+      return q1 + src + "?v=3" + q2;
     });
     /* The oldest static pages still carry a beacon for a retired analytics
        token next to the live one Cloudflare injects itself, so those pages
