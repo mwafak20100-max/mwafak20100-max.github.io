@@ -1,5 +1,5 @@
 name: program-hashes
-# run 4
+# run 5
 # The SHA-256 printed on a program's download page must match the file it serves.
 # This job recomputes each program's hash and rewrites whatever fingerprint the
 # pages of that program print, so a rebuilt binary never leaves a stale hash.
