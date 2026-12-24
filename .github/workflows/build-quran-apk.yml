@@ -6,10 +6,9 @@ name: build-quran-apk
 # مفتاح التوقيع مش في الريبو: الـkeystore محفوظ في GitHub Secrets
 # (QURAN_KEYSTORE_B64) والباسورد في (QURAN_KS_PASS)، والـworkflow بيفكّهم وقت البناء.
 #
-# مهم: التطبيق اللي على إصدار quran-apk (com.mwafaktools.quran 1.0.9) اتبنى من
-# مصدر تاني مش موجود في الريبو، فمش هو نفس التطبيق اللي بيتولد هنا (com.mwafak.quran).
-# عشان كده الـworkflow ده بيسيب الـAPK كـartifact ومش بيرفعه على الإصدار، لحد ما
-# الاتنين يتوحّدوا.
+# ده بقى تطبيق المصحف الرسمي (com.mwafak.quran). الـAPK بينزل على إصدار
+# quran-apk باسم quran-1.1.apk، والنسخة القديمة (com.mwafaktools.quran 1.0.9)
+# لسه على نفس الإصدار باسم quran.apk عشان نقدر نرجع لها لو الجديدة فيها مشكلة.
 on:
   workflow_dispatch:
   push:
@@ -19,7 +18,7 @@ on:
       - 'assets/style.css'
       - 'assets/img/icon-64.png'
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -57,8 +56,23 @@ jobs:
           KEYSTORE="$RUNNER_TEMP/quran-key.jks" KS_PASS="$KS_PASS" ./build.sh
           sha256sum quran.apk
 
-      - name: Upload the APK
+      - name: Upload the APK as an artifact
         uses: actions/upload-artifact@v4
         with:
           name: quran-apk
           path: android/quran.apk
+
+      - name: Publish the APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ASSET="quran-${VERSION_NAME:-1.1}.apk"
+          gh release view quran-apk -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create quran-apk -R "$GITHUB_REPOSITORY" \
+                 --title "تطبيق القرآن الكريم (أندرويد)" \
+                 --notes "القرآن الكريم كتطبيق: ٦٠٤ صفحات بشكل مصحف المدينة مع التلاوة، وبيشتغل من غير إنترنت."
+          cp android/quran.apk "android/$ASSET"
+          gh release upload quran-apk "android/$ASSET" -R "$GITHUB_REPOSITORY" --clobber
+          sha256sum "android/$ASSET"
+          ls -l "android/$ASSET"
