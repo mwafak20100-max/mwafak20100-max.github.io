@@ -1,0 +1,64 @@
+name: program-hashes
+# After a program binary changes, the SHA-256 fingerprint printed on its download
+# page no longer matches the file. This job recomputes every program's hash and
+# rewrites the old fingerprint wherever it appears in the site's HTML.
+on:
+  push:
+    paths:
+      - '.github/workflows/program-hashes.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  hashes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Recompute and rewrite the fingerprints
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, re, subprocess, glob
+
+          exes = sorted(glob.glob('*/*.exe'))
+          print("programs found:", len(exes))
+          mapping = {}
+          for p in exes:
+              new = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+              try:
+                  old_bytes = subprocess.run(['git', 'show', 'HEAD~1:' + p],
+                                             capture_output=True, check=True).stdout
+                  old = hashlib.sha256(old_bytes).hexdigest()
+              except Exception:
+                  old = None
+              if old and old != new:
+                  mapping[old] = new
+              print("%-32s %s%s" % (p, new, "" if not old or old == new else "  (was %s)" % old))
+
+          if not mapping:
+              print("no changed binaries; nothing to rewrite")
+              raise SystemExit(0)
+
+          changed = 0
+          for path in glob.glob('**/*.html', recursive=True):
+              s = open(path, encoding='utf-8', errors='ignore').read()
+              orig = s
+              for old, new in mapping.items():
+                  if old in s:
+                      s = s.replace(old, new)
+              if s != orig:
+                  open(path, 'w', encoding='utf-8').write(s)
+                  changed += 1
+                  print("updated", path)
+          print("files updated:", changed)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update the SHA-256 fingerprints after the program fix" || echo "nothing to commit"
+          git pull --rebase origin main || true
+          git push || echo "push failed"
