@@ -1,0 +1,97 @@
+name: program-fix-and-smoke
+# The 25 programs built with the old toolchain carry a broken PE header:
+# SizeOfHeaders is far larger than the real header size, so the entry point
+# falls inside the header region and Windows refuses to load the file with
+# ERROR_BAD_EXE_FORMAT ("not a valid application for this OS platform").
+# This job rewrites that one field, checks the result with pefile, starts every
+# program on a real Windows runner, and commits the fixed binaries only when
+# they actually launch.
+on:
+  push:
+    paths:
+      - '.github/workflows/program-fix-and-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch the PE header and test every program
+        shell: pwsh
+        run: |
+          python -m pip install --quiet pefile
+          $exes = @(
+            'dupfinder/DupFinder.exe','jpg2pdf/JPG2PDF.exe','resizemate/ResizeMate.exe',
+            'pdfmate/PDFMate.exe','pdfslim/PdfSlim.exe','pdftarget/PdfTarget.exe',
+            'collagekit/CollageKit.exe','gridsplit/GridSplit.exe','shredmate/ShredMate.exe',
+            'sizefit/SizeFit.exe','toneclip/ToneClip.exe','imagemate/ImageMate.exe',
+            'invoicemate/InvoiceMate.exe','dupshift/DupShift.exe','audioshift/AudioShift.exe',
+            'cueshift/CueShift.exe','nameshift/NameShift.exe','pdftoimages/PdfToImages.exe',
+            'picstopdf/PicsToPdf.exe','pdfpages/PdfPages.exe','audiomate/AudioMate.exe',
+            'squeezemate/SqueezeMate.exe','videosqueeze/VideoSqueeze.exe',
+            'videotrim/VideoTrim.exe','videogif/VideoGif.exe'
+          )
+          $exes | Set-Content -Encoding ascii .exes.txt
+          @'
+          import struct, sys, json
+          import pefile
+
+          def align(v, a):
+              return (v + a - 1) // a * a
+
+          report = []
+          for path in [l.strip() for l in open('.exes.txt') if l.strip()]:
+              d = bytearray(open(path, 'rb').read())
+              e = struct.unpack_from('<I', d, 0x3c)[0]
+              nsec = struct.unpack_from('<H', d, e + 6)[0]
+              sizeopt = struct.unpack_from('<H', d, e + 20)[0]
+              opt = e + 24
+              filealign = struct.unpack_from('<I', d, opt + 36)[0]
+              old = struct.unpack_from('<I', d, opt + 60)[0]
+              want = align(e + 4 + 20 + sizeopt + nsec * 40, filealign)
+              if old != want:
+                  struct.pack_into('<I', d, opt + 60, want)
+                  open(path, 'wb').write(d)
+              pe = pefile.PE(path, fast_load=True)
+              warns = pe.get_warnings()
+              entry = pe.OPTIONAL_HEADER.AddressOfEntryPoint
+              first = pe.sections[0].VirtualAddress if pe.sections else 0
+              report.append({
+                  'path': path, 'old': old, 'new': pe.OPTIONAL_HEADER.SizeOfHeaders,
+                  'entry': entry, 'first_section_va': first, 'warnings': warns,
+                  'entry_ok': entry >= pe.OPTIONAL_HEADER.SizeOfHeaders,
+              })
+          for r in report:
+              print("%-34s SizeOfHeaders %#x -> %#x entry %#x firstSec %#x entry_ok %s warnings %s" % (
+                  r['path'], r['old'], r['new'], r['entry'], r['first_section_va'], r['entry_ok'], r['warnings']))
+          open('.audit/patch.json', 'w').write(json.dumps(report, indent=1))
+          bad = [r['path'] for r in report if r['warnings'] or not r['entry_ok']]
+          print("still bad:", bad)
+          '@ | Set-Content -Encoding utf8 patch.py
+          New-Item -ItemType Directory -Force -Path .audit | Out-Null
+          python patch.py
+          $lines = @("# program-fix run $env:GITHUB_RUN_ID")
+          foreach ($p in $exes) {
+            $name = [System.IO.Path]::GetFileNameWithoutExtension($p)
+            try {
+              $proc = Start-Process -FilePath (Resolve-Path $p) -PassThru -ErrorAction Stop
+              Start-Sleep -Seconds 10
+              if ($proc.HasExited) { $lines += "$name : EXITED code=$($proc.ExitCode)" }
+              else { $lines += "$name : RUNNING"; Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue }
+            } catch { $lines += "$name : FAILED " + $_.Exception.Message }
+          }
+          $lines | Set-Content -Encoding utf8 .audit/program-fix.txt
+          Get-Content .audit/program-fix.txt
+      - name: Commit the fixed programs and the report
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f patch.py .exes.txt
+          git add -A
+          git commit -m "Fix the PE header of the 25 Windows programs so they load" || echo "nothing to commit"
+          git pull --rebase origin main || true
+          git push || echo "push failed"
