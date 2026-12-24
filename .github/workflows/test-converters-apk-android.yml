@@ -23,9 +23,9 @@ jobs:
             'https://github.com/mwafak20100-max/mwafak20100-max.github.io/releases/download/converters-apk/converters.apk' \
             --output "$apk"
           size=$(wc -c < "$apk" | tr -d ' ')
-          test "$size" = '1022360'
+          test "$size" = '1034796'
           printf '%s  %s\n' \
-            '41636a8d395f27c9b3354e7aaeef9165c6d39245391ef3ebdf093a7c34f20538' \
+            '63bbffbf50be561bd0a6884818733836db3703846a16616d6e81fc9dc900b152' \
             "$apk" | sha256sum --check
           echo "Verified public asset: $size bytes"
 
@@ -52,45 +52,12 @@ jobs:
           emulator-boot-timeout: 600
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: python3 scripts/converters_android_smoke.py --apk /tmp/converters.apk --report-dir test-results/converters-1.0.3-android11
+          script: python3 scripts/converters_android_smoke.py --apk /tmp/converters.apk --report-dir test-results/converters-1.0.4-android11
 
       - name: Keep the full test run and screenshots as an artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: converters-apk-android11-test
-          path: test-results/converters-1.0.3-android11/
+          path: test-results/converters-1.0.4-android11/
           if-no-files-found: warn
-
-  record-successful-test:
-    name: Record successful test output in the repository
-    needs: android-11-smoke-test
-    if: needs.android-11-smoke-test.result == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - name: Check out the default branch
-        uses: actions/checkout@v4
-
-      - name: Download test report and visual evidence
-        uses: actions/download-artifact@v4
-        with:
-          name: converters-apk-android11-test
-          path: test-results/converters-1.0.3-android11
-
-      - name: Commit the successful test result
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -f test-results/converters-1.0.3-android11/report.md
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add test-results/converters-1.0.3-android11/
-          if git diff --cached --quiet; then
-            echo 'No test-report changes to commit.'
-            exit 0
-          fi
-          git commit -m 'Record Android 11 test of converters APK 1.0.3'
-          git push origin HEAD:main
