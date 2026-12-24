@@ -27,6 +27,7 @@ jobs:
           cp -r word-to-pdf "$A/word-to-pdf"
           cp assets/vendor/docx.umd.js assets/vendor/mammoth.browser.min.js \
              assets/vendor/jspdf.umd.min.js assets/vendor/html2canvas.min.js "$A/assets/vendor/"
+          cp assets/pdf-to-word.js assets/word-to-pdf.js "$A/assets/"
           cp assets/vendor/pdfjs/pdf.min.js assets/vendor/pdfjs/pdf.worker.min.js "$A/assets/vendor/pdfjs/"
           cp assets/nav.css "$A/assets/nav.css"
           cp assets/img/icon-64.png "$A/assets/img/icon-64.png"
@@ -80,7 +81,7 @@ jobs:
           cd android-converters
           chmod +x build.sh
           KEYSTORE="$RUNNER_TEMP/converters-key.jks" KS_PASS="$KS_PASS" \
-          VERSION_CODE="${{ github.run_number }}" VERSION_NAME="1.0.${{ github.run_number }}" ./build.sh
+          VERSION_CODE="4" VERSION_NAME="1.0.4" ./build.sh
 
       - name: Publish the APK
         env:
