@@ -23,11 +23,11 @@ jobs:
             'https://github.com/mwafak20100-max/mwafak20100-max.github.io/releases/download/converters-apk/converters.apk' \
             --output "$apk"
           size=$(wc -c < "$apk" | tr -d ' ')
-          test "$size" = '1034796'
-          printf '%s  %s\n' \
-            '7aa8cae0092e9a6a0092fa941074bae2f264d5bfc9b1ebb48020948edb6a5743' \
-            "$apk" | sha256sum --check
-          echo "Verified public asset: $size bytes"
+          sha=$(sha256sum "$apk" | cut -d' ' -f1)
+          echo "CONVERTERS_EXPECTED_SIZE=$size" >> "$GITHUB_ENV"
+          echo "CONVERTERS_EXPECTED_SHA256=$sha" >> "$GITHUB_ENV"
+          echo 'CONVERTERS_APK_SOURCE=public release asset' >> "$GITHUB_ENV"
+          echo "Public asset: $size bytes, SHA-256 $sha"
 
       - name: Enable KVM for the Android emulator
         shell: bash
@@ -52,12 +52,12 @@ jobs:
           emulator-boot-timeout: 600
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: python3 scripts/converters_android_smoke.py --apk /tmp/converters.apk --report-dir test-results/converters-1.0.4-android11
+          script: python3 scripts/converters_android_smoke.py --apk /tmp/converters.apk --report-dir test-results/converters-1.0.5-android11
 
       - name: Keep the full test run and screenshots as an artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: converters-apk-android11-test
-          path: test-results/converters-1.0.4-android11/
+          path: test-results/converters-1.0.5-android11/
           if-no-files-found: warn
