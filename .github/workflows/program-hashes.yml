@@ -1,5 +1,5 @@
 name: program-hashes
-# run 3
+# run 4
 # The SHA-256 printed on a program's download page must match the file it serves.
 # This job recomputes each program's hash and rewrites whatever fingerprint the
 # pages of that program print, so a rebuilt binary never leaves a stale hash.
@@ -49,5 +49,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "Update the SHA-256 fingerprints on the program pages" || echo "nothing to commit"
-          git pull --rebase origin main || true
-          git push || echo "push failed"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main || true
+            if git push; then echo "pushed on attempt $i"; break; fi
+            sleep 5
+          done
+          git log --oneline -1
