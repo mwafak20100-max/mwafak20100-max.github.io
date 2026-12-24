@@ -1,0 +1,61 @@
+name: program-smoke
+# Starts every Windows program in the repo on a real Windows runner and records
+# whether it stays up or crashes on launch. The report is committed to
+# .audit/program-smoke.txt so it can be read without the Actions log.
+on:
+  push:
+    paths:
+      - '.github/workflows/program-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start each program and record what happens
+        shell: pwsh
+        run: |
+          $exes = @(
+            'clickmate/ClickMate.exe','dupfinder/DupFinder.exe','jpg2pdf/JPG2PDF.exe',
+            'resizemate/ResizeMate.exe','pdfmate/PDFMate.exe','pdfslim/PdfSlim.exe',
+            'pdftarget/PdfTarget.exe','collagekit/CollageKit.exe','gridsplit/GridSplit.exe',
+            'shredmate/ShredMate.exe','sizefit/SizeFit.exe','toneclip/ToneClip.exe',
+            'imagemate/ImageMate.exe','invoicemate/InvoiceMate.exe','dupshift/DupShift.exe',
+            'audioshift/AudioShift.exe','cueshift/CueShift.exe','nameshift/NameShift.exe',
+            'pdftoimages/PdfToImages.exe','picstopdf/PicsToPdf.exe','pdfpages/PdfPages.exe',
+            'audiomate/AudioMate.exe','squeezemate/SqueezeMate.exe','videosqueeze/VideoSqueeze.exe',
+            'videotrim/VideoTrim.exe','videogif/VideoGif.exe'
+          )
+          New-Item -ItemType Directory -Force -Path .audit | Out-Null
+          $lines = @("# program-smoke run $env:GITHUB_RUN_ID")
+          foreach ($p in $exes) {
+            $name = [System.IO.Path]::GetFileNameWithoutExtension($p)
+            if (-not (Test-Path $p)) { $lines += "$name : MISSING ($p)"; continue }
+            $sha = (Get-FileHash $p -Algorithm SHA256).Hash.ToLower()
+            $size = (Get-Item $p).Length
+            try {
+              $proc = Start-Process -FilePath (Resolve-Path $p) -PassThru -ErrorAction Stop
+              Start-Sleep -Seconds 12
+              if ($proc.HasExited) {
+                $lines += "$name : EXITED on launch code=$($proc.ExitCode) size=$size sha256=$sha"
+              } else {
+                $lines += "$name : RUNNING size=$size sha256=$sha"
+                Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+              }
+            } catch {
+              $lines += "$name : FAILED $($_.Exception.Message)"
+            }
+          }
+          $lines | Set-Content -Encoding utf8 .audit/program-smoke.txt
+          Get-Content .audit/program-smoke.txt
+      - name: Commit the report
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .audit/program-smoke.txt
+          git commit -m "Program smoke test report" || echo "nothing to commit"
+          git push
