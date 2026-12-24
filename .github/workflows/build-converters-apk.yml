@@ -2,13 +2,6 @@ name: build-converters-apk
 # Build 1.0.5, verify the exact APK on Android 11, and publish only that tested artifact.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'android-converters/**'
-      - 'assets/pdf-to-word.js'
-      - 'assets/word-to-pdf.js'
-      - 'scripts/converters_android_smoke.py'
-      - '.github/workflows/build-converters-apk.yml'
 permissions:
   contents: read
 
