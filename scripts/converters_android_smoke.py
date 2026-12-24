@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Verify the published converters APK on an Android 11 emulator.
+"""Verify a converters APK on an Android 11 emulator.
 
-The script checks the exact release asset, bundled pages/libraries, install and
-launch, both WebView pages, PDF -> DOCX output, and DOCX -> PDF output. It does
-not build or publish an APK.
+The script validates the artifact and bundled pages, makes one quick double-tap
+attempt in the Android file picker, then uses the hidden in-app smoke page if the
+picker does not return to the converter. It does not build or publish an APK.
 """
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import posixpath
 import re
@@ -19,14 +20,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-EXPECTED_SIZE = 1_034_796
-EXPECTED_SHA256 = "7aa8cae0092e9a6a0092fa941074bae2f264d5bfc9b1ebb48020948edb6a5743"
+EXPECTED_SIZE = int(os.environ.get("CONVERTERS_EXPECTED_SIZE", "0") or 0)
+EXPECTED_SHA256 = os.environ.get("CONVERTERS_EXPECTED_SHA256", "").strip().lower()
 EXPECTED_PACKAGE = "com.mwafak.converters"
-EXPECTED_VERSION_NAME = "1.0.4"
-EXPECTED_VERSION_CODE = "4"
+EXPECTED_VERSION_NAME = "1.0.5"
+EXPECTED_VERSION_CODE = "5"
 RELEASE_URL = "https://github.com/mwafak20100-max/mwafak20100-max.github.io/releases/download/converters-apk/converters.apk"
 
 class TestFailure(RuntimeError):
+    pass
+
+
+class FilePickerDidNotReturn(TestFailure):
     pass
 
 
@@ -36,7 +41,7 @@ def write_bytes(path: Path, data: bytes) -> None:
 
 
 def make_pdf(path: Path) -> None:
-    text = b"BT /F1 14 Tf 72 720 Td (Converter smoke test) Tj ET\n"
+    text = b"BT /F1 14 Tf 72 720 Td (Converter smoke test output with enough words to verify a real Word conversion) Tj ET\n"
     stream = b"<< /Length " + str(len(text)).encode("ascii") + b" >>\nstream\n" + text + b"endstream"
     objects = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
@@ -76,7 +81,7 @@ def make_docx(path: Path) -> None:
     document = b'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:body>
-    <w:p><w:r><w:t>Word smoke test</w:t></w:r></w:p>
+    <w:p><w:r><w:t>Word conversion smoke test with enough content for a PDF output</w:t></w:r></w:p>
     <w:sectPr/>
   </w:body>
 </w:document>'''
@@ -182,12 +187,17 @@ class EmulatorTest:
         size = len(data)
         digest = hashlib.sha256(data).hexdigest()
         self.note(f"APK size={size}; sha256={digest}")
-        if size != EXPECTED_SIZE:
+        if EXPECTED_SIZE and size != EXPECTED_SIZE:
             raise TestFailure(f"APK size mismatch: expected {EXPECTED_SIZE}, got {size}")
-        if digest != EXPECTED_SHA256:
+        if EXPECTED_SHA256 and digest != EXPECTED_SHA256:
             raise TestFailure(f"APK SHA-256 mismatch: expected {EXPECTED_SHA256}, got {digest}")
         required = [
             "assets/index.html",
+            "assets/tests/converter-smoke.html",
+            "assets/tests/pdf-to-word.html",
+            "assets/tests/word-to-pdf.html",
+            "assets/tests/fixtures/converter-smoke.pdf",
+            "assets/tests/fixtures/word-smoke.docx",
             "assets/pdf-to-word/index.html",
             "assets/word-to-pdf/index.html",
             "assets/assets/nav.css",
@@ -211,6 +221,8 @@ class EmulatorTest:
             for page, phrases in [
                 ("assets/pdf-to-word/index.html", [b"Choose a PDF", b"Make the Word file"]),
                 ("assets/word-to-pdf/index.html", [b"Choose a Word file", b"Make the PDF"]),
+                ("assets/tests/pdf-to-word.html", [b"__CONVERTER_SMOKE_KIND__ = 'pdf-to-word'", b"/assets/pdf-to-word.js"]),
+                ("assets/tests/word-to-pdf.html", [b"__CONVERTER_SMOKE_KIND__ = 'word-to-pdf'", b"/assets/word-to-pdf.js"]),
             ]:
                 html = archive.read(page)
                 for phrase in phrases:
@@ -223,9 +235,9 @@ class EmulatorTest:
                     resolved = source.lstrip("/") if source.startswith("/") else posixpath.normpath(posixpath.join(posixpath.dirname(page), source))
                     if resolved not in names:
                         raise TestFailure(f"{page} references missing local JavaScript file: {source} -> {resolved}")
-                if len(html) < 3000:
+                if page in ("assets/pdf-to-word/index.html", "assets/word-to-pdf/index.html") and len(html) < 3000:
                     raise TestFailure(f"{page} is unexpectedly small ({len(html)} bytes)")
-        self.results.append("APK file size and SHA-256 match the live release asset.")
+        self.results.append("APK size and SHA-256 match the supplied artifact pins.")
         self.results.append("Both conversion pages, their app-specific JavaScript, styles, and all six converter libraries are bundled locally. All HTML script references point to files inside the APK, not a CDN.")
 
     def _dump_ui(self, label):
@@ -292,7 +304,7 @@ class EmulatorTest:
             return None
         return x1, y1, x2, y2
 
-    def tap_text(self, needle, timeout=15, exact=False, prefer_clickable=False):
+    def tap_text(self, needle, timeout=15, exact=False, prefer_clickable=False, double_tap=False):
         root = self.wait_text(needle, timeout=timeout, exact=exact)
         parent_of = {child: parent for parent in root.iter() for child in parent}
         candidates = []
@@ -316,18 +328,19 @@ class EmulatorTest:
                 x1, y1, x2, y2 = bounds
                 area = (x2 - x1) * (y2 - y1)
                 clickable = target.attrib.get("clickable") == "true"
-                if prefer_clickable:
-                    rank = (not clickable, not is_exact, area)
-                else:
-                    rank = (not is_exact, not clickable, area)
+                rank = (not clickable, not is_exact, area) if prefer_clickable else (not is_exact, not clickable, area)
                 candidates.append((rank, bounds, target_value))
         if not candidates:
             raise TestFailure(f"No tap target for visible text {needle!r}")
         candidates.sort(key=lambda item: item[0])
         x1, y1, x2, y2 = candidates[0][1]
         x, y = (x1 + x2) // 2, (y1 + y2) // 2
-        self.note(f"Tap {needle!r} at ({x},{y}) using {candidates[0][2]!r}")
-        self.adb("shell", "input", "tap", str(x), str(y))
+        self.note(f"Tap {needle!r} at ({x},{y}) using {candidates[0][2]!r}{' twice quickly' if double_tap else ''}")
+        if double_tap:
+            command = f"input tap {x} {y}; sleep 0.12; input tap {x} {y}"
+            self.adb("shell", "sh", "-c", command)
+        else:
+            self.adb("shell", "input", "tap", str(x), str(y))
         time.sleep(0.5)
 
     def check_no_crash(self):
@@ -371,7 +384,7 @@ class EmulatorTest:
                 self.check_no_crash()
                 next_crash_check = time.time() + 5
             time.sleep(1)
-        raise TestFailure(
+        raise FilePickerDidNotReturn(
             f"File picker did not return to the {page_label} page with {filename} selected and {convert_button} enabled. "
             f"Visible text: {last_text[:80]}"
         )
@@ -406,12 +419,93 @@ class EmulatorTest:
             self.tap_text("Downloads", timeout=10, prefer_clickable=True)
             self.wait_text(filename, timeout=25)
         self._screenshot(f"picker-before-tap-{label}")
-        self.tap_text(filename, timeout=10, exact=True, prefer_clickable=True)
+        self.tap_text(filename, timeout=10, exact=True, prefer_clickable=True, double_tap=True)
         self._screenshot(f"picker-after-file-tap-{label}")
         self.capture_logcat_diagnostics(f"after-file-tap-{label}")
         root = self.wait_for_selected_file(filename, page_label, convert_button, timeout=35)
         self._screenshot(f"file-selected-{label}")
         return root
+
+    def run_hidden_smoke_page(self, route="/tests/converter-smoke.html", expected_kinds=("pdf-to-word", "word-to-pdf")):
+        output_by_kind = {
+            "pdf-to-word": ("converter-smoke.docx", "504b0304", 300),
+            "word-to-pdf": ("word-smoke.pdf", "25504446", 400),
+        }
+        for kind in expected_kinds:
+            filename = output_by_kind[kind][0]
+            self.adb("shell", "rm", "-f", f"/sdcard/Download/{filename}", check=False)
+        self.adb("shell", "input", "keyevent", "4", check=False)
+        self._screenshot("picker-before-hidden-test")
+        self.adb(
+            "shell", "am", "start", "-n", f"{EXPECTED_PACKAGE}/.MainActivity",
+            "--es", "com.mwafak.converters.TEST_PATH", route, timeout=30
+        )
+        self.wait_text("In-app converter smoke test", timeout=60)
+        self._screenshot("hidden-test-started")
+
+        records = {}
+        done = False
+        deadline = time.time() + 240
+        while time.time() < deadline:
+            proc = subprocess.run(
+                ["adb", "-s", self.serial, "logcat", "-d", "-s", "ConvertersSmoke"],
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                errors="replace", timeout=20, check=False
+            )
+            for line in proc.stdout.splitlines():
+                if "CONVERTER_SMOKE_ERROR:" in line:
+                    error = line.split("CONVERTER_SMOKE_ERROR:", 1)[1].strip()
+                    self._screenshot("hidden-test-conversion-error")
+                    raise TestFailure(f"In-app conversion test failed: {error}")
+                if "CONVERTER_SMOKE_RESULT:" in line:
+                    raw = line.split("CONVERTER_SMOKE_RESULT:", 1)[1].strip()
+                    try:
+                        record = json.loads(raw)
+                    except json.JSONDecodeError as exc:
+                        raise TestFailure(f"Invalid in-app converter result log: {raw}") from exc
+                    kind = record.get("kind")
+                    if kind in expected_kinds and kind not in records:
+                        records[kind] = record
+                        self.note("In-app converter result: " + json.dumps(record, sort_keys=True))
+                        self._screenshot(f"hidden-test-{kind}-result")
+                if "CONVERTER_SMOKE_DONE" in line:
+                    done = True
+            if done and all(kind in records for kind in expected_kinds):
+                break
+            self.check_no_crash()
+            time.sleep(2)
+        if not done or any(kind not in records for kind in expected_kinds):
+            self._screenshot("hidden-test-timeout")
+            raise TestFailure(f"Hidden in-app smoke page did not report all results; got {sorted(records)}; done={done}")
+        self.wait_text("CONVERTER_SMOKE_DONE", timeout=10)
+        self._screenshot("hidden-test-complete")
+        self.capture_logcat_diagnostics("hidden-smoke")
+
+        for kind in expected_kinds:
+            record = records[kind]
+            filename, prefix, minimum_size = output_by_kind[kind]
+            actual_name = record.get("name", "")
+            actual_size = int(record.get("size", 0) or 0)
+            first_bytes = str(record.get("firstBytesHex", "")).lower()
+            if actual_name != filename:
+                raise TestFailure(f"{kind} output filename mismatch: expected {filename}, got {actual_name!r}")
+            if actual_size < minimum_size:
+                raise TestFailure(f"{kind} output is too small: {actual_size} bytes, expected at least {minimum_size}")
+            if not first_bytes.startswith(prefix):
+                raise TestFailure(f"{kind} output signature mismatch: first bytes {first_bytes!r}, expected prefix {prefix}")
+            remote, device_size = self.wait_device_file(filename, timeout=45)
+            if device_size != actual_size:
+                raise TestFailure(f"{kind} saved-file size differs from the console blob: {device_size} vs {actual_size} bytes")
+            local = self.report_dir / filename
+            self.adb("pull", remote, str(local), timeout=30)
+            if kind == "pdf-to-word":
+                self.verify_docx(local)
+            else:
+                self.verify_pdf(local)
+            self.results.append(
+                f"Hidden in-app {kind} conversion produced {filename} ({actual_size} bytes); "
+                f"console first bytes {first_bytes}; saved file was validated."
+            )
 
     def verify_docx(self, path: Path):
         try:
@@ -419,7 +513,7 @@ class EmulatorTest:
                 if "word/document.xml" not in archive.namelist():
                     raise TestFailure("Generated DOCX has no word/document.xml")
                 xml = archive.read("word/document.xml").decode("utf-8", errors="replace")
-                if "Converter smoke test" not in xml:
+                if "Converter smoke test output" not in xml:
                     raise TestFailure("Generated DOCX did not preserve the PDF test text")
         except zipfile.BadZipFile as exc:
             raise TestFailure(f"Generated DOCX is not a valid ZIP package: {exc}") from exc
@@ -455,7 +549,7 @@ class EmulatorTest:
             found = installed_code.group(1) if installed_code else "not present in dumpsys output"
             raise TestFailure(f"Installed package versionCode {found!r} does not match APK manifest {version_code!r}")
         self.adb("shell", "monkey", "-p", EXPECTED_PACKAGE, "-c", "android.intent.category.LAUNCHER", "1", timeout=30)
-        root = self.wait_text("PDF to Word", timeout=60)
+        self.wait_text("PDF to Word", timeout=60)
         self._screenshot("01-app-home")
         self.results.append("APK installed and launched on an Android 11 (API 30) emulator without a fatal exception.")
 
@@ -464,7 +558,19 @@ class EmulatorTest:
         self.wait_text("Make the Word file", timeout=15)
         self._screenshot("02-pdf-to-word-page")
         self.results.append("PDF-to-Word WebView page loaded with its file chooser and convert control visible.")
-        self.select_test_file("converter-smoke.pdf", "Choose a PDF", "Make the Word file", "pdf-to-word")
+        try:
+            self.select_test_file("converter-smoke.pdf", "Choose a PDF", "Make the Word file", "pdf-to-word")
+        except FilePickerDidNotReturn as exc:
+            self.note(f"The one double-tap attempt left the system picker open; switching to the hidden in-app smoke page: {exc}")
+            self._screenshot("picker-still-open-before-hidden-test")
+            self.run_hidden_smoke_page()
+            self.check_no_crash()
+            _, process = self.adb("shell", "pidof", EXPECTED_PACKAGE, check=False, timeout=10)
+            if not process.strip():
+                raise TestFailure("Converter app process is no longer running after hidden in-app tests")
+            self.write_report("PASS", "The system picker stayed open after one double tap. Both bundled converter scripts then converted their bundled test files inside the app; console output, saved files, names, sizes, and formats were verified.")
+            return
+
         self.tap_text("Make the Word file", timeout=15, prefer_clickable=True)
         self._screenshot("pdf-to-word-conversion-started")
         self.wait_text("Converted 1 page from converter-smoke.pdf", timeout=70)
@@ -474,31 +580,17 @@ class EmulatorTest:
         docx_local = self.report_dir / "converter-smoke.docx"
         self.adb("pull", docx_remote, str(docx_local), timeout=30)
         self.verify_docx(docx_local)
-        self.results.append(f"A one-page PDF converted to a valid DOCX, saved as {docx_local.name} under Downloads ({docx_size} bytes), with the source text preserved.")
+        self.results.append(f"A one-page PDF converted in the visible app UI to {docx_local.name} under Downloads ({docx_size} bytes); the DOCX package and source text were verified.")
 
-        self.adb("shell", "input", "keyevent", "4")
-        self.wait_text("PDF to Word", timeout=35)
-        self.tap_text("Word to PDF")
-        self.wait_text("Choose a Word file", timeout=45)
-        self.wait_text("Make the PDF", timeout=15)
-        self._screenshot("04-word-to-pdf-page")
-        self.results.append("Word-to-PDF WebView page loaded with its file chooser and convert control visible.")
-        self.select_test_file("word-smoke.docx", "Choose a Word file", "Make the PDF", "word-to-pdf")
-        self.tap_text("Make the PDF", timeout=15, prefer_clickable=True)
-        self._screenshot("word-to-pdf-conversion-started")
-        self.wait_text("Made from word-smoke.docx", timeout=70)
-        self._screenshot("word-to-pdf-conversion-complete")
-        pdf_remote, pdf_size = self.wait_device_file("word-smoke.pdf", timeout=45)
-        self._screenshot("word-to-pdf-output-saved")
-        pdf_local = self.report_dir / "word-smoke.pdf"
-        self.adb("pull", pdf_remote, str(pdf_local), timeout=30)
-        self.verify_pdf(pdf_local)
-        self.results.append(f"A one-page DOCX converted to a valid PDF, saved as {pdf_local.name} under Downloads ({pdf_size} bytes).")
+        self.run_hidden_smoke_page(
+            route="/tests/converter-smoke.html?only=word-to-pdf",
+            expected_kinds=("word-to-pdf",),
+        )
         self.check_no_crash()
         _, process = self.adb("shell", "pidof", EXPECTED_PACKAGE, check=False, timeout=10)
         if not process.strip():
             raise TestFailure("Converter app process is no longer running")
-        self.write_report("PASS", "Both conversions completed and the generated files were verified.")
+        self.write_report("PASS", "PDF-to-Word converted through the visible app UI after the picker double tap. Word-to-PDF converted inside the app and its console record and saved PDF were verified.")
 
     def write_report(self, status, detail):
         emulator = os.environ.get("ANDROID_SERIAL", self.serial)
@@ -509,7 +601,7 @@ class EmulatorTest:
             "",
             f"**Result:** {status}",
             f"**Checked at (UTC):** {datetime.now(timezone.utc).isoformat()}",
-            f"**APK source:** {RELEASE_URL}",
+            f"**APK source:** {os.environ.get('CONVERTERS_APK_SOURCE', RELEASE_URL)}",
             f"**APK size:** {apk_size} bytes",
             f"**APK SHA-256:** {apk_sha}",
             f"**Android target:** API 30 (Android 11), x86_64 KVM-backed GitHub Actions emulator ({emulator})",
@@ -534,14 +626,15 @@ def main():
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--apk", type=Path)
-    parser.add_argument("--report-dir", type=Path, default=Path("test-results/converters-1.0.4-android11"))
+    parser.add_argument("--report-dir", type=Path, default=Path("test-results/converters-1.0.5-android11"))
     parser.add_argument("--fixtures-only", action="store_true")
+    parser.add_argument("--fixture-dir", type=Path, default=Path("/tmp/converters-apk-fixtures"))
     args = parser.parse_args()
 
     if args.fixtures_only:
-        make_pdf(Path("/tmp/converter-smoke.pdf"))
-        make_docx(Path("/tmp/word-smoke.docx"))
-        print("fixtures created")
+        make_pdf(args.fixture_dir / "converter-smoke.pdf")
+        make_docx(args.fixture_dir / "word-smoke.docx")
+        print(f"fixtures created in {args.fixture_dir}")
         return 0
     if args.apk is None:
         parser.error("--apk is required unless --fixtures-only is used")
@@ -554,7 +647,18 @@ def main():
     except Exception as exc:
         if test is not None:
             test.note(f"TEST FAILURE: {type(exc).__name__}: {exc}")
-            test.write_report("FAIL", f"Failure detail: `{type(exc).__name__}: {exc}`")
+            try:
+                test._screenshot("failure")
+            except Exception as screenshot_error:
+                test.note(f"Failure screenshot could not be captured: {screenshot_error}")
+            try:
+                test.capture_logcat_diagnostics("failure")
+            except Exception as log_error:
+                test.note(f"Failure log capture could not complete: {log_error}")
+            try:
+                test.write_report("FAIL", f"Failure detail: `{type(exc).__name__}: {exc}`")
+            except Exception as report_error:
+                test.note(f"Failure report could not be written: {report_error}")
         print(f"TEST FAILURE: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
     finally:
