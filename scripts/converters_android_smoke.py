@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -21,6 +22,8 @@ from xml.etree import ElementTree as ET
 EXPECTED_SIZE = 1_022_360
 EXPECTED_SHA256 = "41636a8d395f27c9b3354e7aaeef9165c6d39245391ef3ebdf093a7c34f20538"
 EXPECTED_PACKAGE = "com.mwafak.converters"
+EXPECTED_VERSION_NAME = "1.0.4"
+EXPECTED_VERSION_CODE = "4"
 RELEASE_URL = "https://github.com/mwafak20100-max/mwafak20100-max.github.io/releases/download/converters-apk/converters.apk"
 
 class TestFailure(RuntimeError):
@@ -167,6 +170,8 @@ class EmulatorTest:
         if not version_name or not version_code:
             raise TestFailure("apkanalyzer returned an empty APK versionName or versionCode")
         self.note(f"APK manifest versionName={version_name}; versionCode={version_code}")
+        if version_name != EXPECTED_VERSION_NAME or version_code != EXPECTED_VERSION_CODE:
+            raise TestFailure(f"Expected APK manifest versionName={EXPECTED_VERSION_NAME}, versionCode={EXPECTED_VERSION_CODE}; got versionName={version_name}, versionCode={version_code}")
         self.results.append(f"APK manifest versionName is {version_name}; versionCode is {version_code} (read from this exact APK).")
         return version_name, version_code
 
@@ -185,6 +190,9 @@ class EmulatorTest:
             "assets/index.html",
             "assets/pdf-to-word/index.html",
             "assets/word-to-pdf/index.html",
+            "assets/assets/nav.css",
+            "assets/assets/pdf-to-word.js",
+            "assets/assets/word-to-pdf.js",
             "assets/assets/vendor/docx.umd.js",
             "assets/assets/vendor/mammoth.browser.min.js",
             "assets/assets/vendor/jspdf.umd.min.js",
@@ -208,10 +216,17 @@ class EmulatorTest:
                 for phrase in phrases:
                     if phrase not in html:
                         raise TestFailure(f"{page} is missing visible text {phrase.decode('ascii')}")
+                for src in re.findall(rb'<script\b[^>]*\bsrc=[\"\']([^\"\']+)', html, re.I):
+                    source = src.decode("utf-8", errors="replace")
+                    if source.startswith(("http://", "https://", "//")):
+                        raise TestFailure(f"{page} loads a remote JavaScript file: {source}")
+                    resolved = source.lstrip("/") if source.startswith("/") else posixpath.normpath(posixpath.join(posixpath.dirname(page), source))
+                    if resolved not in names:
+                        raise TestFailure(f"{page} references missing local JavaScript file: {source} -> {resolved}")
                 if len(html) < 3000:
                     raise TestFailure(f"{page} is unexpectedly small ({len(html)} bytes)")
         self.results.append("APK file size and SHA-256 match the live release asset.")
-        self.results.append("Both conversion pages and all six converter libraries are bundled in the APK.")
+        self.results.append("Both conversion pages, their app-specific JavaScript, styles, and all six converter libraries are bundled locally. All HTML script references point to files inside the APK, not a CDN.")
 
     def _dump_ui(self, label):
         remote = "/sdcard/converters-window.xml"
@@ -307,6 +322,18 @@ class EmulatorTest:
         if "FATAL EXCEPTION" in logcat and EXPECTED_PACKAGE in logcat:
             raise TestFailure("AndroidRuntime reported a fatal exception in the converter app")
 
+    def capture_logcat_diagnostics(self, label):
+        code, raw = self.adb("logcat", "-b", "all", "-d", "-v", "threadtime", check=False, timeout=60, binary=True)
+        path = self.report_dir / f"logcat-{label}.txt"
+        path.write_bytes(raw)
+        self.note(f"Full logcat saved: {path} ({len(raw)} bytes; command status {code})")
+        decoded = raw.decode("utf-8", errors="replace")
+        needles = ("chromium", "webview", "console", "javascript", "cr_webview", "onconsolemessage")
+        matching = [line for line in decoded.splitlines() if any(needle in line.lower() for needle in needles)]
+        console_path = self.report_dir / f"webview-console-{label}.txt"
+        console_path.write_text("\n".join(matching) + ("\n" if matching else ""), encoding="utf-8")
+        self.note(f"WebView/console log saved: {console_path} ({len(matching)} matching lines)")
+
     def wait_device_file(self, filename, timeout=45):
         deadline = time.time() + timeout
         remote = f"/sdcard/Download/{filename}"
@@ -328,8 +355,10 @@ class EmulatorTest:
             # DocumentsUI often opens in Recent; navigate to Downloads if needed.
             self.tap_text("Downloads", timeout=10)
             self.wait_text(filename, timeout=25)
-        self._screenshot(f"picker-{filename.rsplit('.', 1)[0]}")
+        self._screenshot(f"picker-before-tap-{filename.rsplit('.', 1)[0]}")
         self.tap_text(filename, timeout=10)
+        self._screenshot(f"picker-immediately-after-tap-{filename.rsplit('.', 1)[0]}")
+        self.capture_logcat_diagnostics(f"after-file-tap-{filename.rsplit('.', 1)[0]}")
         # Some DocumentsUI builds require an explicit Open confirmation.
         root = self._dump_ui("picker-after-select")
         has_open = any(
@@ -463,7 +492,7 @@ def main():
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--apk", type=Path)
-    parser.add_argument("--report-dir", type=Path, default=Path("test-results/converters-1.0.3-android11"))
+    parser.add_argument("--report-dir", type=Path, default=Path("test-results/converters-1.0.4-android11"))
     parser.add_argument("--fixtures-only", action="store_true")
     args = parser.parse_args()
 
