@@ -173,13 +173,20 @@
     var row = document.createElement('div');
     row.className = 'row';
 
+    /* When the rebuilt file came out bigger, the original is the smaller one:
+       never offer the bigger file as a download, offer the original instead. */
+    var offer = smaller ? blob : file;
+    var offerName = smaller ? baseName(file.name) + '-smaller.pdf' : file.name;
+
     var a = document.createElement('a');
     a.className = 'btn';
-    a.href = URL.createObjectURL(blob);
-    a.download = baseName(file.name) + '-smaller.pdf';
-    a.textContent = t('Download the smaller PDF', 'نزّل الملف الأصغر');
+    a.href = URL.createObjectURL(offer);
+    a.download = offerName;
+    a.textContent = smaller
+      ? t('Download the smaller PDF', 'نزّل الملف الأصغر')
+      : t('Download the original file', 'نزّل الملف الأصلي');
     row.appendChild(a);
-    if (window.PTGate) window.PTGate.wire(a, [{ blob: blob, name: baseName(file.name) + '-smaller.pdf' }]);
+    if (window.PTGate) window.PTGate.wire(a, [{ blob: offer, name: offerName }]);
 
     var meta = document.createElement('span');
     meta.className = 'size';
@@ -198,19 +205,20 @@
       note.innerHTML = t('Done: ' + total + ' pages, built on your device.',
                          'خلص: ' + total + ' صفحة، اتعملت على جهازك.');
     } else {
-      note.innerHTML = t('This file was already tighter than a picture of its pages. ' +
-                         'Keep the original, or try a lower level. The download above is ' +
-                         'the version that was just made, and the original was not touched.',
-                         'الملف ده أصغر أصلاً من إن صفحاته تتحول صور. سيبك من الأصل، ' +
-                         'أو جرّب مستوى أقل. اللينك اللي فوق هو النسخة اللي اتعملت دلوقتي، ' +
-                         'والملف الأصلي زي ما هو.');
+      note.innerHTML = t('This file was already tighter than a picture of its pages, ' +
+                         'so the rebuilt copy came out bigger and is not offered. ' +
+                         'The original is the smaller file, and the button above downloads it ' +
+                         'unchanged. Nothing left your device.',
+                         'الملف ده أصغر أصلاً من إن صفحاته تتحول صور، فالنسخة اللي اتعملت ' +
+                         'طلعت أكبر ومش معروضة للتحميل. الأصل هو الأصغر، والزرار اللي فوق ' +
+                         'بينزّله زي ما هو. ومفيش حاجة خرجت من جهازك.');
     }
     result.appendChild(note);
 
     status.textContent = smaller
       ? t('Done. ' + saved + '% smaller.', 'خلص. أصغر بنسبة ' + saved + '٪.')
-      : t('Done, but this file is not smaller this way.',
-          'خلص، بس الملف مش أصغر بالطريقة دي.');
+      : t('The original is smaller, so that is what you get.',
+          'الأصل أصغر، فالزرار بينزّل الأصل.');
   }
 
   input.addEventListener('change', function () { addFile(input.files); input.value = ''; });
