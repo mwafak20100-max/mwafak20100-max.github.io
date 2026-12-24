@@ -1164,6 +1164,15 @@ export async function onRequest(context) {
     if (type.indexOf("text/html") === -1) return response;
     const relevantPath = staticContentPath || analyticsPath || downloadContentPath || programPath || religiousPath || sportPath || routerPath || homePath;
     let patched = await response.text();
+    /* The shared scripts were referenced with no version, so a browser could
+       keep an old copy after a change. They are pinned to the current version
+       here, before any early return, so every HTML page gets them. */
+    patched = patched.replace(/(["'])((?:[^"']*\/)?assets\/common\.js)(["'])/g, function (m, q1, src, q2) {
+      return q1 + src + "?v=2" + q2;
+    });
+    patched = patched.replace(/(["'])((?:[^"']*\/)?assets\/pdf-compress\.js)(["'])/g, function (m, q1, src, q2) {
+      return q1 + src + "?v=2" + q2;
+    });
     /* The oldest static pages still carry a beacon for a retired analytics
        token next to the live one Cloudflare injects itself, so those pages
        were counted twice. The stale copy is removed here and each page keeps
@@ -1207,15 +1216,6 @@ export async function onRequest(context) {
          page rather than hidden with CSS, and it is never added to them. */
       patched = patched.replace(/<script[^>]*\/assets\/adslot\.js[^>]*>\s*<\/script>\s*/g, "");
     } else {
-      /* The shared scripts were referenced with no version, so a browser could
-         keep an old copy after a change. They are pinned to the current version
-         here, the same way adslot.js is. */
-      patched = patched.replace(/(["'])((?:[^"']*\/)?assets\/common\.js)(["'])/g, function (m, q1, src, q2) {
-        return q1 + src + "?v=2" + q2;
-      });
-      patched = patched.replace(/(["'])((?:[^"']*\/)?assets\/pdf-compress\.js)(["'])/g, function (m, q1, src, q2) {
-        return q1 + src + "?v=2" + q2;
-      });
       patched = patched.replace(/\/assets\/adslot\.js\?v=(\d+)/g, function (m, n) {
         return parseInt(n, 10) < 32 ? "/assets/adslot.js?v=32" : m;
       });
