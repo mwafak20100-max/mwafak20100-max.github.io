@@ -1,0 +1,227 @@
+[
+ {
+  "path": "dupfinder/DupFinder.exe",
+  "old": 20480,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "jpg2pdf/JPG2PDF.exe",
+  "old": 12288,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "resizemate/ResizeMate.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "pdfmate/PDFMate.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "pdfslim/PdfSlim.exe",
+  "old": 20480,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "pdftarget/PdfTarget.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "collagekit/CollageKit.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "gridsplit/GridSplit.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "shredmate/ShredMate.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "sizefit/SizeFit.exe",
+  "old": 20480,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "toneclip/ToneClip.exe",
+  "old": 20480,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "imagemate/ImageMate.exe",
+  "old": 20480,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "invoicemate/InvoiceMate.exe",
+  "old": 20480,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "dupshift/DupShift.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "audioshift/AudioShift.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "cueshift/CueShift.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "nameshift/NameShift.exe",
+  "old": 20480,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "pdftoimages/PdfToImages.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "picstopdf/PicsToPdf.exe",
+  "old": 20480,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "pdfpages/PdfPages.exe",
+  "old": 20480,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "audiomate/AudioMate.exe",
+  "old": 20480,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "squeezemate/SqueezeMate.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "videosqueeze/VideoSqueeze.exe",
+  "old": 20480,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "videotrim/VideoTrim.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ },
+ {
+  "path": "videogif/VideoGif.exe",
+  "old": 16384,
+  "new": 1024,
+  "entry": 4416,
+  "first_section_va": 4096,
+  "warnings": [],
+  "entry_ok": true
+ }
+]
