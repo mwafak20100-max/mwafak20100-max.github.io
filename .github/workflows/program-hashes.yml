@@ -1,8 +1,8 @@
 name: program-hashes
-# run 2
-# After a program binary changes, the SHA-256 fingerprint printed on its download
-# page no longer matches the file. This job recomputes every program's hash and
-# rewrites the old fingerprint wherever it appears in the site's HTML.
+# run 3
+# The SHA-256 printed on a program's download page must match the file it serves.
+# This job recomputes each program's hash and rewrites whatever fingerprint the
+# pages of that program print, so a rebuilt binary never leaves a stale hash.
 on:
   push:
     paths:
@@ -16,50 +16,38 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
       - name: Recompute and rewrite the fingerprints
         run: |
           python3 - <<'PY'
-          import hashlib, os, re, subprocess, glob
+          import glob, hashlib, os, re
 
-          exes = sorted(glob.glob('*/*.exe'))
-          print("programs found:", len(exes))
-          mapping = {}
-          for p in exes:
-              new = hashlib.sha256(open(p, 'rb').read()).hexdigest()
-              try:
-                  old_bytes = subprocess.run(['git', 'show', 'HEAD~1:' + p],
-                                             capture_output=True, check=True).stdout
-                  old = hashlib.sha256(old_bytes).hexdigest()
-              except Exception:
-                  old = None
-              if old and old != new:
-                  mapping[old] = new
-              print("%-32s %s%s" % (p, new, "" if not old or old == new else "  (was %s)" % old))
+          HEX = re.compile(r'\b[a-f0-9]{64}\b')
+          changed = []
 
-          if not mapping:
-              print("no changed binaries; nothing to rewrite")
-              raise SystemExit(0)
-
-          changed = 0
-          for path in glob.glob('**/*.html', recursive=True):
-              s = open(path, encoding='utf-8', errors='ignore').read()
-              orig = s
-              for old, new in mapping.items():
-                  if old in s:
+          for exe in sorted(glob.glob('*/*.exe')):
+              folder = os.path.dirname(exe)
+              new = hashlib.sha256(open(exe, 'rb').read()).hexdigest()
+              pages = glob.glob(os.path.join(folder, '*.html'))
+              for page in pages:
+                  s = open(page, encoding='utf-8', errors='ignore').read()
+                  found = set(HEX.findall(s))
+                  if not found or found == {new}:
+                      continue
+                  for old in found:
                       s = s.replace(old, new)
-              if s != orig:
-                  open(path, 'w', encoding='utf-8').write(s)
-                  changed += 1
-                  print("updated", path)
-          print("files updated:", changed)
+                  open(page, 'w', encoding='utf-8').write(s)
+                  changed.append("%s (%d hash%s -> %s)" % (page, len(found), "" if len(found) == 1 else "es", new[:12]))
+              print("%-32s %s" % (exe, new))
+
+          print("pages updated:", len(changed))
+          for c in changed:
+              print("  ", c)
           PY
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Update the SHA-256 fingerprints after the program fix" || echo "nothing to commit"
+          git commit -m "Update the SHA-256 fingerprints on the program pages" || echo "nothing to commit"
           git pull --rebase origin main || true
           git push || echo "push failed"
