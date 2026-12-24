@@ -1,0 +1,53 @@
+# overlay restore run 51606471585
+AudioMate : payload restored (1326100 bytes), file now 1529876
+AudioMate : launch=RUNNING
+AudioShift : payload restored (1349680 bytes), file now 1548336
+AudioShift : launch=RUNNING
+ClickMate : no earlier version with a payload
+ClickMate : launch=RUNNING
+CollageKit : no earlier version with a payload
+CollageKit : launch=RUNNING
+CueShift : no earlier version with a payload
+CueShift : launch=RUNNING
+DupFinder : no earlier version with a payload
+DupFinder : launch=RUNNING
+DupShift : no earlier version with a payload
+DupShift : launch=RUNNING
+GridSplit : no earlier version with a payload
+GridSplit : launch=RUNNING
+ImageMate : payload restored (1635092 bytes), file now 1843988
+ImageMate : launch=RUNNING
+InvoiceMate : no earlier version with a payload
+InvoiceMate : launch=RUNNING
+JPG2PDF : no earlier version with a payload
+JPG2PDF : launch=RUNNING
+NameShift : no earlier version with a payload
+NameShift : launch=RUNNING
+PDFMate : no earlier version with a payload
+PDFMate : launch=RUNNING
+PdfPages : no earlier version with a payload
+PdfPages : launch=RUNNING
+PdfSlim : no earlier version with a payload
+PdfSlim : launch=RUNNING
+PdfTarget : no earlier version with a payload
+PdfTarget : launch=RUNNING
+PdfToImages : payload restored (3101672 bytes), file now 3301864
+PdfToImages : launch=RUNNING
+PicsToPdf : no earlier version with a payload
+PicsToPdf : launch=RUNNING
+ResizeMate : no earlier version with a payload
+ResizeMate : launch=RUNNING
+ShredMate : no earlier version with a payload
+ShredMate : launch=RUNNING
+SizeFit : no earlier version with a payload
+SizeFit : launch=RUNNING
+SqueezeMate : payload restored (1635092 bytes), file now 1842964
+SqueezeMate : launch=RUNNING
+ToneClip : no earlier version with a payload
+ToneClip : launch=RUNNING
+VideoGif : payload restored (2199900 bytes), file now 2404700
+VideoGif : launch=RUNNING
+VideoSqueeze : payload restored (2185484 bytes), file now 2390284
+VideoSqueeze : launch=RUNNING
+VideoTrim : payload restored (2185484 bytes), file now 2387212
+VideoTrim : launch=RUNNING
