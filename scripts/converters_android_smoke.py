@@ -292,28 +292,41 @@ class EmulatorTest:
             return None
         return x1, y1, x2, y2
 
-    def tap_text(self, needle, timeout=15, exact=False):
+    def tap_text(self, needle, timeout=15, exact=False, prefer_clickable=False):
         root = self.wait_text(needle, timeout=timeout, exact=exact)
+        parent_of = {child: parent for parent in root.iter() for child in parent}
         candidates = []
         for node, text, desc in self._visible(root):
             value = (text + " " + desc).strip()
             matched = value.lower() == needle.lower() if exact else needle.lower() in value.lower()
             if not matched:
                 continue
-            bounds = self._bounds(node.attrib.get("bounds"))
-            if not bounds:
-                continue
-            x1, y1, x2, y2 = bounds
-            area = (x2 - x1) * (y2 - y1)
-            clickable = node.attrib.get("clickable") == "true"
             is_exact = value.lower() == needle.lower()
-            candidates.append((not is_exact, not clickable, area, bounds, value))
+            targets = [(node, value)]
+            if prefer_clickable:
+                ancestor = parent_of.get(node)
+                while ancestor is not None:
+                    if ancestor.attrib.get("clickable") == "true":
+                        targets.append((ancestor, value))
+                    ancestor = parent_of.get(ancestor)
+            for target, target_value in targets:
+                bounds = self._bounds(target.attrib.get("bounds"))
+                if not bounds:
+                    continue
+                x1, y1, x2, y2 = bounds
+                area = (x2 - x1) * (y2 - y1)
+                clickable = target.attrib.get("clickable") == "true"
+                if prefer_clickable:
+                    rank = (not clickable, not is_exact, area)
+                else:
+                    rank = (not is_exact, not clickable, area)
+                candidates.append((rank, bounds, target_value))
         if not candidates:
             raise TestFailure(f"No tap target for visible text {needle!r}")
-        candidates.sort(key=lambda item: (item[0], item[1], item[2]))
-        x1, y1, x2, y2 = candidates[0][3]
+        candidates.sort(key=lambda item: item[0])
+        x1, y1, x2, y2 = candidates[0][1]
         x, y = (x1 + x2) // 2, (y1 + y2) // 2
-        self.note(f"Tap {needle!r} at ({x},{y}) using {candidates[0][4]!r}")
+        self.note(f"Tap {needle!r} at ({x},{y}) using {candidates[0][2]!r}")
         self.adb("shell", "input", "tap", str(x), str(y))
         time.sleep(0.5)
 
@@ -334,46 +347,71 @@ class EmulatorTest:
         console_path.write_text("\n".join(matching) + ("\n" if matching else ""), encoding="utf-8")
         self.note(f"WebView/console log saved: {console_path} ({len(matching)} matching lines)")
 
+    def wait_for_selected_file(self, filename, page_label, convert_button, timeout=35):
+        deadline = time.time() + timeout
+        last_text = []
+        next_crash_check = 0
+        picker_markers = (
+            "browse files in other apps", "recent files", "large files", "show roots",
+        )
+        while time.time() < deadline:
+            root = self._dump_ui("after-file-selection")
+            entries = list(self._visible(root))
+            last_text = [text or desc for _, text, desc in entries]
+            values = [(text + " " + desc).strip().lower() for _, text, desc in entries]
+            picker_open = any(any(marker in value for marker in picker_markers) for value in values)
+            page_visible = any(page_label.lower() in value for value in values)
+            ready_visible = any(filename.lower() in value and "ready" in value for value in values)
+            button_nodes = [node for node, text, desc in entries if convert_button.lower() in (text + " " + desc).lower()]
+            button_enabled = any(node.attrib.get("enabled", "true").lower() == "true" for node in button_nodes)
+            if page_visible and ready_visible and button_enabled and not picker_open:
+                self.note(f"File picker closed; {filename} is selected and {convert_button} is enabled.")
+                return root
+            if time.time() >= next_crash_check:
+                self.check_no_crash()
+                next_crash_check = time.time() + 5
+            time.sleep(1)
+        raise TestFailure(
+            f"File picker did not return to the {page_label} page with {filename} selected and {convert_button} enabled. "
+            f"Visible text: {last_text[:80]}"
+        )
+
     def wait_device_file(self, filename, timeout=45):
         deadline = time.time() + timeout
         remote = f"/sdcard/Download/{filename}"
         while time.time() < deadline:
             _, out = self.adb("shell", "ls", "-l", remote, check=False, timeout=10)
-            if out.strip() and "No such file" not in out and "Permission denied" not in out:
-                self.note(f"Output file exists: {remote}")
-                return remote
+            for line in out.splitlines():
+                parts = line.split()
+                if len(parts) >= 6 and parts[-1] == filename:
+                    try:
+                        size = int(parts[4])
+                    except ValueError:
+                        continue
+                    if size <= 0:
+                        raise TestFailure(f"Output file is empty: {remote}")
+                    self.note(f"Output file saved: {remote} ({size} bytes)")
+                    return remote, size
             self.check_no_crash()
             time.sleep(1)
         _, listing = self.adb("shell", "ls", "-la", "/sdcard/Download", check=False)
         raise TestFailure(f"Timed out waiting for {remote}. Downloads listing: {listing}")
 
-    def select_test_file(self, filename, page_label):
-        self.tap_text(page_label)
+    def select_test_file(self, filename, page_label, convert_button, label):
+        self.tap_text(page_label, prefer_clickable=True)
         try:
             self.wait_text(filename, timeout=18)
         except TestFailure:
             # DocumentsUI often opens in Recent; navigate to Downloads if needed.
-            self.tap_text("Downloads", timeout=10)
+            self.tap_text("Downloads", timeout=10, prefer_clickable=True)
             self.wait_text(filename, timeout=25)
-        self._screenshot(f"picker-before-tap-{filename.rsplit('.', 1)[0]}")
-        self.tap_text(filename, timeout=10)
-        self._screenshot(f"picker-immediately-after-tap-{filename.rsplit('.', 1)[0]}")
-        self.capture_logcat_diagnostics(f"after-file-tap-{filename.rsplit('.', 1)[0]}")
-        # Some DocumentsUI builds require an explicit Open confirmation.
-        root = self._dump_ui("picker-after-select")
-        has_open = any(
-            text.strip().lower() == "open" and node.attrib.get("clickable") == "true"
-            for node, text, desc in self._visible(root)
-        )
-        if has_open:
-            self.tap_text("Open", timeout=5, exact=True)
-        self.wait_text("Make the", timeout=35)
-        self.wait_text(filename, timeout=20)
-        root = self._dump_ui("after-file-selection")
-        visible = " ".join(text or desc for _, text, desc in self._visible(root))
-        if "No file yet" in visible:
-            raise TestFailure(f"File selection did not populate the converter: {filename}")
-        self.note(f"Selected test input: {filename}")
+        self._screenshot(f"picker-before-tap-{label}")
+        self.tap_text(filename, timeout=10, exact=True, prefer_clickable=True)
+        self._screenshot(f"picker-after-file-tap-{label}")
+        self.capture_logcat_diagnostics(f"after-file-tap-{label}")
+        root = self.wait_for_selected_file(filename, page_label, convert_button, timeout=35)
+        self._screenshot(f"file-selected-{label}")
+        return root
 
     def verify_docx(self, path: Path):
         try:
@@ -426,15 +464,17 @@ class EmulatorTest:
         self.wait_text("Make the Word file", timeout=15)
         self._screenshot("02-pdf-to-word-page")
         self.results.append("PDF-to-Word WebView page loaded with its file chooser and convert control visible.")
-        self.select_test_file("converter-smoke.pdf", "Choose a PDF")
-        self.tap_text("Make the Word file", timeout=15)
+        self.select_test_file("converter-smoke.pdf", "Choose a PDF", "Make the Word file", "pdf-to-word")
+        self.tap_text("Make the Word file", timeout=15, prefer_clickable=True)
+        self._screenshot("pdf-to-word-conversion-started")
         self.wait_text("Converted 1 page from converter-smoke.pdf", timeout=70)
-        self._screenshot("03-pdf-to-word-converted")
-        docx_remote = self.wait_device_file("converter-smoke.docx", timeout=45)
+        self._screenshot("pdf-to-word-conversion-complete")
+        docx_remote, docx_size = self.wait_device_file("converter-smoke.docx", timeout=45)
+        self._screenshot("pdf-to-word-output-saved")
         docx_local = self.report_dir / "converter-smoke.docx"
         self.adb("pull", docx_remote, str(docx_local), timeout=30)
         self.verify_docx(docx_local)
-        self.results.append("A one-page PDF converted to a valid DOCX, saved under Downloads, with the source text preserved.")
+        self.results.append(f"A one-page PDF converted to a valid DOCX, saved as {docx_local.name} under Downloads ({docx_size} bytes), with the source text preserved.")
 
         self.adb("shell", "input", "keyevent", "4")
         self.wait_text("PDF to Word", timeout=35)
@@ -443,15 +483,17 @@ class EmulatorTest:
         self.wait_text("Make the PDF", timeout=15)
         self._screenshot("04-word-to-pdf-page")
         self.results.append("Word-to-PDF WebView page loaded with its file chooser and convert control visible.")
-        self.select_test_file("word-smoke.docx", "Choose a Word file")
-        self.tap_text("Make the PDF", timeout=15)
+        self.select_test_file("word-smoke.docx", "Choose a Word file", "Make the PDF", "word-to-pdf")
+        self.tap_text("Make the PDF", timeout=15, prefer_clickable=True)
+        self._screenshot("word-to-pdf-conversion-started")
         self.wait_text("Made from word-smoke.docx", timeout=70)
-        self._screenshot("05-word-to-pdf-converted")
-        pdf_remote = self.wait_device_file("word-smoke.pdf", timeout=45)
+        self._screenshot("word-to-pdf-conversion-complete")
+        pdf_remote, pdf_size = self.wait_device_file("word-smoke.pdf", timeout=45)
+        self._screenshot("word-to-pdf-output-saved")
         pdf_local = self.report_dir / "word-smoke.pdf"
         self.adb("pull", pdf_remote, str(pdf_local), timeout=30)
         self.verify_pdf(pdf_local)
-        self.results.append("A one-page DOCX converted to a valid PDF, saved under Downloads.")
+        self.results.append(f"A one-page DOCX converted to a valid PDF, saved as {pdf_local.name} under Downloads ({pdf_size} bytes).")
         self.check_no_crash()
         _, process = self.adb("shell", "pidof", EXPECTED_PACKAGE, check=False, timeout=10)
         if not process.strip():
