@@ -21,7 +21,6 @@ from xml.etree import ElementTree as ET
 EXPECTED_SIZE = 1_022_360
 EXPECTED_SHA256 = "41636a8d395f27c9b3354e7aaeef9165c6d39245391ef3ebdf093a7c34f20538"
 EXPECTED_PACKAGE = "com.mwafak.converters"
-EXPECTED_VERSION = "1.0.3"
 RELEASE_URL = "https://github.com/mwafak20100-max/mwafak20100-max.github.io/releases/download/converters-apk/converters.apk"
 
 class TestFailure(RuntimeError):
@@ -143,6 +142,33 @@ class EmulatorTest:
 
     def note_static(self, message: str):
         print(message, flush=True)
+
+    def _apkanalyzer(self):
+        candidates = []
+        android_home = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
+        if android_home:
+            candidates.extend(Path(android_home).glob("cmdline-tools/*/bin/apkanalyzer"))
+        candidates.extend(Path("/usr/local/lib/android/sdk/cmdline-tools").glob("*/bin/apkanalyzer"))
+        for candidate in candidates:
+            if candidate.is_file() and os.access(candidate, os.X_OK):
+                return str(candidate)
+        from shutil import which
+        found = which("apkanalyzer")
+        if found:
+            return found
+        raise TestFailure("apkanalyzer was not found in the Android SDK")
+
+    def read_apk_manifest_version(self):
+        tool = self._apkanalyzer()
+        _, name = self._run([tool, "manifest", "version-name", self.apk], timeout=30)
+        _, code = self._run([tool, "manifest", "version-code", self.apk], timeout=30)
+        version_name = name.strip().splitlines()[-1] if name.strip() else ""
+        version_code = code.strip().splitlines()[-1] if code.strip() else ""
+        if not version_name or not version_code:
+            raise TestFailure("apkanalyzer returned an empty APK versionName or versionCode")
+        self.note(f"APK manifest versionName={version_name}; versionCode={version_code}")
+        self.results.append(f"APK manifest versionName is {version_name}; versionCode is {version_code} (read from this exact APK).")
+        return version_name, version_code
 
     def verify_apk(self):
         if not self.apk.is_file():
@@ -340,6 +366,7 @@ class EmulatorTest:
 
     def run_test(self):
         self.verify_apk()
+        version_name, version_code = self.read_apk_manifest_version()
         self.adb("wait-for-device", timeout=60)
         self.adb("shell", "mkdir", "-p", "/sdcard/Download")
         pdf_fixture = self.fixture_dir / "converter-smoke.pdf"
@@ -352,8 +379,14 @@ class EmulatorTest:
         self.adb("logcat", "-c")
         self.adb("install", "-r", str(self.apk), timeout=120)
         _, pkg = self.adb("shell", "dumpsys", "package", EXPECTED_PACKAGE, timeout=30)
-        if EXPECTED_VERSION not in pkg:
-            raise TestFailure(f"Installed package does not report version {EXPECTED_VERSION}")
+        installed_name = re.search(r"\bversionName=([^\s]+)", pkg)
+        installed_code = re.search(r"\bversionCode=(\d+)", pkg)
+        if not installed_name or installed_name.group(1) != version_name:
+            found = installed_name.group(1) if installed_name else "not present in dumpsys output"
+            raise TestFailure(f"Installed package versionName {found!r} does not match APK manifest {version_name!r}")
+        if not installed_code or installed_code.group(1) != version_code:
+            found = installed_code.group(1) if installed_code else "not present in dumpsys output"
+            raise TestFailure(f"Installed package versionCode {found!r} does not match APK manifest {version_code!r}")
         self.adb("shell", "monkey", "-p", EXPECTED_PACKAGE, "-c", "android.intent.category.LAUNCHER", "1", timeout=30)
         root = self.wait_text("PDF to Word", timeout=60)
         self._screenshot("01-app-home")
