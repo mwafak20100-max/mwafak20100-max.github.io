@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>In-app converter smoke test</title>
+  <style>
+    body { font: 16px/1.5 sans-serif; padding: 24px; color: #172033; background: #f6f7fb; }
+    h1 { font-size: 22px; }
+    .status, .result { padding: 12px; margin: 10px 0; background: white; border-radius: 8px; }
+    iframe { display: block; width: 100%; height: 460px; border: 1px solid #cbd5e1; background: white; }
+    code { word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>In-app converter smoke test</h1>
+  <p id="status" class="status">Starting the PDF-to-Word test…</p>
+  <div id="results"></div>
+  <div id="runner"></div>
+  <script>
+    (function () {
+      'use strict';
+      var allCases = [
+        { kind: 'pdf-to-word', url: '/tests/pdf-to-word.html', label: 'PDF to Word' },
+        { kind: 'word-to-pdf', url: '/tests/word-to-pdf.html', label: 'Word to PDF' }
+      ];
+      var requestedCase = new URLSearchParams(window.location.search).get('only');
+      var cases = requestedCase ? allCases.filter(function (testCase) { return testCase.kind === requestedCase; }) : allCases;
+      var index = 0;
+      var status = document.getElementById('status');
+      if (!cases.length) { status.textContent = 'FAIL: unknown test case'; console.error('CONVERTER_SMOKE_ERROR:unknown test case'); return; }
+      var results = document.getElementById('results');
+      var runner = document.getElementById('runner');
+      var frame = document.createElement('iframe');
+      runner.appendChild(frame);
+
+      function showResult(record) {
+        var row = document.createElement('p');
+        row.className = 'result';
+        row.textContent = record.kind + ': ' + record.name + ', ' + record.size + ' bytes, first bytes ' + record.firstBytesHex;
+        results.appendChild(row);
+        console.log('CONVERTER_SMOKE_RESULT:' + JSON.stringify(record));
+      }
+
+      function failCase(message) {
+        status.textContent = 'FAIL: ' + message;
+        console.error('CONVERTER_SMOKE_ERROR:' + message);
+      }
+
+      function runNext() {
+        if (index >= cases.length) {
+          status.textContent = 'CONVERTER_SMOKE_DONE';
+          console.log('CONVERTER_SMOKE_DONE');
+          return;
+        }
+        var testCase = cases[index];
+        status.textContent = 'Running ' + testCase.label + '…';
+        var settled = false;
+        var timer = window.setTimeout(function () {
+          if (!settled) failCase(testCase.label + ' timed out');
+        }, 120000);
+        function onMessage(event) {
+          if (event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+          var data = event.data;
+          if (!data || data.kind !== testCase.kind) return;
+          settled = true;
+          window.clearTimeout(timer);
+          window.removeEventListener('message', onMessage);
+          if (data.type === 'error') {
+            failCase(testCase.label + ' failed: ' + data.message);
+            return;
+          }
+          if (data.type !== 'result') return;
+          showResult(data.record);
+          index += 1;
+          window.setTimeout(runNext, 1200);
+        }
+        window.addEventListener('message', onMessage);
+        frame.src = testCase.url;
+      }
+
+      runNext();
+    })();
+  </script>
+</body>
+</html>

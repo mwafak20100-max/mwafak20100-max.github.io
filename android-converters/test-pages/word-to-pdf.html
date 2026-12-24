@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word-to-PDF in-app smoke test</title>
+  <style>body{font:16px sans-serif;padding:20px}#bar{height:8px;background:#ddd}#barfill{height:100%;width:0;background:#2877d4}</style>
+</head>
+<body>
+  <h1>Word-to-PDF smoke test</h1>
+  <div id="drop"><input id="file" type="file"><span>Choose a Word file</span></div>
+  <button id="go" type="button" disabled>Make the PDF</button>
+  <p id="status">No file yet.</p>
+  <div id="bar"><div id="barfill"></div></div>
+  <div id="result"></div>
+  <div id="render"></div>
+  <script>
+    window.__CONVERTER_SMOKE__ = true;
+    window.__CONVERTER_SMOKE_KIND__ = 'word-to-pdf';
+  </script>
+  <script src="/assets/word-to-pdf.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      function fail(message) {
+        console.error('CONVERTER_SMOKE_ERROR:' + message);
+        window.parent.postMessage({ type: 'error', kind: 'word-to-pdf', message: message }, window.location.origin);
+      }
+      fetch('/tests/fixtures/word-smoke.docx').then(function (response) {
+        if (!response.ok) throw new Error('Could not read bundled DOCX fixture: HTTP ' + response.status);
+        return response.blob();
+      }).then(function (blob) {
+        var file = new File([blob], 'word-smoke.docx', { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+        var transfer = new DataTransfer();
+        transfer.items.add(file);
+        var input = document.getElementById('file');
+        input.files = transfer.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        var button = document.getElementById('go');
+        if (button.disabled) throw new Error('Bundled DOCX did not enable the PDF conversion button');
+        button.click();
+        var started = Date.now();
+        var watch = window.setInterval(function () {
+          var status = document.getElementById('status').textContent || '';
+          var note = document.querySelector('#result .note');
+          if (note && note.textContent) {
+            window.clearInterval(watch);
+            fail(note.textContent);
+          } else if (/Something went wrong|That is not a \.docx|converter did not load/i.test(status)) {
+            window.clearInterval(watch);
+            fail(status);
+          } else if (Date.now() - started > 115000) {
+            window.clearInterval(watch);
+            fail('Word-to-PDF conversion produced no result within 115 seconds');
+          }
+        }, 250);
+      }).catch(function (error) { fail(error && error.message ? error.message : String(error)); });
+    })();
+  </script>
+</body>
+</html>
