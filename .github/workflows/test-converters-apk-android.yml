@@ -1,0 +1,96 @@
+name: test-converters-apk-android
+
+on:
+  workflow_dispatch:
+
+jobs:
+  android-11-smoke-test:
+    name: Test the published APK on Android 11
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Download the exact public release asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=/tmp/converters.apk
+          curl --fail --location --silent --show-error \
+            'https://github.com/mwafak20100-max/mwafak20100-max.github.io/releases/download/converters-apk/converters.apk' \
+            --output "$apk"
+          size=$(wc -c < "$apk" | tr -d ' ')
+          test "$size" = '1022360'
+          printf '%s  %s\n' \
+            '41636a8d395f27c9b3354e7aaeef9165c6d39245391ef3ebdf093a7c34f20538' \
+            "$apk" | sha256sum --check
+          echo "Verified public asset: $size bytes"
+
+      - name: Enable KVM for the Android emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm
+          ls -l /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install, launch, and exercise both converters
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          cores: 2
+          ram-size: 2048M
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: python3 scripts/converters_android_smoke.py --apk /tmp/converters.apk --report-dir test-results/converters-1.0.3-android11
+
+      - name: Keep the full test run and screenshots as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: converters-apk-android11-test
+          path: test-results/converters-1.0.3-android11/
+          if-no-files-found: warn
+
+  record-successful-test:
+    name: Record successful test output in the repository
+    needs: android-11-smoke-test
+    if: needs.android-11-smoke-test.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+
+      - name: Download test report and visual evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: converters-apk-android11-test
+          path: test-results/converters-1.0.3-android11
+
+      - name: Commit the successful test result
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f test-results/converters-1.0.3-android11/report.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add test-results/converters-1.0.3-android11/
+          if git diff --cached --quiet; then
+            echo 'No test-report changes to commit.'
+            exit 0
+          fi
+          git commit -m 'Record Android 11 test of converters APK 1.0.3'
+          git push origin HEAD:main
