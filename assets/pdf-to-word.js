@@ -290,7 +290,57 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   }
 
+  function reportSmokeBlob(blob, name) {
+    if (!window.__CONVERTER_SMOKE__) return;
+    blob.arrayBuffer().then(function (buffer) {
+      var bytes = new Uint8Array(buffer).subarray(0, 8);
+      var prefix = Array.prototype.map.call(bytes, function (value) {
+        return ("0" + value.toString(16)).slice(-2);
+      }).join('');
+      var record = {
+        kind: window.__CONVERTER_SMOKE_KIND__ || 'unknown',
+        name: name,
+        size: blob.size,
+        firstBytesHex: prefix
+      };
+      var reader = new FileReader();
+      reader.onload = function () {
+        var data = String(reader.result || '');
+        var comma = data.indexOf(',');
+        if (comma < 0 || !window.Android || !window.Android.save) {
+          var missing = 'Android save bridge was not available for the smoke result';
+          console.error('CONVERTER_SMOKE_ERROR:' + missing);
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'error', kind: record.kind, message: missing }, window.location.origin);
+          }
+          return;
+        }
+        window.Android.save(data.substring(comma + 1), name, blob.type || 'application/octet-stream');
+        window.__CONVERTER_SMOKE_RESULT__ = record;
+        console.log('CONVERTER_SMOKE_RESULT:' + JSON.stringify(record));
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'result', kind: record.kind, record: record }, window.location.origin);
+        }
+      };
+      reader.onerror = function () {
+        var message = 'Could not read converted output for the smoke test';
+        console.error('CONVERTER_SMOKE_ERROR:' + message);
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'error', kind: record.kind, message: message }, window.location.origin);
+        }
+      };
+      reader.readAsDataURL(blob);
+    }).catch(function (error) {
+      var message = error && error.message ? error.message : String(error);
+      console.error('CONVERTER_SMOKE_ERROR:' + message);
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'error', kind: window.__CONVERTER_SMOKE_KIND__ || 'unknown', message: message }, window.location.origin);
+      }
+    });
+  }
+
   function showDownload(blob, name, note) {
+    reportSmokeBlob(blob, name);
     resultEl.innerHTML = '';
     var a = document.createElement('a');
     a.className = 'btn';
@@ -305,7 +355,7 @@
     p.className = 'meta';
     p.textContent = note;
     resultEl.appendChild(p);
-    download(blob, name);
+    if (!window.__CONVERTER_SMOKE__) download(blob, name);
   }
 
   function fail(msg) {
