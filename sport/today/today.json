@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T23:42:12Z",
+ "generated_at": "2026-12-24T11:25:19Z",
  "date": "2026-12-24",
  "timezone": "Africa/Cairo",
  "count": 3,
@@ -20,8 +20,8 @@
   {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "Ceramica Cleopatra",
-   "away": "Al Ahly SC",
+   "home": "Suez Petrojet",
+   "away": "Modern Sport FC",
    "kickoff_utc": "2026-12-24T18:00:00Z",
    "kickoff_local": "20:00",
    "status": "not_started",
@@ -32,8 +32,8 @@
   {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "Suez Petrojet",
-   "away": "Modern Sport FC",
+   "home": "Ceramica Cleopatra",
+   "away": "Al Ahly SC",
    "kickoff_utc": "2026-12-24T18:00:00Z",
    "kickoff_local": "20:00",
    "status": "not_started",
