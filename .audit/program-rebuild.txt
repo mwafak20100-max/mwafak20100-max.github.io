@@ -1,53 +1,27 @@
-# program-rebuild run 51597995759
-AudioMate : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-AudioShift : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-ClickMate : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-CollageKit : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-CueShift : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-DupFinder : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-DupShift : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-GridSplit : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-ImageMate : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-InvoiceMate : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-JPG2PDF : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-NameShift : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-PDFMate : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-PdfPages : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-PdfSlim : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-PdfTarget : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-PdfToImages : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-PicsToPdf : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-ResizeMate : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-ShredMate : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-SizeFit : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-SqueezeMate : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-ToneClip : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-VideoGif : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-VideoSqueeze : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
-VideoTrim : REBUILD ERROR __init__(): incompatible function arguments. The following argument types are supported:
-    1. __init__(self, binary: l
+# program-rebuild run 51600686823
+AudioMate : FAILED [WinError 2] The system cannot find the file specified
+AudioShift : FAILED [WinError 2] The system cannot find the file specified
+ClickMate : FAILED [WinError 2] The system cannot find the file specified
+CollageKit : FAILED [WinError 2] The system cannot find the file specified
+CueShift : FAILED [WinError 2] The system cannot find the file specified
+DupFinder : FAILED [WinError 2] The system cannot find the file specified
+DupShift : FAILED [WinError 2] The system cannot find the file specified
+GridSplit : FAILED [WinError 2] The system cannot find the file specified
+ImageMate : FAILED [WinError 2] The system cannot find the file specified
+InvoiceMate : FAILED [WinError 2] The system cannot find the file specified
+JPG2PDF : FAILED [WinError 2] The system cannot find the file specified
+NameShift : FAILED [WinError 2] The system cannot find the file specified
+PDFMate : FAILED [WinError 2] The system cannot find the file specified
+PdfPages : FAILED [WinError 2] The system cannot find the file specified
+PdfSlim : FAILED [WinError 2] The system cannot find the file specified
+PdfTarget : FAILED [WinError 2] The system cannot find the file specified
+PdfToImages : FAILED [WinError 2] The system cannot find the file specified
+PicsToPdf : FAILED [WinError 2] The system cannot find the file specified
+ResizeMate : FAILED [WinError 2] The system cannot find the file specified
+ShredMate : FAILED [WinError 2] The system cannot find the file specified
+SizeFit : FAILED [WinError 2] The system cannot find the file specified
+SqueezeMate : FAILED [WinError 2] The system cannot find the file specified
+ToneClip : FAILED [WinError 2] The system cannot find the file specified
+VideoGif : FAILED [WinError 2] The system cannot find the file specified
+VideoSqueeze : FAILED [WinError 2] The system cannot find the file specified
+VideoTrim : FAILED [WinError 2] The system cannot find the file specified
