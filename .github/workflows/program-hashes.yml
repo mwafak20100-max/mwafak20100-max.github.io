@@ -1,4 +1,5 @@
 name: program-hashes
+# run 2
 # After a program binary changes, the SHA-256 fingerprint printed on its download
 # page no longer matches the file. This job recomputes every program's hash and
 # rewrites the old fingerprint wherever it appears in the site's HTML.
