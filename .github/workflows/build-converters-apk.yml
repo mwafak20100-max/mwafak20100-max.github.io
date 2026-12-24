@@ -121,9 +121,29 @@ jobs:
           test "$VERSION_NAME" = '1.0.4'
           test "$VERSION_CODE" = '4'
 
-      - name: Keep the verified APK available for manual release upload
+      - name: Keep the verified APK available for release upload
         uses: actions/upload-artifact@v4
         with:
           name: converters-apk-verified-1.0.4
           path: artifact/converters.apk
           retention-days: 7
+
+  publish-release:
+    needs: verify-apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download the manifest-verified APK
+        uses: actions/download-artifact@v4
+        with:
+          name: converters-apk-verified-1.0.4
+          path: artifact
+
+      - name: Replace the release APK after manifest verification
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload converters-apk artifact/converters.apk -R "$GITHUB_REPOSITORY" --clobber
+          ls -l artifact/converters.apk
