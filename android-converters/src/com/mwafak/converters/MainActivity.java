@@ -9,8 +9,10 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
+import android.webkit.ConsoleMessage;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -30,6 +32,7 @@ import java.util.ArrayList;
 public class MainActivity extends Activity {
 
     private static final int PICK_FILE = 11;
+    private static final String TEST_PATH_EXTRA = "com.mwafak.converters.TEST_PATH";
 
     private WebView web;
     private LocalServer server;
@@ -95,6 +98,16 @@ public class MainActivity extends Activity {
 
         web.setWebChromeClient(new WebChromeClient() {
             @Override
+            public boolean onConsoleMessage(ConsoleMessage message) {
+                String text = message == null ? null : message.message();
+                if (text != null && text.startsWith("CONVERTER_SMOKE_")) {
+                    Log.i("ConvertersSmoke", text);
+                    return true;
+                }
+                return super.onConsoleMessage(message);
+            }
+
+            @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> cb, WebChromeClient.FileChooserParams params) {
                 if (pending != null) pending.onReceiveValue(null);
                 pending = cb;
@@ -124,14 +137,31 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(0xFFF6F7FB);
         setContentView(web);
 
+        loadAppPage(getIntent());
+    }
+
+    private void loadAppPage(Intent intent) {
         int port = server == null ? 0 : server.getPort();
         if (port > 0) {
-            web.loadUrl("http://127.0.0.1:" + port + "/");
+            String path = "/";
+            String testPath = intent == null ? null : intent.getStringExtra(TEST_PATH_EXTRA);
+            if ("/tests/converter-smoke.html".equals(testPath)
+                    || "/tests/converter-smoke.html?only=word-to-pdf".equals(testPath)) {
+                path = testPath;
+            }
+            web.loadUrl("http://127.0.0.1:" + port + path);
         } else {
             web.loadData("<html><body style='font-family:sans-serif;padding:24px'>"
                     + "The app could not open its own pages. Close it and open it again.</body></html>",
                     "text/html; charset=utf-8", "UTF-8");
         }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (web != null) loadAppPage(intent);
     }
 
     @Override
