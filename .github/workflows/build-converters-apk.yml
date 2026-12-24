@@ -1,28 +1,23 @@
 name: build-converters-apk
-# يبني تطبيق أندرويد «PDF ↔ Word» من مجلد android-converters/، بيحطّ فيه
-# صفحتي التحويل من الموقع ومكتباتهم، وبيطلع APK على إصدار converters-apk.
-# التطبيق بيقدّم الصفحات من جوه الجهاز، فبيشتغل بدون إنترنت.
-# مفتاح التوقيع في GitHub Secrets: CONVERTERS_KEYSTORE_B64 و CONVERTERS_KS_PASS.
+# Build 1.0.5, verify the exact APK on Android 11, and publish only that tested artifact.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'android-converters/**'
-      - '.github/workflows/build-converters-apk.yml'
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Put the pages and their libraries into the app
+      - name: Put conversion pages, libraries, and the hidden smoke page into the app
+        shell: bash
         run: |
-          set -e
+          set -euo pipefail
           rm -rf android-converters/assets
           A=android-converters/assets
-          mkdir -p "$A/assets/vendor/pdfjs" "$A/assets/img"
+          mkdir -p "$A/assets/vendor/pdfjs" "$A/assets/img" "$A/tests/fixtures"
           cp -r pdf-to-word "$A/pdf-to-word"
           cp -r word-to-pdf "$A/word-to-pdf"
           cp assets/vendor/docx.umd.js assets/vendor/mammoth.browser.min.js \
@@ -31,6 +26,9 @@ jobs:
           cp assets/vendor/pdfjs/pdf.min.js assets/vendor/pdfjs/pdf.worker.min.js "$A/assets/vendor/pdfjs/"
           cp assets/nav.css "$A/assets/nav.css"
           cp assets/img/icon-64.png "$A/assets/img/icon-64.png"
+          cp android-converters/test-pages/*.html "$A/tests/"
+          python3 scripts/converters_android_smoke.py --fixtures-only --fixture-dir "$A/tests/fixtures"
+          find android-converters/assets/tests -maxdepth 3 -type f -print
 
       - name: Strip the site navigation and write the app home page
         run: |
@@ -38,8 +36,9 @@ jobs:
           find android-converters/assets -type f | wc -l
 
       - name: Make the launcher icon in every density
+        shell: bash
         run: |
-          set -e
+          set -euo pipefail
           if ! command -v convert >/dev/null 2>&1; then
             sudo apt-get update -qq
             sudo apt-get install -y -qq --no-install-recommends imagemagick >/dev/null
@@ -72,7 +71,7 @@ jobs:
           umask 077
           printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/converters-key.jks"
 
-      - name: Build the APK
+      - name: Build APK version 1.0.5
         env:
           KS_PASS: ${{ secrets.CONVERTERS_KS_PASS }}
         run: |
@@ -81,28 +80,31 @@ jobs:
           cd android-converters
           chmod +x build.sh
           KEYSTORE="$RUNNER_TEMP/converters-key.jks" KS_PASS="$KS_PASS" \
-          VERSION_CODE="4" VERSION_NAME="1.0.4" ./build.sh
+          VERSION_CODE="5" VERSION_NAME="1.0.5" ./build.sh
 
-      - name: Upload the built APK for verification
+      - name: Upload the built APK for verification and Android testing
         uses: actions/upload-artifact@v4
         with:
-          name: converters-apk-built
+          name: converters-apk-built-1.0.5
           path: android-converters/converters.apk
           retention-days: 7
 
   verify-apk:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download the build artifact
+      - name: Download the built APK artifact
         uses: actions/download-artifact@v4
         with:
-          name: converters-apk-built
+          name: converters-apk-built-1.0.5
           path: artifact
 
-      - name: Verify artifact manifest before release upload
+      - name: Verify APK manifest and bundled test assets before Android testing
         shell: bash
         run: |
           set -euo pipefail
@@ -118,29 +120,116 @@ jobs:
           VERSION_NAME=$("$ANALYZER" manifest version-name artifact/converters.apk)
           VERSION_CODE=$("$ANALYZER" manifest version-code artifact/converters.apk)
           echo "Verified artifact manifest: versionName=$VERSION_NAME; versionCode=$VERSION_CODE"
-          test "$VERSION_NAME" = '1.0.4'
-          test "$VERSION_CODE" = '4'
+          test "$VERSION_NAME" = '1.0.5'
+          test "$VERSION_CODE" = '5'
+          unzip -t artifact/converters.apk | tail -2
+          python3 - <<'PY'
+          import zipfile
+          apk = 'artifact/converters.apk'
+          required = {
+              'assets/pdf-to-word/index.html',
+              'assets/word-to-pdf/index.html',
+              'assets/assets/pdf-to-word.js',
+              'assets/assets/word-to-pdf.js',
+              'assets/tests/converter-smoke.html',
+              'assets/tests/pdf-to-word.html',
+              'assets/tests/word-to-pdf.html',
+              'assets/tests/fixtures/converter-smoke.pdf',
+              'assets/tests/fixtures/word-smoke.docx',
+          }
+          with zipfile.ZipFile(apk) as z:
+              names = set(z.namelist())
+              missing = sorted(required - names)
+              if missing:
+                  raise SystemExit('Missing APK assets: ' + ', '.join(missing))
+              index = z.read('assets/index.html').decode('utf-8', 'replace')
+              if '/tests/converter-smoke.html' in index:
+                  raise SystemExit('Hidden test page was linked from the app home page')
+          print('Verified both conversion pages/scripts and unlinked hidden smoke assets.')
+          PY
 
-      - name: Keep the verified APK available for release upload
+      - name: Keep the manifest-verified APK for the Android test and release
         uses: actions/upload-artifact@v4
         with:
-          name: converters-apk-verified-1.0.4
+          name: converters-apk-verified-1.0.5
           path: artifact/converters.apk
           retention-days: 7
 
-  publish-release:
+  android-11-test:
     needs: verify-apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the exact manifest-verified build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: converters-apk-verified-1.0.5
+          path: artifact
+
+      - name: Pin this test to the exact artifact bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          size=$(wc -c < artifact/converters.apk | tr -d ' ')
+          sha=$(sha256sum artifact/converters.apk | cut -d' ' -f1)
+          echo "CONVERTERS_EXPECTED_SIZE=$size" >> "$GITHUB_ENV"
+          echo "CONVERTERS_EXPECTED_SHA256=$sha" >> "$GITHUB_ENV"
+          echo "CONVERTERS_APK_SOURCE=verified 1.0.5 build artifact from run $GITHUB_RUN_ID" >> "$GITHUB_ENV"
+          echo "Android test input: $size bytes, SHA-256 $sha"
+
+      - name: Enable KVM for the Android emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm
+          ls -l /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Test the exact APK on Android 11
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          cores: 2
+          ram-size: 2048M
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: python3 scripts/converters_android_smoke.py --apk artifact/converters.apk --report-dir test-results/converters-1.0.5-android11
+
+      - name: Keep the test report, screenshots, and emulator logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: converters-apk-1.0.5-android11-test
+          path: test-results/converters-1.0.5-android11/
+          if-no-files-found: warn
+          retention-days: 7
+
+  publish-release:
+    needs: android-11-test
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
-      - name: Download the manifest-verified APK
+      - name: Download the same APK that passed Android 11
         uses: actions/download-artifact@v4
         with:
-          name: converters-apk-verified-1.0.4
+          name: converters-apk-verified-1.0.5
           path: artifact
 
-      - name: Replace the release APK after manifest verification
+      - name: Replace the release APK only after Android 11 passes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
