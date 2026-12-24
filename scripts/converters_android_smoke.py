@@ -19,8 +19,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-EXPECTED_SIZE = 1_022_360
-EXPECTED_SHA256 = "41636a8d395f27c9b3354e7aaeef9165c6d39245391ef3ebdf093a7c34f20538"
+EXPECTED_SIZE = 1_034_796
+EXPECTED_SHA256 = "63bbffbf50be561bd0a6884818733836db3703846a16616d6e81fc9dc900b152"
 EXPECTED_PACKAGE = "com.mwafak.converters"
 EXPECTED_VERSION_NAME = "1.0.4"
 EXPECTED_VERSION_CODE = "4"
