@@ -1157,6 +1157,9 @@ export async function onRequest(context) {
     const sportPath = /^\/sport(\/|$)/.test(path);
     /* The router guides are content pages too: same one banner under the title. */
     const routerPath = /^\/router(\/|$)/.test(path);
+    /* The gift guide is a content page like the books and the router pages,
+       so it carries the same one ad script. */
+    const giftGuidePath = /^\/gift-guide(\/|$)/.test(path);
     /* The home page carries its own static ad tag, so without this it kept
        an old ?v= of adslot.js and never got the fixes. */
     const homePath = path === "/" || path === "/en" || path === "/en/";
@@ -1219,7 +1222,7 @@ export async function onRequest(context) {
       patched = patched.replace(/\/assets\/adslot\.js\?v=(\d+)/g, function (m, n) {
         return parseInt(n, 10) < 32 ? "/assets/adslot.js?v=32" : m;
       });
-      if ((staticContentPath || sportPath || routerPath) && patched.indexOf("/assets/adslot.js") === -1) {
+      if ((staticContentPath || sportPath || routerPath || giftGuidePath) && patched.indexOf("/assets/adslot.js") === -1) {
         patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=32"></script>\n</body>');
       }
     }
