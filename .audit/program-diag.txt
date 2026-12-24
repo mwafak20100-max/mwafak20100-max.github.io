@@ -1,0 +1,78 @@
+# program-diag run 51597285982
+## clickmate/ClickMate.exe
+length=70144 first2=4d5a attrs=Archive
+zone=
+dotnet-start: RUNNING
+copy-start: RUNNING
+## dupfinder/DupFinder.exe
+length=185344 first2=4d5a attrs=Archive
+zone=
+dotnet-start: Win32Exception NativeErrorCode=193 msg=An error occurred trying to start process 'D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\dupfinder\DupFinder.exe' with working directory 'D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io'. The specified executable is not a valid application for this OS platform.
+copy-start: This command cannot be run due to the error: An error occurred trying to start process 'D:\a\_temp\DupFinder.exe' with working directory 'D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io'. The specified executable is not a valid application for this OS platform.
+## pdfmate/PDFMate.exe
+length=224768 first2=4d5a attrs=Archive
+zone=
+dotnet-start: Win32Exception NativeErrorCode=193 msg=An error occurred trying to start process 'D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\pdfmate\PDFMate.exe' with working directory 'D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io'. The specified executable is not a valid application for this OS platform.
+copy-start: This command cannot be run due to the error: An error occurred trying to start process 'D:\a\_temp\PDFMate.exe' with working directory 'D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io'. The specified executable is not a valid application for this OS platform.
+## clickmate/ClickMate.exe
+  machine 0x8664 chars 0x22e magic 0x20b subsys 2 dllchars 0x160
+  entry 0x13d0 imagebase 0x140000000 sizeofimage 0x1e000 sizeofheaders 0x400 checksum 0x191ff
+  warnings []
+  datadirs [(1, '0x16000', 6156), (2, '0x19000', 15560), (3, '0xd000', 864), (5, '0x1d000', 320), (9, '0xc300', 40), (12, '0x16638', 1272)]
+   import b'GDI32.dll'
+   import b'KERNEL32.dll'
+   import b'api-ms-win-crt-convert-l1-1-0.dll'
+   import b'api-ms-win-crt-environment-l1-1-0.dll'
+   import b'api-ms-win-crt-filesystem-l1-1-0.dll'
+   import b'api-ms-win-crt-heap-l1-1-0.dll'
+   import b'api-ms-win-crt-locale-l1-1-0.dll'
+   import b'api-ms-win-crt-math-l1-1-0.dll'
+   import b'api-ms-win-crt-private-l1-1-0.dll'
+   import b'api-ms-win-crt-runtime-l1-1-0.dll'
+   import b'api-ms-win-crt-stdio-l1-1-0.dll'
+   import b'api-ms-win-crt-string-l1-1-0.dll'
+   import b'api-ms-win-crt-time-l1-1-0.dll'
+   import b'SHELL32.dll'
+   import b'USER32.dll'
+## dupfinder/DupFinder.exe
+  machine 0x8664 chars 0x22 magic 0x20b subsys 2 dllchars 0x8160
+  entry 0x1140 imagebase 0x400000 sizeofimage 0x35000 sizeofheaders 0x400 checksum 0x0
+  warnings []
+  datadirs [(1, '0x27220', 320), (2, '0x30000', 16416), (3, '0x2d000', 3048), (5, '0x2f000', 224), (6, '0x2a000', 28), (9, '0x26d60', 40), (12, '0x27710', 944)]
+   import b'COMCTL32.dll'
+   import b'SHELL32.dll'
+   import b'ole32.dll'
+   import b'GDI32.dll'
+   import b'USER32.dll'
+   import b'api-ms-win-crt-heap-l1-1-0.dll'
+   import b'api-ms-win-crt-private-l1-1-0.dll'
+   import b'api-ms-win-crt-runtime-l1-1-0.dll'
+   import b'api-ms-win-crt-stdio-l1-1-0.dll'
+   import b'api-ms-win-crt-string-l1-1-0.dll'
+   import b'api-ms-win-crt-utility-l1-1-0.dll'
+   import b'KERNEL32.dll'
+   import b'api-ms-win-crt-math-l1-1-0.dll'
+   import b'api-ms-win-crt-environment-l1-1-0.dll'
+   import b'api-ms-win-crt-time-l1-1-0.dll'
+## pdfmate/PDFMate.exe
+  machine 0x8664 chars 0x22 magic 0x20b subsys 2 dllchars 0x8160
+  entry 0x1140 imagebase 0x400000 sizeofimage 0x4d000 sizeofheaders 0x400 checksum 0x0
+  warnings []
+  datadirs [(1, '0x30860', 360), (2, '0x49000', 15428), (3, '0x46000', 3360), (5, '0x48000', 104), (6, '0x33000', 28), (9, '0x30098', 40), (12, '0x30da8', 992)]
+   import b'ole32.dll'
+   import b'COMCTL32.dll'
+   import b'SHELL32.dll'
+   import b'comdlg32.dll'
+   import b'USER32.dll'
+   import b'GDI32.dll'
+   import b'api-ms-win-crt-convert-l1-1-0.dll'
+   import b'api-ms-win-crt-filesystem-l1-1-0.dll'
+   import b'api-ms-win-crt-heap-l1-1-0.dll'
+   import b'api-ms-win-crt-private-l1-1-0.dll'
+   import b'api-ms-win-crt-runtime-l1-1-0.dll'
+   import b'api-ms-win-crt-stdio-l1-1-0.dll'
+   import b'api-ms-win-crt-string-l1-1-0.dll'
+   import b'KERNEL32.dll'
+   import b'api-ms-win-crt-math-l1-1-0.dll'
+   import b'api-ms-win-crt-environment-l1-1-0.dll'
+   import b'api-ms-win-crt-time-l1-1-0.dll'
