@@ -1,0 +1,117 @@
+name: program-final-fix
+# The 25 programs were cross-compiled with Zig and only tested under Wine. On
+# real Windows they fail to load: the PE header size is wrong, and the embedded
+# manifest makes the side-by-side loader give up (ERROR_SXS_CANT_GEN_ACTCTX).
+# This job rewrites the header with LIEF, rewrites the manifest with mt.exe,
+# starts every program on a real Windows runner, and commits the fixed binaries.
+on:
+  push:
+    paths:
+      - '.github/workflows/program-final-fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite headers and manifests, then start every program
+        shell: pwsh
+        run: |
+          python -m pip install --quiet lief
+          New-Item -ItemType Directory -Force -Path .audit, .fixwork | Out-Null
+          $mt = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Recurse -Filter mt.exe -ErrorAction SilentlyContinue |
+                Where-Object { $_.FullName -match 'x64' } | Select-Object -First 1
+          Write-Host "mt: $($mt.FullName)"
+          @'
+          <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+            <assemblyIdentity type="win32" name="App" version="1.0.0.0" processorArchitecture="amd64"/>
+            <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges>
+              <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
+            </requestedPrivileges></security></trustInfo>
+            <application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings>
+              <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+              <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">permonitorv2,permonitor</dpiAwareness>
+            </windowsSettings></application>
+          </assembly>
+          '@ | Set-Content -Encoding utf8 .fixwork/app.manifest
+          $progs = @(
+            'dupfinder/DupFinder.exe','jpg2pdf/JPG2PDF.exe','resizemate/ResizeMate.exe',
+            'pdfmate/PDFMate.exe','pdfslim/PdfSlim.exe','pdftarget/PdfTarget.exe',
+            'collagekit/CollageKit.exe','gridsplit/GridSplit.exe','shredmate/ShredMate.exe',
+            'sizefit/SizeFit.exe','toneclip/ToneClip.exe','imagemate/ImageMate.exe',
+            'invoicemate/InvoiceMate.exe','dupshift/DupShift.exe','audioshift/AudioShift.exe',
+            'cueshift/CueShift.exe','nameshift/NameShift.exe','pdftoimages/PdfToImages.exe',
+            'picstopdf/PicsToPdf.exe','pdfpages/PdfPages.exe','audiomate/AudioMate.exe',
+            'squeezemate/SqueezeMate.exe','videosqueeze/VideoSqueeze.exe',
+            'videotrim/VideoTrim.exe','videogif/VideoGif.exe'
+          )
+          $progs | Set-Content -Encoding ascii .fixwork/progs.txt
+          @'
+          import os, shutil, subprocess
+          import lief
+
+          mt = os.environ.get("MT_PATH", "")
+          lines = ["# program-final-fix run %s" % os.environ.get("GITHUB_RUN_ID", "")]
+
+          def try_start(path):
+              try:
+                  p = subprocess.Popen([path])
+              except Exception as e:
+                  return "FAILED " + str(e)[:110]
+              try:
+                  p.wait(timeout=12)
+                  return "EXITED code=%s" % p.returncode
+              except subprocess.TimeoutExpired:
+                  p.kill()
+                  return "RUNNING"
+
+          for rel in [l.strip() for l in open(".fixwork/progs.txt") if l.strip()]:
+              name = os.path.basename(rel)[:-4]
+              tmp = os.path.join(".fixwork", os.path.basename(rel))
+              try:
+                  pe = lief.PE.parse(rel)
+                  opt = pe.optional_header
+                  fh = pe.header
+                  e = pe.dos_header.addressof_new_exeheader
+                  align = opt.file_alignment
+                  want = (e + 4 + 20 + fh.sizeof_optional_header + fh.numberof_sections * 40 + align - 1) // align * align
+                  opt.sizeof_headers = want
+                  try:
+                      pe.write(tmp)
+                  except Exception:
+                      b = lief.PE.Builder(pe)
+                      b.build()
+                      b.write(tmp)
+              except Exception as ex:
+                  lines.append("%s : REBUILD ERROR %s" % (name, str(ex)[:130]))
+                  continue
+              if mt:
+                  r = subprocess.run([mt, "-nologo", "-manifest", ".fixwork/app.manifest",
+                                      "-outputresource:%s;#1" % tmp], capture_output=True, text=True)
+                  if r.returncode != 0:
+                      lines.append("%s : mt failed rc=%s %s" % (name, r.returncode, (r.stdout + r.stderr).strip()[:130]))
+                      continue
+              result = try_start(tmp)
+              lines.append("%s : %s" % (name, result))
+              if result == "RUNNING":
+                  shutil.copyfile(tmp, rel)
+
+          open(".audit/program-final-fix.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          '@ | Set-Content -Encoding utf8 .fixwork/fix.py
+          $env:MT_PATH = $mt.FullName
+          python .fixwork/fix.py
+      - name: Commit the fixed programs
+        shell: bash
+        run: |
+          rm -rf .fixwork
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rewrite the program headers and manifests so Windows loads them" || echo "nothing to commit"
+          git pull --rebase origin main || true
+          git push || echo "push failed"
