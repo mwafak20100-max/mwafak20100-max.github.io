@@ -1,45 +1,8 @@
 {
- "generated_at": "2026-12-24T21:15:33Z",
- "date": "2026-12-24",
+ "generated_at": "2026-12-24T23:26:04Z",
+ "date": "2026-12-25",
  "timezone": "Africa/Cairo",
- "count": 3,
+ "count": 0,
  "failed_leagues": [],
- "matches": [
-  {
-   "league": "local",
-   "label": "الدوري المحلي",
-   "home": "Al Ittihad Alexandria",
-   "away": "ZED FC",
-   "kickoff_utc": "2026-12-24T15:00:00Z",
-   "kickoff_local": "17:00",
-   "status": "finished",
-   "score": "",
-   "channel": "أون سبورت",
-   "page": "/sport/egyptian-league/"
-  },
-  {
-   "league": "local",
-   "label": "الدوري المحلي",
-   "home": "Ceramica Cleopatra",
-   "away": "Al Ahly SC",
-   "kickoff_utc": "2026-12-24T18:00:00Z",
-   "kickoff_local": "20:00",
-   "status": "finished",
-   "score": "",
-   "channel": "أون سبورت",
-   "page": "/sport/egyptian-league/"
-  },
-  {
-   "league": "local",
-   "label": "الدوري المحلي",
-   "home": "Suez Petrojet",
-   "away": "Modern Sport FC",
-   "kickoff_utc": "2026-12-24T18:00:00Z",
-   "kickoff_local": "20:00",
-   "status": "finished",
-   "score": "",
-   "channel": "أون سبورت",
-   "page": "/sport/egyptian-league/"
-  }
- ]
+ "matches": []
 }
