@@ -175,18 +175,20 @@
 
     /* When the rebuilt file came out bigger, the original is the smaller one:
        never offer the bigger file as a download, offer the original instead. */
-    var offer = smaller ? blob : file;
+    /* file is the picked file kept as { name, bytes, size }, not a Blob, so the
+       original has to be wrapped in a real Blob before it gets a URL. */
+    var offerBlob = smaller ? blob : new Blob([file.bytes], { type: 'application/pdf' });
     var offerName = smaller ? baseName(file.name) + '-smaller.pdf' : file.name;
 
     var a = document.createElement('a');
     a.className = 'btn';
-    a.href = URL.createObjectURL(offer);
+    a.href = URL.createObjectURL(offerBlob);
     a.download = offerName;
     a.textContent = smaller
       ? t('Download the smaller PDF', 'نزّل الملف الأصغر')
       : t('Download the original file', 'نزّل الملف الأصلي');
     row.appendChild(a);
-    if (window.PTGate) window.PTGate.wire(a, [{ blob: offer, name: offerName }]);
+    if (window.PTGate) window.PTGate.wire(a, [{ blob: offerBlob, name: offerName }]);
 
     var meta = document.createElement('span');
     meta.className = 'size';
