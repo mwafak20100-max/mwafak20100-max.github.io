@@ -1,0 +1,103 @@
+name: program-overlay-restore
+# The header/manifest repair rewrote each program with LIEF, which keeps only the
+# mapped sections and drops the payload appended after them (the compressed
+# ffmpeg / image library the audio, video and image programs unpack at run time).
+# This job puts that payload back, byte for byte, from the last version of each
+# file that still carried it, then starts every program again.
+on:
+  push:
+    paths:
+      - '.github/workflows/program-overlay-restore.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Put the payloads back and start every program
+        shell: pwsh
+        run: |
+          python -m pip install --quiet pefile
+          New-Item -ItemType Directory -Force -Path .audit, .restore | Out-Null
+          @'
+          import os, subprocess
+          import pefile
+
+          lines = ["# overlay restore run %s" % os.environ.get("GITHUB_RUN_ID", "")]
+
+          def section_end(data):
+              open(".restore/tmp.bin", "wb").write(data)
+              pe = pefile.PE(".restore/tmp.bin", fast_load=True)
+              end = max(s.PointerToRawData + s.SizeOfRawData for s in pe.sections)
+              pe.close()
+              return end
+
+          def try_start(path):
+              try:
+                  p = subprocess.Popen([path])
+              except Exception as e:
+                  return "FAILED " + str(e)[:110]
+              try:
+                  p.wait(timeout=12)
+                  return "EXITED code=%s" % p.returncode
+              except subprocess.TimeoutExpired:
+                  p.kill()
+                  return "RUNNING"
+
+          def history(path):
+              out = subprocess.run(["git", "log", "--format=%H", "--", path],
+                                   capture_output=True, text=True).stdout.split()
+              return out
+
+          exes = subprocess.run(["git", "ls-files", "*.exe"], capture_output=True, text=True).stdout.split()
+          for path in exes:
+              name = os.path.basename(path)[:-4]
+              current = open(path, "rb").read()
+              cur_end = section_end(current)
+              cur_overlay = len(current) - cur_end
+              if cur_overlay > 0:
+                  lines.append("%s : payload already present (%d bytes)" % (name, cur_overlay))
+                  lines.append("%s : launch=%s" % (name, try_start(path)))
+                  continue
+              original = None
+              for sha in history(path):
+                  blob = subprocess.run(["git", "show", "%s:%s" % (sha, path)],
+                                        capture_output=True).stdout
+                  if not blob:
+                      continue
+                  if len(blob) - section_end(blob) > 0:
+                      original = blob
+                      break
+              if original is None:
+                  lines.append("%s : no earlier version with a payload" % name)
+                  lines.append("%s : launch=%s" % (name, try_start(path)))
+                  continue
+              orig_end = section_end(original)
+              payload = original[orig_end:]
+              with open(path, "wb") as f:
+                  f.write(current + payload)
+              lines.append("%s : payload restored (%d bytes), file now %d" % (name, len(payload), len(current) + len(payload)))
+              lines.append("%s : launch=%s" % (name, try_start(path)))
+
+          open(".audit/program-overlay-restore.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          '@ | Set-Content -Encoding utf8 .restore/restore.py
+          python .restore/restore.py
+      - name: Commit
+        shell: bash
+        run: |
+          rm -rf .restore
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Put the appended payloads back into the repaired programs" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main || true
+            if git push; then echo "pushed on attempt $i"; break; fi
+            sleep 5
+          done
