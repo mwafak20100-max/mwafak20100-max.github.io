@@ -1207,6 +1207,15 @@ export async function onRequest(context) {
          page rather than hidden with CSS, and it is never added to them. */
       patched = patched.replace(/<script[^>]*\/assets\/adslot\.js[^>]*>\s*<\/script>\s*/g, "");
     } else {
+      /* The shared scripts were referenced with no version, so a browser could
+         keep an old copy after a change. They are pinned to the current version
+         here, the same way adslot.js is. */
+      patched = patched.replace(/(["'])((?:[^"']*\/)?assets\/common\.js)(["'])/g, function (m, q1, src, q2) {
+        return q1 + src + "?v=2" + q2;
+      });
+      patched = patched.replace(/(["'])((?:[^"']*\/)?assets\/pdf-compress\.js)(["'])/g, function (m, q1, src, q2) {
+        return q1 + src + "?v=2" + q2;
+      });
       patched = patched.replace(/\/assets\/adslot\.js\?v=(\d+)/g, function (m, n) {
         return parseInt(n, 10) < 32 ? "/assets/adslot.js?v=32" : m;
       });
