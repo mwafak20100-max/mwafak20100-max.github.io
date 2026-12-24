@@ -1,0 +1,39 @@
+name: program-workflow-cleanup
+# During the program repair several throwaway workflow files were added while
+# finding the cause. They are no longer needed; this removes them and keeps the
+# two that do the work (program-overlay-restore and program-hashes).
+on:
+  push:
+    paths:
+      - '.github/workflows/program-workflow-cleanup.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the throwaway workflows
+        run: |
+          for f in \
+            ".github/workflows/program-smoke (2).yml" \
+            ".github/workflows/program-smoke (3).yml" \
+            ".github/workflows/program-rebuild-headers (2).yml" \
+            ".github/workflows/program-rebuild-headers.yml" \
+            ".github/workflows/program-header-rebuild (2).yml" \
+            ".github/workflows/program-header-rebuild.yml" \
+            ".github/workflows/program-lief.yml" \
+            ".github/workflows/program-diag.yml" \
+            ".github/workflows/program-fix-and-smoke.yml" \
+            ".github/workflows/program-smoke.yml" ; do
+            if [ -f "$f" ]; then git rm -f -- "$f" && echo "removed $f"; fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove the throwaway workflows from the program repair" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main || true
+            if git push; then echo "pushed on attempt $i"; break; fi
+            sleep 5
+          done
