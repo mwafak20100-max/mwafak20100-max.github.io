@@ -1,0 +1,120 @@
+name: build-clickmate-windows
+
+# Rebuilds the Windows ClickMate from clickmate/src/clickmate.c with a version
+# resource, an application manifest and the app icon. The published 2.0 exe was
+# unsigned and had no version info, which is the usual cause of the
+# Trojan:Win32/Wacatac.B!ML false positive it picked up.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ClickMate.exe with resources
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the cross compiler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mingw-w64 imagemagick >/dev/null
+          x86_64-w64-mingw32-gcc --version | head -1
+
+      - name: Icon
+        run: |
+          mkdir -p clickmate/src
+          curl -sSL -o /tmp/ic.png https://raw.githubusercontent.com/mwafak20100-max/clickmate/main/ClickMate.apk
+          python3 - <<'PY'
+          import zipfile
+          z = zipfile.ZipFile('/tmp/ic.png')
+          best = max((n for n in z.namelist() if n.startswith('res/') and 'launcher' in n and n.endswith('.png')), key=lambda n: z.getinfo(n).file_size)
+          open('/tmp/icon.png','wb').write(z.read(best))
+          print('icon from', best)
+          PY
+          convert /tmp/icon.png -define icon:auto-resize=256,128,64,48,32,16 clickmate/src/clickmate.ico
+          ls -l clickmate/src/clickmate.ico
+
+      - name: Manifest
+        run: |
+          cat > clickmate/src/app.manifest <<'XML'
+          <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+            <assemblyIdentity type="win32" name="ClickMate" version="2.0.0.0" processorArchitecture="*"/>
+            <description>ClickMate auto clicker</description>
+            <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+              <security>
+                <requestedPrivileges>
+                  <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
+                </requestedPrivileges>
+              </security>
+            </trustInfo>
+            <application xmlns="urn:schemas-microsoft-com:asm.v3">
+              <windowsSettings>
+                <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware>
+                <longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
+              </windowsSettings>
+            </application>
+            <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+              <application>
+                <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
+                <supportedOS Id="{1f676c76-80e1-4239-95bb-83d0f6d0da78}"/>
+                <supportedOS Id="{4a2f28e3-53b9-4441-ba9c-d69d4a4a6e38}"/>
+              </application>
+            </compatibility>
+          </assembly>
+          XML
+
+      - name: Version resource
+        run: |
+          cat > clickmate/src/clickmate.rc <<'RC'
+          #include <winver.h>
+          1 ICON "clickmate.ico"
+          1 24 "app.manifest"
+          VS_VERSION_INFO VERSIONINFO
+           FILEVERSION 2,0,0,0
+           PRODUCTVERSION 2,0,0,0
+           FILEFLAGSMASK 0x3fL
+           FILEFLAGS 0x0L
+           FILEOS 0x40004L
+           FILETYPE 0x1L
+           FILESUBTYPE 0x0L
+           BEGIN
+              BLOCK "StringFileInfo"
+              BEGIN
+                 BLOCK "040904b0"
+                 BEGIN
+                    VALUE "CompanyName", "Mwafak Tools"
+                    VALUE "FileDescription", "ClickMate - portable auto clicker"
+                    VALUE "FileVersion", "2.0.0.0"
+                    VALUE "InternalName", "ClickMate"
+                    VALUE "LegalCopyright", "Copyright (C) 2026 Mwafak Tools"
+                    VALUE "OriginalFilename", "ClickMate.exe"
+                    VALUE "ProductName", "ClickMate"
+                    VALUE "ProductVersion", "2.0.0.0"
+                 END
+              END
+              BLOCK "VarFileInfo"
+              BEGIN
+                 VALUE "Translation", 0x409, 1200
+              END
+           END
+          RC
+
+      - name: Compile
+        run: |
+          cd clickmate/src
+          x86_64-w64-mingw32-windres clickmate.rc -O coff -o clickmate_res.o
+          x86_64-w64-mingw32-gcc -O2 -municode -mwindows clickmate.c clickmate_res.o -o ClickMate.exe -lcomctl32 -lshell32 -lole32 -luuid -lshlwapi
+          ls -l ClickMate.exe
+          sha256sum ClickMate.exe
+          x86_64-w64-mingw32-objdump -p ClickMate.exe | grep -A2 'ImageBase\|Subsystem' | head -10
+
+      - name: Keep the exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClickMate-windows
+          path: clickmate/src/ClickMate.exe
