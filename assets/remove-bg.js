@@ -30,6 +30,8 @@
     errBig: 'That file is over 60 MB. Save it smaller first, or use a JPG, and try again.',
     errModel: 'The model did not load, so the picture was not cut. Check your connection, then tap Try again — the model is downloaded once and kept on your device after that.',
     retry: 'Try again',
+    dlAll: 'Download all',
+    batchLeft: '{n} more to go.',
     errRun: 'Something went wrong while removing the background. Try again, or with a smaller picture.',
     needImage: 'Choose a picture first.',
     bgTransparent: 'Transparent',
@@ -65,6 +67,8 @@
     errBig: 'الملف أكبر من ٦٠ ميجا. صغّره الأول أو حوّله JPG وجرّب تاني.',
     errModel: 'الموديل ما اتحمّلش، فالصورة ما اتقصّتش. اتأكد من النت وبعدين دوس «جرّب تاني» — الموديل بيتنزّل مرة واحدة وبعدها بيتخزن على جهازك.',
     retry: 'جرّب تاني',
+    dlAll: 'نزّل الكل',
+    batchLeft: 'باقي {n}.',
     errRun: 'حصلت مشكلة وإحنا بنشيل الخلفية. جرّب تاني، أو بصورة أصغر.',
     needImage: 'اختار صورة الأول.',
     bgTransparent: 'شفافة',
@@ -141,6 +145,8 @@
     hqNote: document.getElementById('bghqnote'),
     soft: document.getElementById('bgsoft'),
     pct: document.getElementById('bgpct'),
+    list: document.getElementById('bglist'),
+    dlAll: document.getElementById('bgdlall'),
     panes: document.getElementById('bgpanes')
   };
 
@@ -157,7 +163,9 @@
     lastFile: null,     // kept so a failed load can be retried on the same picture
     retryMode: false,
     phase: '',
-    soft: 0            // 0 keeps the edge the model found
+    soft: 0,           // 0 keeps the edge the model found
+    queue: [],
+    results: []
   };
 
   /* ---------- daily limit ---------- */
@@ -554,7 +562,8 @@
 
   /* ---------- the run ---------- */
 
-  function run(file) {
+  function run(file, done) {
+    var ok = false;
     if (state.busy) return;
     if (!file) { say(t('needImage')); return; }
     if (usedToday() >= DAILY_LIMIT) {
@@ -597,6 +606,7 @@
           var mask = out[session.outputNames[0]].data;
           var cut = cutOut(small.bitmap, mask, cfg.size, small.w, small.h, input.crop);
           state.cut = cut;
+          ok = true;
           var ended = (performance && performance.now) ? performance.now() : Date.now();
           var secs = Math.max(0.1, (ended - startedAt) / 1000);
           paintAfter();
@@ -633,20 +643,87 @@
     }).then(function () {
       state.busy = false;
       progress(null);
+      if (done) done(ok ? state.cut : null, file);
     });
   }
 
   /* ---------- wiring ---------- */
 
   function takeFile(file) {
-    if (!file) return;
+    takeFiles([file]);
+  }
+
+  /* A batch is worked through one picture at a time, so a phone never holds
+     several full-size masks in memory at once. */
+  function takeFiles(files) {
+    if (!files || !files.length) return;
     if (usedToday() >= DAILY_LIMIT) { say(t('limitHit', { m: DAILY_LIMIT })); return; }
-    run(file);
+    var left = DAILY_LIMIT - usedToday(), list = [], i;
+    for (i = 0; i < files.length && list.length < left; i++) list.push(files[i]);
+    if (!list.length) { say(t('limitHit', { m: DAILY_LIMIT })); return; }
+    if (files.length > left) say(t('limitHit', { m: DAILY_LIMIT }));
+    state.results = [];
+    renderResults();
+    state.queue = list;
+    pump();
+  }
+
+  function pump() {
+    if (state.busy) return;
+    var next = state.queue.shift();
+    if (!next) { renderResults(); return; }
+    if (state.queue.length) say(t('batchLeft', { n: state.queue.length }));
+    run(next, function (cut, file) {
+      if (cut) { state.results.push({ name: (file && file.name) || 'picture', canvas: cut }); renderResults(); }
+      pump();
+    });
+  }
+
+  function saveCanvas(canvas, name) {
+    var base = (name || 'picture').replace(/\.[^.]+$/, '');
+    canvas.toBlob(function (blob) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = base + '-no-background.png';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    }, 'image/png');
+  }
+
+  function renderResults() {
+    if (!el.list) return;
+    while (el.list.firstChild) el.list.removeChild(el.list.firstChild);
+    var many = state.results.length > 1;
+    el.list.style.display = many ? 'flex' : 'none';
+    if (el.dlAll) el.dlAll.style.display = many ? '' : 'none';
+    if (el.dlAll) el.dlAll.textContent = t('dlAll');
+    if (!many) return;
+    state.results.forEach(function (r) {
+      var wrap = document.createElement('div');
+      wrap.className = 'bgitem';
+      var c = document.createElement('canvas');
+      var k = Math.min(1, 120 / r.canvas.width);
+      c.width = Math.round(r.canvas.width * k);
+      c.height = Math.round(r.canvas.height * k);
+      c.getContext('2d').drawImage(r.canvas, 0, 0, c.width, c.height);
+      var cap = document.createElement('span');
+      cap.textContent = r.name;
+      cap.title = r.name;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn alt';
+      b.textContent = t('download');
+      b.addEventListener('click', function () { saveCanvas(r.canvas, r.name); });
+      wrap.appendChild(c); wrap.appendChild(cap); wrap.appendChild(b);
+      el.list.appendChild(wrap);
+    });
   }
 
   if (el.file) {
     el.file.addEventListener('change', function () {
-      if (el.file.files && el.file.files[0]) takeFile(el.file.files[0]);
+      var files = el.file.files;
+      if (files && files.length) takeFiles(files);
       el.file.value = '';
     });
   }
@@ -666,7 +743,7 @@
     });
     el.drop.addEventListener('drop', function (e) {
       var dt = e.dataTransfer;
-      if (dt && dt.files && dt.files[0]) takeFile(dt.files[0]);
+      if (dt && dt.files && dt.files.length) takeFiles(dt.files);
     });
   }
 
@@ -695,18 +772,19 @@
     el.dl.addEventListener('click', function () {
       var c = compose();
       if (!c) return;
-      var base = (state.image && state.image.name ? state.image.name : 'picture').replace(/\.[^.]+$/, '');
-      c.toBlob(function (blob) {
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = base + '-no-background.png';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function () {
-          URL.revokeObjectURL(a.href);
-          a.remove();
-        }, 4000);
-      }, 'image/png');
+      saveCanvas(c, state.image && state.image.name ? state.image.name : 'picture');
+    });
+  }
+
+  if (el.dlAll) {
+    el.dlAll.addEventListener('click', function () {
+      var i = 0;
+      (function next() {
+        if (i >= state.results.length) return;
+        var r = state.results[i++];
+        saveCanvas(r.canvas, r.name);
+        setTimeout(next, 500);
+      })();
     });
   }
 
@@ -772,6 +850,7 @@
       if (o[0]) o[0].textContent = t('modelFast');
       if (o[1]) o[1].textContent = t('modelHq');
     }
+    if (el.dlAll) el.dlAll.textContent = t('dlAll');
     if (el.hqNote) {
       el.hqNote.textContent = t('modelNote') + (slowLink() ? ' ' + t('hintSlow') : (hasGpu() ? '' : ' ' + t('hintGpu')));
     }
