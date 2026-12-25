@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نظام كاشير ومخزون للمحل والسوبر ماركت — برنامج بيتبني على قد شغلك | مكتبة تولز</title>
-<meta name="description" content="نظام كاشير ومخزون للمحلات والسوبر ماركت: شاشة بيع، باركود، جرد ومخزون، فواتير، وبيانات عملاء. بيتبني على مراحل بسعر يبدأ من 1,200 ج.م، ومدة تسليم مكتوبة قبل الطلب.">
+<meta name="description" content="نظام كاشير ومخزون للمحلات والسوبر ماركت: شاشة بيع، باركود، جرد ومخزون، فواتير، وبيانات عملاء. بيتبني على مراحل بسعر يبدأ من 1,500 ج.م، ومدة تسليم مكتوبة قبل الطلب.">
 <link rel="icon" href="/assets/img/icon-64.png">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/nav.css?v=1">
@@ -51,6 +51,10 @@
 .wa{display:block;text-align:center;background:#0f5132;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 18px;border-radius:14px;margin:16px 0 6px}
 .wa small{display:block;font-weight:400;font-size:13px;opacity:.9;margin-top:4px}
 .note{font-size:13.5px;color:#5d6b7a;line-height:1.7}
+.price del{color:#8a94a3;font-weight:400;font-size:13.5px}
+.off{display:inline-block;background:#e8f2ec;color:#0f5132;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;margin-inline-start:6px;white-space:nowrap}
+.offnote{font-size:13px;color:#5d6b7a;margin:6px 0 0;line-height:1.7}
+
 @media (max-width:560px){.mock-body{grid-template-columns:1fr}.cart{border-left:0;border-top:1px solid #efe7d7}}
 </style>
 </head>
@@ -117,6 +121,7 @@
 </tbody>
 </table>
 </div>
+<p class="offnote">السعر المشطوب هو سعرنا بعد العرض التعريفي. العرض خصم 25% لأول عملاء، والسعر العادي هو اللي بيتطبق بعد كده.</p>
 </div>
 <p class="cap">كل صنف ليه كمية وحد أدنى، ولما الكمية تقل عن الحد بيظهر تنبيه. حركة الإضافة والصرف بتتسجل، وتقدر تصدّر الجرد Excel في أي وقت.</p>
 
@@ -141,15 +146,16 @@
 <table>
 <thead><tr><th>الجزء</th><th>السعر الابتدائي</th><th>مدة التسليم</th></tr></thead>
 <tbody>
-<tr><td><b>نظام كاشير بسيط</b></td><td class="price">يبدأ من 4,000 ج.م</td><td class="when">10 أيام</td></tr>
-<tr><td><b>باركود</b></td><td class="price">يبدأ من 1,200 ج.م</td><td class="when">3 أيام</td></tr>
-<tr><td><b>جرد ومخزون</b></td><td class="price">يبدأ من 2,500 ج.م</td><td class="when">7 أيام</td></tr>
-<tr><td><b>فواتير وطباعة</b></td><td class="price">يبدأ من 1,500 ج.م</td><td class="when">5 أيام</td></tr>
-<tr><td><b>تسجيل بيانات العملاء</b></td><td class="price">يبدأ من 1,500 ج.م</td><td class="when">5 أيام</td></tr>
-<tr><td><b>النظام كامل</b></td><td class="price">يبدأ من 7,000 ج.م</td><td class="when">15 يوم</td></tr>
+<tr><td><b>نظام كاشير بسيط</b></td><td class="price"><del>يبدأ من 8,000 ج.م</del><br>يبدأ من 6,000 ج.م <span class="off">−25%</span></td><td class="when">10 أيام</td></tr>
+<tr><td><b>باركود</b></td><td class="price"><del>يبدأ من 2,000 ج.م</del><br>يبدأ من 1,500 ج.م <span class="off">−25%</span></td><td class="when">3 أيام</td></tr>
+<tr><td><b>جرد ومخزون</b></td><td class="price"><del>يبدأ من 4,000 ج.م</del><br>يبدأ من 3,000 ج.م <span class="off">−25%</span></td><td class="when">7 أيام</td></tr>
+<tr><td><b>فواتير وطباعة</b></td><td class="price"><del>يبدأ من 2,400 ج.م</del><br>يبدأ من 1,800 ج.م <span class="off">−25%</span></td><td class="when">5 أيام</td></tr>
+<tr><td><b>تسجيل بيانات العملاء</b></td><td class="price"><del>يبدأ من 2,000 ج.م</del><br>يبدأ من 1,500 ج.م <span class="off">−25%</span></td><td class="when">5 أيام</td></tr>
+<tr><td><b>النظام كامل</b></td><td class="price"><del>يبدأ من 12,000 ج.م</del><br>يبدأ من 9,000 ج.م <span class="off">−25%</span></td><td class="when">15 يوم</td></tr>
 </tbody>
 </table>
 </div>
+<p class="offnote">السعر المشطوب هو سعرنا بعد العرض التعريفي. العرض خصم 25% لأول عملاء، والسعر العادي هو اللي بيتطبق بعد كده.</p>
 <p class="note">السعر النهائي بيتحدد بعد ما نعرف عدد الأصناف، وهل فيه باركود على المنتجات، والجهاز اللي هيشتغل عليه النظام. الاتفاق بيتم قبل أي دفع، وفيه تعديل واحد مجاني خلال 3 أيام من التسليم.</p>
 
 <h2>إيه اللي بتستلمه</h2>
