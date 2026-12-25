@@ -298,7 +298,10 @@
         downloadText(null);
         say(t('stageWasm'));
         // The quantised quality model runs on wasm; the light one can use the GPU.
-        var eps = hasGpu() ? ['webgpu', 'wasm'] : ['wasm'];
+        // The quantised quality model cannot run on WebGPU: the engine rejects
+        // its MaxPool shape (ceil mode) before the first picture. It stays on
+        // wasm; the small float model is the one that uses the graphics chip.
+        var eps = (name === 'fast' && hasGpu()) ? ['webgpu', 'wasm'] : ['wasm'];
         function make(list) {
           return ort.InferenceSession.create(buf, {
             executionProviders: list,
