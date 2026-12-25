@@ -67,7 +67,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          ASSET="quran-${VERSION_NAME:-1.1}.apk"
+          VNAME="$(grep -oE 'android:versionName="[^"]+"' android/AndroidManifest.xml | head -1 | sed -E 's/.*="([^"]+)"/\1/')"
+          ASSET="quran-${VNAME}.apk"
           gh release view quran-apk -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
             || gh release create quran-apk -R "$GITHUB_REPOSITORY" \
                  --title "تطبيق القرآن الكريم (أندرويد)" \
