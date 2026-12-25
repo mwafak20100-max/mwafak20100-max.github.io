@@ -264,6 +264,12 @@ button.btn{border:0;font:inherit;cursor:pointer}
         </select>
       </label>
     </p>
+    <p class="meta" style="margin:0 0 8px">
+      <label for="bgsoft" style="display:inline-flex;gap:8px;align-items:center">
+        <span class="en-i">Edge softness</span><span class="ar-i">نعومة الحواف</span>
+        <input type="range" id="bgsoft" min="0" max="3" step="1" value="0" aria-label="Edge softness" style="width:120px;vertical-align:middle">
+      </label>
+    </p>
     <p class="meta" id="bghqnote" style="margin:0"></p>
   </div>
 
@@ -362,7 +368,7 @@ button.btn{border:0;font:inherit;cursor:pointer}
   </footer>
 </div>
 
-<script src="../assets/remove-bg.js?v=3"></script>
+<script src="../assets/remove-bg.js?v=4"></script>
 <script>
   var btn = document.getElementById('langbtn');
   var root = document.documentElement;
