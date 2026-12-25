@@ -1110,49 +1110,10 @@ async function handleRequestList(request, url, env) {
 }
 
 
-/* ---------- temporary traffic log ------------------------------------ */
-
-/* One short-lived question: who is behind the anonymous visit cluster. The
-   visitor's IP address is never read and never written. A row keeps the time,
-   the path, the user agent, the network's AS number with its owner, and the
-   country. Remove this block, its call below, and the traffic_log table once
-   the question is answered. */
-const TRAFFIC_LOG = true;
-let trafficLogReady = null;
-
-function logTraffic(request, path, env, context) {
-  if (!TRAFFIC_LOG || !env || !env.DB) return;
-  if (path.indexOf("/assets/") === 0 || path.indexOf("/api/") === 0) return;
-  if (/\.[a-z0-9]{2,5}$/i.test(path)) return;
-  const cf = request.cf || {};
-  const ua = (request.headers.get("user-agent") || "").slice(0, 300);
-  const row = [
-    new Date().toISOString(),
-    path.slice(0, 200),
-    ua,
-    typeof cf.asn === "number" ? cf.asn : null,
-    String(cf.asOrganization || "").slice(0, 120),
-    String(cf.country || "").slice(0, 4)
-  ];
-  const job = (async () => {
-    if (!trafficLogReady) {
-      trafficLogReady = env.DB.prepare(
-        "CREATE TABLE IF NOT EXISTS traffic_log (id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, path TEXT NOT NULL, ua TEXT NOT NULL, asn INTEGER, org TEXT, country TEXT)"
-      ).run().catch((error) => { trafficLogReady = null; throw error; });
-    }
-    await trafficLogReady;
-    await env.DB.prepare(
-      "INSERT INTO traffic_log (ts, path, ua, asn, org, country) VALUES (?, ?, ?, ?, ?, ?)"
-    ).bind(row[0], row[1], row[2], row[3], row[4], row[5]).run();
-  })().catch(() => {});
-  if (context && context.waitUntil) context.waitUntil(job);
-}
-
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
   const path = url.pathname;
-  logTraffic(request, path, env, context);
 
   if (OLD_HOSTS.has(url.hostname.toLowerCase())) {
     return new Response(null, {
