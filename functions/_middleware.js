@@ -1230,12 +1230,9 @@ export async function onRequest(context) {
     if (type.indexOf("text/html") === -1) return response;
     const relevantPath = staticContentPath || analyticsPath || downloadContentPath || programPath || religiousPath || sportPath || routerPath || homePath;
     let patched = await response.text();
-    /* AdSense publisher snippet: it belongs in the head of every page. It is
-       added here, in one place, so a new page cannot miss it and the tag stays
-       identical everywhere. Ad units come later from the AdSense account. */
-    if (patched.indexOf("pagead2.googlesyndication.com") === -1 && patched.indexOf("</head>") !== -1) {
-      patched = patched.replace("</head>", '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4106676698992986" crossorigin="anonymous"></script>\n</head>');
-    }
+    /* The AdSense publisher snippet is added further down, once the ad loader
+       is settled: a page that builds no ad box does not pay for the ad code,
+       and the Quran and religious pages never get it. */
     /* The shared scripts were referenced with no version, so a browser could
        keep an old copy after a change. They are pinned to the current version
        here, before any early return, so every HTML page gets them. */
@@ -1270,6 +1267,12 @@ export async function onRequest(context) {
     if (!/^\/s\//.test(path) && !/^\/quran(\/|$)/.test(path) && patched.indexOf('id="tl-ns"') === -1) {
       patched = injectNavShare(patched);
     }
+    /* The bar is fixed at the bottom of the screen, so the last line of the
+       page must not slide under it. Pages that already carry their own copy
+       of the bar get the same room as the injected one. */
+    if (patched.indexOf('id="tl-ns"') !== -1 && patched.indexOf("padding-bottom:80px") === -1) {
+      patched = patched.replace("</body>", "<style>body{padding-bottom:80px}</style>\n</body>");
+    }
     if (!relevantPath) {
       const plainHeaders = new Headers(response.headers);
       plainHeaders.delete("content-length");
@@ -1294,6 +1297,13 @@ export async function onRequest(context) {
       if ((staticContentPath || sportPath || routerPath || giftGuidePath) && patched.indexOf("/assets/adslot.js") === -1) {
         patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=33"></script>\n</body>');
       }
+    }
+    /* AdSense publisher snippet: only on a page that actually loads the ad
+       loader, and never on the Quran or the other religious pages. Ad units
+       still come from the AdSense account and from AD_ENABLED in adslot.js. */
+    if (!religiousPath && patched.indexOf("/assets/adslot.js") !== -1 &&
+        patched.indexOf("pagead2.googlesyndication.com") === -1 && patched.indexOf("</head>") !== -1) {
+      patched = patched.replace("</head>", '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4106676698992986" crossorigin="anonymous"></script>\n</head>');
     }
     /* Cloudflare Pages injects the Web Analytics beacon on static pages, so the
        middleware only adds it to the pages this function renders itself. */

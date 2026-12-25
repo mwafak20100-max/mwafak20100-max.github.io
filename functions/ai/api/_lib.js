@@ -28,6 +28,7 @@ const SITE_HOSTS = ["tools-library.pages.dev", "mwafak-tools.pages.dev"];
 /* Two models, cheapest first. The second is only tried when the first fails
    or answers with nothing, so a model retirement does not kill the tool. */
 const MODELS = [
+  "@cf/openai/gpt-oss-20b",
   "@cf/meta/llama-3.1-8b-instruct",
   "@cf/meta/llama-3.2-3b-instruct"
 ];

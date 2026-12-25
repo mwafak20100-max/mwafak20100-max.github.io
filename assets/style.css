@@ -19,7 +19,7 @@
   .btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:10px;
        padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
   .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
-  .out{display:none}
+  .out{display:block}
   .out.on{display:block}
   table{width:100%;border-collapse:collapse;font-size:15px}
   th,td{text-align:start;padding:9px 6px;border-bottom:1px solid var(--line)}
