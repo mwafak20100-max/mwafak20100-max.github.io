@@ -92,6 +92,11 @@ html[dir="rtl"] #bgopts label{margin:0 0 10px 16px}
 #bgopts input[type=color]{width:44px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:2px;cursor:pointer}
 #bgopts input[type=file]{font-size:13.5px;max-width:190px}
 #bgactions{display:none;gap:10px;flex-wrap:wrap;margin-top:16px}
+#bglist{display:none;gap:12px;flex-wrap:wrap;margin-top:14px}
+.bgitem{display:flex;flex-direction:column;gap:6px;align-items:center;width:120px;font-size:12px;color:var(--muted)}
+.bgitem canvas{width:120px;height:auto;border:1px solid var(--line);border-radius:8px;background-color:#fff;background-image:linear-gradient(45deg,#e9edf3 25%,transparent 25%),linear-gradient(-45deg,#e9edf3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9edf3 75%),linear-gradient(-45deg,transparent 75%,#e9edf3 75%);background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0}
+.bgitem span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bgitem button{padding:6px 10px;font-size:12px}
 button.btn{border:0;font:inherit;cursor:pointer}
 </style>
 <link rel="canonical" href="https://tools-library.pages.dev/remove-background/">
@@ -224,7 +229,7 @@ button.btn{border:0;font:inherit;cursor:pointer}
     </p>
     <label class="btn" style="cursor:pointer;display:inline-block">
       <span class="en-i">Choose a picture</span><span class="ar-i">اختار صورة</span>
-      <input type="file" id="bgfile" accept="image/*" style="display:none">
+      <input type="file" id="bgfile" accept="image/*" multiple style="display:none">
     </label>
   </div>
 
@@ -277,7 +282,9 @@ button.btn{border:0;font:inherit;cursor:pointer}
   <div id="bgactions">
     <button class="btn" id="bgdl" type="button"></button>
     <button class="btn alt" id="bgagain" type="button"></button>
+    <button class="btn alt" id="bgdlall" type="button" style="display:none"></button>
   </div>
+  <div id="bglist" aria-live="polite"></div>
 </div>
 
   <main class="en">
@@ -369,7 +376,7 @@ button.btn{border:0;font:inherit;cursor:pointer}
   </footer>
 </div>
 
-<script src="../assets/remove-bg.js?v=5"></script>
+<script src="../assets/remove-bg.js?v=6"></script>
 <script>
   var btn = document.getElementById('langbtn');
   var root = document.documentElement;
