@@ -177,6 +177,7 @@
     }
 
     return run().then(function () {
+      if (!best) throw new Error('no version could be built');
       var blob = new Blob([best], { type: 'application/pdf' });
       show(blob, totalPages, { target: targetBytes, met: met });
       btn.disabled = false;

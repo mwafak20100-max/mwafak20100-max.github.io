@@ -446,6 +446,15 @@ html[dir="rtl"] .artop{display:none}
       convert(f, 0.82, 0).then(function (out) {
         box.textContent = "SELFTEST " + (out && out.size > 0 ? "OK" : "FAIL") +
           " png=" + png.size + "B jpg=" + (out ? out.size : 0) + "B";
+        var tgt = 60000;
+        decode(f).then(function (src) {
+          return fitTarget(src, tgt, 0);
+        }).then(function (b) {
+          box.textContent += " | TARGET OK " + (b && b.size <= tgt ? "OK" : "FAIL") +
+            " target=" + tgt + "B got=" + (b ? b.size : 0) + "B";
+        }).catch(function (e) {
+          box.textContent += " | TARGET FAIL " + e;
+        });
       }).catch(function (e) {
         box.textContent = "SELFTEST FAIL " + e;
       });
