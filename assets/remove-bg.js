@@ -137,6 +137,7 @@
     left: document.getElementById('bgleft'),
     quality: document.getElementById('bgquality'),
     hqNote: document.getElementById('bghqnote'),
+    soft: document.getElementById('bgsoft'),
     panes: document.getElementById('bgpanes')
   };
 
@@ -152,7 +153,8 @@
     busy: false,
     lastFile: null,     // kept so a failed load can be retried on the same picture
     retryMode: false,
-    phase: ''
+    phase: '',
+    soft: 0            // 0 keeps the edge the model found
   };
 
   /* ---------- daily limit ---------- */
@@ -266,8 +268,7 @@
       return fetchWithProgress(cfg.url, function (p) { progress(p); }).then(function (buf) {
         say(t('stageWasm'));
         // The quantised quality model runs on wasm; the light one can use the GPU.
-        var eps = ['wasm'];
-        if (name === 'fast' && hasGpu()) eps = ['webgpu', 'wasm'];
+        var eps = hasGpu() ? ['webgpu', 'wasm'] : ['wasm'];
         function make(list) {
           return ort.InferenceSession.create(buf, {
             executionProviders: list,
@@ -373,6 +374,85 @@
     }
   }
 
+  /* ---------- edge refinement ---------- */
+
+  /* Separable box mean over a Float32 plane. Two running sums, so the cost
+     does not grow with the radius. */
+  function boxMean(src, w, h, r) {
+    var tmp = new Float32Array(w * h), out = new Float32Array(w * h);
+    var k = 2 * r + 1, inv = 1 / k, x, y, sum, j;
+    for (y = 0; y < h; y++) {
+      var row = y * w;
+      sum = 0;
+      for (x = -r; x <= r; x++) sum += src[row + (x < 0 ? 0 : (x > w - 1 ? w - 1 : x))];
+      for (x = 0; x < w; x++) {
+        tmp[row + x] = sum * inv;
+        var xa = x + r + 1; if (xa > w - 1) xa = w - 1;
+        var xs = x - r; if (xs < 0) xs = 0;
+        sum += src[row + xa] - src[row + xs];
+      }
+    }
+    for (x = 0; x < w; x++) {
+      sum = 0;
+      for (j = -r; j <= r; j++) sum += tmp[(j < 0 ? 0 : (j > h - 1 ? h - 1 : j)) * w + x];
+      for (y = 0; y < h; y++) {
+        out[y * w + x] = sum * inv;
+        var ya = y + r + 1; if (ya > h - 1) ya = h - 1;
+        var ys = y - r; if (ys < 0) ys = 0;
+        sum += tmp[ya * w + x] - tmp[ys * w + x];
+      }
+    }
+    return out;
+  }
+
+  /* Guided filter (He, Sun and Tang): the mask is filtered with the picture
+     itself as a guide, so the edge follows hair and fur instead of the soft
+     blur the model leaves behind. */
+  function guidedRefine(guide, alpha, w, h, r, eps) {
+    var n = w * h, i;
+    var mI = boxMean(guide, w, h, r), mp = boxMean(alpha, w, h, r);
+    var ip = new Float32Array(n), ii = new Float32Array(n);
+    for (i = 0; i < n; i++) { ip[i] = guide[i] * alpha[i]; ii[i] = guide[i] * guide[i]; }
+    var mIp = boxMean(ip, w, h, r), mII = boxMean(ii, w, h, r);
+    var a = new Float32Array(n), b = new Float32Array(n);
+    for (i = 0; i < n; i++) {
+      var varI = mII[i] - mI[i] * mI[i];
+      var cov = mIp[i] - mI[i] * mp[i];
+      var ai = cov / (varI + eps);
+      a[i] = ai;
+      b[i] = mp[i] - ai * mI[i];
+    }
+    var ma = boxMean(a, w, h, r), mb = boxMean(b, w, h, r);
+    var out = new Float32Array(n);
+    for (i = 0; i < n; i++) out[i] = ma[i] * guide[i] + mb[i];
+    return out;
+  }
+
+  var lastAlpha = null, lastW = 0, lastH = 0, lastBitmap = null;
+
+  function alphaCanvas(alpha, w, h) {
+    var out = canvasOf(w, h);
+    var ctx = out.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(lastBitmap, 0, 0, w, h);
+    var od = ctx.getImageData(0, 0, w, h);
+    for (var i = 0, n = w * h; i < n; i++) {
+      var v = alpha[i];
+      if (v < 0) v = 0; else if (v > 1) v = 1;
+      od.data[i * 4 + 3] = (v * 255) | 0;
+    }
+    ctx.putImageData(od, 0, 0);
+    return out;
+  }
+
+  /* Softness the visitor picks is a blur radius on the alpha plane, in
+     pixels: 0 keeps the edge the model found. */
+  function rebuildCut() {
+    if (!lastAlpha) return null;
+    var a = lastAlpha;
+    if (state.soft > 0) a = boxMean(lastAlpha, lastW, lastH, Math.max(1, Math.round(state.soft * 3)));
+    return alphaCanvas(a, lastW, lastH);
+  }
+
   function cutOut(bitmap, maskData, size, w, h, crop) {
     if (!maskData || maskData.length !== size * size) throw new Error('mask');
     var mi = Infinity, ma = -Infinity, i, v;
@@ -405,13 +485,19 @@
     m2ctx.drawImage(m, crop.x, crop.y, crop.w, crop.h, 0, 0, w, h);
     var alpha = m2ctx.getImageData(0, 0, w, h).data;
 
-    var out = canvasOf(w, h);
-    var octx = out.getContext('2d', { willReadFrequently: true });
-    octx.drawImage(bitmap, 0, 0, w, h);
-    var od = octx.getImageData(0, 0, w, h);
-    for (i = 0; i < w * h; i++) od.data[i * 4 + 3] = alpha[i * 4];
-    octx.putImageData(od, 0, 0);
-    return out;
+    var probe = canvasOf(w, h);
+    var pctx = probe.getContext('2d', { willReadFrequently: true });
+    pctx.drawImage(bitmap, 0, 0, w, h);
+    var pd = pctx.getImageData(0, 0, w, h).data;
+    var n2 = w * h;
+    var a = new Float32Array(n2), g = new Float32Array(n2);
+    for (i = 0; i < n2; i++) {
+      a[i] = alpha[i * 4] / 255;
+      g[i] = (0.299 * pd[i * 4] + 0.587 * pd[i * 4 + 1] + 0.114 * pd[i * 4 + 2]) / 255;
+    }
+    var refined = guidedRefine(g, a, w, h, 4, 1e-4);
+    lastAlpha = refined; lastW = w; lastH = h; lastBitmap = bitmap;
+    return rebuildCut();
   }
 
   /* ---------- compose with a background ---------- */
@@ -641,6 +727,15 @@
   if (el.quality) {
     el.quality.addEventListener('change', function () {
       state.model = el.quality.value === 'hq' ? 'hq' : 'fast';
+    });
+  }
+
+  if (el.soft) {
+    el.soft.addEventListener('input', function () {
+      state.soft = Number(el.soft.value) || 0;
+      if (!state.cut) return;
+      state.cut = rebuildCut();
+      paintAfter();
     });
   }
 
