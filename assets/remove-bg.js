@@ -277,25 +277,26 @@
 
   /* ---------- image handling ---------- */
 
+  /* Data URLs, not blob: the site's Content-Security-Policy allows data: in
+     img-src and blocks blob: there. */
   function readFile(file) {
     if (file && file.size > 60 * 1024 * 1024) return Promise.reject(new Error('toobig'));
     return new Promise(function (resolve, reject) {
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      img.onload = function () {
-        createImageBitmap(img).then(function (bm) {
-          URL.revokeObjectURL(url);
-          resolve({ bitmap: bm, w: bm.width, h: bm.height, name: file.name || 'picture' });
-        }).catch(function () {
-          URL.revokeObjectURL(url);
-          reject(new Error('bitmap'));
-        });
+      var fr = new FileReader();
+      fr.onerror = function () { reject(new Error('decode')); };
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          createImageBitmap(img).then(function (bm) {
+            resolve({ bitmap: bm, w: bm.width, h: bm.height, name: file.name || 'picture' });
+          }).catch(function () {
+            resolve({ bitmap: img, w: img.naturalWidth, h: img.naturalHeight, name: file.name || 'picture' });
+          });
+        };
+        img.onerror = function () { reject(new Error('decode')); };
+        img.src = String(fr.result);
       };
-      img.onerror = function () {
-        URL.revokeObjectURL(url);
-        reject(new Error('decode'));
-      };
-      img.src = url;
+      fr.readAsDataURL(file);
     });
   }
 
