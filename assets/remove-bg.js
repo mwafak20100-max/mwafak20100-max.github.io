@@ -1,0 +1,639 @@
+/* Remove background from a picture, entirely in the browser.
+   Models: RMBG-1.4 by BRIA (Apache-2.0), quantised ONNX build, for quality;
+           U-2-Netp by Xuebin Qin (Apache-2.0), ONNX build by BritishWerewolf,
+           for the light/fast option.
+   Runtime: onnxruntime-web (MIT), loaded from a CDN on first use.
+   Nothing is uploaded: the picture is read, cut and re-encoded in this tab. */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  function isAr() { return root.getAttribute('dir') === 'rtl'; }
+
+  var EN = {
+    dropHint: 'Drop a picture here, paste it, or choose a file.',
+    choose: 'Choose a picture',
+    another: 'Another picture',
+    download: 'Download PNG',
+    stageModel: 'Downloading the model (first time only, about {mb} MB)…',
+    stageWasm: 'Preparing the engine…',
+    stageWork: 'Removing the background…',
+    stageDone: 'Done in {s} s',
+    stageDoneCache: 'Done in {s} s',
+    scaled: 'The picture was {w} px wide, so it was scaled to {m} px before processing. The result is still sharp, and it takes less time and memory.',
+    left: '{n} of {m} left today',
+    limitHit: 'That is all {m} for today. The counter goes back to {m} at midnight, on your device. You can still use every other tool on the site.',
+    errImage: 'This picture could not be opened. Try a JPG, PNG or WebP file.',
+    errBig: 'That file is over 60 MB. Save it smaller first, or use a JPG, and try again.',
+    errModel: 'The model could not be loaded. Check your connection and try again — the model is downloaded once and then kept on your device.',
+    errRun: 'Something went wrong while removing the background. Try again, or with a smaller picture.',
+    needImage: 'Choose a picture first.',
+    bgTransparent: 'Transparent',
+    bgColor: 'A colour',
+    bgImage: 'A picture',
+    pickColor: 'Background colour',
+    pickImage: 'Background picture',
+    resultReady: 'Ready. Download the PNG, or change the background first.',
+    before: 'Before',
+    after: 'After',
+    modelFast: 'Fast · 4.6 MB',
+    modelHq: 'High accuracy · 44 MB',
+    modelNote: 'High accuracy is the better cut: 44 MB once, then it stays cached. Fast is 4.6 MB and about a second, lighter on a phone and on slow connections.',
+    hintHq: 'Edges not clean? Switch to High accuracy above and run the picture again.',
+    hintGpu: 'This device has no GPU acceleration, so the light model is the default here.'
+  };
+
+  var AR = {
+    dropHint: 'اسحب صورة هنا، أو الصقها، أو اختار ملف.',
+    choose: 'اختار صورة',
+    another: 'صورة تانية',
+    download: 'نزّل PNG',
+    stageModel: 'بننزّل الموديل (أول مرة بس، حوالي {mb} ميجا)…',
+    stageWasm: 'بنجهّز المحرّك…',
+    stageWork: 'بنشيل الخلفية…',
+    stageDone: 'خلصت في {s} ثانية',
+    stageDoneCache: 'خلصت في {s} ثانية',
+    scaled: 'الصورة كانت {w} بكسل، فصغّرناها لـ{m} بكسل قبل المعالجة. النتيجة لسه واضحة، وبتاخد وقت وذاكرة أقل.',
+    left: 'باقي لك {n} من {m} النهاردة',
+    limitHit: 'دي آخر {m} صور النهاردة. العدّاد بيرجع {m} من جديد بعد نص الليل، على جهازك. وباقي أدوات الموقع شغالة عادي.',
+    errImage: 'الصورة دي مش بتتفتح. جرّب ملف JPG أو PNG أو WebP.',
+    errBig: 'الملف أكبر من ٦٠ ميجا. صغّره الأول أو حوّله JPG وجرّب تاني.',
+    errModel: 'الموديل مش اتحمّل. اتأكد من النت وجرّب تاني — الموديل بيتنزّل مرة واحدة وبعدها بيتخزن على جهازك.',
+    errRun: 'حصلت مشكلة وإحنا بنشيل الخلفية. جرّب تاني، أو بصورة أصغر.',
+    needImage: 'اختار صورة الأول.',
+    bgTransparent: 'شفافة',
+    bgColor: 'لون',
+    bgImage: 'صورة',
+    pickColor: 'لون الخلفية',
+    pickImage: 'صورة الخلفية',
+    resultReady: 'جاهزة. نزّل الـPNG، أو غيّر الخلفية الأول.',
+    before: 'قبل',
+    after: 'بعد',
+    modelFast: 'سريع · ٤٫٦ ميجا',
+    modelHq: 'دقة أعلى · ٤٤ ميجا',
+    modelNote: 'الدقة الأعلى هي القص الأحسن: ٤٤ ميجا مرة واحدة وبعدها بتفضل متخزنة. السريع ٤٫٦ ميجا وفي حوالي ثانية، أخف على الموبايل وعلى النت البطيء.',
+    hintHq: 'الحواف مش نضيفة؟ حوّل على «دقة أعلى» فوق وشغّل الصورة تاني.',
+    hintGpu: 'الجهاز ده مش بيدعم تسريع الرسوميات، عشان كده الموديل الخفيف هو الافتراضي هنا.'
+  };
+
+  function t(key, vars) {
+    var s = (isAr() ? AR : EN)[key] || key;
+    if (vars) {
+      for (var k in vars) {
+        if (Object.prototype.hasOwnProperty.call(vars, k)) s = s.split('{' + k + '}').join(vars[k]);
+      }
+    }
+    return s;
+  }
+
+  var DAILY_LIMIT = 5;
+  var MAX_SIDE = 1600;      // pixels on the long side before processing
+  var STORE_KEY = 'tl-bgrm-day';
+
+  var MODELS = {
+    fast: {
+      url: '/assets/models/u2netp.onnx',
+      size: 320,
+      mean: [0.485, 0.456, 0.406],
+      std: [0.229, 0.224, 0.225],
+      bytes: 4574861,
+      mb: 5
+    },
+    hq: {
+      url: 'https://huggingface.co/briaai/RMBG-1.4/resolve/main/onnx/model_quantized.onnx',
+      size: 1024,
+      mean: [0.5, 0.5, 0.5],
+      std: [1, 1, 1],
+      bytes: 44403226,
+      mb: 44
+    }
+  };
+
+  var ORT_VERSION = '1.20.1';
+  var ORT_BASE = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@' + ORT_VERSION + '/dist/';
+
+  var el = {
+    drop: document.getElementById('bgdrop'),
+    file: document.getElementById('bgfile'),
+    status: document.getElementById('bgstatus'),
+    bar: document.getElementById('bgbar'),
+    barWrap: document.getElementById('bgbarwrap'),
+    before: document.getElementById('bgbefore'),
+    after: document.getElementById('bgafter'),
+    afterWrap: document.getElementById('bgafterwrap'),
+    beforeWrap: document.getElementById('bgbeforewrap'),
+    pane: document.getElementById('bgpane'),
+    actions: document.getElementById('bgactions'),
+    again: document.getElementById('bgagain'),
+    dl: document.getElementById('bgdl'),
+    opts: document.getElementById('bgopts'),
+    color: document.getElementById('bgcolor'),
+    bgfile: document.getElementById('bgbgfile'),
+    left: document.getElementById('bgleft'),
+    quality: document.getElementById('bgquality'),
+    hqNote: document.getElementById('bghqnote'),
+    panes: document.getElementById('bgpanes')
+  };
+
+  if (!el.drop) return;
+
+  var state = {
+    ort: null,
+    sessions: {},
+    model: defaultModel(),
+    image: null,        // {bitmap, w, h, name, scaledFrom}
+    cut: null,          // {canvas, w, h} the cut-out with transparency
+    bg: { type: 'transparent', color: '#ffffff', bitmap: null },
+    busy: false
+  };
+
+  /* ---------- daily limit ---------- */
+
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+
+  function usedToday() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return 0;
+      var o = JSON.parse(raw);
+      if (!o || o.day !== todayKey()) return 0;
+      return o.n | 0;
+    } catch (e) { return 0; }
+  }
+
+  function bumpUsed() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ day: todayKey(), n: usedToday() + 1 }));
+    } catch (e) {}
+  }
+
+  function showLeft() {
+    var n = Math.max(0, DAILY_LIMIT - usedToday());
+    if (el.left) el.left.textContent = t('left', { n: n, m: DAILY_LIMIT });
+  }
+
+  /* ---------- small helpers ---------- */
+
+  function say(msg) {
+    if (el.status) el.status.textContent = msg;
+  }
+
+  function progress(pct) {
+    if (!el.barWrap || !el.bar) return;
+    if (pct == null) { el.barWrap.style.display = 'none'; return; }
+    el.barWrap.style.display = 'block';
+    el.bar.style.width = Math.max(2, Math.min(100, pct)) + '%';
+  }
+
+  function hasGpu() { return !!(navigator.gpu && navigator.gpu.requestAdapter); }
+
+  function defaultModel() {
+    if (isPhone() && !hasGpu()) return 'fast';
+    return 'hq';
+  }
+
+  function isPhone() {
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 820);
+  }
+
+  function canvasOf(w, h) {
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    return c;
+  }
+
+  /* ---------- runtime + model ---------- */
+
+  function loadOrt() {
+    if (state.ort) return Promise.resolve(state.ort);
+    if (state.ortPromise) return state.ortPromise;
+    state.ortPromise = import(ORT_BASE + 'ort.all.min.mjs').then(function (mod) {
+      var ort = mod.env ? mod : (mod.default || mod);
+      ort.env.wasm.wasmPaths = ORT_BASE;
+      ort.env.wasm.numThreads = 1;
+      ort.env.logLevel = 'error';
+      state.ort = ort;
+      return ort;
+    });
+    return state.ortPromise;
+  }
+
+  function fetchWithProgress(url, onPct) {
+    return fetch(url, { cache: 'force-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('http ' + res.status);
+      var total = parseInt(res.headers.get('content-length') || '0', 10);
+      if (!res.body || !total) return res.arrayBuffer();
+      var reader = res.body.getReader();
+      var chunks = [], got = 0;
+      function pump() {
+        return reader.read().then(function (r) {
+          if (r.done) {
+            var out = new Uint8Array(got), off = 0;
+            for (var i = 0; i < chunks.length; i++) { out.set(chunks[i], off); off += chunks[i].length; }
+            return out.buffer;
+          }
+          chunks.push(r.value); got += r.value.length;
+          onPct(Math.round(got / total * 100));
+          return pump();
+        });
+      }
+      return pump();
+    });
+  }
+
+  function getSession(name) {
+    if (state.sessions[name]) return Promise.resolve(state.sessions[name]);
+    var cfg = MODELS[name];
+    say(t('stageModel', { mb: cfg.mb }));
+    progress(0);
+    return loadOrt().then(function (ort) {
+      say(t('stageModel', { mb: cfg.mb }));
+      return fetchWithProgress(cfg.url, function (p) { progress(p); }).then(function (buf) {
+        say(t('stageWasm'));
+        // The quantised quality model runs on wasm; the light one can use the GPU.
+        var eps = ['wasm'];
+        if (name === 'fast' && hasGpu()) eps = ['webgpu', 'wasm'];
+        function make(list) {
+          return ort.InferenceSession.create(buf, {
+            executionProviders: list,
+            graphOptimizationLevel: 'all'
+          });
+        }
+        return make(eps).catch(function (e) {
+          if (eps.length > 1) return make(['wasm']);   // no usable GPU: plain wasm
+          throw e;
+        }).then(function (s) {
+          state.sessions[name] = s;
+          progress(null);
+          return s;
+        });
+      });
+    });
+  }
+
+  /* ---------- image handling ---------- */
+
+  function readFile(file) {
+    if (file && file.size > 60 * 1024 * 1024) return Promise.reject(new Error('toobig'));
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        createImageBitmap(img).then(function (bm) {
+          URL.revokeObjectURL(url);
+          resolve({ bitmap: bm, w: bm.width, h: bm.height, name: file.name || 'picture' });
+        }).catch(function () {
+          URL.revokeObjectURL(url);
+          reject(new Error('bitmap'));
+        });
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('decode'));
+      };
+      img.src = url;
+    });
+  }
+
+  function downscale(image) {
+    var longSide = Math.max(image.w, image.h);
+    if (longSide <= MAX_SIDE) return { bitmap: image.bitmap, w: image.w, h: image.h, scaledFrom: 0 };
+    var k = MAX_SIDE / longSide;
+    var w = Math.round(image.w * k), h = Math.round(image.h * k);
+    var c = canvasOf(w, h);
+    var ctx = c.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(image.bitmap, 0, 0, w, h);
+    return { bitmap: c, w: w, h: h, scaledFrom: image.w };
+  }
+
+  function toInput(ort, bitmap, cfg) {
+    var size = cfg.size;
+    var w = bitmap.width || bitmap.w, h = bitmap.height || bitmap.h;
+    var k = Math.min(size / w, size / h);
+    var dw = Math.max(1, Math.round(w * k)), dh = Math.max(1, Math.round(h * k));
+    var x0 = Math.round((size - dw) / 2), y0 = Math.round((size - dh) / 2);
+    var c = canvasOf(size, size);
+    var ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, size, size);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bitmap, 0, 0, w, h, x0, y0, dw, dh);
+    var d = ctx.getImageData(0, 0, size, size).data;
+    var n = size * size;
+    var f = new Float32Array(3 * n);
+    for (var i = 0; i < n; i++) {
+      f[i] = (d[i * 4] / 255 - cfg.mean[0]) / cfg.std[0];
+      f[n + i] = (d[i * 4 + 1] / 255 - cfg.mean[1]) / cfg.std[1];
+      f[2 * n + i] = (d[i * 4 + 2] / 255 - cfg.mean[2]) / cfg.std[2];
+    }
+    return { tensor: new ort.Tensor('float32', f, [1, 3, size, size]), crop: { x: x0, y: y0, w: dw, h: dh } };
+  }
+
+  /* Drop the small islands the model leaves around a subject: on a plain
+     studio background they show up as speckles after the cut. */
+  function cleanMask(data, size, floor) {
+    var N = size * size;
+    var seen = new Uint8Array(N);
+    var stack = new Int32Array(N);
+    var minArea = Math.max(64, Math.round(N * 0.0012));
+    for (var s = 0; s < N; s++) {
+      if (seen[s] || data[s] <= floor) continue;
+      var sp = 0, count = 0, idx = 0;
+      stack[sp++] = s; seen[s] = 1;
+      var members = [];
+      while (sp > 0) {
+        idx = stack[--sp];
+        members.push(idx); count++;
+        var x = idx % size, y = (idx - x) / size;
+        if (x > 0 && !seen[idx - 1] && data[idx - 1] > floor) { seen[idx - 1] = 1; stack[sp++] = idx - 1; }
+        if (x < size - 1 && !seen[idx + 1] && data[idx + 1] > floor) { seen[idx + 1] = 1; stack[sp++] = idx + 1; }
+        if (y > 0 && !seen[idx - size] && data[idx - size] > floor) { seen[idx - size] = 1; stack[sp++] = idx - size; }
+        if (y < size - 1 && !seen[idx + size] && data[idx + size] > floor) { seen[idx + size] = 1; stack[sp++] = idx + size; }
+      }
+      if (count < minArea) {
+        for (var m = 0; m < members.length; m++) data[members[m]] = 0;
+      }
+    }
+  }
+
+  function cutOut(bitmap, maskData, size, w, h, crop) {
+    if (!maskData || maskData.length !== size * size) throw new Error('mask');
+    var mi = Infinity, ma = -Infinity, i, v;
+    for (i = 0; i < maskData.length; i++) {
+      v = maskData[i];
+      if (v < mi) mi = v;
+      if (v > ma) ma = v;
+    }
+    var range = (ma - mi) || 1;
+    cleanMask(maskData, size, mi + range * 0.2);
+
+    var m = canvasOf(size, size);
+    var mctx = m.getContext('2d');
+    var img = mctx.createImageData(size, size);
+    for (i = 0; i < size * size; i++) {
+      v = (maskData[i] - mi) / range;
+      if (v < 0) v = 0; else if (v > 1) v = 1;
+      v = v * v * (3 - 2 * v);                    // smoothstep
+      v = (v - 0.07) / 0.86;                      // trim the faint halo
+      if (v < 0.1) v = 0;                          // and the faint speckles
+      else if (v > 1) v = 1;
+      var g = v * 255;
+      img.data[i * 4] = g; img.data[i * 4 + 1] = g; img.data[i * 4 + 2] = g; img.data[i * 4 + 3] = 255;
+    }
+    mctx.putImageData(img, 0, 0);
+
+    var m2 = canvasOf(w, h);
+    var m2ctx = m2.getContext('2d', { willReadFrequently: true });
+    m2ctx.imageSmoothingQuality = 'high';
+    m2ctx.drawImage(m, crop.x, crop.y, crop.w, crop.h, 0, 0, w, h);
+    var alpha = m2ctx.getImageData(0, 0, w, h).data;
+
+    var out = canvasOf(w, h);
+    var octx = out.getContext('2d', { willReadFrequently: true });
+    octx.drawImage(bitmap, 0, 0, w, h);
+    var od = octx.getImageData(0, 0, w, h);
+    for (i = 0; i < w * h; i++) od.data[i * 4 + 3] = alpha[i * 4];
+    octx.putImageData(od, 0, 0);
+    return out;
+  }
+
+  /* ---------- compose with a background ---------- */
+
+  function compose() {
+    if (!state.cut) return null;
+    var w = state.cut.width, h = state.cut.height;
+    var c = canvasOf(w, h);
+    var ctx = c.getContext('2d');
+    if (state.bg.type === 'color') {
+      ctx.fillStyle = state.bg.color || '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+    } else if (state.bg.type === 'image' && state.bg.bitmap) {
+      var bm = state.bg.bitmap;
+      var k = Math.max(w / bm.width, h / bm.height);
+      var dw = bm.width * k, dh = bm.height * k;
+      ctx.drawImage(bm, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    }
+    ctx.drawImage(state.cut, 0, 0);
+    return c;
+  }
+
+  function paintAfter() {
+    if (!state.cut) return;
+    var c = compose();
+    if (!el.after) return;
+    el.after.width = c.width;
+    el.after.height = c.height;
+    el.after.getContext('2d').drawImage(c, 0, 0);
+    el.afterWrap.style.display = 'block';
+  }
+
+  /* ---------- the run ---------- */
+
+  function run(file) {
+    if (state.busy) return;
+    if (!file) { say(t('needImage')); return; }
+    if (usedToday() >= DAILY_LIMIT) {
+      say(t('limitHit', { m: DAILY_LIMIT }));
+      return;
+    }
+    state.busy = true;
+    el.actions.style.display = 'none';
+    el.opts.style.display = 'none';
+    el.panes.style.display = 'none';
+    say(t('stageWork'));
+    progress(null);
+
+    var startedAt = 0, model = state.model;
+
+    readFile(file).then(function (image) {
+      state.image = image;
+      var small = downscale(image);
+      if (el.before) {
+        el.before.width = small.w;
+        el.before.height = small.h;
+        el.before.getContext('2d').drawImage(small.bitmap, 0, 0, small.w, small.h);
+        el.beforeWrap.style.display = 'block';
+        el.panes.style.display = 'grid';
+      }
+      return getSession(model).then(function (session) {
+        var ort = state.ort;
+        var cfg = MODELS[model];
+        say(t('stageWork'));
+        startedAt = (performance && performance.now) ? performance.now() : Date.now();
+        var input = toInput(ort, small.bitmap, cfg);
+        var feeds = {};
+        feeds[session.inputNames[0]] = input.tensor;
+        return session.run(feeds).then(function (out) {
+          var mask = out[session.outputNames[0]].data;
+          var cut = cutOut(small.bitmap, mask, cfg.size, small.w, small.h, input.crop);
+          state.cut = cut;
+          var ended = (performance && performance.now) ? performance.now() : Date.now();
+          var secs = Math.max(0.1, (ended - startedAt) / 1000);
+          paintAfter();
+          bumpUsed();
+          showLeft();
+          el.actions.style.display = 'flex';
+          el.opts.style.display = 'block';
+          if (el.dl) el.dl.style.display = '';
+          el.again.textContent = t('another');
+          var msg = t('stageDone', { s: secs.toFixed(secs < 10 ? 1 : 0) });
+          if (small.scaledFrom) {
+            msg += ' ' + t('scaled', { w: small.scaledFrom, m: Math.max(small.w, small.h) });
+          }
+          say(msg + ' ' + t('resultReady'));
+        });
+      });
+    }).catch(function (err) {
+      var m = (err && err.message) || '';
+      if (m === 'decode' || m === 'bitmap') say(t('errImage'));
+      else if (m === 'toobig') say(t('errBig'));
+      else if (/http|fetch|import|module|wasm|session|model/i.test(m)) say(t('errModel'));
+      else say(t('errRun'));
+      el.actions.style.display = 'flex';
+      if (el.dl) el.dl.style.display = 'none';
+      if (el.again) el.again.textContent = t('another');
+      if (window.console && console.warn) console.warn('remove-bg:', m);
+    }).then(function () {
+      state.busy = false;
+      progress(null);
+    });
+  }
+
+  /* ---------- wiring ---------- */
+
+  function takeFile(file) {
+    if (!file) return;
+    if (usedToday() >= DAILY_LIMIT) { say(t('limitHit', { m: DAILY_LIMIT })); return; }
+    run(file);
+  }
+
+  if (el.file) {
+    el.file.addEventListener('change', function () {
+      if (el.file.files && el.file.files[0]) takeFile(el.file.files[0]);
+      el.file.value = '';
+    });
+  }
+
+  if (el.drop) {
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      el.drop.addEventListener(ev, function (e) {
+        e.preventDefault();
+        el.drop.classList.add('over');
+      });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      el.drop.addEventListener(ev, function (e) {
+        e.preventDefault();
+        el.drop.classList.remove('over');
+      });
+    });
+    el.drop.addEventListener('drop', function (e) {
+      var dt = e.dataTransfer;
+      if (dt && dt.files && dt.files[0]) takeFile(dt.files[0]);
+    });
+  }
+
+  document.addEventListener('paste', function (e) {
+    if (!e.clipboardData) return;
+    var items = e.clipboardData.items || [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type && items[i].type.indexOf('image/') === 0) {
+        var f = items[i].getAsFile();
+        if (f) { e.preventDefault(); takeFile(f); return; }
+      }
+    }
+  });
+
+  if (el.again) {
+    el.again.addEventListener('click', function () {
+      if (el.file) el.file.click();
+    });
+  }
+
+  if (el.dl) {
+    el.dl.addEventListener('click', function () {
+      var c = compose();
+      if (!c) return;
+      var base = (state.image && state.image.name ? state.image.name : 'picture').replace(/\.[^.]+$/, '');
+      c.toBlob(function (blob) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = base + '-no-background.png';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () {
+          URL.revokeObjectURL(a.href);
+          a.remove();
+        }, 4000);
+      }, 'image/png');
+    });
+  }
+
+  function bindBgRadios() {
+    var radios = document.querySelectorAll('input[name="bgbg"]');
+    Array.prototype.forEach.call(radios, function (r) {
+      r.addEventListener('change', function () {
+        state.bg.type = r.value;
+        if (el.color) el.color.parentNode.style.display = r.value === 'color' ? 'block' : 'none';
+        if (el.bgfile) el.bgfile.parentNode.style.display = r.value === 'image' ? 'block' : 'none';
+        paintAfter();
+      });
+    });
+  }
+  bindBgRadios();
+
+  if (el.color) {
+    el.color.addEventListener('input', function () {
+      state.bg.type = 'color';
+      state.bg.color = el.color.value;
+      var r = document.querySelector('input[name="bgbg"][value="color"]');
+      if (r) r.checked = true;
+      paintAfter();
+    });
+  }
+
+  if (el.bgfile) {
+    el.bgfile.addEventListener('change', function () {
+      var f = el.bgfile.files && el.bgfile.files[0];
+      if (!f) return;
+      readFile(f).then(function (im) {
+        state.bg.type = 'image';
+        state.bg.bitmap = im.bitmap;
+        var r = document.querySelector('input[name="bgbg"][value="image"]');
+        if (r) r.checked = true;
+        paintAfter();
+      }).catch(function () { say(t('errImage')); });
+    });
+  }
+
+  if (el.quality) {
+    el.quality.addEventListener('change', function () {
+      state.model = el.quality.value === 'hq' ? 'hq' : 'fast';
+    });
+  }
+
+  function refreshTexts() {
+    showLeft();
+    if (el.again) el.again.textContent = t('another');
+    if (el.dl) el.dl.textContent = t('download');
+    if (el.quality) {
+      el.quality.value = state.model;
+      var o = el.quality.options;
+      if (o[0]) o[0].textContent = t('modelFast');
+      if (o[1]) o[1].textContent = t('modelHq');
+    }
+    if (el.hqNote) {
+      el.hqNote.textContent = t('modelNote') + (hasGpu() ? '' : ' ' + t('hintGpu'));
+    }
+  }
+  window.addEventListener('langchange', refreshTexts);
+
+
+  refreshTexts();
+  say('');
+})();
