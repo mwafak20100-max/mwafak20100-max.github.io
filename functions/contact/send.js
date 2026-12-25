@@ -70,13 +70,32 @@ export async function onRequestPost(context) {
  "INSERT INTO messages (type, body, email, ip_hash, ua, created_at) VALUES (?, ?, ?, ?, ?, ?)"
  ).bind(type, body, email || null, iph, ua, now).run();
 
+ const newId = (res.meta && res.meta.last_row_id) || null;
+
+ /* إشعار تليجرام اختياري: بيشتغل بس لو TG_TOKEN و TG_CHAT مضبوطين في متغيرات البيئة */
+ try {
+ if (env.TG_TOKEN && env.TG_CHAT && newId) {
+ const labels = { suggestion: "اقتراح", problem: "مشكلة", complaint: "شكوى", service: "طلب خدمة" };
+ const text = "طلب جديد من الموقع\n" +
+ "رقم: " + newId + "\n" +
+ "النوع: " + (labels[type] || type) + "\n" +
+ body + (email ? "\nإيميل: " + email : "") + "\n" +
+ now;
+ await fetch("https://api.telegram.org/bot" + env.TG_TOKEN + "/sendMessage", {
+ method: "POST",
+ headers: { "content-type": "application/json" },
+ body: JSON.stringify({ chat_id: env.TG_CHAT, text: text.slice(0, 4000), disable_web_page_preview: true })
+ });
+ }
+ } catch (e) { /* الإشعار مايوقفش الطلب */ }
+
  const again = await env.DB.prepare(
  "SELECT COUNT(*) AS n FROM messages WHERE ip_hash = ? AND created_at >= ?"
  ).bind(iph, since).first();
 
  return json({
  ok: true,
- id: (res.meta && res.meta.last_row_id) || null,
+ id: newId,
  changes: (res.meta && res.meta.changes) || 0,
  today: again && typeof again.n === "number" ? again.n : null
  });
