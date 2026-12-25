@@ -112,12 +112,11 @@
     <p>When you download a file a tool just made, you pass through a download page that carries
     one ad, and then the file downloads. That page learns that somebody came from a tool; it never
     sees the file or its name, which stay on your device from start to finish.</p>
-    <p>HEIC to JPG, compress, WebP, QR codes and JSON still carry no ad, and still load nothing at
-    all from another domain.</p>
+    <p>HEIC to JPG, compress, WebP, QR codes and JSON carry no ad box of their own. Every page now loads Google's ad script, which sees the page address like any ad script; the file you pick still never leaves your device.</p>
 
     <h2 style="font-size:19px;margin:24px 0 8px">What the ad box loads</h2>
-    <p>The box is filled by the <b>Adsterra</b> advertising network. When an ad loads, your browser loads a frame from <code>bauval.org</code> and sends an ad request to Adsterra and its partners. This request sends personal information to the ad provider, including your IP address, browser and device details, and the page being viewed. The frame can set its own cookies; it is served under Adsterra's own privacy policy, and we do not receive your data from it. We do not personalize ads ourselves, but Adsterra or its partners may use cookies or other data to show interest-based ads. See <a href="https://adsterra.com/privacy-policy/">Adsterra's privacy policy</a>.</p>
-    <p>If you would rather not have it, an ad blocker removes it and nothing on the site stops
+    <p><p>The box is filled by <b>Google AdSense</b>. When an ad loads, your browser requests it from Google's servers (pagead2.googlesyndication.com) and sends Google the page address, your IP address and browser details. Google may set its own cookies; that request is covered by Google's privacy policy, and we do not receive your data from it. The Adsterra and HilltopAds networks this site used before are switched off.</p>
+    If you would rather not have it, an ad blocker removes it and nothing on the site stops
     working. There is no paywall and no nag screen.</p>
 
     <h2 style="font-size:19px;margin:24px 0 8px">Google ads</h2>

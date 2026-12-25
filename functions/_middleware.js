@@ -1269,6 +1269,12 @@ export async function onRequest(context) {
     if (type.indexOf("text/html") === -1) return response;
     const relevantPath = staticContentPath || analyticsPath || downloadContentPath || programPath || religiousPath || sportPath || routerPath || homePath;
     let patched = await response.text();
+    /* AdSense publisher snippet: it belongs in the head of every page. It is
+       added here, in one place, so a new page cannot miss it and the tag stays
+       identical everywhere. Ad units come later from the AdSense account. */
+    if (patched.indexOf("pagead2.googlesyndication.com") === -1 && patched.indexOf("</head>") !== -1) {
+      patched = patched.replace("</head>", '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4106676698992986" crossorigin="anonymous"></script>\n</head>');
+    }
     /* The shared scripts were referenced with no version, so a browser could
        keep an old copy after a change. They are pinned to the current version
        here, before any early return, so every HTML page gets them. */
