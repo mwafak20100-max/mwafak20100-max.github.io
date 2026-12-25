@@ -44,7 +44,8 @@
     modelHq: 'High accuracy · 44 MB',
     modelNote: 'High accuracy is the better cut: 44 MB once, then it stays cached. Fast is 4.6 MB and about a second, lighter on a phone and on slow connections.',
     hintHq: 'Edges not clean? Switch to High accuracy above and run the picture again.',
-    hintGpu: 'This device has no GPU acceleration, so the light model is the default here.'
+    hintGpu: 'This device has no GPU acceleration, so the light model is the default here.',
+    hintSlow: 'Your connection looks slow, so the light model is picked by default. You can switch to high accuracy whenever you want.'
   };
 
   var AR = {
@@ -78,7 +79,8 @@
     modelHq: 'دقة أعلى · ٤٤ ميجا',
     modelNote: 'الدقة الأعلى هي القص الأحسن: ٤٤ ميجا مرة واحدة وبعدها بتفضل متخزنة. السريع ٤٫٦ ميجا وفي حوالي ثانية، أخف على الموبايل وعلى النت البطيء.',
     hintHq: 'الحواف مش نضيفة؟ حوّل على «دقة أعلى» فوق وشغّل الصورة تاني.',
-    hintGpu: 'الجهاز ده مش بيدعم تسريع الرسوميات، عشان كده الموديل الخفيف هو الافتراضي هنا.'
+    hintGpu: 'الجهاز ده مش بيدعم تسريع الرسوميات، عشان كده الموديل الخفيف هو الافتراضي هنا.',
+    hintSlow: 'النت عندك باين إنه بطيء، عشان كده بنختار الموديل الخفيف افتراضيًا. تقدر تحوّل للدقة الأعلى وقت ما تحب.'
   };
 
   function t(key, vars) {
@@ -138,6 +140,7 @@
     quality: document.getElementById('bgquality'),
     hqNote: document.getElementById('bghqnote'),
     soft: document.getElementById('bgsoft'),
+    pct: document.getElementById('bgpct'),
     panes: document.getElementById('bgpanes')
   };
 
@@ -198,9 +201,27 @@
     el.bar.style.width = Math.max(2, Math.min(100, pct)) + '%';
   }
 
+  /* The download line: how much of the model has arrived, in numbers, so a
+     slow phone shows movement instead of a still bar. */
+  function downloadText(pct, mb) {
+    if (!el.pct) return;
+    if (pct == null) { el.pct.style.display = 'none'; el.pct.textContent = ''; return; }
+    var got = Math.max(1, Math.round(mb * pct / 100));
+    el.pct.style.display = 'block';
+    el.pct.textContent = got + ' / ' + mb + ' MB (' + pct + '%)';
+  }
+
   function hasGpu() { return !!(navigator.gpu && navigator.gpu.requestAdapter); }
 
+  function slowLink() {
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!c) return false;
+    if (c.saveData) return true;
+    return /^slow-2g$|^2g$|^3g$/.test(String(c.effectiveType || ''));
+  }
+
   function defaultModel() {
+    if (slowLink()) return 'fast';
     if (isPhone() && !hasGpu()) return 'fast';
     return 'hq';
   }
@@ -265,7 +286,8 @@
     progress(0);
     return loadOrt().then(function (ort) {
       say(t('stageModel', { mb: cfg.mb }));
-      return fetchWithProgress(cfg.url, function (p) { progress(p); }).then(function (buf) {
+      return fetchWithProgress(cfg.url, function (p) { progress(p); downloadText(p, cfg.mb); }).then(function (buf) {
+        downloadText(null);
         say(t('stageWasm'));
         // The quantised quality model runs on wasm; the light one can use the GPU.
         var eps = hasGpu() ? ['webgpu', 'wasm'] : ['wasm'];
@@ -601,6 +623,7 @@
       else if (loadFailed) {
         say(t('errModel'));
         state.sessions[model] = null;   // a retry starts the model download again
+        downloadText(null);
         state.retryMode = true;
       } else say(t('errRun'));
       el.actions.style.display = 'flex';
@@ -750,7 +773,7 @@
       if (o[1]) o[1].textContent = t('modelHq');
     }
     if (el.hqNote) {
-      el.hqNote.textContent = t('modelNote') + (hasGpu() ? '' : ' ' + t('hintGpu'));
+      el.hqNote.textContent = t('modelNote') + (slowLink() ? ' ' + t('hintSlow') : (hasGpu() ? '' : ' ' + t('hintGpu')));
     }
   }
   window.addEventListener('langchange', refreshTexts);
