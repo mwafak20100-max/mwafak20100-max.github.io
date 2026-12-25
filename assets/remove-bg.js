@@ -223,6 +223,17 @@
 
   function hasGpu() { return !!(navigator.gpu && navigator.gpu.requestAdapter); }
 
+  /* A device whose graphics chip cannot run the model pays for the attempt on
+     every visit, so the failure is remembered and the engine is skipped from
+     then on. */
+  var NOGPU_KEY = 'tl-bgrm-nogpu';
+  function gpuBlocked() {
+    try { return localStorage.getItem(NOGPU_KEY) === '1'; } catch (e) { return false; }
+  }
+  function blockGpu() {
+    try { localStorage.setItem(NOGPU_KEY, '1'); } catch (e) {}
+  }
+
   function slowLink() {
     var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (!c) return false;
@@ -304,7 +315,7 @@
         // its MaxPool shape (ceil mode). It stays on wasm. The small model is
         // tried on the graphics chip first, and dropped back to wasm for good
         // if a run on it fails.
-        var wantGpu = name === 'fast' && hasGpu() && !state.forceWasm[name];
+        var wantGpu = name === 'fast' && hasGpu() && !state.forceWasm[name] && !gpuBlocked();
         var eps = wantGpu ? ['webgpu', 'wasm'] : ['wasm'];
         state.epTried[name] = wantGpu ? 'webgpu' : 'wasm';
         function make(list) {
@@ -613,6 +624,7 @@
         var ran = session.run(feeds).catch(function (e) {
           if (state.epTried[model] !== 'webgpu') throw e;
           state.forceWasm[model] = true;          // this device's GPU cannot run it
+          blockGpu();
           delete state.sessions[model];
           return getSession(model).then(function (s2) {
             var f2 = {};
