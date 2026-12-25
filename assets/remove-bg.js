@@ -28,7 +28,8 @@
     limitHit: 'That is all {m} for today. The counter goes back to {m} at midnight, on your device. You can still use every other tool on the site.',
     errImage: 'This picture could not be opened. Try a JPG, PNG or WebP file.',
     errBig: 'That file is over 60 MB. Save it smaller first, or use a JPG, and try again.',
-    errModel: 'The model could not be loaded. Check your connection and try again — the model is downloaded once and then kept on your device.',
+    errModel: 'The model did not load, so the picture was not cut. Check your connection, then tap Try again — the model is downloaded once and kept on your device after that.',
+    retry: 'Try again',
     errRun: 'Something went wrong while removing the background. Try again, or with a smaller picture.',
     needImage: 'Choose a picture first.',
     bgTransparent: 'Transparent',
@@ -61,7 +62,8 @@
     limitHit: 'دي آخر {m} صور النهاردة. العدّاد بيرجع {m} من جديد بعد نص الليل، على جهازك. وباقي أدوات الموقع شغالة عادي.',
     errImage: 'الصورة دي مش بتتفتح. جرّب ملف JPG أو PNG أو WebP.',
     errBig: 'الملف أكبر من ٦٠ ميجا. صغّره الأول أو حوّله JPG وجرّب تاني.',
-    errModel: 'الموديل مش اتحمّل. اتأكد من النت وجرّب تاني — الموديل بيتنزّل مرة واحدة وبعدها بيتخزن على جهازك.',
+    errModel: 'الموديل ما اتحمّلش، فالصورة ما اتقصّتش. اتأكد من النت وبعدين دوس «جرّب تاني» — الموديل بيتنزّل مرة واحدة وبعدها بيتخزن على جهازك.',
+    retry: 'جرّب تاني',
     errRun: 'حصلت مشكلة وإحنا بنشيل الخلفية. جرّب تاني، أو بصورة أصغر.',
     needImage: 'اختار صورة الأول.',
     bgTransparent: 'شفافة',
@@ -147,7 +149,10 @@
     image: null,        // {bitmap, w, h, name, scaledFrom}
     cut: null,          // {canvas, w, h} the cut-out with transparency
     bg: { type: 'transparent', color: '#ffffff', bitmap: null },
-    busy: false
+    busy: false,
+    lastFile: null,     // kept so a failed load can be retried on the same picture
+    retryMode: false,
+    phase: ''
   };
 
   /* ---------- daily limit ---------- */
@@ -221,6 +226,9 @@
       ort.env.logLevel = 'error';
       state.ort = ort;
       return ort;
+    }).catch(function (e) {
+      state.ortPromise = null;   // let the next try load the engine again
+      throw e;
     });
     return state.ortPromise;
   }
@@ -445,6 +453,9 @@
       say(t('limitHit', { m: DAILY_LIMIT }));
       return;
     }
+    state.lastFile = file;
+    state.retryMode = false;
+    if (el.again) el.again.textContent = t('another');
     state.busy = true;
     el.actions.style.display = 'none';
     el.opts.style.display = 'none';
@@ -464,9 +475,11 @@
         el.beforeWrap.style.display = 'block';
         el.panes.style.display = 'grid';
       }
+      state.phase = 'load';
       return getSession(model).then(function (session) {
         var ort = state.ort;
         var cfg = MODELS[model];
+        state.phase = 'run';
         say(t('stageWork'));
         startedAt = (performance && performance.now) ? performance.now() : Date.now();
         var input = toInput(ort, small.bitmap, cfg);
@@ -485,6 +498,7 @@
           el.opts.style.display = 'block';
           if (el.dl) el.dl.style.display = '';
           el.again.textContent = t('another');
+          state.retryMode = false;
           var msg = t('stageDone', { s: secs.toFixed(secs < 10 ? 1 : 0) });
           if (small.scaledFrom) {
             msg += ' ' + t('scaled', { w: small.scaledFrom, m: Math.max(small.w, small.h) });
@@ -494,13 +508,18 @@
       });
     }).catch(function (err) {
       var m = (err && err.message) || '';
+      var loadFailed = state.phase === 'load' ||
+        /http|fetch|import|module|wasm|session|model|onnx/i.test(m);
       if (m === 'decode' || m === 'bitmap') say(t('errImage'));
       else if (m === 'toobig') say(t('errBig'));
-      else if (/http|fetch|import|module|wasm|session|model/i.test(m)) say(t('errModel'));
-      else say(t('errRun'));
+      else if (loadFailed) {
+        say(t('errModel'));
+        state.sessions[model] = null;   // a retry starts the model download again
+        state.retryMode = true;
+      } else say(t('errRun'));
       el.actions.style.display = 'flex';
       if (el.dl) el.dl.style.display = 'none';
-      if (el.again) el.again.textContent = t('another');
+      if (el.again) el.again.textContent = state.retryMode ? t('retry') : t('another');
       if (window.console && console.warn) console.warn('remove-bg:', m);
     }).then(function () {
       state.busy = false;
@@ -555,6 +574,10 @@
 
   if (el.again) {
     el.again.addEventListener('click', function () {
+      if (state.retryMode && state.lastFile) {
+        run(state.lastFile);
+        return;
+      }
       if (el.file) el.file.click();
     });
   }
