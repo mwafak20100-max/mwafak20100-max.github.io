@@ -37,7 +37,16 @@ var AD_ZONE = {
   height: 90
 };
 
+/* THIRD-PARTY ADS OFF (temporary)
+   Adsterra and HilltopAds are switched off while the site is prepared for
+   AdSense. Their creatives are not filtered by Google's policies, and one
+   gambling or adult ad on the same page as AdSense is a rejection or a ban.
+   The owner's income from both networks is zero, so nothing is lost. Set
+   this to false to bring the banner back. */
+var THIRD_PARTY_ADS_OFF = true;
+
 (function () {
+  if (THIRD_PARTY_ADS_OFF) return;
   if (!/(^|\.)pages\.dev$/.test(location.hostname)) return;
 
   function norm(p) { return p.length > 1 ? p.replace(/\/+$/, "") : p; }

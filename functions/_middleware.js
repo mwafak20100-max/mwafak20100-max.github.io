@@ -27,7 +27,7 @@ const CODE_LENGTH = 7;
 const AD_ZONE_KEY = "fb7d16e1cf41b5620476c60b5db81935";
 const AD_ZONE_KEY_MOBILE = "21950d481f07bec2c03ace3a24223dc7";
 const AD_ZONE_KEY_BOTTOM = "97fa7f49a6c265852e165461c9ca6adb";
-const AD_ON_REDIRECT = true;
+const AD_ON_REDIRECT = false;
 
 /* The site's own programs. The download button on a program page points
    straight at the .exe, so each file gets a short code that resolves to it
@@ -600,6 +600,67 @@ function prettyBytes(n) {
   return n + " B";
 }
 
+/* A short block of real content on the download page: what the file is and
+   how to open it. The page used to be a heading, a button and an ad, which is
+   the "screen without publisher content" AdSense rejects. */
+function downloadNotes(ar, file, host, isTool) {
+  var name = String((file && file.name) || "");
+  var dot = name.lastIndexOf(".");
+  var ext = dot > 0 ? name.slice(dot + 1).toLowerCase() : "";
+  var kind = "book";
+  if (isTool) kind = "tool";
+  else if (ext === "exe" || ext === "msi") kind = "program";
+  else if (ext === "docx" || ext === "xlsx" || ext === "pptx") kind = "template";
+  else if (ext === "pdf" && /game-codes/i.test(host + "/" + name)) kind = "sheet";
+  else if (ext !== "pdf") kind = "other";
+
+  var T = {
+    book: {
+      ar: [["إيه الملف ده", "نسخة PDF كاملة من الكتاب، جاهزة للقراءة أوفلاين على الموبايل أو الكمبيوتر. النص كامل من المصدر المكتوب في صفحة الكتاب، مش ملخص ولا مقتطفات."],
+           ["إزاي تفتحه", "نزّله الأول، وبعدها افتحه من مجلد التحميلات بأي قارئ PDF، أو من المتصفح على طول. على الموبايل كبّر بصباعين، وأغلب القُرّاء فيها خلفية ليل مريحة للعين."]],
+      en: [["What this file is", "The complete PDF of the book, ready to read offline on a phone or a computer. It is the full text from the source named on the book page, not a summary or an excerpt."],
+           ["How to open it", "Save it first, then open it from your Downloads folder with any PDF reader, or straight in the browser. On a phone, pinch to zoom; most readers also offer a night background."]]
+    },
+    program: {
+      ar: [["إيه الملف ده", "برنامج ويندوز محمول في ملف واحد، من غير تثبيت: نزّله في أي فولدر وافتحه من هناك، ومش محتاج صلاحيات أدمن."],
+           ["قبل ما تفتحه", "الملف مش موقّع رقميًا، فوندوز ممكن يعرض تحذير SmartScreen أول مرة: دوس More info وبعدها Run anyway. البرنامج بيشتغل من غير إنترنت."]],
+      en: [["What this file is", "A portable Windows program in a single file, no installer: save it to any folder and run it from there. It does not need admin rights."],
+           ["Before you run it", "The file is not code-signed, so Windows may show the SmartScreen warning once: choose More info, then Run anyway. The program works without an internet connection."]]
+    },
+    template: {
+      ar: [["إيه الملف ده", "قالب جاهز تقدر تعدّل فيه على طول: افتحه في Word أو Google Docs، غيّر البيانات اللي محتاجها، وصدّره PDF لو هتبعته."],
+           ["قبل ما تبعته", "اقرا القالب كله وشيل أي سطر مش مناسب ليك، واتأكد من الاسم والتواريخ والأرقام قبل الإرسال."]],
+      en: [["What this file is", "A ready template you can edit straight away: open it in Word or Google Docs, change the fields you need, and export a PDF if you are sending it on."],
+           ["Before you send it", "Read the whole template, delete any line that does not apply to you, and check names, dates and numbers before sending."]]
+    },
+    sheet: {
+      ar: [["إيه الملف ده", "ورقة أكواد اللعبة بصيغة PDF، الأكواد مرتّبة ومكتوبة بحجم يتقري على الموبايل."],
+           ["إزاي تستخدمها", "افتح اللعبة، سيب الورقة جانبها، واكتب الكود في الشات أو في شاشة الأكواد حسب اللعبة."]],
+      en: [["What this file is", "The game's cheat-code sheet as a PDF, with the codes grouped and set in a size that reads on a phone."],
+           ["How to use it", "Open the game, keep the sheet beside it, and type the code in chat or on the game's code screen."]]
+    },
+    tool: {
+      ar: [["الملف فين", "الملف اللي الأداة عملته محفوظ على جهازك، والصفحة دي مش بتستقبله ولا بتشوفه. اللي بيحصل هنا إنك بتعدّي على صفحة التحميل وخلاص."],
+           ["لو التحميل مظهرش", "لو المتصفح سألك إذن التحميل اقبله، وبعدها هتلاقي الملف في مجلد التحميلات. لو لسه مش نازل، ارجع لصفحة الأداة ودوس تنزيل تاني."]],
+      en: [["Where the file is", "The file your tool made is on your device; this page never receives it and never sees it. All that happens here is that you pass the download page."],
+           ["If the download did not start", "Accept the download prompt if the browser shows one, then look in your Downloads folder. If nothing arrived, go back to the tool page and press download again."]]
+    },
+    other: {
+      ar: [["إيه الملف ده", "ملف جاهز للتحميل من مكتبة الموقع، والنوع والحجم مكتوبين فوق."],
+           ["إزاي تفتحه", "نزّله الأول، وبعدها افتحه بالبرنامج المناسب لنوعه على جهازك."]],
+      en: [["What this file is", "A file from the site's library; its type and size are shown above."],
+           ["How to open it", "Save it first, then open it with the program that handles its type on your device."]]
+    }
+  };
+  var items = (T[kind] || T.other)[ar ? "ar" : "en"];
+  var out = "";
+  for (var i = 0; i < items.length; i++) {
+    out += '<h2 style="font-size:19px;margin:22px 0 8px">' + items[i][0] + "</h2>\n" +
+           '<p style="margin:0 0 10px;line-height:1.8">' + items[i][1] + "</p>\n";
+  }
+  return out;
+}
+
 async function redirectPage(lang, target, code, kind) {
   const ar = lang === "ar";
   const isTool = kind === "tool";
@@ -629,6 +690,7 @@ async function redirectPage(lang, target, code, kind) {
         ? (isTool ? "دوس كمّل والملف هينزل." : "دوس كمّل واللينك هيفتح.")
         : (isTool ? "Press continue and the file downloads." : "Press continue and the link opens.")}</p>
     </div>
+    ${downloadNotes(ar, file, host, isTool)}
     <div class="row" style="margin-top:18px">
       <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer" style="display:block;width:100%;box-sizing:border-box;text-align:center;font-size:18px;font-weight:700;padding:16px 18px">${ar
         ? (isTool ? "كمّل ونزّل الملف" : "كمّل دلوقتي") : (isTool ? "Continue and download" : "Continue to download")}</a>
@@ -1260,10 +1322,10 @@ export async function onRequest(context) {
       patched = patched.replace(/<script[^>]*\/assets\/adslot\.js[^>]*>\s*<\/script>\s*/g, "");
     } else {
       patched = patched.replace(/\/assets\/adslot\.js\?v=(\d+)/g, function (m, n) {
-        return parseInt(n, 10) < 32 ? "/assets/adslot.js?v=32" : m;
+        return parseInt(n, 10) < 33 ? "/assets/adslot.js?v=33" : m;
       });
       if ((staticContentPath || sportPath || routerPath || giftGuidePath) && patched.indexOf("/assets/adslot.js") === -1) {
-        patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=32"></script>\n</body>');
+        patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=33"></script>\n</body>');
       }
     }
     /* Cloudflare Pages injects the Web Analytics beacon on static pages, so the
