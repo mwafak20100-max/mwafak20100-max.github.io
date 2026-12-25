@@ -103,11 +103,11 @@
       mb: 5
     },
     hq: {
-      url: 'https://huggingface.co/onnx-community/ormbg-ONNX/resolve/main/onnx/model_int8.onnx',
+      url: 'https://huggingface.co/onnx-community/ormbg-ONNX/resolve/main/onnx/model_quantized.onnx',
       size: 1024,
       mean: [0, 0, 0],
       std: [1, 1, 1],
-      bytes: 44315136,
+      bytes: 44315205,
       mb: 44
     }
   };
