@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calorie calculator: your daily need, and what a deficit looks like | Tools Library</title>
+<meta name="description" content="Work out your resting rate and daily calorie need with the Mifflin-St Jeor equation, then see what a steady deficit or surplus comes to. Runs in your browser.">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://tools-library.pages.dev/calorie-calculator/en">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/calorie-calculator/">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/calorie-calculator/en">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/calorie-calculator/">
+<meta property="og:title" content="Calorie calculator: your daily need, and what a deficit looks like | Tools Library">
+<meta property="og:description" content="Work out your resting rate and daily calorie need with the Mifflin-St Jeor equation, then see what a steady deficit or surplus comes to. Runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools-library.pages.dev/calorie-calculator/en">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.art{margin:22px 0 0}
+.art h2{font-size:21px;margin:30px 0 8px;line-height:1.35}
+.art p{margin:0 0 12px}
+.art ul,.art ol{margin:0 0 14px;padding-inline-start:22px}
+.art li{margin:0 0 6px}
+.note{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.warn2{background:#fffaeb;border:1px solid #f0b429;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.calc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0 8px}
+.calc .row{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.calc label{flex:1 1 170px;font-size:14.5px;font-weight:600;color:#374151;display:block}
+.calc input,.calc select{width:100%;padding:11px 12px;border:1px solid #d7dbe3;border-radius:10px;font:inherit;font-size:16px;background:#fbfcfe;color:#1f2328;margin-top:6px}
+.calc button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.out{margin-top:14px;font-size:17px;line-height:1.9}
+.out b{font-size:23px}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;margin-inline-start:6px}
+.ok{background:#e8f5ec;color:#146c2e}.mid{background:#fff4e5;color:#a35b00}.hi{background:#fdecea;color:#a12a1f}
+.tbl{overflow-x:auto;margin:14px 0 18px}
+.tbl table{margin:0;min-width:420px}
+.faq2{margin:26px 0 0}
+.faq2 h2{font-size:20px;margin:0 0 10px}
+.faq2 details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 8px}
+.faq2 summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.faq2 details p{margin:10px 0 0;color:#374151;font-size:15px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 0}
+.toc b{display:block;margin:0 0 8px;font-size:15px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:4px 0;font-size:15px;border-bottom:1px solid #f1f3f7}
+.toc a:last-child{border-bottom:0}
+.crumbs{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+.crumbs a{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;margin:16px 0 0}
+.card2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card2 a.t{font-weight:700;color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.35}
+.card2 .d{font-size:14.5px;line-height:1.6;color:#374151}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><img src="/assets/img/icon-64.png" alt="">Tools Library</div><a class="langbtn" href="/#tools">All tools</a></header>
+
+<p class="crumbs"><a href="/">Home</a> / <a href="/en/#tools">Tools</a> / <span>Calorie calculator</span></p>
+<h1>Calorie calculator</h1>
+<p class="lead">Put in your age, weight, height and how active your week really is, and see the calories you need to hold steady, to lose and to gain. The maths runs on your device.</p>
+
+<div class="calc" dir="ltr">
+  <div class="row">
+    <label>Sex
+      <select id="sex"><option value="m">Male</option><option value="f">Female</option></select>
+    </label>
+    <label>Age (years)<input type="number" id="age" inputmode="numeric" placeholder="30" min="14" max="100"></label>
+  </div>
+  <div class="row">
+    <label>Weight (kg)<input type="number" id="kg" inputmode="decimal" placeholder="80" min="25" max="300" step="0.1"></label>
+    <label>Height (cm)<input type="number" id="cm" inputmode="decimal" placeholder="175" min="120" max="230" step="0.5"></label>
+  </div>
+  <div class="row">
+    <label>Activity level
+      <select id="act">
+        <option value="1.2">Sedentary: desk job, no exercise</option>
+        <option value="1.375">Light: exercise 1-3 days a week</option>
+        <option value="1.55" selected>Moderate: exercise 3-5 days a week</option>
+        <option value="1.725">High: exercise 6-7 days a week</option>
+        <option value="1.9">Very high: physical job or two sessions a day</option>
+      </select>
+    </label>
+  </div>
+  <button type="button" id="go">Work out my calories</button>
+  <div class="out" id="out" aria-live="polite">Enter age, weight and height, then press the button.</div>
+</div>
+<script>
+(function(){
+  var sex=document.getElementById('sex'), age=document.getElementById('age'),
+      kg=document.getElementById('kg'), cm=document.getElementById('cm'),
+      act=document.getElementById('act'), out=document.getElementById('out');
+  function r(n){ return Math.round(n/10)*10; }
+  function calc(){
+    var a=parseFloat(age.value), w=parseFloat(kg.value), h=parseFloat(cm.value), f=parseFloat(act.value);
+    if(!(a>0)||!(w>0)||!(h>0)){ out.innerHTML='<span class="err">Fill in age, weight and height first.</span>'; return; }
+    var bmr = 10*w + 6.25*h - 5*a + (sex.value==='m' ? 5 : -161);
+    var tdee = bmr*f;
+    var html = 'Resting rate (what your body burns doing nothing): <b>'+r(bmr)+'</b> kcal a day'+
+      '<br>Your daily need at this activity level: <b>'+r(tdee)+'</b> kcal a day'+
+      '<br><span class="small">Eat that number every day and your weight stays roughly where it is.</span>'+
+      '<div class="tbl" style="margin-top:14px"><table><thead><tr><th>Goal</th><th>Calories a day</th><th>What to expect</th></tr></thead><tbody>'+
+      '<tr><td>Faster loss</td><td><b>'+r(tdee-500)+'</b></td><td>about 0.5 kg a week</td></tr>'+
+      '<tr><td>Gentle loss</td><td><b>'+r(tdee-250)+'</b></td><td>about 0.25 kg a week</td></tr>'+
+      '<tr><td>Hold steady</td><td><b>'+r(tdee)+'</b></td><td>same weight</td></tr>'+
+      '<tr><td>Slow gain</td><td><b>'+r(tdee+300)+'</b></td><td>about 0.25 kg a week</td></tr>'+
+      '</tbody></table></div>'+
+      '<span class="small">These are estimates, and two people with the same numbers can differ by around 10%. Run it for two weeks, watch the trend, then move the number by 100-200 kcal in the direction you need.</span>';
+    out.innerHTML = html;
+  }
+  document.getElementById('go').addEventListener('click', calc);
+  [age,kg,cm].forEach(function(el){ el.addEventListener('keydown', function(e){ if(e.key==='Enter') calc(); }); });
+})();
+</script>
+
+<div class="toc">
+<b>On this page</b>
+<a href="#how">How the number is worked out</a><a href="#activity">Activity level</a><a href="#goal">From steady to a goal</a><a href="#stall">Why the scale stalls</a><a href="#limits">What it cannot tell you</a><a href="#faq">Questions</a>
+</div>
+
+<div class="art">
+<h2 id="how">How the number is worked out</h2>
+<p>Everything starts with your <b>resting rate</b>: the calories your body burns while you do nothing at all, just keeping the heart pumping and the brain running. This page uses the Mifflin-St Jeor equation, the one most clinics use:</p>
+<div class="note"><b>Men:</b> 10 x weight (kg) + 6.25 x height (cm) - 5 x age + 5<br>
+<b>Women:</b> 10 x weight (kg) + 6.25 x height (cm) - 5 x age - 161</div>
+<p>Example: a 30 year old man, 80 kg and 175 cm. Resting rate = 800 + 1093.75 - 150 + 5, which is about <b>1749</b> kcal a day. That is him sitting still. Multiply by an activity factor to get what he actually needs.</p>
+<p>The equation does not measure fat and muscle, so it lands close rather than exact. The gap is widest for athletes and very muscular people, because muscle burns more than fat at the same body weight.</p>
+
+<h2 id="activity">Activity level</h2>
+<div class="tbl"><table><thead><tr><th>Factor</th><th>What it means</th><th>Typical example</th></tr></thead><tbody>
+<tr><td>1.2</td><td>Sedentary</td><td>Desk job, driving, no exercise</td></tr>
+<tr><td>1.375</td><td>Light</td><td>Exercise 1-3 days a week, or a job on your feet</td></tr>
+<tr><td>1.55</td><td>Moderate</td><td>Exercise 3-5 days a week</td></tr>
+<tr><td>1.725</td><td>High</td><td>Exercise 6-7 days, or regular strength training</td></tr>
+<tr><td>1.9</td><td>Very high</td><td>Hard physical work or two training sessions a day</td></tr>
+</tbody></table></div>
+<p>The most common mistake is picking a factor higher than your real week. If your job is at a desk and you train three days, you are closer to 1.4 than 1.7. Pick the lower one and check after two weeks: if the scale has not moved at all, the factor was too high.</p>
+
+<h2 id="goal">From steady to a goal</h2>
+<p>A kilogram of body fat holds roughly 7700 kcal, so a deficit of 500 kcal a day comes out near 0.5 kg a week, which is a sane pace. Deficits beyond about 750 kcal usually mean hunger, lost muscle and lost water, and the weight comes back quickly.</p>
+<ul>
+<li><b>To lose:</b> start with a 300-500 kcal deficit and keep protein reasonably high to protect muscle.</li>
+<li><b>To gain:</b> 200-300 kcal above your need is enough; a big surplus goes to fat, not muscle.</li>
+<li><b>To hold:</b> eat at the need figure and weigh yourself once a week, same time, before breakfast.</li>
+</ul>
+
+<h2 id="stall">Why the scale stalls on a deficit</h2>
+<ol>
+<li><b>The count is off:</b> oil, sauces and drinks are easy to miss, and the gap can reach 300 kcal a day.</li>
+<li><b>Movement drops quietly:</b> on a deficit you fidget and walk less without noticing, so the burn falls with the intake.</li>
+<li><b>Water and salt:</b> day to day swings hide real fat loss, so compare weekly averages, not single mornings.</li>
+<li><b>Muscle is going up:</b> with training, the scale can stay flat while fat goes down.</li>
+</ol>
+
+<h2 id="limits">What it cannot tell you</h2>
+<div class="warn2"><b>Important:</b> these numbers are an estimate for healthy adults. With a chronic condition, pregnancy or breastfeeding, a history of disordered eating, or medication that affects weight, talk to a doctor or dietitian before you build a plan on any number.</div>
+<ul>
+<li>Not for children or teenagers: their needs are read off growth curves.</li>
+<li>Athletes and very muscular people: the estimate usually comes out low.</li>
+<li>Pregnancy and breastfeeding: the extra need is not a fixed number and is set with a clinician.</li>
+</ul>
+
+<h2>Related pages</h2>
+<div class="grid">
+<div class="card2"><a class="t" href="/bmi-calculator/">BMI calculator</a><div class="d">Body mass index and a healthy weight for your height.</div></div>
+<div class="card2"><a class="t" href="/pregnancy-calculator/">Pregnancy calculator</a><div class="d">Due date and fertile days.</div></div>
+<div class="card2"><a class="t" href="/age-calculator/">Age calculator</a><div class="d">Your age in years, months and days.</div></div>
+</div>
+</div>
+<div class="faq2" id="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>How accurate is it?</summary><p>Within about 10% for most people, because it works from weight, height, age and activity rather than body composition. Use it as a starting point and adjust after two weeks of real results.</p></details>
+<details><summary>Should I cut harder to lose faster?</summary><p>A very large deficit costs muscle and water and is hard to keep up. A 300-500 kcal deficit is the range that works for most people over months, not days.</p></details>
+<details><summary>Do I have to count every meal forever?</summary><p>No. Two weeks of tracking teaches you the real size of your portions; after that a rough estimate is usually enough.</p></details>
+<details><summary>Does the number change as I lose weight?</summary><p>Yes. A lighter body needs fewer calories, so recalculate every 4-5 kg, and pick a higher activity factor if your training went up.</p></details>
+<details><summary>Is anything I type stored?</summary><p>No. The calculation runs in your browser and nothing is sent to a server.</p></details>
+</div>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tools-library.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://tools-library.pages.dev/#tools"}, {"@type": "ListItem", "position": 3, "name": "Calorie calculator", "item": "https://tools-library.pages.dev/calorie-calculator/en"}]}, {"@type": "WebApplication", "name": "Calorie calculator", "url": "https://tools-library.pages.dev/calorie-calculator/en", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Needs JavaScript", "isAccessibleForFree": true, "description": "Calorie calculator using the Mifflin-St Jeor equation for resting rate and daily need.", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How accurate is it?", "acceptedAnswer": {"@type": "Answer", "text": "Within about 10% for most people, because it works from weight, height, age and activity rather than body composition. Use it as a starting point and adjust after two weeks of real results."}}, {"@type": "Question", "name": "Should I cut harder to lose faster?", "acceptedAnswer": {"@type": "Answer", "text": "A very large deficit costs muscle and water and is hard to keep up. A 300-500 kcal deficit is the range that works for most people over months, not days."}}, {"@type": "Question", "name": "Do I have to count every meal forever?", "acceptedAnswer": {"@type": "Answer", "text": "No. Two weeks of tracking teaches you the real size of your portions; after that a rough estimate is usually enough."}}, {"@type": "Question", "name": "Does the number change as I lose weight?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A lighter body needs fewer calories, so recalculate every 4-5 kg, and pick a higher activity factor if your training went up."}}, {"@type": "Question", "name": "Is anything I type stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculation runs in your browser and nothing is sent to a server."}}]}]}
+</script>
+<p class="footline">Everything runs in your browser: nothing is logged here and nothing is sent to a server. <a href="/#tools">More tools</a> · <a href="/research/">Research guides</a> · <a href="/books/">Free books</a>.</p>
+<script src="/assets/adslot.js?v=26" defer></script>
+</div></body></html>

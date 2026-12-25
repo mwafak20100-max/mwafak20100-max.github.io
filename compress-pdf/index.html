@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compress a PDF in your browser, with no upload | Tools Library</title>
-<meta name="description" content="Make a PDF smaller by rebuilding its pages at a quality you choose, and see the size before and after you download.">
+<title>Compress a PDF to 200 KB (or the size you need), in your browser | Tools Library</title>
+<meta name="description" content="Make a PDF smaller down to a size you choose: type 200 KB and the page rebuilds it at a lower resolution until it fits, then shows the real size before you download. No upload.">
 <link rel="icon" href="../assets/img/icon-64.png">
 <style>
   :root{
@@ -88,7 +88,7 @@ html:not([dir="rtl"]) .ar-i{display:none}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tools Library">
 <meta property="og:title" content="Compress a PDF in your browser, with no upload | Tools Library">
-<meta property="og:description" content="Make a PDF smaller by rebuilding its pages at a quality you choose, and see the size before and after you download.">
+<meta property="og:description" content="Make a PDF smaller down to a size you choose: type 200 KB and the page rebuilds it at a lower resolution until it fits, then shows the real size before you download. No upload.">
 <meta property="og:url" content="https://tools-library.pages.dev/compress-pdf/">
 <meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/compress-pdf.png">
 <meta property="og:image:width" content="1200">
@@ -106,7 +106,7 @@ html:not([dir="rtl"]) .ar-i{display:none}
   {
    "@type": "WebApplication",
    "@id": "https://tools-library.pages.dev/compress-pdf/#app",
-   "name": "Compress PDF",
+   "name": "Compress a PDF to a target size",
    "url": "https://tools-library.pages.dev/compress-pdf/",
    "description": "Make a PDF smaller by rebuilding its pages at a quality you choose, and see the size before and after you download. It runs in your browser on your device: no upload, no install, no account.",
    "applicationCategory": "UtilitiesApplication",
@@ -246,8 +246,8 @@ html:not([dir="rtl"]) .ar-i{display:none}
   </div>
 
   <main>
-    <h1>Make a PDF smaller, right here.</h1>
-    <p class="lead">Pick the file, pick a level, and see the size before and after. The file is worked on your device: nothing is uploaded and there is nothing to install.</p>
+    <h1>Make a PDF smaller, down to a size you pick.</h1>
+    <p class="lead">Pick the file and either choose a level or type the size you have to reach, like 200 KB. The page rebuilds it and keeps going until it fits, then shows the real size before you download. Nothing is uploaded.</p>
 
   <div class="card" id="tool">
     <div id="drop">
@@ -266,6 +266,9 @@ html:not([dir="rtl"]) .ar-i{display:none}
           <option value="high">High quality - a bigger file</option>
           <option value="small">Smallest - the roughest quality</option>
         </select>
+      </label>
+      <label class="f">Target size in KB (0 = use the level above)
+        <input type="number" id="targetkb" value="0" min="0" step="50">
       </label>
     </div>
 

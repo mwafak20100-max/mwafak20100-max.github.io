@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case converter: UPPER, lower, Title Case and camelCase | Tools Library</title>
+<meta name="description" content="Change the case of any text in one click: upper, lower, title, sentence, camelCase, snake_case and kebab-case, plus a spacing clean-up. Runs in your browser.">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://tools-library.pages.dev/case-converter/">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/case-converter/">
+<meta property="og:title" content="Case converter: UPPER, lower, Title Case and camelCase | Tools Library">
+<meta property="og:description" content="Change the case of any text in one click: upper, lower, title, sentence, camelCase, snake_case and kebab-case, plus a spacing clean-up. Runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools-library.pages.dev/case-converter/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.art{margin:22px 0 0}
+.art h2{font-size:21px;margin:30px 0 8px;line-height:1.35}
+.art p{margin:0 0 12px}
+.art ul,.art ol{margin:0 0 14px;padding-inline-start:22px}
+.art li{margin:0 0 6px}
+.note{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.warn2{background:#fffaeb;border:1px solid #f0b429;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.calc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0 8px}
+.calc .row{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.calc label{flex:1 1 170px;font-size:14.5px;font-weight:600;color:#374151;display:block}
+.calc input,.calc select{width:100%;padding:11px 12px;border:1px solid #d7dbe3;border-radius:10px;font:inherit;font-size:16px;background:#fbfcfe;color:#1f2328;margin-top:6px}
+.calc button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.out{margin-top:14px;font-size:17px;line-height:1.9}
+.out b{font-size:23px}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;margin-inline-start:6px}
+.ok{background:#e8f5ec;color:#146c2e}.mid{background:#fff4e5;color:#a35b00}.hi{background:#fdecea;color:#a12a1f}
+.tbl{overflow-x:auto;margin:14px 0 18px}
+.tbl table{margin:0;min-width:420px}
+.faq2{margin:26px 0 0}
+.faq2 h2{font-size:20px;margin:0 0 10px}
+.faq2 details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 8px}
+.faq2 summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.faq2 details p{margin:10px 0 0;color:#374151;font-size:15px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 0}
+.toc b{display:block;margin:0 0 8px;font-size:15px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:4px 0;font-size:15px;border-bottom:1px solid #f1f3f7}
+.toc a:last-child{border-bottom:0}
+.crumbs{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+.crumbs a{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;margin:16px 0 0}
+.card2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card2 a.t{font-weight:700;color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.35}
+.card2 .d{font-size:14.5px;line-height:1.6;color:#374151}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><img src="/assets/img/icon-64.png" alt="">Tools Library</div><a class="langbtn" href="/#tools">All tools</a></header>
+
+<p class="crumbs"><a href="/">Home</a> / <a href="/en/#tools">Tools</a> / <span>Case converter</span></p>
+<h1>Case converter</h1>
+<p class="lead">Paste text, press a button, copy the result. Nothing you paste is sent anywhere.</p>
+
+<div class="tool2" dir="ltr">
+  <label style="display:block;font-weight:600;font-size:14.5px">Your text
+    <textarea id="t" placeholder="Paste or type here. Nothing leaves this page."></textarea>
+  </label>
+  <p style="margin:10px 0 0">
+    <button type="button" data-m="upper">UPPER CASE</button>
+    <button type="button" data-m="lower">lower case</button>
+    <button type="button" data-m="title">Title Case</button>
+    <button type="button" data-m="sentence">Sentence case</button>
+    <button type="button" data-m="camel">camelCase</button>
+    <button type="button" data-m="snake">snake_case</button>
+    <button type="button" data-m="kebab">kebab-case</button>
+    <button type="button" data-m="clean" class="ghost">Clean up spacing</button>
+    <button type="button" data-m="copy" class="ghost">Copy</button>
+  </p>
+  <div class="out2" id="out" aria-live="polite"><span class="small">0 characters, 0 words</span></div>
+</div>
+<script>
+(function(){
+  var t=document.getElementById('t'), out=document.getElementById('out');
+  var SMALL = {a:1,and:1,as:1,at:1,but:1,by:1,for:1,in:1,nor:1,of:1,on:1,or:1,per:1,the:1,to:1,vs:1,via:1};
+  function words(s){ return s.toLowerCase().replace(/[\s_\-]+/g,' ').trim().split(' ').filter(Boolean); }
+  function stats(){
+    var s=t.value, w=s.trim()? s.trim().split(/\s+/).length : 0;
+    return s.length+' characters, '+w+' words';
+  }
+  function upd(){ out.innerHTML='<span class="small">'+stats()+'</span>'; }
+  function apply(m){
+    var s=t.value;
+    if(m==='upper') t.value=s.toUpperCase();
+    else if(m==='lower') t.value=s.toLowerCase();
+    else if(m==='title'){
+      var parts=s.toLowerCase().split(/(\s+)/), idx=[];
+      for(var i=0;i<parts.length;i++){ if(parts[i] && !/^\s+$/.test(parts[i])) idx.push(i); }
+      for(var j=0;j<idx.length;j++){
+        (function(pos){
+          var first=(pos===0), last=(pos===idx.length-1);
+          parts[idx[pos]]=parts[idx[pos]].replace(/[a-z'\u2019]+/g, function(w){
+            if(!first && !last && SMALL[w]) return w;
+            return w.charAt(0).toUpperCase()+w.slice(1);
+          });
+        })(j);
+      }
+      t.value=parts.join('');
+    }
+    else if(m==='sentence'){
+      t.value=s.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g, function(_,p,c){ return p+c.toUpperCase(); });
+    }
+    else if(m==='camel'){
+      var ws=words(s);
+      t.value=ws.map(function(w,i){ return i? w.charAt(0).toUpperCase()+w.slice(1) : w; }).join('');
+    }
+    else if(m==='snake') t.value=words(s).join('_');
+    else if(m==='kebab') t.value=words(s).join('-');
+    else if(m==='clean') t.value=s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').replace(/[ ]+\n/g,'\n').trim();
+    else if(m==='copy'){
+      t.select(); document.execCommand('copy'); window.getSelection().removeAllRanges();
+      out.innerHTML='<span class="small">Copied. '+stats()+'</span>'; return;
+    }
+    upd();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-m]'), function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-m')); });
+  });
+  t.addEventListener('input', upd);
+})();
+</script>
+
+<div class="toc">
+<b>On this page</b>
+<a href="#which">Which case, and where</a><a href="#title">Title case, briefly</a><a href="#code">Cases for code</a><a href="#faq">Questions</a>
+</div>
+
+<div class="art">
+<h2 id="which">Which case, and where</h2>
+<p>Case is not decoration: in code it changes meaning, and in writing it carries tone and structure.</p>
+<ul>
+<li><b>UPPER CASE</b> shouts. It suits short headings and field labels, and wears thin in paragraphs because it slows reading down.</li>
+<li><b>lower case</b> is the quiet default for email addresses, file names and URLs, where the difference matters.</li>
+<li><b>Title Case</b> capitalises the main words of a heading, and is the usual style for book and article titles in English.</li>
+<li><b>Sentence case</b> capitalises only the first word and proper nouns. Many style guides prefer it for headings because it reads faster.</li>
+</ul>
+
+<h2 id="title">Title case, briefly</h2>
+<p>The usual rule: capitalise the first and last word, plus every noun, verb, adjective and adverb. Leave the small joining words in lower case: <i>a, an, and, as, at, but, by, for, in, nor, of, on, or, per, the, to, via, vs</i>. So "the old man and the sea" becomes "The Old Man and the Sea". The button here follows that rule, including the first and last word exception.</p>
+<p>Style guides disagree in the details, and that is fine: pick one and stay consistent through a document.</p>
+
+<h2 id="code">Cases for code</h2>
+<ul>
+<li><b>camelCase</b>: variable names in JavaScript and Java. <i>totalPriceAfterTax</i>.</li>
+<li><b>snake_case</b>: Python variables and database columns. <i>total_price_after_tax</i>.</li>
+<li><b>kebab-case</b>: CSS classes, URL slugs and file names. <i>total-price-after-tax</i>.</li>
+</ul>
+<p>The converter splits on spaces, underscores and dashes, so it works on a heading you pasted in as well as on a phrase you typed. Accents and non-Latin letters are left alone.</p>
+
+<h2>Related pages</h2>
+<div class="grid">
+<div class="card2"><a class="t" href="/word-counter/">Word counter</a><div class="d">Words, characters, sentences and reading time.</div></div>
+<div class="card2"><a class="t" href="/base64/">Base64 encoder</a><div class="d">Encode and decode Base64 text.</div></div>
+<div class="card2"><a class="t" href="/json-formatter/">JSON formatter</a><div class="d">Format, validate and search JSON.</div></div>
+</div>
+</div>
+<div class="faq2" id="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>Does it work with Arabic or other scripts?</summary><p>It leaves them as they are. Case is an alphabet property, so a script without capitals is unchanged by the upper and lower buttons.</p></details>
+<details><summary>Is my text sent anywhere?</summary><p>No. The conversion runs in the page, in your browser, and the page works offline once loaded.</p></details>
+<details><summary>Why did Title Case leave 'of' in lower case?</summary><p>That is the convention for short joining words, and the first and last words are always capitalised. If your style guide capitalises every word, use UPPER on the first letter of each word instead.</p></details>
+<details><summary>Can I undo a change?</summary><p>Press Ctrl+Z (or Cmd+Z) in the box: the change is a normal edit, so undo works.</p></details>
+</div>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tools-library.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://tools-library.pages.dev/#tools"}, {"@type": "ListItem", "position": 3, "name": "Case converter", "item": "https://tools-library.pages.dev/case-converter/"}]}, {"@type": "WebApplication", "name": "Case converter", "url": "https://tools-library.pages.dev/case-converter/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Needs JavaScript", "isAccessibleForFree": true, "description": "Convert text between upper, lower, title, sentence, camel, snake and kebab case.", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does it work with Arabic or other scripts?", "acceptedAnswer": {"@type": "Answer", "text": "It leaves them as they are. Case is an alphabet property, so a script without capitals is unchanged by the upper and lower buttons."}}, {"@type": "Question", "name": "Is my text sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs in the page, in your browser, and the page works offline once loaded."}}, {"@type": "Question", "name": "Why did Title Case leave 'of' in lower case?", "acceptedAnswer": {"@type": "Answer", "text": "That is the convention for short joining words, and the first and last words are always capitalised. If your style guide capitalises every word, use UPPER on the first letter of each word instead."}}, {"@type": "Question", "name": "Can I undo a change?", "acceptedAnswer": {"@type": "Answer", "text": "Press Ctrl+Z (or Cmd+Z) in the box: the change is a normal edit, so undo works."}}]}]}
+</script>
+<p class="footline">Everything runs in your browser: nothing is logged here and nothing is sent to a server. <a href="/#tools">More tools</a> · <a href="/research/">Research guides</a> · <a href="/books/">Free books</a>.</p>
+<script src="/assets/adslot.js?v=26" defer></script>
+</div></body></html>

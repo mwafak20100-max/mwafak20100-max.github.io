@@ -207,6 +207,14 @@ html[dir="rtl"] .artop{display:none}
     <p>The photo is redrawn on a canvas, so the camera data, the date and the GPS position are dropped. For a form or a chat that is usually what you want: a photo of a document or a room does not need to carry the coordinates of your home. If you need the date, keep the original.</p>
     <h2>Hitting a specific limit</h2>
     <p>Upload forms usually name the limit (2 MB, 1 MB, 500 KB). Work backwards: drop the width to 1600 and quality to 80, look at the size, then adjust. Two attempts are normally enough, and you can see the number before you download instead of guessing.</p>
+    <div class="tbl"><table><thead><tr><th>Limit on the form</th><th>What usually works</th><th>Watch out for</th></tr></thead><tbody>
+    <tr><td>2 MB</td><td>Full phone photo, quality 85, width as it is</td><td>Most phone photos already pass</td></tr>
+    <tr><td>1 MB</td><td>Width 2000, quality 82</td><td>Keep the long edge, not the short one</td></tr>
+    <tr><td>500 KB</td><td>Width 1600, quality 80</td><td>Fine text starts to soften</td></tr>
+    <tr><td>200 KB</td><td>Width 1200, quality 75</td><td>Good for forms, not for printing</td></tr>
+    <tr><td>100 KB</td><td>Width 1000, quality 70</td><td>Small on screen; check a face at full size</td></tr>
+    </tbody></table></div>
+    <p><b>Shortcut:</b> the <a href="/compress/">image compressor</a> has a target-size box. Type the number the form asks for, and it finds the quality and the scale that fit instead of you guessing twice.</p>
     <h2>Why re-saving in Paint or Photos does not help</h2>
     <p>Those apps re-encode at a fixed setting with no size readout, and sometimes make the file bigger. You cannot see the result until after you save, and you have no control over dimensions and quality together.</p>
 

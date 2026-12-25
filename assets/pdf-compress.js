@@ -109,8 +109,97 @@
     });
   }
 
+
+  /* ---- target size: keep trying until the file fits ------------------ */
+  var targetInput = document.getElementById('targetkb');
+
+  function renderPages(doc, level, onPage) {
+    var total = doc.numPages, pages = [], chain = Promise.resolve();
+    for (var p = 1; p <= total; p++) {
+      (function (pageNo) {
+        chain = chain.then(function () {
+          return pageToJpeg(doc, pageNo, level).then(function (pg) {
+            pages.push(pg);
+            if (onPage) onPage(pageNo, total);
+          });
+        });
+      })(p);
+    }
+    return chain.then(function () { return pages; });
+  }
+
+  function buildFromPages(pages) {
+    var PDFLib = window.PDFLib;
+    if (!PDFLib) throw new Error('PDF library did not load');
+    return PDFLib.PDFDocument.create().then(function (out) {
+      var add = Promise.resolve();
+      pages.forEach(function (pg) {
+        add = add.then(function () {
+          return out.embedJpg(pg.jpeg).then(function (img) {
+            var page = out.addPage([pg.w, pg.h]);
+            page.drawImage(img, { x: 0, y: 0, width: pg.w, height: pg.h });
+          });
+        });
+      });
+      return add.then(function () { return out.save({ useObjectStreams: true }); });
+    });
+  }
+
+  function compressToTarget(targetBytes) {
+    var ratio = targetBytes / file.size;
+    var level = ratio > 0.7 ? { dpi: 150, q: 0.82 }
+              : ratio > 0.4 ? { dpi: 110, q: 0.72 }
+              : { dpi: 80, q: 0.6 };
+    var best = null, bestSize = Infinity, met = false, attempt = 0, totalPages = 0;
+
+    function run() {
+      attempt++;
+      status.textContent = attempt === 1
+        ? t('Compressing towards your target...', 'بيضغط ناحية الحجم اللي طلبته...')
+        : t('Trying a smaller version (attempt ' + attempt + ' of 4)...',
+            'بنجرب نسخة أصغر (محاولة ' + attempt + ' من ٤)...');
+      return window.pdfjsLib.getDocument({ data: file.bytes.slice(0) }).promise.then(function (doc) {
+        totalPages = doc.numPages;
+        return renderPages(doc, level, function (n, total) {
+          status.textContent = t('Page ' + n + ' of ' + total + '...',
+                                 'الصفحة ' + n + ' من ' + total + '...');
+        }).then(buildFromPages);
+      }).then(function (saved) {
+        if (saved.length < bestSize) { best = saved; bestSize = saved.length; }
+        met = saved.length <= targetBytes;
+        if (met || attempt >= 4) return;
+        var k = Math.sqrt(targetBytes / saved.length);
+        var dpi = Math.max(42, Math.floor(level.dpi * Math.max(0.5, Math.min(0.88, k))));
+        if (dpi >= level.dpi) dpi = Math.max(42, Math.floor(level.dpi * 0.7));
+        level = { dpi: dpi, q: Math.max(0.45, level.q - 0.07) };
+        return run();
+      });
+    }
+
+    return run().then(function () {
+      var blob = new Blob([best], { type: 'application/pdf' });
+      show(blob, totalPages, { target: targetBytes, met: met });
+      btn.disabled = false;
+    }).catch(function (e) {
+      var msg = String((e && e.message) || e);
+      status.textContent = /password/i.test(msg)
+        ? t('That PDF is password protected, so it cannot be compressed here.',
+            'الملف محمي بكلمة سر، فمش هينفع يتضغط هنا.')
+        : t('Could not compress the file: ' + msg, 'مقدرتش أضغط الملف: ' + msg);
+      btn.disabled = false;
+    });
+  }
+
   function compress() {
     if (!file) return;
+    var targetKB = targetInput ? (parseInt(targetInput.value, 10) || 0) : 0;
+    if (targetKB > 0) {
+      btn.disabled = true;
+      result.innerHTML = '';
+      status.textContent = t('Opening the PDF...', 'بيفتح الملف...');
+      compressToTarget(targetKB * 1024);
+      return;
+    }
     var level = LEVELS[levelSel.value] || LEVELS.medium;
     btn.disabled = true;
     result.innerHTML = '';
@@ -164,7 +253,7 @@
     });
   }
 
-  function show(blob, total) {
+  function show(blob, total, info) {
     var before = file.size;
     var after = blob.size;
     var saved = pct(before, after);
@@ -216,6 +305,22 @@
                          'بينزّله زي ما هو. ومفيش حاجة خرجت من جهازك.');
     }
     result.appendChild(note);
+
+    if (info && info.target) {
+      var kbT = Math.round(info.target / 1024);
+      var tgt = document.createElement('p');
+      tgt.className = 'meta';
+      tgt.style.margin = '8px 0 0';
+      tgt.textContent = info.met
+        ? t(fmt(after) + ' fits your ' + kbT + ' KB target.',
+            fmt(after) + ' دخل في ' + kbT + ' كيلو بايت اللي طلبتهم.')
+        : t('The smallest version made here is ' + fmt(after) + ', still above ' + kbT +
+            ' KB. This file is mostly text or pictures that are already compressed; a desktop ' +
+            'compressor would go further only by lowering the resolution of the pictures inside it.',
+            'أصغر نسخة وصلنالها ' + fmt(after) + '، ولسه أكبر من ' + kbT + ' كيلو بايت. ' +
+            'الملف ده غالبًا نص أو صور مضغوطة أصلاً، واللي بيقلل الحجم أكتر هو تقليل دقة الصور جوه الملف.');
+      result.appendChild(tgt);
+    }
 
     status.textContent = smaller
       ? t('Done. ' + saved + '% smaller.', 'خلص. أصغر بنسبة ' + saved + '٪.')

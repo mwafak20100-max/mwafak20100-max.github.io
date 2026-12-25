@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ضغط الصور في المتصفح — من غير رفع | مكتبة تولز</title>
+<title>ضغط صورة إلى 100 كيلو بايت أو أي حجم تحدده — من غير رفع | مكتبة تولز</title>
 <link rel="icon" href="../assets/img/icon-64.png">
-<meta name="description" content="اضغط صور JPG وPNG وWebP في المتصفح، وشوف بالظبط وفّرت كام بايت. من غير رفع ومن غير حساب، ومفيش حاجة بتطلع من جهازك.">
+<meta name="description" content="اضغط صورة JPG أو PNG أو WebP لحجم تحدده انت: اكتب 100 كيلو بايت والصفحة تلاقي الجودة والمقاس اللي يدخلوا في الرقم، وتشوف الحجم الحقيقي قبل التنزيل. من غير رفع ومن غير حساب.">
 <link rel="stylesheet" href="../assets/style.css?v=2">
 <link rel="canonical" href="https://tools-library.pages.dev/compress/ar">
 <link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/compress/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="مكتبة تولز">
 <meta property="og:title" content="ضغط الصور في المتصفح — من غير رفع | مكتبة تولز">
-<meta property="og:description" content="اضغط صور JPG وPNG وWebP في المتصفح، وشوف بالظبط وفّرت كام بايت. من غير رفع ومن غير حساب، ومفيش حاجة بتطلع من جهازك.">
+<meta property="og:description" content="اضغط صورة لحجم تحدده: 100 كيلو بايت أو 200 أو 500، والصفحة تلاقي أفضل جودة تدخل في الرقم.">
 <meta property="og:url" content="https://tools-library.pages.dev/compress/ar">
 <meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/compress.png">
 <meta property="og:image:width" content="1200">
@@ -143,8 +143,8 @@
 
 
   <main class="ar">
-    <h1>اضغط صورة، هنا في المتصفح.</h1>
-    <p class="lead">الملف مش بيطلع من جهازك. مفيش رفع، مفيش تخزين، والصفحة دي ملهاش سيرفر أصلاً.</p>
+    <h1>اضغط صورة للحجم اللي محتاجه.</h1>
+    <p class="lead">اكتب الحجم اللي لازم توصله، زي ١٠٠ أو ٢٠٠ كيلو بايت، والصفحة بتلاقي الجودة والمقاس اللي يدخلوا في الرقم. والملف مش بيطلع من جهازك: مفيش رفع ومفيش سيرفر.</p>
 
     <div class="card">
       <div class="drop" id="drop2">
@@ -158,6 +158,9 @@
         </label>
         <label class="f">أقصى عرض بالبكسل (٠ = من غير تغيير)
           <input type="number" id="maxw2" value="0" min="0" step="100">
+        </label>
+        <label class="f">الحجم المطلوب بالكيلو بايت (٠ = مقفول)
+          <input type="number" id="targetkb2" value="0" min="0" step="10">
         </label>
       </div>
     </div>
@@ -177,6 +180,8 @@
     <p style="margin:18px 0 0"><b>دليل:</b> <a href="../compress-photo/?lang=ar">تصغّر صورة لحد ما تدخل في حد الحجم</a></p>
 
     <h2>الأسئلة الشائعة</h2>
+    <details><summary>إزاي أخلي الصورة أقل من ١٠٠ كيلو بايت؟</summary><p>اكتب ١٠٠ في خانة الحجم المطلوب واختار الصورة. الصفحة بتجرب أعلى جودة تدخل في الرقم، ولو أقل جودة لسه أكبر من اللازم بتصغّر الصورة خطوة خطوة لحد ما تدخل. الجدول بيقولك وصلت للرقم ولا قربت منه، وبتنزّل لما تكون راضي عن النتيجة.</p></details>
+    <details><summary>الضغط بيطلع حجم مظبوط بالبايت؟</summary><p>لأ. ضغط JPEG بيمشي بخطوات، فالنتيجة بتقع أقل من الرقم بشوية مش عليه بالظبط. ولو النموذج اللي بترفعه بيطلب «أقل من ١٠٠ كيلو بايت»، فده بالظبط اللي محتاجه.</p></details>
     <details><summary>الضغط بيغيّر الصورة؟</summary><p>أيوه بشكل بسيط: الصورة بتتشفّر من جديد كـJPG، وده بيشيل تفاصيل العين بالعافية تشوفها. عند جودة ٨٠ أو أعلى الفرق صعب تلاحظه؛ تحت ٦٠ يبدأ يبان في الوشوش والتفاصيل الناعمة.</p></details>
     <details><summary>حجم الملف هيقل قد إيه؟</summary><p>صور الموبايل عادةً بتقل ٦٠–٩٠٪ عند جودة ٨٠. الجدول بيوريك البايتات بالظبط لكل ملف، فبتشوف التوفير الحقيقي قبل التنزيل.</p></details>
     <details><summary>فيه حد أقصى للحجم؟</summary><p>مفيش حد ثابت، الحد هو ذاكرة جهازك. دستة صور ١٢ ميجابكسل مرة واحدة تمام على لابتوب؛ على موبايل قديم اعملهم على دفعات أصغر.</p></details>
@@ -257,18 +262,80 @@
     });
   }
 
-  function convert(file, quality, maxW) {
+  function convert(file, quality, maxW, targetKB) {
     return decode(file).then(function (src) {
+      if (targetKB > 0) return fitTarget(src, targetKB * 1024, maxW);
       var c = draw(src, maxW);
       if (src.close) src.close();
       return encode(c, quality);
     });
   }
 
+
+  /* ---- compress to a size you pick ---------------------------------- */
+  function encodeBlob(canvas, q) {
+    return new Promise(function (res) {
+      canvas.toBlob(function (b) { res(b); }, "image/jpeg", q);
+    });
+  }
+
+  function drawAt(src, w) {
+    var h = Math.max(1, Math.round(src.height * w / src.width));
+    var c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    var g = c.getContext("2d");
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, w, h);
+    g.drawImage(src, 0, 0, w, h);
+    return c;
+  }
+
+  /* Find the largest JPEG quality whose result fits the target, and if even
+     the lowest quality is too big, shrink the picture and try again. */
+  function fitTarget(src, targetBytes, maxW) {
+    var natW = src.width || src.naturalWidth;
+    var limitW = (maxW > 0 && natW > maxW) ? maxW : natW;
+    var scale = 1, best = null, closest = null;
+
+    function round() {
+      var w = Math.max(24, Math.round(limitW * scale));
+      var canvas = drawAt(src, w);
+      var lo = 0.30, hi = 0.95, found = null, last = null;
+      var i = 0;
+
+      function step() {
+        if (i++ >= 7) return Promise.resolve();
+        var q = (lo + hi) / 2;
+        return encodeBlob(canvas, q).then(function (b) {
+          if (!b) return;
+          last = b;
+          if (b.size <= targetBytes) { found = b; lo = q; } else { hi = q; }
+          if (hi - lo < 0.04) return;
+          return step();
+        });
+      }
+
+      return step().then(function () {
+        if (found) { best = found; return; }
+        if (last && (!closest || last.size < closest.size)) closest = last;
+        if (scale <= 0.12) return;
+        var ratio = targetBytes / (last ? last.size : targetBytes * 2);
+        scale = scale * Math.max(0.45, Math.min(0.88, Math.sqrt(ratio)));
+        return round();
+      });
+    }
+
+    return round().then(function () {
+      if (src.close) src.close();
+      return best || closest;
+    });
+  }
+
   /* ---- ui -------------------------------------------------------- */
-  function wire(dropId, fileId, qId, qvId, wId, outId, rowsId, totalId) {
+  function wire(dropId, fileId, qId, qvId, wId, outId, rowsId, totalId, targetId) {
     var drop = $(dropId), input = $(fileId), q = $(qId), qv = $(qvId),
-        maxw = $(wId), out = $(outId), rows = $(rowsId), total = $(totalId);
+        maxw = $(wId), out = $(outId), rows = $(rowsId), total = $(totalId),
+        target = $(targetId);
 
     if (!drop || !q || !out) return;   /* single-language page: this block may not exist */
     q.addEventListener("input", function () { qv.textContent = q.value; });
@@ -288,10 +355,11 @@
       out.classList.add("on");
       var quality = parseInt(q.value, 10) / 100;
       var maxW = parseInt(maxw.value, 10) || 0;
+      var targetKB = target ? (parseInt(target.value, 10) || 0) : 0;
       var before = 0, after = 0, pending = files.length;
 
       Array.prototype.forEach.call(files, function (f) {
-        convert(f, quality, maxW).then(function (blob) {
+        convert(f, quality, maxW, targetKB).then(function (blob) {
           before += f.size;
           if (!blob) { pending--; return; }
           after += blob.size;
@@ -303,7 +371,10 @@
           var a = document.createElement("td");
           a.className = "ok";
           a.textContent = kb(blob.size) + " (" +
-            Math.round(100 - blob.size * 100 / f.size) + "% less)";
+            Math.round(100 - blob.size * 100 / f.size) + "% less)" +
+            (targetKB > 0 ? (blob.size <= targetKB * 1024
+              ? " - دخل في " + targetKB + " كيلو بايت"
+              : " - أقرب حجم وصلناه لـ" + targetKB + " كيلو بايت") : "");
           var d = document.createElement("td");
           var link = document.createElement("a");
           link.className = "btn ghost";
@@ -330,8 +401,8 @@
     }
   }
 
-  wire("drop", "file", "quality", "qv", "maxw", "out", "rows", "total");
-  wire("drop2", "file2", "quality2", "qv2", "maxw2", "out2", "rows2", "total2");
+  wire("drop", "file", "quality", "qv", "maxw", "out", "rows", "total", "targetkb");
+  wire("drop2", "file2", "quality2", "qv2", "maxw2", "out2", "rows2", "total2", "targetkb2");
 
   /* ---- self test: ?selftest=1 proves the pipeline runs here -------- */
   if (/[?&]selftest=1/.test(location.search)) {

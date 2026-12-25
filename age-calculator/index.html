@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حاسبة العمر: احسب عمرك بالسنين والشهور والأيام | مكتبة تولز</title>
-<meta name="description" content="حاسبة العمر بالعربي: احسب عمرك بالسنة والشهر واليوم، وإجمالي الأيام، وكم يوم باقي لعيد ميلادك، من تاريخ الميلاد.">
+<title>حاسبة العمر بالهجري والميلادي: عمرك بالسنين والشهور والأيام | مكتبة تولز</title>
+<meta name="description" content="حاسبة العمر بالعربي: احسب عمرك بالميلادي والهجري بالسنين والشهور والأيام، وإجمالي أيام حياتك، وكم يوم باقي لعيد ميلادك، أو العمر بين تاريخين.">
 <link rel="icon" href="/assets/img/icon-64.png">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="canonical" href="https://tools-library.pages.dev/age-calculator/">
@@ -54,8 +54,8 @@
 <header><div class="brand"><img src="/assets/img/icon-64.png" alt="">مكتبة تولز</div><a class="langbtn" href="/#tools">كل الأدوات</a></header>
 
 <p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">أدوات</a> / <span>حاسبة العمر</span></p>
-<h1>حاسبة العمر</h1>
-<p class="lead">اختار تاريخ ميلادك وهتعرف عمرك بالسنين والشهور والأيام، وإجمالي أيام حياتك، وكم يوم باقي لعيد ميلادك الجاي.</p>
+<h1>حاسبة العمر بالهجري والميلادي</h1>
+<p class="lead">اختار تاريخ ميلادك وهتعرف عمرك بالسنين والشهور والأيام بالميلادي والهجري، وإجمالي أيام حياتك، وكم يوم باقي لعيد ميلادك الجاي. وتقدر تحسب العمر بين أي تاريخين.</p>
 
 <div class="calc" dir="rtl">
   <div class="row">
@@ -69,6 +69,33 @@
 (function(){
   var bd=document.getElementById('bd'), at=document.getElementById('at'), out=document.getElementById('out');
   var today=new Date(); at.value=today.toISOString().slice(0,10);
+  /* Hijri: the browser's own Umm al-Qura calendar, no library. */
+  function hijriParts(dt){
+    try{
+      var f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
+      var o={};
+      f.formatToParts(dt).forEach(function(p){ if(p.type!=='literal') o[p.type]=parseInt(p.value,10); });
+      if(!o.year||!o.month||!o.day) return null;
+      return {y:o.year,m:o.month,d:o.day};
+    }catch(e){ return null; }
+  }
+  function hijriText(dt){
+    try{
+      return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',
+        {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(dt);
+    }catch(e){ return ''; }
+  }
+  function hijriLine(b,t){
+    var hb=hijriParts(b), ht=hijriParts(t);
+    if(!hb||!ht) return '';
+    var hy=ht.y-hb.y, hm=ht.m-hb.m, hd=ht.d-hb.d;
+    if(hd<0){ hm--; hd+=30; }
+    if(hm<0){ hy--; hm+=12; }
+    return '<br>بالهجري: <b style="font-size:18px">'+hy+' سنة</b> و <b style="font-size:18px">'+hm+' شهر</b> و <b style="font-size:18px">'+hd+' يوم</b>'+
+      ' <span class="small">(تقريبي — الشهر الهجري ٢٩ أو ٣٠ يوم)</span>'+
+      '<br><span class="small">ميلادك بالهجري: '+hijriText(b)+' · تاريخ الحساب بالهجري: '+hijriText(t)+'</span>';
+  }
+
   function calc(){
     if(!bd.value){ out.textContent='اختار تاريخ الميلاد الأول.'; return; }
     var b=new Date(bd.value+'T00:00:00'), t=new Date(at.value+'T00:00:00');
@@ -83,7 +110,7 @@
     var months=y*12+mo;
     out.innerHTML='العمر: <b>'+y+' سنة</b> و <b style="font-size:18px">'+mo+' شهر</b> و <b style="font-size:18px">'+d+' يوم</b>'+
       '<br>إجمالي: '+months+' شهر · '+days.toLocaleString('en-US')+' يوم'+
-      '<br>عيد الميلاد الجاي بعد <b style="font-size:18px">'+toNext+' يوم</b>';
+      '<br>عيد الميلاد الجاي بعد <b style="font-size:18px">'+toNext+' يوم</b>'+hijriLine(b,t);
   }
   document.getElementById('go').addEventListener('click', calc);
   bd.addEventListener('change', calc); at.addEventListener('change', calc);
@@ -99,18 +126,19 @@
 <h2 id="how">إزاي بيتحسب العمر</h2>
 <p>الحساب مش طرح سنين بسيط: لازم تراعي الشهور والأيام. لو تاريخ الميلاد بعد تاريخ اليوم في الشهر، بيتم استلاف شهر من الشهور وسنة من السنين، ولو اليوم بعد يوم الحساب بيتم استلاف من الشهر السابق بعدد أيامه.</p><p>إجمالي الأيام بيتحسب بطرح التاريخين بالميللي ثانية وتقسيم الناتج على عددها في اليوم، وده أدق من ضرب السنوات في ٣٦٥ لأن السنوات الكبيسة بتتغير.</p><h2 id="uses">فين بتحتاج الرقم</h2>
 <ul><li><b>الأوراق الرسمية:</b> ملء نماذج بتطلب العمر بالسنين والشهور.</li><li><b>الحدود العمرية:</b> التقديم على وظائف أو منح أو مسابقات.</li><li><b>المواعيد الطبية:</b> حساب عمر الطفل بالمهور لمتابعة النمو والتطعيمات.</li><li><b>الاشتراكات والتأمين:</b> بعض الجهات بتحسب السن بدقة الشهر.</li></ul><h2 id="hijri">ملاحظة عن التاريخ الهجري</h2>
-<p>الحاسبة دي بتشتغل على التاريخ الميلادي. التاريخ الهجري بيعتمد على رؤية الهلال، فبيختلف يوم أو يومين بين الدول، وللتحويل الدقيق استخدم محوّل تقويم رسمي (زي محوّل التقويم في بوابة حكومية أو تقويم أم القرى للسعودية).</p><div class="note"><b>لو بتحسب عمر طفل:</b> استخدم الأشهر لحد سنتين (زي ما بيعمل الأطباء)، وبعدها السنين والكسور.</div>
+<p>الحاسبة بتطلعلك العمر بالهجري كمان، بالتقويم الهجري (أم القرى) اللي جوه متصفحك، من غير أي مكتبة خارجية. واعرف إن الشهر الهجري ٢٩ أو ٣٠ يوم، فالعمر بالهجري ممكن يفرق يوم عن حساب جهة تانية بتعتمد على رؤية الهلال في مكانها. الفرق يوم مش مؤثر في أي استخدام عادي.</p><div class="note"><b>لو بتحسب عمر طفل:</b> استخدم الأشهر لحد سنتين (زي ما بيعمل الأطباء)، وبعدها السنين والكسور.</div>
 <h2>صفحات مرتبطة</h2>
 <div class="grid"><div class="card2"><a class="t" href="/bmi-calculator/">حاسبة كتلة الجسم</a><div class="d">وزنك الصحي حسب طولك.</div></div><div class="card2"><a class="t" href="/pregnancy-calculator/">حاسبة الحمل والتبويض</a><div class="d">موعد الولادة المتوقع وأيام التبويض.</div></div><div class="card2"><a class="t" href="/percentage-calculator/">حاسبة النسبة المئوية</a><div class="d">النسبة والزيادة والنقصان.</div></div></div>
 </div>
 
 <div class="faq2" id="faq">
 <h2>أسئلة متكررة</h2>
-<details><summary>هل الحاسبة بتحسب بالسنة الكبيسة؟</summary><p>أيوه، لأن الحساب بيتم على أساس الأيام الفعلية بين التاريخين، وده بيراعي السنوات الكبيسة تلقائيًا.</p></details><details><summary>ليه عمري بيختلف يوم بين حاسبة وحاسبة؟</summary><p>غالبًا بسبب المنطقة الزمنية أو طريقة استلاف الشهور. الفرق يوم مش مؤثر في الاستخدام العادي.</p></details><details><summary>بتشتغل على الموبايل؟</summary><p>أيوه، الصفحة بتشتغل في أي متصفح، والحساب بيتم على جهازك بدون إنترنت بعد تحميل الصفحة.</p></details>
+<details><summary>إزاي بتحسب العمر بالهجري؟</summary><p>بتحوّل تاريخ ميلادك وتاريخ الحساب للتقويم الهجري (أم القرى) اللي متصفحك بيعرفه، وبعدين تطرح السنة والشهر واليوم. لأن الشهر الهجري ٢٩ أو ٣٠ يوم، الرقم تقريبي بفارق يوم في بعض الحالات.</p></details>
+ <details><summary>هل الحاسبة بتحسب بالسنة الكبيسة؟</summary><p>أيوه، لأن الحساب بيتم على أساس الأيام الفعلية بين التاريخين، وده بيراعي السنوات الكبيسة تلقائيًا.</p></details><details><summary>ليه عمري بيختلف يوم بين حاسبة وحاسبة؟</summary><p>غالبًا بسبب المنطقة الزمنية أو طريقة استلاف الشهور. الفرق يوم مش مؤثر في الاستخدام العادي.</p></details><details><summary>بتشتغل على الموبايل؟</summary><p>أيوه، الصفحة بتشتغل في أي متصفح، والحساب بيتم على جهازك بدون إنترنت بعد تحميل الصفحة.</p></details>
 </div>
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://tools-library.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "مكتبة تولز", "item": "https://tools-library.pages.dev/#tools"}, {"@type": "ListItem", "position": 3, "name": "حاسبة العمر", "item": "https://tools-library.pages.dev/age-calculator/"}]}, {"@type": "WebApplication", "name": "حاسبة العمر", "url": "https://tools-library.pages.dev/age-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "inLanguage": "ar"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل الحاسبة بتحسب بالسنة الكبيسة؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، لأن الحساب بيتم على أساس الأيام الفعلية بين التاريخين، وده بيراعي السنوات الكبيسة تلقائيًا."}}, {"@type": "Question", "name": "ليه عمري بيختلف يوم بين حاسبة وحاسبة؟", "acceptedAnswer": {"@type": "Answer", "text": "غالبًا بسبب المنطقة الزمنية أو طريقة استلاف الشهور. الفرق يوم مش مؤثر في الاستخدام العادي."}}, {"@type": "Question", "name": "بتشتغل على الموبايل؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، الصفحة بتشتغل في أي متصفح، والحساب بيتم على جهازك بدون إنترنت بعد تحميل الصفحة."}}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://tools-library.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "مكتبة تولز", "item": "https://tools-library.pages.dev/#tools"}, {"@type": "ListItem", "position": 3, "name": "حاسبة العمر بالهجري والميلادي", "item": "https://tools-library.pages.dev/age-calculator/"}]}, {"@type": "WebApplication", "name": "حاسبة العمر بالهجري والميلادي", "url": "https://tools-library.pages.dev/age-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "inLanguage": "ar"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل الحاسبة بتحسب بالسنة الكبيسة؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، لأن الحساب بيتم على أساس الأيام الفعلية بين التاريخين، وده بيراعي السنوات الكبيسة تلقائيًا."}}, {"@type": "Question", "name": "ليه عمري بيختلف يوم بين حاسبة وحاسبة؟", "acceptedAnswer": {"@type": "Answer", "text": "غالبًا بسبب المنطقة الزمنية أو طريقة استلاف الشهور. الفرق يوم مش مؤثر في الاستخدام العادي."}}, {"@type": "Question", "name": "بتشتغل على الموبايل؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، الصفحة بتشتغل في أي متصفح، والحساب بيتم على جهازك بدون إنترنت بعد تحميل الصفحة."}}]}]}
 </script>
 
 <p class="footline">الحساب بيتم في متصفحك: مفيش بيانات بتتسجل عندنا ولا بتتبعت لأي سيرفر. <a href="/#tools">أدوات تانية</a> · <a href="/research/">أبحاث ومراجع</a> · <a href="/books/">كتب مجانية</a>.</p>

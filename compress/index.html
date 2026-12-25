@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compress an image in your browser — no upload | Tools Library</title>
+<title>Compress an image to 100 KB, 200 KB or any size — no upload | Tools Library</title>
 <link rel="icon" href="../assets/img/icon-64.png">
-<meta name="description" content="Compress JPG, PNG and WebP photos in your browser and see exactly how many bytes you save. No upload, no account, nothing leaves your device.">
+<meta name="description" content="Compress a JPG, PNG or WebP photo to the size you need: type 100 KB and the tool works out the quality and scale that fit, then shows the real bytes before you download. No upload, no account.">
 <link rel="stylesheet" href="../assets/style.css?v=2">
 <link rel="canonical" href="https://tools-library.pages.dev/compress/">
 <link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/compress/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tools Library">
 <meta property="og:title" content="Compress an image in your browser — no upload | Tools Library">
-<meta property="og:description" content="Compress JPG, PNG and WebP photos in your browser and see exactly how many bytes you save. No upload, no account, nothing leaves your device.">
+<meta property="og:description" content="Compress a JPG, PNG or WebP photo to the size you need: type 100 KB and the tool works out the quality and scale that fit, then shows the real bytes before you download. No upload, no account.">
 <meta property="og:url" content="https://tools-library.pages.dev/compress/">
 <meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/compress.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:locale:alternate" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Compress an image in your browser — no upload | Tools Library">
-<meta name="twitter:description" content="Compress JPG, PNG and WebP photos in your browser and see exactly how many bytes you save. No upload, no account, nothing leaves your device.">
+<meta name="twitter:description" content="Compress a JPG, PNG or WebP photo to the size you need: type 100 KB and the tool works out the quality and scale that fit, then shows the real bytes before you download. No upload, no account.">
 <meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/compress.png">
 <script type="application/ld+json">
 {
@@ -33,9 +33,9 @@
   {
    "@type": "WebApplication",
    "@id": "https://tools-library.pages.dev/compress/#app",
-   "name": "Compress a photo",
+   "name": "Compress an image to a target size",
    "url": "https://tools-library.pages.dev/compress/",
-   "description": "Compress JPG, PNG and WebP photos in your browser and see exactly how many bytes you save. No upload, no account, nothing leaves your device.",
+   "description": "Compress a JPG, PNG or WebP photo to a size you choose, in the browser, with the real bytes shown before the download.",
    "applicationCategory": "MultimediaApplication",
    "applicationSubCategory": "Image and file tools",
    "operatingSystem": "Any device with a modern web browser",
@@ -61,6 +61,22 @@
    "@id": "https://tools-library.pages.dev/compress/#faq",
    "inLanguage": "en",
    "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I get a photo under 100 KB?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Type 100 in the target box and pick the photo. The page tries the highest quality that still fits and shrinks the picture if the lowest quality is not enough. The table says whether it reached the number or came as close as it could."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it compress to an exact size?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not byte-exact: JPEG compresses in steps, so the result lands just under the target rather than exactly on it, which is what a form asking for under 100 KB wants."
+     }
+    },
     {
      "@type": "Question",
      "name": "Does compressing change the picture?",
@@ -144,7 +160,7 @@ html[dir="rtl"] .artop{display:none}
 <a href="/ai/en/">AI tools</a>
 <a href="/en/#programs">Programs</a>
 </nav></div>
-<p class="crumbs"><a href="/">Home</a> / <span>Tools</span> / <span>Compress a photo, right here in your browser.</span></p>
+<p class="crumbs"><a href="/">Home</a> / <span>Tools</span> / <span>Compress an image to the size you need.</span></p>
 
 
   <div class="artop" dir="rtl" lang="ar">
@@ -153,9 +169,9 @@ html[dir="rtl"] .artop{display:none}
   </div>
 
   <main class="en">
-    <h1>Compress a photo, right here in your browser.</h1>
-    <p class="lead">Your file never leaves your device. Nothing is uploaded, nothing is stored,
-    and this page has no server side at all.</p>
+    <h1>Compress an image to the size you need.</h1>
+    <p class="lead">Type a size you have to hit, like 100 KB or 200 KB, and the page finds the quality
+    and the scale that fit. Your file never leaves your device: nothing is uploaded and there is no server side.</p>
 
     <div class="card">
       <div class="drop" id="drop">
@@ -169,6 +185,9 @@ html[dir="rtl"] .artop{display:none}
         </label>
         <label class="f">Max width (px, 0 = keep)
           <input type="number" id="maxw" value="0" min="0" step="100">
+        </label>
+        <label class="f">Target size in KB (0 = off)
+          <input type="number" id="targetkb" value="0" min="0" step="10">
         </label>
       </div>
     </div>
@@ -190,6 +209,8 @@ html[dir="rtl"] .artop{display:none}
     <p style="margin:18px 0 0"><b>Guide:</b> <a href="../compress-photo/">Make a photo smaller for an upload limit</a></p>
 
     <h2>Questions people ask</h2>
+    <details><summary>How do I get a photo under 100 KB?</summary><p>Type 100 in the target box and pick the photo. The page tries the highest quality that still fits, and if even the lowest quality is too big it shrinks the picture step by step until it fits. The table says whether it reached your number or came as close as it could, and you download only when you are happy with the result.</p></details>
+    <details><summary>Does it compress to an exact size?</summary><p>Not byte-exact. JPEG is compressed in steps, so the result lands just under your target rather than exactly on it. For a form that says "under 100 KB", that is what you want.</p></details>
     <details><summary>Does compressing change the picture?</summary><p>Yes, slightly: the photo is re-encoded as JPG, which throws away detail the eye barely notices. At 80 and above the difference is hard to see; below 60 it starts to show on faces and fine texture.</p></details>
     <details><summary>How much smaller will my file be?</summary><p>Photos from a phone usually drop 60–90% at quality 80. The table shows the exact bytes for every file, so you see the real saving before you download.</p></details>
     <details><summary>Is there a file size limit?</summary><p>No fixed limit, only your device memory. A dozen 12 megapixel photos at once is fine on a laptop; on an older phone, do them in smaller batches.</p></details>
@@ -265,18 +286,80 @@ html[dir="rtl"] .artop{display:none}
     });
   }
 
-  function convert(file, quality, maxW) {
+  function convert(file, quality, maxW, targetKB) {
     return decode(file).then(function (src) {
+      if (targetKB > 0) return fitTarget(src, targetKB * 1024, maxW);
       var c = draw(src, maxW);
       if (src.close) src.close();
       return encode(c, quality);
     });
   }
 
+
+  /* ---- compress to a size you pick ---------------------------------- */
+  function encodeBlob(canvas, q) {
+    return new Promise(function (res) {
+      canvas.toBlob(function (b) { res(b); }, "image/jpeg", q);
+    });
+  }
+
+  function drawAt(src, w) {
+    var h = Math.max(1, Math.round(src.height * w / src.width));
+    var c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    var g = c.getContext("2d");
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, w, h);
+    g.drawImage(src, 0, 0, w, h);
+    return c;
+  }
+
+  /* Find the largest JPEG quality whose result fits the target, and if even
+     the lowest quality is too big, shrink the picture and try again. */
+  function fitTarget(src, targetBytes, maxW) {
+    var natW = src.width || src.naturalWidth;
+    var limitW = (maxW > 0 && natW > maxW) ? maxW : natW;
+    var scale = 1, best = null, closest = null;
+
+    function round() {
+      var w = Math.max(24, Math.round(limitW * scale));
+      var canvas = drawAt(src, w);
+      var lo = 0.30, hi = 0.95, found = null, last = null;
+      var i = 0;
+
+      function step() {
+        if (i++ >= 7) return Promise.resolve();
+        var q = (lo + hi) / 2;
+        return encodeBlob(canvas, q).then(function (b) {
+          if (!b) return;
+          last = b;
+          if (b.size <= targetBytes) { found = b; lo = q; } else { hi = q; }
+          if (hi - lo < 0.04) return;
+          return step();
+        });
+      }
+
+      return step().then(function () {
+        if (found) { best = found; return; }
+        if (last && (!closest || last.size < closest.size)) closest = last;
+        if (scale <= 0.12) return;
+        var ratio = targetBytes / (last ? last.size : targetBytes * 2);
+        scale = scale * Math.max(0.45, Math.min(0.88, Math.sqrt(ratio)));
+        return round();
+      });
+    }
+
+    return round().then(function () {
+      if (src.close) src.close();
+      return best || closest;
+    });
+  }
+
   /* ---- ui -------------------------------------------------------- */
-  function wire(dropId, fileId, qId, qvId, wId, outId, rowsId, totalId) {
+  function wire(dropId, fileId, qId, qvId, wId, outId, rowsId, totalId, targetId) {
     var drop = $(dropId), input = $(fileId), q = $(qId), qv = $(qvId),
-        maxw = $(wId), out = $(outId), rows = $(rowsId), total = $(totalId);
+        maxw = $(wId), out = $(outId), rows = $(rowsId), total = $(totalId),
+        target = $(targetId);
 
     if (!drop || !q || !out) return;   /* single-language page: this block may not exist */
     q.addEventListener("input", function () { qv.textContent = q.value; });
@@ -296,10 +379,11 @@ html[dir="rtl"] .artop{display:none}
       out.classList.add("on");
       var quality = parseInt(q.value, 10) / 100;
       var maxW = parseInt(maxw.value, 10) || 0;
+      var targetKB = target ? (parseInt(target.value, 10) || 0) : 0;
       var before = 0, after = 0, pending = files.length;
 
       Array.prototype.forEach.call(files, function (f) {
-        convert(f, quality, maxW).then(function (blob) {
+        convert(f, quality, maxW, targetKB).then(function (blob) {
           before += f.size;
           if (!blob) { pending--; return; }
           after += blob.size;
@@ -311,7 +395,10 @@ html[dir="rtl"] .artop{display:none}
           var a = document.createElement("td");
           a.className = "ok";
           a.textContent = kb(blob.size) + " (" +
-            Math.round(100 - blob.size * 100 / f.size) + "% less)";
+            Math.round(100 - blob.size * 100 / f.size) + "% less)" +
+            (targetKB > 0 ? (blob.size <= targetKB * 1024
+              ? " - fits " + targetKB + " KB"
+              : " - the closest it gets to " + targetKB + " KB") : "");
           var d = document.createElement("td");
           var link = document.createElement("a");
           link.className = "btn ghost";
@@ -338,8 +425,8 @@ html[dir="rtl"] .artop{display:none}
     }
   }
 
-  wire("drop", "file", "quality", "qv", "maxw", "out", "rows", "total");
-  wire("drop2", "file2", "quality2", "qv2", "maxw2", "out2", "rows2", "total2");
+  wire("drop", "file", "quality", "qv", "maxw", "out", "rows", "total", "targetkb");
+  wire("drop2", "file2", "quality2", "qv2", "maxw2", "out2", "rows2", "total2", "targetkb2");
 
   /* ---- self test: ?selftest=1 proves the pipeline runs here -------- */
   if (/[?&]selftest=1/.test(location.search)) {

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPA calculator: weighted by credit hours, on the 4.00 scale | Tools Library</title>
+<meta name="description" content="Work out your term and cumulative GPA from your grades and credit hours on the 4.00 scale, with the grade table and a worked example. Runs in your browser.">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://tools-library.pages.dev/gpa-calculator/en">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/gpa-calculator/">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/gpa-calculator/en">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/gpa-calculator/">
+<meta property="og:title" content="GPA calculator: weighted by credit hours, on the 4.00 scale | Tools Library">
+<meta property="og:description" content="Work out your term and cumulative GPA from your grades and credit hours on the 4.00 scale, with the grade table and a worked example. Runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools-library.pages.dev/gpa-calculator/en">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.art{margin:22px 0 0}
+.art h2{font-size:21px;margin:30px 0 8px;line-height:1.35}
+.art p{margin:0 0 12px}
+.art ul,.art ol{margin:0 0 14px;padding-inline-start:22px}
+.art li{margin:0 0 6px}
+.note{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.warn2{background:#fffaeb;border:1px solid #f0b429;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.calc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0 8px}
+.calc .row{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.calc label{flex:1 1 170px;font-size:14.5px;font-weight:600;color:#374151;display:block}
+.calc input,.calc select{width:100%;padding:11px 12px;border:1px solid #d7dbe3;border-radius:10px;font:inherit;font-size:16px;background:#fbfcfe;color:#1f2328;margin-top:6px}
+.calc button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.out{margin-top:14px;font-size:17px;line-height:1.9}
+.out b{font-size:23px}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;margin-inline-start:6px}
+.ok{background:#e8f5ec;color:#146c2e}.mid{background:#fff4e5;color:#a35b00}.hi{background:#fdecea;color:#a12a1f}
+.tbl{overflow-x:auto;margin:14px 0 18px}
+.tbl table{margin:0;min-width:420px}
+.faq2{margin:26px 0 0}
+.faq2 h2{font-size:20px;margin:0 0 10px}
+.faq2 details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 8px}
+.faq2 summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.faq2 details p{margin:10px 0 0;color:#374151;font-size:15px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 0}
+.toc b{display:block;margin:0 0 8px;font-size:15px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:4px 0;font-size:15px;border-bottom:1px solid #f1f3f7}
+.toc a:last-child{border-bottom:0}
+.crumbs{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+.crumbs a{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;margin:16px 0 0}
+.card2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card2 a.t{font-weight:700;color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.35}
+.card2 .d{font-size:14.5px;line-height:1.6;color:#374151}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><img src="/assets/img/icon-64.png" alt="">Tools Library</div><a class="langbtn" href="/#tools">All tools</a></header>
+
+<p class="crumbs"><a href="/">Home</a> / <a href="/en/#tools">Tools</a> / <span>GPA calculator</span></p>
+<h1>GPA calculator</h1>
+<p class="lead">Add your courses, credits and grades to get the term GPA, and your current GPA and credits to get the cumulative one. Everything runs on your device.</p>
+
+<div class="tool2" dir="ltr">
+  <p class="small" style="margin:0 0 10px">Enter the credits and the grade for each course. If a course has no credit hours, leave it empty and it counts as 1.</p>
+  <div class="tbl" style="margin:0 0 10px">
+    <table class="rows2">
+      <thead><tr><th>Course</th><th>Credits</th><th>Grade</th><th></th></tr></thead>
+      <tbody id="rows"><tr><td><input type="text" placeholder="Course name (optional)"></td><td><input type="number" class="cr" min="0" max="30" step="0.5" placeholder="3"></td><td><select class="gr"><option value="4.0">A (4.0)</option><option value="3.7">A- (3.7)</option><option value="3.3">B+ (3.3)</option><option value="3.0">B (3.0)</option><option value="2.7">B- (2.7)</option><option value="2.3">C+ (2.3)</option><option value="2.0">C (2.0)</option><option value="1.7">C- (1.7)</option><option value="1.3">D+ (1.3)</option><option value="1.0">D (1.0)</option><option value="0">F (0)</option></select></td><td><button type="button" class="ghost rm" aria-label="Remove row">×</button></td></tr></tbody>
+    </table>
+  </div>
+  <button type="button" id="add" class="ghost">+ Add a course</button>
+  <div class="row" style="margin-top:14px">
+    <label>Current GPA (optional)<input type="number" id="pg" step="0.01" min="0" max="5" placeholder="3.20"></label>
+    <label>Credits earned so far<input type="number" id="pc" step="1" min="0" placeholder="60"></label>
+  </div>
+  <button type="button" id="go">Work out the GPA</button>
+  <div class="out2" id="out" aria-live="polite">Fill in credits and grades, then press the button.</div>
+</div>
+<script>
+(function(){
+  var rows=document.getElementById('rows'), out=document.getElementById('out');
+  var ROW='<tr><td><input type="text" placeholder="Course name (optional)"></td><td><input type="number" class="cr" min="0" max="30" step="0.5" placeholder="3"></td><td><select class="gr"><option value="4.0">A (4.0)</option><option value="3.7">A- (3.7)</option><option value="3.3">B+ (3.3)</option><option value="3.0">B (3.0)</option><option value="2.7">B- (2.7)</option><option value="2.3">C+ (2.3)</option><option value="2.0">C (2.0)</option><option value="1.7">C- (1.7)</option><option value="1.3">D+ (1.3)</option><option value="1.0">D (1.0)</option><option value="0">F (0)</option></select></td><td><button type="button" class="ghost rm" aria-label="Remove row">×</button></td></tr>';
+  document.getElementById('add').addEventListener('click', function(){ rows.insertAdjacentHTML('beforeend', ROW); });
+  rows.addEventListener('click', function(e){
+    if(e.target.classList.contains('rm') && rows.children.length>1){ e.target.closest('tr').remove(); }
+  });
+  function calc(){
+    var trs=rows.querySelectorAll('tr'), pts=0, crs=0, n=0;
+    for(var i=0;i<trs.length;i++){
+      var cr=parseFloat(trs[i].querySelector('.cr').value);
+      if(isNaN(cr)) cr=1;
+      if(cr<=0) continue;
+      var g=parseFloat(trs[i].querySelector('.gr').value);
+      pts += g*cr; crs += cr; n++;
+    }
+    if(!n){ out.innerHTML='<span class="err">Add at least one course with credits above zero.</span>'; return; }
+    var gpa=pts/crs;
+    var html='This term: <b>'+gpa.toFixed(2)+'</b> out of 4.00 <span class="small">('+n+' courses, '+crs+' credits)</span>';
+    var pg=parseFloat(document.getElementById('pg').value), pc=parseFloat(document.getElementById('pc').value);
+    if(!isNaN(pg) && !isNaN(pc) && pc>0){
+      html += '<br>Cumulative GPA after this term: <b>'+((pg*pc+pts)/(pc+crs)).toFixed(2)+'</b> out of 4.00 <span class="small">('+(pc+crs)+' credits)</span>';
+    } else {
+      html += '<br><span class="small">Add your current GPA and credits to see the cumulative figure too.</span>';
+    }
+    out.innerHTML=html;
+  }
+  document.getElementById('go').addEventListener('click', calc);
+})();
+</script>
+
+<div class="toc">
+<b>On this page</b>
+<a href="#what">What a GPA is</a><a href="#scale">The 4.00 scale</a><a href="#how">The formula, with an example</a><a href="#diff">Term and cumulative</a><a href="#raise">Raising it</a><a href="#faq">Questions</a>
+</div>
+
+<div class="art">
+<h2 id="what">What a GPA is</h2>
+<p>A grade point average squeezes a whole set of results into one number, and it does it with weights rather than a plain average: every course counts in proportion to its credit hours. A three-credit course moves the average twice as much as a one-credit course. That is why a heavy course taken seriously is worth more than three easy ones.</p>
+
+<h2 id="scale">The 4.00 scale</h2>
+<p>There is more than one scale in use (4.00, 5.00, percentages). This page uses the common 4.00 scale:</p>
+<div class="tbl"><table><thead><tr><th>Grade</th><th>Points</th></tr></thead><tbody>
+<tr><td>A</td><td>4.00</td></tr><tr><td>A-</td><td>3.70</td></tr><tr><td>B+</td><td>3.30</td></tr>
+<tr><td>B</td><td>3.00</td></tr><tr><td>B-</td><td>2.70</td></tr><tr><td>C+</td><td>2.30</td></tr>
+<tr><td>C</td><td>2.00</td></tr><tr><td>C-</td><td>1.70</td></tr><tr><td>D+</td><td>1.30</td></tr>
+<tr><td>D</td><td>1.00</td></tr><tr><td>F</td><td>0.00</td></tr>
+</tbody></table></div>
+<p class="small">Your institution may map the letters differently (some use 3.7 for an A and 3.3 for an A-). The calculator still works: pick the closest grade, and compare with the official transcript before you rely on the number.</p>
+
+<h2 id="how">The formula, with an example</h2>
+<div class="note"><b>GPA = the sum of (grade points x credits) divided by the sum of credits</b></div>
+<p>Three courses: maths, 3 credits, grade A (4.0); chemistry, 4 credits, grade B (3.0); a language, 2 credits, grade C+ (2.3).</p>
+<ol>
+<li>Points: 4.0 x 3 = 12, 3.0 x 4 = 12, 2.3 x 2 = 4.6</li>
+<li>Total points: 28.6</li>
+<li>Total credits: 9</li>
+<li>GPA: 28.6 / 9 = <b>3.18</b></li>
+</ol>
+
+<h2 id="diff">Term and cumulative</h2>
+<p>The term GPA covers only this term's courses. The cumulative GPA combines every term you have taken. One weak term therefore does not decide the outcome: the more credits you already carry, the smaller the effect of any single new term. Fill in your current GPA and credits to see both numbers.</p>
+
+<h2 id="raise">Raising it</h2>
+<ul>
+<li><b>Chase the heavy courses.</b> A better grade in a 4-credit course moves the average more than in a 2-credit one.</li>
+<li><b>Spread the hard courses.</b> Two difficult courses in one term cost more than the same two split across two terms.</li>
+<li><b>Ask about a retake.</b> Some institutions replace the old grade, others average both. Know which one yours does before you retake.</li>
+<li><b>Protect the middle.</b> Slipping from B+ to B is survivable; dropping from C to F is what breaks an average.</li>
+</ul>
+
+<h2>Related pages</h2>
+<div class="grid">
+<div class="card2"><a class="t" href="/percentage-calculator/">Percentage calculator</a><div class="d">A share of a number, and the change between two numbers.</div></div>
+<div class="card2"><a class="t" href="/research/study-techniques/">Study techniques</a><div class="d">Methods that come out of learning research.</div></div>
+<div class="card2"><a class="t" href="/research/free-course-sites/">Free course sites</a><div class="d">Places to learn from without paying.</div></div>
+</div>
+</div>
+<div class="faq2" id="faq">
+<h2>Frequently asked questions</h2>
+<details><summary>Which scale does this use?</summary><p>The common 4.00 scale. If your institution uses 5.00 or percentages, use its own calculator or convert your grades to the 4.00 scale first.</p></details>
+<details><summary>What is the difference between term and cumulative GPA?</summary><p>The term GPA counts this term only; the cumulative GPA adds every term with all its credits. The cumulative one is what goes on a CV and on most applications.</p></details>
+<details><summary>Why is my own arithmetic different?</summary><p>Because a plain average treats every course as equal. The real GPA weights each course by its credits, so a 4-credit course counts twice as much as a 2-credit one.</p></details>
+<details><summary>What are credit hours?</summary><p>The weight of a course, usually reflecting how many hours of lectures or lab it takes each week. It is on your transcript and in the course catalogue.</p></details>
+<details><summary>Is anything I type stored?</summary><p>No. The calculation runs in your browser and nothing is sent to a server.</p></details>
+</div>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tools-library.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://tools-library.pages.dev/#tools"}, {"@type": "ListItem", "position": 3, "name": "GPA calculator", "item": "https://tools-library.pages.dev/gpa-calculator/en"}]}, {"@type": "WebApplication", "name": "GPA calculator", "url": "https://tools-library.pages.dev/gpa-calculator/en", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Needs JavaScript", "isAccessibleForFree": true, "description": "GPA calculator weighted by credit hours on the 4.00 scale, with term and cumulative results.", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Which scale does this use?", "acceptedAnswer": {"@type": "Answer", "text": "The common 4.00 scale. If your institution uses 5.00 or percentages, use its own calculator or convert your grades to the 4.00 scale first."}}, {"@type": "Question", "name": "What is the difference between term and cumulative GPA?", "acceptedAnswer": {"@type": "Answer", "text": "The term GPA counts this term only; the cumulative GPA adds every term with all its credits. The cumulative one is what goes on a CV and on most applications."}}, {"@type": "Question", "name": "Why is my own arithmetic different?", "acceptedAnswer": {"@type": "Answer", "text": "Because a plain average treats every course as equal. The real GPA weights each course by its credits, so a 4-credit course counts twice as much as a 2-credit one."}}, {"@type": "Question", "name": "What are credit hours?", "acceptedAnswer": {"@type": "Answer", "text": "The weight of a course, usually reflecting how many hours of lectures or lab it takes each week. It is on your transcript and in the course catalogue."}}, {"@type": "Question", "name": "Is anything I type stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculation runs in your browser and nothing is sent to a server."}}]}]}
+</script>
+<p class="footline">Everything runs in your browser: nothing is logged here and nothing is sent to a server. <a href="/#tools">More tools</a> · <a href="/research/">Research guides</a> · <a href="/books/">Free books</a>.</p>
+<script src="/assets/adslot.js?v=26" defer></script>
+</div></body></html>

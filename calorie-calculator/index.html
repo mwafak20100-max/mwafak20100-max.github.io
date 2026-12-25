@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة السعرات الحرارية: احتياجك اليومي وللإنقاص والزيادة | مكتبة تولز</title>
+<meta name="description" content="حاسبة السعرات الحرارية بالعربي: احسب معدل الأيض الأساسي ومعامل النشاط، واعرف سعراتك اليومية للثبات ولإنقاص الوزن أو زيادته، بمعادلة ميفلين-سانت جور.">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://tools-library.pages.dev/calorie-calculator/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/calorie-calculator/">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/calorie-calculator/en">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/calorie-calculator/">
+<meta property="og:title" content="حاسبة السعرات الحرارية: احتياجك اليومي وللإنقاص والزيادة | مكتبة تولز">
+<meta property="og:description" content="حاسبة السعرات الحرارية بالعربي: احسب معدل الأيض الأساسي ومعامل النشاط، واعرف سعراتك اليومية للثبات ولإنقاص الوزن أو زيادته، بمعادلة ميفلين-سانت جور.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools-library.pages.dev/calorie-calculator/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<meta property="og:locale" content="ar">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.art{margin:22px 0 0}
+.art h2{font-size:21px;margin:30px 0 8px;line-height:1.35}
+.art p{margin:0 0 12px}
+.art ul,.art ol{margin:0 0 14px;padding-inline-start:22px}
+.art li{margin:0 0 6px}
+.note{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.warn2{background:#fffaeb;border:1px solid #f0b429;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.calc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0 8px}
+.calc .row{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.calc label{flex:1 1 170px;font-size:14.5px;font-weight:600;color:#374151;display:block}
+.calc input,.calc select{width:100%;padding:11px 12px;border:1px solid #d7dbe3;border-radius:10px;font:inherit;font-size:16px;background:#fbfcfe;color:#1f2328;margin-top:6px}
+.calc button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.out{margin-top:14px;font-size:17px;line-height:1.9}
+.out b{font-size:23px}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;margin-inline-start:6px}
+.ok{background:#e8f5ec;color:#146c2e}.mid{background:#fff4e5;color:#a35b00}.hi{background:#fdecea;color:#a12a1f}
+.tbl{overflow-x:auto;margin:14px 0 18px}
+.tbl table{margin:0;min-width:420px}
+.faq2{margin:26px 0 0}
+.faq2 h2{font-size:20px;margin:0 0 10px}
+.faq2 details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 8px}
+.faq2 summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.faq2 details p{margin:10px 0 0;color:#374151;font-size:15px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 0}
+.toc b{display:block;margin:0 0 8px;font-size:15px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:4px 0;font-size:15px;border-bottom:1px solid #f1f3f7}
+.toc a:last-child{border-bottom:0}
+.crumbs{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+.crumbs a{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;margin:16px 0 0}
+.card2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card2 a.t{font-weight:700;color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.35}
+.card2 .d{font-size:14.5px;line-height:1.6;color:#374151}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><img src="/assets/img/icon-64.png" alt="">مكتبة تولز</div><a class="langbtn" href="/#tools">كل الأدوات</a></header>
+
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">أدوات</a> / <span>حاسبة السعرات الحرارية</span></p>
+<h1>حاسبة السعرات الحرارية</h1>
+<p class="lead">اكتب عمرك ووزنك وطولك ومستوى نشاطك، وتعرف احتياجك اليومي من السعرات، ورقم الإنقاص والزيادة. الحساب في متصفحك، ومفيش أي بيانات بتتسجل.</p>
+
+<div class="calc" dir="rtl">
+  <div class="row">
+    <label>النوع
+      <select id="sex"><option value="m">ذكر</option><option value="f">أنثى</option></select>
+    </label>
+    <label>العمر (سنة)<input type="number" id="age" inputmode="numeric" placeholder="30" min="14" max="100"></label>
+  </div>
+  <div class="row">
+    <label>الوزن (كجم)<input type="number" id="kg" inputmode="decimal" placeholder="80" min="25" max="300" step="0.1"></label>
+    <label>الطول (سم)<input type="number" id="cm" inputmode="decimal" placeholder="175" min="120" max="230" step="0.5"></label>
+  </div>
+  <div class="row">
+    <label>مستوى النشاط
+      <select id="act">
+        <option value="1.2">قليل الحركة: شغل مكتبي ومفيش رياضة</option>
+        <option value="1.375">نشاط خفيف: رياضة ١–٣ أيام في الأسبوع</option>
+        <option value="1.55" selected>نشاط متوسط: رياضة ٣–٥ أيام في الأسبوع</option>
+        <option value="1.725">نشاط عالي: رياضة ٦–٧ أيام في الأسبوع</option>
+        <option value="1.9">نشاط عالي جدًا: شغل بدني أو تدريب مرتين في اليوم</option>
+      </select>
+    </label>
+  </div>
+  <button type="button" id="go">احسب السعرات</button>
+  <div class="out" id="out" aria-live="polite">اكتب العمر والوزن والطول واضغط الحساب.</div>
+</div>
+<script>
+(function(){
+  var sex=document.getElementById('sex'), age=document.getElementById('age'),
+      kg=document.getElementById('kg'), cm=document.getElementById('cm'),
+      act=document.getElementById('act'), out=document.getElementById('out');
+  function r(n){ return Math.round(n/10)*10; }
+  function calc(){
+    var a=parseFloat(age.value), w=parseFloat(kg.value), h=parseFloat(cm.value), f=parseFloat(act.value);
+    if(!(a>0)||!(w>0)||!(h>0)){ out.innerHTML='<span class="err">اكتب العمر والوزن والطول الأول.</span>'; return; }
+    var bmr = 10*w + 6.25*h - 5*a + (sex.value==='m' ? 5 : -161);
+    var tdee = bmr*f;
+    var html = 'معدل الأيض الأساسي (اللي جسمك بيحرقه وهو ساكن): <b>'+r(bmr)+'</b> سعر/يوم'+
+      '<br>احتياجك اليومي مع نشاطك: <b>'+r(tdee)+'</b> سعر/يوم'+
+      '<br><span class="small">يعني لو أكلت الرقم ده كل يوم، وزنك بيفضل ثابت تقريبًا.</span>'+
+      '<div class="tbl" style="margin-top:14px"><table><thead><tr><th>الهدف</th><th>السعرات في اليوم</th><th>المتوقع</th></tr></thead><tbody>'+
+      '<tr><td>إنقاص سريع نسبيًا</td><td><b>'+r(tdee-500)+'</b></td><td>خسارة حوالي ٠.٥ كجم في الأسبوع</td></tr>'+
+      '<tr><td>إنقاص هادي</td><td><b>'+r(tdee-250)+'</b></td><td>خسارة حوالي ٠.٢٥ كجم في الأسبوع</td></tr>'+
+      '<tr><td>ثبات</td><td><b>'+r(tdee)+'</b></td><td>نفس الوزن</td></tr>'+
+      '<tr><td>زيادة تدريجية</td><td><b>'+r(tdee+300)+'</b></td><td>زيادة حوالي ٠.٢٥ كجم في الأسبوع</td></tr>'+
+      '</tbody></table></div>'+
+      '<span class="small">الأرقام تقديرية، والفرق بين شخص وتاني ممكن يوصل ١٠٪. جرّب أسبوعين وراقب الوزن، وبعدين عدّل ١٠٠–٢٠٠ سعر في الاتجاه اللي محتاجه.</span>';
+    out.innerHTML = html;
+  }
+  document.getElementById('go').addEventListener('click', calc);
+  [age,kg,cm].forEach(function(el){ el.addEventListener('keydown', function(e){ if(e.key==='Enter') calc(); }); });
+})();
+</script>
+
+<div class="toc">
+<b>محتوى الصفحة</b>
+<a href="#how">إزاي الحاسبة بتطلع الرقم</a><a href="#activity">مستوى النشاط</a><a href="#goal">من الثبات للهدف</a><a href="#stall">ليه الوزن بيقف</a><a href="#limits">حدود الحاسبة</a><a href="#faq">أسئلة متكررة</a>
+</div>
+
+<div class="art">
+<h2 id="how">إزاي الحاسبة بتطلع الرقم</h2>
+<p>كل حاجة بتبدأ من <b>معدل الأيض الأساسي</b>: السعرات اللي جسمك بيحرقها وهو ساكن تمامًا، لمجرد إن القلب بيضخ والتنفس شغال والمخ بيفكر. الحاسبة بتستخدم معادلة ميفلين-سانت جور، وهي الأكثر استخدامًا في العيادات:</p>
+<div class="note"><b>للرجال:</b> ١٠ × الوزن (كجم) + ٦.٢٥ × الطول (سم) − ٥ × العمر + ٥<br>
+<b>للنساء:</b> ١٠ × الوزن (كجم) + ٦.٢٥ × الطول (سم) − ٥ × العمر − ١٦١</div>
+<p>مثال: رجل ٣٠ سنة، وزنه ٨٠ كجم وطوله ١٧٥ سم. الأيض الأساسي = ٨٠٠ + ١٠٩٣.٧٥ − ١٥٠ + ٥ ≈ <b>١٧٤٩</b> سعر في اليوم. ده وهو قاعد على الكنبة. بعد كده بنضرب في معامل النشاط عشان نوصل للاحتياج الحقيقي.</p>
+<p>المعادلة دي مش بتقيس الدهون والعضل، فبتدي رقم قريب مش مضبوط ١٠٠٪. الفرق بيبان أكتر عند الرياضيين وأصحاب الأجسام العضلية، لأن العضل بيحرق أكتر من الدهون في نفس الوزن.</p>
+
+<h2 id="activity">مستوى النشاط</h2>
+<div class="tbl"><table><thead><tr><th>المعامل</th><th>الوصف</th><th>مثال</th></tr></thead><tbody>
+<tr><td>1.2</td><td>قليل الحركة</td><td>شغل مكتبي، مواصلات بالعربية، مفيش رياضة</td></tr>
+<tr><td>1.375</td><td>نشاط خفيف</td><td>رياضة ١–٣ أيام في الأسبوع أو شغل بيقف على رجليه</td></tr>
+<tr><td>1.55</td><td>نشاط متوسط</td><td>رياضة ٣–٥ أيام في الأسبوع</td></tr>
+<tr><td>1.725</td><td>نشاط عالي</td><td>رياضة ٦–٧ أيام أو تدريب مقاومة منتظم</td></tr>
+<tr><td>1.9</td><td>نشاط عالي جدًا</td><td>شغل بدني شاق أو تدريبين في اليوم</td></tr>
+</tbody></table></div>
+<p>أكبر غلطة في الحاسبة دي إن الناس بتختار معامل أعلى من الواقع. لو شغلك مكتبي وبتتمرن ٣ أيام بس، فأنت على ١.٤ تقريبًا مش ١.٧. اختار الأقل، وشوف الوزن بعد أسبوعين: لو مش بيتحرك، المعامل غلط.</p>
+
+<h2 id="goal">من الثبات للهدف</h2>
+<p>كيلو الدهون في الجسم فيه حوالي ٧٧٠٠ سعر. يعني عجز ٥٠٠ سعر في اليوم بيطلع حوالي ٠.٥ كجم في الأسبوع، وده إيقاع معقول للإنقاص. العجز الأكبر من ٧٥٠ سعر غالبًا بيخليك تجوع وتفقد عضل ومية، والنتيجة بترجع بسرعة.</p>
+<ul>
+<li><b>لإنقاص الوزن:</b> ابدأ بعجز ٣٠٠–٥٠٠ سعر، وخلي البروتين عالي نسبيًا عشان تحافظ على العضل.</li>
+<li><b>لزيادة الوزن:</b> زيادة ٢٠٠–٣٠٠ سعر فوق احتياجك كفاية؛ الزيادة الكبيرة بتتحول دهون مش عضل.</li>
+<li><b>للثبات:</b> خليك على رقم الاحتياج، وراقب الوزن أسبوعيًا في نفس الوقت والصبح على الريق.</li>
+</ul>
+
+<h2 id="stall">ليه الوزن بيقف والرقم بيقول إنك على العجز؟</h2>
+<p>الحاسبة بتدي رقم تقديري، والجسم مش آلة. فيه أربع أسباب شائعة:</p>
+<ol>
+<li><b>العدّ مش دقيق:</b> الزيت والصوص والمشروبات بتتنسى، والفرق ممكن يوصل ٣٠٠ سعر في اليوم.</li>
+<li><b>النشاط بيقل مع الوقت:</b> لما تعمل عجز، الجسم بيقلل الحركة التلقائية (بتقف وتتحرك أقل من غير ما تحس).</li>
+<li><b>المية والأملاح:</b> تغيّر الوزن يوميًا بيغطي على دهون حقيقية؛ قيس متوسط الأسبوع مش يوم واحد.</li>
+<li><b>العضل بيزيد مع التمرين:</b> الميزان ممكن يفضل زي ما هو والدهون بتنقص.</li>
+</ol>
+
+<h2 id="limits">حدود الحاسبة</h2>
+<div class="warn2"><b>مهم:</b> الأرقام دي تقدير للبالغين الأصحاء. لو عندك حالة صحية مزمنة، أو حمل أو رضاعة، أو اضطراب في الأكل، أو بتاخد أدوية بتأثر على الوزن، راجع طبيب أو أخصائي تغذية قبل ما تعتمد على أي رقم.</div>
+<ul>
+<li>الحاسبة مش مخصصة للأطفال والمراهقين؛ احتياجاتهم بتتحسب بمنحنيات نمو.</li>
+<li>الرياضيون وأصحاب الكتلة العضلية العالية: الرقم غالبًا أقل من الحقيقة.</li>
+<li>الحمل والرضاعة: الاحتياج بيزيد بمقدار مش ثابت، وبيتحدد مع طبيب.</li>
+</ul>
+
+<h2>صفحات مرتبطة</h2>
+<div class="grid">
+<div class="card2"><a class="t" href="/bmi-calculator/">حاسبة كتلة الجسم</a><div class="d">مؤشر كتلة الجسم والوزن الصحي لطولك.</div></div>
+<div class="card2"><a class="t" href="/pregnancy-calculator/">حاسبة الحمل والتبويض</a><div class="d">موعد الولادة المتوقع وأيام الخصوبة.</div></div>
+<div class="card2"><a class="t" href="/age-calculator/">حاسبة العمر</a><div class="d">عمرك بالسنين والشهور والأيام.</div></div>
+</div>
+</div>
+<div class="faq2" id="faq">
+<h2>أسئلة متكررة</h2>
+<details><summary>الحاسبة دقيقة قد إيه؟</summary><p>تقدير بفرق حوالي ١٠٪ عن الحقيقة، لأنها بتعتمد على الوزن والطول والعمر والنشاط مش على تكوين الجسم. استخدمها كنقطة بداية، وبعد أسبوعين من القياس عدّل الرقم على أساس النتيجة.</p></details>
+<details><summary>أقلل أكتر عشان أخس أسرع؟</summary><p>العجز الكبير بيخليك تفقد عضل ومية، وبيزود احتمال ما تقدرش تكمل. عجز ٣٠٠–٥٠٠ سعر في اليوم هو المدى اللي بيشتغل مع أغلب الناس على المدى الطويل.</p></details>
+<details><summary>هل أحتاج أحسب كل حاجة آكلها؟</summary><p>مش لازم للأبد. كفاية أسبوعين تسجيل عشان تعرف حجم أكلك الحقيقي، وبعدين تقدر تمشي على تقدير قريب بدون تسجيل كل لقمة.</p></details>
+<details><summary>الرقم بيتغير مع التمرين؟</summary><p>أيوه. لما تزيد نشاطك، اختار معامل أعلى أو عدّل الرقم بعد أسبوعين. ولما وزنك يقل، احتياجك بيقل كذلك، فإعادة الحساب كل ٤–٥ كجم فكرة كويسة.</p></details>
+<details><summary>هل الحاسبة بتحفظ بياناتي؟</summary><p>لأ. كل الحساب بيحصل في متصفحك، ومفيش أي بيانات بتتبعت لأي سيرفر.</p></details>
+</div>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://tools-library.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "أدوات", "item": "https://tools-library.pages.dev/#tools"}, {"@type": "ListItem", "position": 3, "name": "حاسبة السعرات الحرارية", "item": "https://tools-library.pages.dev/calorie-calculator/"}]}, {"@type": "WebApplication", "name": "حاسبة السعرات الحرارية", "url": "https://tools-library.pages.dev/calorie-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Needs JavaScript", "isAccessibleForFree": true, "description": "حاسبة سعرات حرارية تحسب الأيض الأساسي والاحتياج اليومي بمعادلة ميفلين-سانت جور.", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "الحاسبة دقيقة قد إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "تقدير بفرق حوالي ١٠٪ عن الحقيقة، لأنها بتعتمد على الوزن والطول والعمر والنشاط مش على تكوين الجسم. استخدمها كنقطة بداية، وبعد أسبوعين من القياس عدّل الرقم على أساس النتيجة."}}, {"@type": "Question", "name": "أقلل أكتر عشان أخس أسرع؟", "acceptedAnswer": {"@type": "Answer", "text": "العجز الكبير بيخليك تفقد عضل ومية، وبيزود احتمال ما تقدرش تكمل. عجز ٣٠٠–٥٠٠ سعر في اليوم هو المدى اللي بيشتغل مع أغلب الناس على المدى الطويل."}}, {"@type": "Question", "name": "هل أحتاج أحسب كل حاجة آكلها؟", "acceptedAnswer": {"@type": "Answer", "text": "مش لازم للأبد. كفاية أسبوعين تسجيل عشان تعرف حجم أكلك الحقيقي، وبعدين تقدر تمشي على تقدير قريب بدون تسجيل كل لقمة."}}, {"@type": "Question", "name": "الرقم بيتغير مع التمرين؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. لما تزيد نشاطك، اختار معامل أعلى أو عدّل الرقم بعد أسبوعين. ولما وزنك يقل، احتياجك بيقل كذلك، فإعادة الحساب كل ٤–٥ كجم فكرة كويسة."}}, {"@type": "Question", "name": "هل الحاسبة بتحفظ بياناتي؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. كل الحساب بيحصل في متصفحك، ومفيش أي بيانات بتتبعت لأي سيرفر."}}]}]}
+</script>
+<p class="footline">الحساب والأداة بيشتغلوا في متصفحك: مفيش بيانات بتتسجل عندنا ولا بتتبعت لأي سيرفر. <a href="/#tools">أدوات تانية</a> · <a href="/research/">أبحاث ومراجع</a> · <a href="/books/">كتب مجانية</a>.</p>
+<script src="/assets/adslot.js?v=26" defer></script>
+</div></body></html>

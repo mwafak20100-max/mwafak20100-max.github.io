@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة ضريبة القيمة المضافة: إضافة الضريبة أو استخراجها من المبلغ | مكتبة تولز</title>
+<meta name="description" content="حاسبة ضريبة القيمة المضافة بالعربي: أضف الضريبة على مبلغ أو استخرجها من مبلغ شامل، بقيمة الضريبة والإجمالي، مع شرح الطريقة الصح والتقريب في الفواتير.">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://tools-library.pages.dev/vat-calculator/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/vat-calculator/">
+<meta property="og:title" content="حاسبة ضريبة القيمة المضافة: إضافة الضريبة أو استخراجها من المبلغ | مكتبة تولز">
+<meta property="og:description" content="حاسبة ضريبة القيمة المضافة بالعربي: أضف الضريبة على مبلغ أو استخرجها من مبلغ شامل، بقيمة الضريبة والإجمالي، مع شرح الطريقة الصح والتقريب في الفواتير.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools-library.pages.dev/vat-calculator/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<meta property="og:locale" content="ar">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.art{margin:22px 0 0}
+.art h2{font-size:21px;margin:30px 0 8px;line-height:1.35}
+.art p{margin:0 0 12px}
+.art ul,.art ol{margin:0 0 14px;padding-inline-start:22px}
+.art li{margin:0 0 6px}
+.note{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.warn2{background:#fffaeb;border:1px solid #f0b429;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:15px}
+.calc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0 8px}
+.calc .row{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.calc label{flex:1 1 170px;font-size:14.5px;font-weight:600;color:#374151;display:block}
+.calc input,.calc select{width:100%;padding:11px 12px;border:1px solid #d7dbe3;border-radius:10px;font:inherit;font-size:16px;background:#fbfcfe;color:#1f2328;margin-top:6px}
+.calc button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.out{margin-top:14px;font-size:17px;line-height:1.9}
+.out b{font-size:23px}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;margin-inline-start:6px}
+.ok{background:#e8f5ec;color:#146c2e}.mid{background:#fff4e5;color:#a35b00}.hi{background:#fdecea;color:#a12a1f}
+.tbl{overflow-x:auto;margin:14px 0 18px}
+.tbl table{margin:0;min-width:420px}
+.faq2{margin:26px 0 0}
+.faq2 h2{font-size:20px;margin:0 0 10px}
+.faq2 details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;margin:0 0 8px}
+.faq2 summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.faq2 details p{margin:10px 0 0;color:#374151;font-size:15px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 0}
+.toc b{display:block;margin:0 0 8px;font-size:15px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:4px 0;font-size:15px;border-bottom:1px solid #f1f3f7}
+.toc a:last-child{border-bottom:0}
+.crumbs{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+.crumbs a{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;margin:16px 0 0}
+.card2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card2 a.t{font-weight:700;color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.35}
+.card2 .d{font-size:14.5px;line-height:1.6;color:#374151}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><img src="/assets/img/icon-64.png" alt="">مكتبة تولز</div><a class="langbtn" href="/#tools">كل الأدوات</a></header>
+
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">أدوات</a> / <span>حاسبة ضريبة القيمة المضافة</span></p>
+<h1>حاسبة ضريبة القيمة المضافة</h1>
+<p class="lead">أضف الضريبة على مبلغ، أو استخرجها من مبلغ شامل، وشوف قيمة الضريبة والإجمالي. الحساب في متصفحك، وبتكتب النسبة اللي تخصك.</p>
+
+<div class="tool2" dir="rtl">
+  <div class="row">
+    <label>المبلغ<input type="number" id="amt" inputmode="decimal" placeholder="1000" min="0" step="0.01"></label>
+    <label>نسبة الضريبة ٪<input type="number" id="rate" inputmode="decimal" value="15" min="0" max="100" step="0.5"></label>
+  </div>
+  <div class="row">
+    <label>المبلغ اللي معاك
+      <select id="mode">
+        <option value="add" selected>قبل الضريبة (عايز تضيفها)</option>
+        <option value="remove">بعد الضريبة (عايز تستخرجها)</option>
+      </select>
+    </label>
+  </div>
+  <p style="margin:2px 0 6px"><span class="chip" data-r="5">٥٪</span><span class="chip" data-r="10">١٠٪</span><span class="chip" data-r="14">١٤٪</span><span class="chip" data-r="15">١٥٪</span><span class="chip" data-r="20">٢٠٪</span></p>
+  <button type="button" id="go">احسب</button>
+  <div class="out2" id="out" aria-live="polite">اكتب المبلغ والنسبة واضغط احسب.</div>
+</div>
+<script>
+(function(){
+  var amt=document.getElementById('amt'), rate=document.getElementById('rate'),
+      mode=document.getElementById('mode'), out=document.getElementById('out');
+  function money(n){ return n.toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function calc(){
+    var a=parseFloat(amt.value), r=parseFloat(rate.value);
+    if(!(a>=0)||isNaN(r)){ out.innerHTML='<span class="err">اكتب مبلغ ونسبة صحيحة.</span>'; return; }
+    var net, vat, gross;
+    if(mode.value==='add'){ net=a; vat=a*r/100; gross=a+vat; }
+    else { gross=a; net=a/(1+r/100); vat=gross-net; }
+    out.innerHTML='<b>'+money(gross)+'</b> الإجمالي بعد الضريبة<br>'+
+      'المبلغ قبل الضريبة: <b>'+money(net)+'</b><br>'+
+      'قيمة الضريبة: <b>'+money(vat)+'</b> <span class="small">('+r+'٪)</span>';
+  }
+  document.getElementById('go').addEventListener('click', calc);
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
+    c.addEventListener('click', function(){ rate.value=c.getAttribute('data-r'); calc(); });
+  });
+  [amt,rate].forEach(function(el){ el.addEventListener('keydown', function(e){ if(e.key==='Enter') calc(); }); });
+})();
+</script>
+
+<div class="toc">
+<b>محتوى الصفحة</b>
+<a href="#what">إيه هي ضريبة القيمة المضافة</a><a href="#add">إضافة الضريبة</a><a href="#remove">استخراج الضريبة من مبلغ</a><a href="#round">التقريب والفواتير</a><a href="#faq">أسئلة متكررة</a>
+</div>
+
+<div class="art">
+<h2 id="what">إيه هي ضريبة القيمة المضافة</h2>
+<p>ضريبة القيمة المضافة (VAT) ضريبة بتتحسب على قيمة السلعة أو الخدمة، وبتتضاف على السعر قبل ما يوصل للمشتري النهائي. التاجر بيحصّل الضريبة مع الفاتورة، وبعدين بيورّدها للجهة الضريبية بعد ما يخصم الضريبة اللي دفعها هو على مشترياته. يعني الضريبة في الآخر بتقع على المستهلك، والشركة مجرد وسيط في التحصيل.</p>
+<p>النسبة بتختلف من بلد لبلد ومن سلعة لسلعة، وعشان كده الحاسبة دي بتسيبلك تكتب النسبة بنفسك بدل ما تفترض رقم ثابت.</p>
+
+<h2 id="add">إضافة الضريبة على مبلغ</h2>
+<div class="note"><b>الإجمالي = المبلغ قبل الضريبة × (١ + النسبة ÷ ١٠٠)</b><br>
+<b>قيمة الضريبة = المبلغ قبل الضريبة × النسبة ÷ ١٠٠</b></div>
+<p>مثال: خدمة بـ١٠٠٠ والنسبة ١٥٪. قيمة الضريبة = ١٥٠، والإجمالي = ١١٥٠. لو النسبة ٥٪: الضريبة ٥٠، والإجمالي ١٠٥٠.</p>
+
+<h2 id="remove">استخراج الضريبة من مبلغ شامل</h2>
+<p>لو معاك ١١٥٠ وهي شاملة الضريبة ١٥٪، متطرحش ١٥٪ من ١١٥٠ — ده غلط شائع. الطريقة الصح إنك تقسم على ١.١٥:</p>
+<div class="note"><b>المبلغ قبل الضريبة = الإجمالي ÷ (١ + النسبة ÷ ١٠٠)</b><br>
+١١٥٠ ÷ ١.١٥ = ١٠٠٠، وقيمة الضريبة = ١١٥٠ − ١٠٠٠ = ١٥٠</div>
+<p>الفرق بين الطريقتين مش تفصيلة صغيرة: طرح ١٥٪ من ١١٥٠ يديك ٩٧٧.٥، وده بيطلع قيمة ضريبة أقل من الحقيقية بـ٢٢.٥. في الفواتير الرسمية الفرق ده بيفرق.</p>
+
+<h2 id="round">التقريب والفواتير</h2>
+<ul>
+<li>حاسب الضريبة على مستوى كل بند في الفاتورة، وبعدين اجمع — مش على الإجمالي مرة واحدة — لو الجهة الضريبية عندك بتطلب كده.</li>
+<li>قرّب لخانتين عشريتين في العرض، وسيب الحساب الداخلي بأكبر دقة ممكنة.</li>
+<li>اكتب النسبة وتاريخ التحصيل على الفاتورة، لأن النسب بتتغير مع القوانين.</li>
+<li>لو البيع معفى أو بنسبة صفر، اكتب ده صراحة على الفاتورة بدل ما تسيب خانة الضريبة فاضية.</li>
+</ul>
+<div class="warn2"><b>ملاحظة:</b> الحاسبة أداة حساب سريعة، مش استشارة ضريبية. النسب والإعفاءات وطريقة التقريب النظامية بتختلف من مكان لمكان، وبتتحدد مع محاسب أو الجهة الضريبية.</div>
+
+<h2>صفحات مرتبطة</h2>
+<div class="grid">
+<div class="card2"><a class="t" href="/templates/invoice/">قالب فاتورة جاهز</a><div class="d">فاتورة Word وPDF بالعربي والإنجليزي.</div></div>
+<div class="card2"><a class="t" href="/invoicemate/">InvoiceMate</a><div class="d">برنامج فواتير محمول لويندوز.</div></div>
+<div class="card2"><a class="t" href="/percentage-calculator/">حاسبة النسبة المئوية</a><div class="d">نسبة من رقم ونسبة التغيير.</div></div>
+</div>
+</div>
+<div class="faq2" id="faq">
+<h2>أسئلة متكررة</h2>
+<details><summary>إزاي أطلع الضريبة من مبلغ شامل؟</summary><p>اقسم المبلغ الشامل على (١ + النسبة ÷ ١٠٠). مثلًا ١١٥٠ شامل ١٥٪: ١١٥٠ ÷ ١.١٥ = ١٠٠٠ قبل الضريبة، والضريبة ١٥٠. متطرحش النسبة من الإجمالي مباشرة.</p></details>
+<details><summary>ليه النتيجة مختلفة عن برنامج المحاسبة عندي؟</summary><p>غالبًا التقريب: البرامج بتحسب بدقة أعلى وبتقرّب في الآخر أو على كل بند. الفرق بيبان في الكسور، وممكن كمان يكون البرنامج بيحسب على كل سطر لوحده.</p></details>
+<details><summary>الحاسبة بتدعم أكتر من نسبة؟</summary><p>أي نسبة من ٠ لـ١٠٠. فيه أزرار سريعة للنسب الشائعة، وتقدر تكتب أي نسبة تانية في الخانة.</p></details>
+<details><summary>هل بتشتغل على الموبايل؟</summary><p>أيوه، الصفحة بتشتغل في متصفح الموبايل عادي، ومحتاجة إنترنت لتحميل الصفحة بس، وبعدها الحساب بيحصل على جهازك.</p></details>
+</div>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://tools-library.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "أدوات", "item": "https://tools-library.pages.dev/#tools"}, {"@type": "ListItem", "position": 3, "name": "حاسبة ضريبة القيمة المضافة", "item": "https://tools-library.pages.dev/vat-calculator/"}]}, {"@type": "WebApplication", "name": "حاسبة ضريبة القيمة المضافة", "url": "https://tools-library.pages.dev/vat-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Needs JavaScript", "isAccessibleForFree": true, "description": "حاسبة ضريبة قيمة مضافة: إضافة الضريبة على مبلغ أو استخراجها من مبلغ شامل.", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "إزاي أطلع الضريبة من مبلغ شامل؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم المبلغ الشامل على (١ + النسبة ÷ ١٠٠). مثلًا ١١٥٠ شامل ١٥٪: ١١٥٠ ÷ ١.١٥ = ١٠٠٠ قبل الضريبة، والضريبة ١٥٠. متطرحش النسبة من الإجمالي مباشرة."}}, {"@type": "Question", "name": "ليه النتيجة مختلفة عن برنامج المحاسبة عندي؟", "acceptedAnswer": {"@type": "Answer", "text": "غالبًا التقريب: البرامج بتحسب بدقة أعلى وبتقرّب في الآخر أو على كل بند. الفرق بيبان في الكسور، وممكن كمان يكون البرنامج بيحسب على كل سطر لوحده."}}, {"@type": "Question", "name": "الحاسبة بتدعم أكتر من نسبة؟", "acceptedAnswer": {"@type": "Answer", "text": "أي نسبة من ٠ لـ١٠٠. فيه أزرار سريعة للنسب الشائعة، وتقدر تكتب أي نسبة تانية في الخانة."}}, {"@type": "Question", "name": "هل بتشتغل على الموبايل؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، الصفحة بتشتغل في متصفح الموبايل عادي، ومحتاجة إنترنت لتحميل الصفحة بس، وبعدها الحساب بيحصل على جهازك."}}]}]}
+</script>
+<p class="footline">الحساب والأداة بيشتغلوا في متصفحك: مفيش بيانات بتتسجل عندنا ولا بتتبعت لأي سيرفر. <a href="/#tools">أدوات تانية</a> · <a href="/research/">أبحاث ومراجع</a> · <a href="/books/">كتب مجانية</a>.</p>
+<script src="/assets/adslot.js?v=26" defer></script>
+</div></body></html>

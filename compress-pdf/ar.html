@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ضغط PDF وتقليل حجم الملف — من غير رفع | مكتبة تولز</title>
-<meta name="description" content="قلّل حجم ملف PDF بإعادة بناء صفحاته بجودة تختارها، وتشوف الحجم قبل وبعد وتنزّل الناتج. بيشتغل جوه المتصفح على جهازك، مفيش رفع ولا تثبيت ولا حساب.">
+<title>ضغط PDF إلى 200 كيلو بايت أو الحجم اللي تحدده — من غير رفع | مكتبة تولز</title>
+<meta name="description" content="قلّل حجم ملف PDF لحد حجم تحدده: اكتب 200 كيلو بايت والصفحة تعيد بناء الملف بدقة أقل لحد ما يدخل في الرقم، وتشوف الحجم الحقيقي قبل التنزيل. من غير رفع.">
 <link rel="icon" href="../assets/img/icon-64.png">
 <style>
   :root{
@@ -233,7 +233,7 @@ html:not([dir="rtl"]) .ar-i{display:none}
 <p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>صغّر ملف PDF.</span></p>
 
   <main>
-    <h1>ضغط ملف PDF وتقليل حجمه، من هنا.</h1>
+    <h1>قلّل حجم ملف PDF لحد الحجم اللي تحدده.</h1>
     <p class="lead">اختار الملف، اختار مستوى الضغط، وشوف الحجم قبل وبعد. الملف بيتعالج على جهازك: مفيش رفع، ومفيش حاجة تتثبت.</p>
 
   <div class="card" id="tool">
@@ -253,6 +253,9 @@ html:not([dir="rtl"]) .ar-i{display:none}
           <option value="high">جودة عالية — الملف أكبر شوية</option>
           <option value="small">أصغر حجم ممكن — الجودة أقل</option>
         </select>
+      </label>
+      <label class="f">الحجم المطلوب بالكيلو بايت (٠ = استخدم المستوى اللي فوق)
+        <input type="number" id="targetkb" value="0" min="0" step="50">
       </label>
     </div>
 
