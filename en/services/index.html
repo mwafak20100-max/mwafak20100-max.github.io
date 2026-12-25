@@ -36,6 +36,10 @@
 .pay{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
 .pay span{background:#fbf8f0;border:1px solid #e6e0d0;border-radius:999px;padding:6px 14px;font-size:14px}
 .note{font-size:13.5px;color:#5d6b7a;line-height:1.7}
+.price del{color:#8a94a3;font-weight:400;font-size:13.5px}
+.off{display:inline-block;background:#e8f2ec;color:#0f5132;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;margin-inline-start:6px;white-space:nowrap}
+.offnote{font-size:13px;color:#5d6b7a;margin:6px 0 0;line-height:1.7}
+
 #order{scroll-margin-top:95px}
 .svc-form{margin:14px 0 0;background:#fff;border:1px solid #e6e0d0;border-radius:14px;padding:16px}
 .svc-form label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 6px;color:#1b2430}
@@ -80,15 +84,16 @@
 <table>
 <thead><tr><th>Service</th><th>Price</th><th>Delivery</th></tr></thead>
 <tbody>
-<tr><td><b>PDF to Word, and Word to PDF</b><small>One file up to 10 pages · 25 EGP per extra 10 pages · scanned files come back as editable text</small></td><td class="price">From 50 EGP</td><td class="when">24 hours</td></tr>
-<tr><td><b>Merge, split, compress PDF</b><small>One order up to 20 files or 100 MB · pages in the order you want</small></td><td class="price">From 25 EGP</td><td class="when">1 to 3 hours</td></tr>
-<tr><td><b>CV writing and formatting</b><small>One or two pages · Arabic or English · Word and PDF files · a layout an applicant system (ATS) can read</small></td><td class="price">From 120 EGP</td><td class="when">48 hours</td></tr>
-<tr><td><b>Arabic to English translation, both ways</b><small>Up to 300 words per page · translated by a person, then reviewed · your field (work, study, website)</small></td><td class="price">From 60 EGP per page</td><td class="when">24 to 48 hours</td></tr>
-<tr><td><b>Image conversion and compression</b><small>HEIC, PNG, WebP, JPG · up to 10 images · keep the size or set one</small></td><td class="price">From 20 EGP</td><td class="when">Same day</td></tr>
-<tr><td><b>Audio transcription</b><small>Clear recording · Arabic or English · a formatted Word file · with timestamps if you want them</small></td><td class="price">From 75 EGP per hour</td><td class="when">24 to 48 hours</td></tr>
+<tr><td><b>PDF to Word, and Word to PDF</b><small>One file up to 10 pages · 100 EGP per extra 10 pages · scanned files come back as editable text</small></td><td class="price"><del>From 200 EGP</del><br>From 150 EGP <span class="off">−25%</span></td><td class="when">24 hours</td></tr>
+<tr><td><b>Merge, split, compress PDF</b><small>One order up to 20 files or 100 MB · pages in the order you want</small></td><td class="price"><del>From 160 EGP</del><br>From 120 EGP <span class="off">−25%</span></td><td class="when">1 to 3 hours</td></tr>
+<tr><td><b>CV writing and formatting</b><small>One or two pages · Arabic or English · Word and PDF files · a layout an applicant system (ATS) can read</small></td><td class="price"><del>From 300 EGP</del><br>From 225 EGP <span class="off">−25%</span></td><td class="when">48 hours</td></tr>
+<tr><td><b>Arabic to English translation, both ways</b><small>Up to 300 words per page · translated by a person, then reviewed · your field (work, study, website)</small></td><td class="price"><del>From 200 EGP</del><br>From 150 EGP <span class="off">−25%</span></td><td class="when">24 to 48 hours</td></tr>
+<tr><td><b>Image conversion and compression</b><small>HEIC, PNG, WebP, JPG · up to 10 images · keep the size or set one</small></td><td class="price"><del>From 160 EGP</del><br>From 120 EGP <span class="off">−25%</span></td><td class="when">Same day</td></tr>
+<tr><td><b>Audio transcription</b><small>Clear recording · Arabic or English · a formatted Word file · with timestamps if you want them</small></td><td class="price"><del>From 300 EGP</del><br>From 225 EGP <span class="off">−25%</span></td><td class="when">24 to 48 hours</td></tr>
 </tbody>
 </table>
 </div>
+<p class="offnote">The crossed-out price is our normal price after the intro offer. The 25% off is for first clients only; the normal price applies afterwards.</p>
 <p class="note">Bigger file, or something not on the list? Send it and say what you need, and you get a final price and time before you pay. Every service includes one free revision within 3 days of delivery.</p>
 
 <h2>Design services</h2>
@@ -96,14 +101,15 @@
 <table>
 <thead><tr><th>Service</th><th>Starting price</th><th>Delivery</th></tr></thead>
 <tbody>
-<tr><td><b>Logo design</b><small>Two logo concepts · PNG and SVG files · a black-and-white version · two revisions</small></td><td class="price">From 350 EGP</td><td class="when">3 days</td></tr>
-<tr><td><b>Facebook page design</b><small>Cover and profile images · 3 introduction posts · page set-up (name, description, contact button)</small></td><td class="price">From 300 EGP</td><td class="when">2 days</td></tr>
-<tr><td><b>Poster or banner</b><small>One design at the size you name (post, story, site banner) · two revisions</small></td><td class="price">From 120 EGP</td><td class="when">24 hours</td></tr>
-<tr><td><b>Landing page</b><small>One page: headline, text, images, contact button · works on a phone · delivered as code ready to publish</small></td><td class="price">From 1,200 EGP</td><td class="when">4 days</td></tr>
-<tr><td><b>Simple website</b><small>Up to 5 pages · Arabic or English · works on a phone · a link ready to share</small></td><td class="price">From 2,500 EGP</td><td class="when">7 days</td></tr>
+<tr><td><b>Logo design</b><small>Two logo concepts · PNG and SVG files · a black-and-white version · two revisions</small></td><td class="price"><del>From 800 EGP</del><br>From 600 EGP <span class="off">−25%</span></td><td class="when">3 days</td></tr>
+<tr><td><b>Facebook page design</b><small>Cover and profile images · 3 introduction posts · page set-up (name, description, contact button)</small></td><td class="price"><del>From 600 EGP</del><br>From 450 EGP <span class="off">−25%</span></td><td class="when">2 days</td></tr>
+<tr><td><b>Poster or banner</b><small>One design at the size you name (post, story, site banner) · two revisions</small></td><td class="price"><del>From 240 EGP</del><br>From 180 EGP <span class="off">−25%</span></td><td class="when">24 hours</td></tr>
+<tr><td><b>Landing page</b><small>One page: headline, text, images, contact button · works on a phone · delivered as code ready to publish</small></td><td class="price"><del>From 2,400 EGP</del><br>From 1,800 EGP <span class="off">−25%</span></td><td class="when">4 days</td></tr>
+<tr><td><b>Simple website</b><small>Up to 5 pages · Arabic or English · works on a phone · a link ready to share</small></td><td class="price"><del>From 5,000 EGP</del><br>From 3,750 EGP <span class="off">−25%</span></td><td class="when">7 days</td></tr>
 </tbody>
 </table>
 </div>
+<p class="offnote">The crossed-out price is our normal price after the intro offer. The 25% off is for first clients only; the normal price applies afterwards.</p>
 <p class="note">The final price is set once the work is clear: how many pages, whether the content is ready or needs writing, and whether there are images and a colour scheme. The numbers above are the starting point, and the agreement is made before any payment.</p>
 
 <h2>Shop and supermarket systems</h2>
@@ -111,15 +117,16 @@
 <table>
 <thead><tr><th>Service</th><th>Starting price</th><th>Delivery</th></tr></thead>
 <tbody>
-<tr><td><b>Simple cashier system</b><small>A fast selling screen · items and prices · printed receipt · daily report</small></td><td class="price">From 4,000 EGP</td><td class="when">10 days</td></tr>
-<tr><td><b>Barcode</b><small>Scan with the camera or a scanner · barcode labels for items · each barcode tied to its item and price</small></td><td class="price">From 1,200 EGP</td><td class="when">3 days</td></tr>
-<tr><td><b>Stock and inventory</b><small>Quantity per item · low-stock alert · stock in and out history · Excel export</small></td><td class="price">From 2,500 EGP</td><td class="when">7 days</td></tr>
-<tr><td><b>Invoices and printing</b><small>Sales and purchase invoices · automatic numbering · thermal or A4 printing · PDF export</small></td><td class="price">From 1,500 EGP</td><td class="when">5 days</td></tr>
-<tr><td><b>Customer records</b><small>Name and number · purchase history · balance or points · quick search</small></td><td class="price">From 1,500 EGP</td><td class="when">5 days</td></tr>
-<tr><td><b>Complete shop or supermarket system</b><small>Cashier, barcode, stock, invoices and customers in one system · staff training · backup</small></td><td class="price">From 7,000 EGP</td><td class="when">15 days</td></tr>
+<tr><td><b>Simple cashier system</b><small>A fast selling screen · items and prices · printed receipt · daily report</small></td><td class="price"><del>From 8,000 EGP</del><br>From 6,000 EGP <span class="off">−25%</span></td><td class="when">10 days</td></tr>
+<tr><td><b>Barcode</b><small>Scan with the camera or a scanner · barcode labels for items · each barcode tied to its item and price</small></td><td class="price"><del>From 2,000 EGP</del><br>From 1,500 EGP <span class="off">−25%</span></td><td class="when">3 days</td></tr>
+<tr><td><b>Stock and inventory</b><small>Quantity per item · low-stock alert · stock in and out history · Excel export</small></td><td class="price"><del>From 4,000 EGP</del><br>From 3,000 EGP <span class="off">−25%</span></td><td class="when">7 days</td></tr>
+<tr><td><b>Invoices and printing</b><small>Sales and purchase invoices · automatic numbering · thermal or A4 printing · PDF export</small></td><td class="price"><del>From 2,400 EGP</del><br>From 1,800 EGP <span class="off">−25%</span></td><td class="when">5 days</td></tr>
+<tr><td><b>Customer records</b><small>Name and number · purchase history · balance or points · quick search</small></td><td class="price"><del>From 2,000 EGP</del><br>From 1,500 EGP <span class="off">−25%</span></td><td class="when">5 days</td></tr>
+<tr><td><b>Complete shop or supermarket system</b><small>Cashier, barcode, stock, invoices and customers in one system · staff training · backup</small></td><td class="price"><del>From 12,000 EGP</del><br>From 9,000 EGP <span class="off">−25%</span></td><td class="when">15 days</td></tr>
 </tbody>
 </table>
 </div>
+<p class="offnote">The crossed-out price is our normal price after the intro offer. The 25% off is for first clients only; the normal price applies afterwards.</p>
 <p class="note">The system runs on the shop's own device or in the browser, and it is built in stages: the cashier first, then the rest. <a href="/services/shop/">See how it looks and what you get</a> (Arabic page with pictures).</p>
 
 <h2>How to order</h2>
