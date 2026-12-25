@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic resources. The app interface is Arabic only; this file makes that
+     explicit in the APK so stores list Arabic in the app's languages. -->
+<resources>
+  <string name="app_name">القرآن الكريم</string>
+</resources>
