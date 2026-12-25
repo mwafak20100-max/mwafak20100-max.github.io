@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام كاشير ومخزون للمحل والسوبر ماركت — برنامج بيتبني على قد شغلك | مكتبة تولز</title>
+<meta name="description" content="نظام كاشير ومخزون للمحلات والسوبر ماركت: شاشة بيع، باركود، جرد ومخزون، فواتير، وبيانات عملاء. بيتبني على مراحل بسعر يبدأ من 1,200 ج.م، ومدة تسليم مكتوبة قبل الطلب.">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/nav.css?v=1">
+<link rel="canonical" href="https://tools-library.pages.dev/services/shop/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/services/shop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="مكتبة تولز">
+<meta property="og:title" content="نظام كاشير ومخزون للمحل والسوبر ماركت">
+<meta property="og:description" content="شاشة بيع وباركود ومخزون وفواتير وبيانات عملاء في نظام واحد، بيتبني على مراحل.">
+<meta property="og:url" content="https://tools-library.pages.dev/services/shop/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<meta property="og:locale" content="ar">
+<style>
+.mock{background:#fff;border:1px solid #e6e0d0;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(15,81,50,.08);margin:18px 0 6px}
+.mock-bar{background:#0f5132;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700}
+.mock-body{display:grid;grid-template-columns:1fr 215px;gap:0}
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.p{background:#fbf8f0;border:1px solid #efe7d7;border-radius:10px;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:6px;color:#1b2430}
+.p b{color:#0f5132}
+.cart{border-left:1px solid #efe7d7;background:#fcfaf5;padding:12px;font-size:13px;color:#1b2430}
+.cart .row{display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px dashed #e6ddc9}
+.total{margin-top:10px;background:#0f5132;color:#fff;border-radius:10px;padding:9px 11px;font-weight:700;display:flex;justify-content:space-between}
+.cap{font-size:13px;color:#5d6b7a;margin:0 0 18px;line-height:1.7}
+.inv table{width:100%;border-collapse:collapse;font-size:13.5px}
+.inv th,.inv td{padding:9px 12px;border-bottom:1px solid #efe7d7;text-align:right;color:#1b2430}
+.inv th{background:#fbf8f0;font-size:13px;color:#41506b}
+.inv tr.low td{background:#fdf1ef}
+.inv .badge{background:#a4262c;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.inv .ok{background:#e8f2ec;color:#0f5132;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.receipt{padding:18px;max-width:380px;margin:0 auto;color:#1b2430;font-size:13.5px}
+.receipt .shop{font-weight:700;text-align:center;color:#0f5132;font-size:15px;margin-bottom:2px}
+.receipt .meta{text-align:center;color:#5d6b7a;font-size:12px;margin-bottom:10px}
+.receipt .ln{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e6ddc9}
+.receipt .sum{display:flex;justify-content:space-between;font-weight:700;margin-top:10px;font-size:15px}
+.svc-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0 10px}
+.svc-tbl table{margin:0;min-width:560px;border-collapse:collapse;width:100%}
+.svc-tbl th,.svc-tbl td{text-align:right;padding:11px 10px;border-bottom:1px solid #e6e0d0;vertical-align:top;font-size:15px}
+.svc-tbl th{background:#fbf8f0;font-size:14px}
+.svc-tbl td.price{white-space:nowrap;font-weight:700;color:#0f5132}
+.svc-tbl td.when{white-space:nowrap}
+.steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 44px 14px 0;margin:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:0;width:30px;height:30px;border-radius:50%;background:#0f5132;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.wa{display:block;text-align:center;background:#0f5132;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 18px;border-radius:14px;margin:16px 0 6px}
+.wa small{display:block;font-weight:400;font-size:13px;opacity:.9;margin-top:4px}
+.note{font-size:13.5px;color:#5d6b7a;line-height:1.7}
+@media (max-width:560px){.mock-body{grid-template-columns:1fr}.cart{border-left:0;border-top:1px solid #efe7d7}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><img src="/assets/img/icon-64.png" alt="مكتبة تولز">مكتبة تولز</div>
+<a class="langbtn" href="/services/">صفحة الخدمات</a>
+</header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/services/" aria-current="page">الخدمات</a>
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/services/">الخدمات</a> / <span>برامج المحلات</span></p>
+
+<h1>نظام كاشير ومخزون للمحل أو السوبر ماركت</h1>
+<p class="lead">برنامج بيتبني على قد شغل المحل: شاشة بيع سريعة، باركود، جرد ومخزون، فواتير، وبيانات العملاء. مش لازم تاخد كله مرة واحدة: بنبدأ بالكاشير، وبعد ما يشتغل بنضيف اللي بعده. السعر الابتدائي ومدة التسليم مكتوبين قبل ما تدفع حاجة.</p>
+
+<h2>شاشة الكاشير</h2>
+<div class="mock">
+<div class="mock-bar"><span>كاشير المحل</span><span>الخميس 10:24 ص</span></div>
+<div class="mock-body">
+<div class="prods">
+<div class="p"><span>لبن 1 لتر</span><b>32</b></div>
+<div class="p"><span>عيش بلدي</span><b>10</b></div>
+<div class="p"><span>سكر 1 كجم</span><b>45</b></div>
+<div class="p"><span>زيت 1 لتر</span><b>78</b></div>
+<div class="p"><span>شاي 250 جم</span><b>60</b></div>
+<div class="p"><span>مياه 1.5 لتر</span><b>8</b></div>
+</div>
+<div class="cart">
+<div class="row"><span>لبن 1 لتر ×2</span><span>64</span></div>
+<div class="row"><span>عيش بلدي ×3</span><span>30</span></div>
+<div class="row"><span>سكر 1 كجم</span><span>45</span></div>
+<div class="total"><span>الإجمالي</span><span>139 ج.م</span></div>
+</div>
+</div>
+</div>
+<p class="cap">دوسة واحدة على الصنف، والمجموع بيتحسب لوحده. الفاتورة بتطبع على طابعة حرارية أو A4، والتقرير اليومي بيطلع في آخر اليوم.</p>
+
+<h2>الجرد والمخزون</h2>
+<div class="mock">
+<div class="mock-bar"><span>المخزون</span><span>آخر تحديث: اليوم</span></div>
+<div class="inv">
+<table>
+<thead><tr><th>الصنف</th><th>الكمية</th><th>الحد الأدنى</th><th>الحالة</th></tr></thead>
+<tbody>
+<tr><td>لبن 1 لتر</td><td>18</td><td>10</td><td><span class="ok">متاح</span></td></tr>
+<tr class="low"><td>عيش بلدي</td><td>6</td><td>15</td><td><span class="badge">ناقص</span></td></tr>
+<tr><td>سكر 1 كجم</td><td>42</td><td>12</td><td><span class="ok">متاح</span></td></tr>
+<tr class="low"><td>زيت 1 لتر</td><td>9</td><td>10</td><td><span class="badge">ناقص</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cap">كل صنف ليه كمية وحد أدنى، ولما الكمية تقل عن الحد بيظهر تنبيه. حركة الإضافة والصرف بتتسجل، وتقدر تصدّر الجرد Excel في أي وقت.</p>
+
+<h2>الفاتورة وبيانات العميل</h2>
+<div class="mock">
+<div class="mock-bar"><span>فاتورة رقم 1042</span><span>عميل: أحمد م.</span></div>
+<div class="receipt">
+<div class="shop">محل البقالة</div>
+<div class="meta">فاتورة بيع — 25 ديسمبر 2026</div>
+<div class="ln"><span>لبن 1 لتر ×2</span><span>64</span></div>
+<div class="ln"><span>عيش بلدي ×3</span><span>30</span></div>
+<div class="ln"><span>سكر 1 كجم</span><span>45</span></div>
+<div class="sum"><span>الإجمالي</span><span>139 ج.م</span></div>
+<div class="ln" style="border:0;color:#5d6b7a;font-size:12px"><span>الدفع</span><span>كاش</span></div>
+</div>
+</div>
+<p class="cap">الفاتورة بترقيم تلقائي وبتتحفظ في سجل العميل، فتقدر تعرف كل عميل اشترى إيه وامتى، ولو ليه رصيد أو نقاط.</p>
+<p class="note">الصور اللي فوق شكل توضيحي للواجهات اللي بنبنيها، مش نسخة من نظام جاهز عندنا. الشكل النهائي بيتظبط على شغل المحل نفسه.</p>
+
+<h2>الأسعار ومدة التسليم</h2>
+<div class="svc-tbl">
+<table>
+<thead><tr><th>الجزء</th><th>السعر الابتدائي</th><th>مدة التسليم</th></tr></thead>
+<tbody>
+<tr><td><b>نظام كاشير بسيط</b></td><td class="price">يبدأ من 4,000 ج.م</td><td class="when">10 أيام</td></tr>
+<tr><td><b>باركود</b></td><td class="price">يبدأ من 1,200 ج.م</td><td class="when">3 أيام</td></tr>
+<tr><td><b>جرد ومخزون</b></td><td class="price">يبدأ من 2,500 ج.م</td><td class="when">7 أيام</td></tr>
+<tr><td><b>فواتير وطباعة</b></td><td class="price">يبدأ من 1,500 ج.م</td><td class="when">5 أيام</td></tr>
+<tr><td><b>تسجيل بيانات العملاء</b></td><td class="price">يبدأ من 1,500 ج.م</td><td class="when">5 أيام</td></tr>
+<tr><td><b>النظام كامل</b></td><td class="price">يبدأ من 7,000 ج.م</td><td class="when">15 يوم</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">السعر النهائي بيتحدد بعد ما نعرف عدد الأصناف، وهل فيه باركود على المنتجات، والجهاز اللي هيشتغل عليه النظام. الاتفاق بيتم قبل أي دفع، وفيه تعديل واحد مجاني خلال 3 أيام من التسليم.</p>
+
+<h2>إيه اللي بتستلمه</h2>
+<ul class="note">
+<li>نظام شغال على جهاز المحل أو في المتصفح، من غير اشتراك شهري.</li>
+<li>ملفات الأصناف والأسعار مدخلة جاهزة، أو تسليمها لك تدخلها بنفسك.</li>
+<li>تدريب قصير على الاستخدام، وشرح مكتوب بخطوات بسيطة.</li>
+<li>نسخة احتياطية من البيانات، وطريقة استرجاعها.</li>
+</ul>
+
+<h2>إزاي بيتم الشغل</h2>
+<ol class="steps">
+<li><b>نتكلم عن المحل:</b> عدد الأصناف، وهل فيه باركود، ومين اللي هيستخدم النظام.</li>
+<li><b>سعر ومدة نهائية</b> قبل أي دفع، ومكتوبين.</li>
+<li><b>المرحلة الأولى:</b> الكاشير شغال، تجربه، ونظبط اللي محتاج ظبط.</li>
+<li><b>باقي الأجزاء</b> تتضاف على مراحل، وكل مرحلة بتتسلم لوحدها.</li>
+</ol>
+
+<a class="wa" href="https://wa.me/201066013482">اطلب على واتساب — 0106 601 3482<small>من 10 صباحًا لـ10 مساءً · الرد في نفس اليوم</small></a>
+
+<p class="footline">الدفع: فودافون كاش أو USDT · <a href="/services/">كل الخدمات والأسعار</a> · <a href="/contact/">تواصل</a> · <a href="/">الرئيسية</a></p>
+</div>
+</body>
+</html>
