@@ -237,4 +237,19 @@ jobs:
           python3 /tmp/router_gen.py
           git add -A
           git commit -m "Router: Tenda and STC pages from their official guides" || echo "nothing to commit"
-          git push || (git pull --rebase --autostash && git push)
+      - name: Push the router pages
+        continue-on-error: true
+        run: |
+          set +e
+          git fetch origin main
+          git rebase origin/main
+          if [ $? -ne 0 ]; then
+            git rebase --abort
+            echo "::warning::main moved while the router pages were building, so this push was skipped. The next run rebuilds them."
+            exit 0
+          fi
+          git push
+          if [ $? -ne 0 ]; then
+            echo "::warning::the router pages push was rejected. Nothing is broken on the site; the next run picks it up."
+            exit 0
+          fi
