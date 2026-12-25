@@ -113,6 +113,17 @@ jobs:
           sha256sum ClickMate.exe
           x86_64-w64-mingw32-objdump -p ClickMate.exe | grep -A2 'ImageBase\|Subsystem' | head -10
 
+      - name: Publish the exe on a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view clickmate-windows -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create clickmate-windows -R "$GITHUB_REPOSITORY" \
+                 --title "ClickMate for Windows" --notes "Portable single exe, no installer. Built from clickmate/src/clickmate.c with version info, manifest and icon."
+          cp clickmate/src/ClickMate.exe clickmate/src/ClickMate-2.0.exe
+          gh release upload clickmate-windows clickmate/src/ClickMate-2.0.exe -R "$GITHUB_REPOSITORY" --clobber
+          sha256sum clickmate/src/ClickMate-2.0.exe
+
       - name: Keep the exe
         uses: actions/upload-artifact@v4
         with:
