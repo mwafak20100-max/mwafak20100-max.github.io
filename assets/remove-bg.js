@@ -165,7 +165,9 @@
     phase: '',
     soft: 0,           // 0 keeps the edge the model found
     queue: [],
-    results: []
+    results: [],
+    epTried: {},      // which engine the session was built with
+    forceWasm: {}     // set after a GPU run fails, so the next try uses wasm
   };
 
   /* ---------- daily limit ---------- */
@@ -299,9 +301,12 @@
         say(t('stageWasm'));
         // The quantised quality model runs on wasm; the light one can use the GPU.
         // The quantised quality model cannot run on WebGPU: the engine rejects
-        // its MaxPool shape (ceil mode) before the first picture. It stays on
-        // wasm; the small float model is the one that uses the graphics chip.
-        var eps = (name === 'fast' && hasGpu()) ? ['webgpu', 'wasm'] : ['wasm'];
+        // its MaxPool shape (ceil mode). It stays on wasm. The small model is
+        // tried on the graphics chip first, and dropped back to wasm for good
+        // if a run on it fails.
+        var wantGpu = name === 'fast' && hasGpu() && !state.forceWasm[name];
+        var eps = wantGpu ? ['webgpu', 'wasm'] : ['wasm'];
+        state.epTried[name] = wantGpu ? 'webgpu' : 'wasm';
         function make(list) {
           return ort.InferenceSession.create(buf, {
             executionProviders: list,
@@ -605,7 +610,18 @@
         var input = toInput(ort, small.bitmap, cfg);
         var feeds = {};
         feeds[session.inputNames[0]] = input.tensor;
-        return session.run(feeds).then(function (out) {
+        var ran = session.run(feeds).catch(function (e) {
+          if (state.epTried[model] !== 'webgpu') throw e;
+          state.forceWasm[model] = true;          // this device's GPU cannot run it
+          delete state.sessions[model];
+          return getSession(model).then(function (s2) {
+            var f2 = {};
+            f2[s2.inputNames[0]] = input.tensor;
+            session = s2;
+            return s2.run(f2);
+          });
+        });
+        return ran.then(function (out) {
           var mask = out[session.outputNames[0]].data;
           var cut = cutOut(small.bitmap, mask, cfg.size, small.w, small.h, input.crop);
           state.cut = cut;
