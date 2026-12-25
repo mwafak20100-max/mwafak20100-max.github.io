@@ -94,7 +94,7 @@ html[dir="rtl"] #bgopts label{margin:0 0 10px 16px}
 #bgactions{display:none;gap:10px;flex-wrap:wrap;margin-top:16px}
 #bglist{display:none;gap:12px;flex-wrap:wrap;margin-top:14px}
 .bgitem{display:flex;flex-direction:column;gap:6px;align-items:center;width:120px;font-size:12px;color:var(--muted)}
-.bgitem canvas{width:120px;height:auto;border:1px solid var(--line);border-radius:8px;background-color:#fff;background-image:linear-gradient(45deg,#e9edf3 25%,transparent 25%),linear-gradient(-45deg,#e9edf3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9edf3 75%),linear-gradient(-45deg,transparent 75%,#e9edf3 75%);background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0}
+.bgitem canvas{height:110px;width:auto;max-width:120px;border:1px solid var(--line);border-radius:8px;background-color:#fff;background-image:linear-gradient(45deg,#e9edf3 25%,transparent 25%),linear-gradient(-45deg,#e9edf3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9edf3 75%),linear-gradient(-45deg,transparent 75%,#e9edf3 75%);background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0}
 .bgitem span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bgitem button{padding:6px 10px;font-size:12px}
 button.btn{border:0;font:inherit;cursor:pointer}
@@ -376,7 +376,7 @@ button.btn{border:0;font:inherit;cursor:pointer}
   </footer>
 </div>
 
-<script src="../assets/remove-bg.js?v=7"></script>
+<script src="../assets/remove-bg.js?v=8"></script>
 <script>
   var btn = document.getElementById('langbtn');
   var root = document.documentElement;
