@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل PDF إلى Word — ملف docx تقدر تعدّل فيه، مجانًا</title>
+<meta name="description" content="حوّل PDF نصي لملف Word تقدر تعدّل فيه في المتصفح: الفقرات والعناوين والتنسيق الغامق زي ما هم، صفحة ورا صفحة. مفيش رفع ومفيش حساب.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+.row .name{flex:1;font-size:15px;word-break:break-all}
+.row .size{color:var(--muted);font-size:14px;white-space:nowrap}
+button.mini{border:1px solid var(--line);background:#f8fafc;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;line-height:1}
+button.mini:disabled{opacity:.35;cursor:default}
+#drop{border:2px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;background:#fbfcfe;margin:6px 0 10px}
+#drop.over{border-color:var(--brand);background:#eef4ff}
+#drop p{margin:0 0 10px;color:var(--muted)}
+.empty{color:var(--muted);margin:10px 0}
+button.btn{border:0;font:inherit;cursor:pointer}
+button.btn:disabled{opacity:.5;cursor:default}
+#result .btn{display:inline-block;margin-top:12px}
+html[dir="rtl"] .en-i{display:none}
+html:not([dir="rtl"]) .ar-i{display:none}
+.en-i,.ar-i{display:inline}
+
+#out{white-space:pre-wrap;word-wrap:break-word;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:420px;overflow:auto;direction:auto}
+#out:empty{display:none}
+#stats{color:var(--muted);font-size:14px;margin:10px 0 0}
+.f{display:block;margin-top:14px}
+.f span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.f input[type=text]{padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit;min-width:230px}
+
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="تحويل PDF إلى Word — ملف docx تقدر تعدّل فيه، مجانًا">
+<meta property="og:description" content="حوّل PDF نصي لملف Word تقدر تعدّل فيه في المتصفح: الفقرات والعناوين والتنسيق الغامق زي ما هم، صفحة ورا صفحة. مفيش رفع ومفيش حساب.">
+<meta property="og:url" content="https://tools-library.pages.dev/pdf-to-word/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="تحويل PDF إلى Word — ملف docx تقدر تعدّل فيه، مجانًا">
+<meta name="twitter:description" content="حوّل PDF نصي لملف Word تقدر تعدّل فيه في المتصفح: الفقرات والعناوين والتنسيق الغامق زي ما هم، صفحة ورا صفحة. مفيش رفع ومفيش حساب.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://tools-library.pages.dev/pdf-to-word/#app",
+   "name": "PDF to Word converter",
+   "url": "https://tools-library.pages.dev/pdf-to-word/",
+   "description": "Read the text out of a PDF and write it as an editable .docx file in the browser. Nothing is uploaded.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "browserRequirements": "Needs JavaScript",
+   "datePublished": "2026-12-21",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "featureList": ["Paragraphs rebuilt from the lines of the page", "Headings and bold kept", "Right-to-left pages written right-to-left", "Page breaks kept", "No upload"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tools-library.pages.dev/pdf-to-word/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Is my PDF uploaded?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read and the Word file is written inside the page, on your own device."}},
+    {"@type": "Question", "name": "My PDF is a scan and the Word file came out empty. Why?",
+     "acceptedAnswer": {"@type": "Answer", "text": "A scanned PDF is a picture of paper. It has no letters inside, only pixels, so there is nothing to put in a Word file. The page tells you when this happens."}},
+    {"@type": "Question", "name": "Does the layout come out exactly the same?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Paragraphs, headings and bold come out, and page breaks are kept. Columns, tables and text boxes are written as plain paragraphs in reading order."}},
+    {"@type": "Question", "name": "What is the size limit?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Files up to 20 MB and 300 pages. Bigger files are refused with a message instead of freezing the tab."}}
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/pdf-to-word/ar">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/pdf-to-word/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/pdf-to-word/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/pdf-to-word/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://tools-library.pages.dev/pdf-to-word/ar#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://tools-library.pages.dev/"},{"@type":"ListItem","position":2,"name":"الأدوات","item":"https://tools-library.pages.dev/#tools"},{"@type":"ListItem","position":3,"name":"PDF نصي، يطلع ملف Word تقدر تعدّل فيه."}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-64.png" alt="">
+    <span class="brand">PDF to Word</span>
+    <a class="langbtn" href="/#tools" style="text-decoration:none;margin-inline-start:auto">كل الأدوات</a>
+    <a class="langbtn" href="/pdf-to-word/" hreflang="en" lang="en" style="margin-inline-start:0">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/services/">الخدمات</a>
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>PDF نصي، يطلع ملف Word تقدر تعدّل فيه.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">حوّل PDF نصي لملف Word تقدر تعدّل فيه، على جهازك انت.</p>
+    <p class="t2">الفقرات والعناوين والتنسيق بيتحولوا لملف docx — مفيش رفع ولا حساب ولا تثبيت.</p>
+  </div>
+
+  <div class="card" id="tool">
+    <div id="drop">
+      <p><b><span class="en-i">Drop a PDF here</span><span class="ar-i">اسحب ملف PDF هنا</span></b>
+         <span class="en-i">or choose it below.</span>
+         <span class="ar-i">أو اختاره من الزرار.</span></p>
+      <label class="btn" style="display:inline-block;cursor:pointer">
+        <span class="en-i">Choose a PDF</span><span class="ar-i">اختار ملف PDF</span>
+        <input type="file" id="file" accept="application/pdf,.pdf" style="display:none">
+      </label>
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="go" type="button" disabled>
+        <span class="en-i">Make the Word file</span><span class="ar-i">اعمل ملف الـWord</span>
+      </button>
+    </div>
+
+    <p class="meta" id="status" style="margin-top:14px">مفيش ملف لسه.</p>
+    <div id="bar" style="display:none;height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:6px 0 0">
+      <div id="barfill" style="height:100%;width:0;background:var(--brand);transition:width .15s"></div>
+    </div>
+    <div id="result"></div>
+  </div>
+
+  
+
+  <main>
+    <h1>PDF نصي، يطلع ملف Word تقدر تعدّل فيه.</h1>
+    <p class="lead">افتح الـPDF هنا ويرجعلك ملف docx تقدر تعدّل فيه: الفقرات والعناوين والنص الغامق في مكانهم، صفحة ورا صفحة. التحويل بيحصل على جهازك، فعقد أو سيرة ذاتية مش بيطلع من كمبيوترك، ومفيش حساب ولا علامة مائية ولا حد أقصى في اليوم.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/mwafak20100-max/mwafak20100-max.github.io/releases/download/converters-apk/converters.apk">نزّل تطبيق أندرويد (APK)</a>
+      <span class="meta"><b>١٬٠١٨٬٢٨٦ بايت</b> &middot; إصدار ١٫٠٫٣ &middot; أندرويد ٥ وطالع &middot; بيشتغل بدون إنترنت</span>
+    </div>
+    <p class="meta">SHA-256 <code>7cd8edbb051c817f42f67183b932c21b5f5f1920f46eca08e29d685984661bd9</code></p>
+
+    <h2>بيشتغل إزاي</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حمّل الـPDF.</b> الصفحة بتقرا عدد صفحاته وبتوريك التقدم.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>بيبني النص من جديد.</b> السطور اللي بتبع بعضها بتبقى فقرة، والسطر الكبير بيبقى عنوان، والغامق بيفضل غامق.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>نزّل الـdocx.</b> ملف واحد بيفتح في Word أو Google Docs أو LibreOffice.</div></div>
+    </div>
+
+    <h2>بيطلع إيه</h2>
+    <div class="card">
+      <ul>
+        <li>فقرات حقيقية مش سطر طويل، وفاصل صفحة في نفس مكانه في الـPDF.</li>
+        <li>عناوين في الأماكن اللي كان فيها خط أكبر، عشان المستند يفضل مرتب في Word.</li>
+        <li>الصفحات العربي بتفضل من اليمين للشمال ومحاذاة يمين.</li>
+        <li>ملف docx عادي: كل كلمة فيه تتنعدل وتتغير وتتشال.</li>
+        <li>مفيش رفع خالص: القراءة والكتابة على جهازك.</li>
+      </ul>
+    </div>
+
+    <h2>اللي مش بيعمله</h2>
+    <div class="card">
+      <h3>ملف ممسوح ضوئيًا</h3>
+      <p>الملف الممسوح صور ورق: مفيش حروف جواه، فيه بكسلات بس. الصفحة بتقولك كده بوضوح بدل ما تنزّل ملف فاضي. الملفات دي محتاجة OCR، والأداة دي مش بتعمل OCR.</p>
+      <h3>الأعمدة والجداول ومربعات النص</h3>
+      <p>النص بيطلع بترتيب القراءة كفقرات. الصفحة بعمودين أو الجدول بيتحولوا لفقرات عادية، والصور اللي جوه الـPDF مش بتتنقل.</p>
+      <h3>نفس الخطوط والمسافات بالظبط</h3>
+      <p>الخطوط مش بتتنقل: الملف بيستخدم خط مستند عادي بنفس الحجم. ده اللي بيخلي الملف قابل للتعديل أصلاً.</p>
+      <h3>الغامق والمائل</h3>
+      <p>لو الـPDF مسجّل اسم الخط، الغامق بيفضل غامق. كتير من الملفات بتخفي ده، وساعتها المستند كله بيطلع بوزن واحد.</p>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>ملفي بيترفع؟</h3>
+      <p>لأ. الـPDF بيتقري جوه الصفحة وملف الـWord بيتكتب جوه الصفحة. مفيش سيرفر في النص.</p>
+      <h3>أقصى حجم إيه؟</h3>
+      <p>لحد 20 ميجا و300 صفحة. الأكبر بيترفض برسالة واضحة بدل ما التاب يعلّق.</p>
+      <h3>وملف عليه كلمة سر؟</h3>
+      <p>بيترفض برسالة: النص مش هيتقري غير لما الملف يتفتح. افتحه مرة في برنامج بيشيل كلمة السر وجرب تاني.</p>
+      <h3>بيشتغل على الموبايل؟</h3>
+      <p>أيوه، في المتصفح على أندرويد وiOS، والملف بينزل في التحميلات ويفتح في Word أو Google Docs.</p>
+    </div>
+    <div class="card tl-related"><p><b>أدوات قريبة</b></p><p><a href="/merge-pdf/ar">دمج ملفات PDF في ملف واحد، من هنا.</a> · <a href="/split-pdf/ar">تقسيم ملف PDF، هنا في المتصفح.</a> · <a href="/compress-pdf/ar">قلّل حجم ملف PDF لحد الحجم اللي تحدده.</a></p></div>
+  </main>
+
+  <footer>
+    <div class="en">PDF to Word &middot; <a href="../privacy">Privacy</a> &middot; Your file never leaves your device.</div>
+    <div class="ar">تحويل PDF لـWord &middot; <a href="../privacy-ar">الخصوصية</a> &middot; ملفك مش بيسيب جهازك.</div>
+  </footer>
+</div>
+
+<script src="../assets/vendor/pdfjs/pdf.min.js"></script>
+<script src="../assets/pdf-to-word.js"></script>
+
+</body>
+</html>
