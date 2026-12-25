@@ -1,8 +1,93 @@
 {
- "generated_at": "2026-12-25T21:17:31Z",
- "date": "2026-12-25",
+ "generated_at": "2026-12-25T23:26:16Z",
+ "date": "2026-12-26",
  "timezone": "Africa/Cairo",
- "count": 0,
+ "count": 7,
  "failed_leagues": [],
- "matches": []
+ "matches": [
+  {
+   "league": "epl",
+   "label": "البريميرليج",
+   "home": "Aston Villa",
+   "away": "Leeds United",
+   "kickoff_utc": "2026-12-26T12:30:00Z",
+   "kickoff_local": "14:30",
+   "status": "not_started",
+   "score": "",
+   "channel": "بي إن سبورت",
+   "page": "/sport/premier-league/"
+  },
+  {
+   "league": "epl",
+   "label": "البريميرليج",
+   "home": "Ipswich Town",
+   "away": "Brentford",
+   "kickoff_utc": "2026-12-26T15:00:00Z",
+   "kickoff_local": "17:00",
+   "status": "not_started",
+   "score": "",
+   "channel": "بي إن سبورت",
+   "page": "/sport/premier-league/"
+  },
+  {
+   "league": "epl",
+   "label": "البريميرليج",
+   "home": "Tottenham Hotspur",
+   "away": "AFC Bournemouth",
+   "kickoff_utc": "2026-12-26T15:00:00Z",
+   "kickoff_local": "17:00",
+   "status": "not_started",
+   "score": "",
+   "channel": "بي إن سبورت",
+   "page": "/sport/premier-league/"
+  },
+  {
+   "league": "epl",
+   "label": "البريميرليج",
+   "home": "Fulham",
+   "away": "Brighton & Hove Albion",
+   "kickoff_utc": "2026-12-26T15:00:00Z",
+   "kickoff_local": "17:00",
+   "status": "not_started",
+   "score": "",
+   "channel": "بي إن سبورت",
+   "page": "/sport/premier-league/"
+  },
+  {
+   "league": "epl",
+   "label": "البريميرليج",
+   "home": "Everton",
+   "away": "Sunderland",
+   "kickoff_utc": "2026-12-26T15:00:00Z",
+   "kickoff_local": "17:00",
+   "status": "not_started",
+   "score": "",
+   "channel": "بي إن سبورت",
+   "page": "/sport/premier-league/"
+  },
+  {
+   "league": "epl",
+   "label": "البريميرليج",
+   "home": "Hull City",
+   "away": "Liverpool",
+   "kickoff_utc": "2026-12-26T17:30:00Z",
+   "kickoff_local": "19:30",
+   "status": "not_started",
+   "score": "",
+   "channel": "بي إن سبورت",
+   "page": "/sport/premier-league/"
+  },
+  {
+   "league": "epl",
+   "label": "البريميرليج",
+   "home": "Newcastle United",
+   "away": "Manchester City",
+   "kickoff_utc": "2026-12-26T20:00:00Z",
+   "kickoff_local": "22:00",
+   "status": "not_started",
+   "score": "",
+   "channel": "بي إن سبورت",
+   "page": "/sport/premier-league/"
+  }
+ ]
 }
