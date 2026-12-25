@@ -1,0 +1,7 @@
+# ads.txt for tools-library.pages.dev
+#
+# Google AdSense is not live yet. When the account is approved, replace the
+# line below with the publisher line AdSense gives you under
+# Account information -> publisher ID, and delete the leading #:
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

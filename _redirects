@@ -50,6 +50,12 @@
 # Yandex Webmaster verification file (new domain) must answer 200 at its .html URL.
 /yandex_e0881c248262723d.html  /yandex_e0881c248262723d  200
 
+# The Metamorphosis: the Project Gutenberg edition is a 2002
+# translation, not a public-domain work (see books/licenses.csv).
+# The page is gone; the title stays reachable from the library page.
+/books/the-metamorphosis/  /books/  301
+/books/the-metamorphosis  /books/  301
+
 # Duplicate book pages: the same downloadable file under two paths.
 # Each pair below was checked first: same /s/ code, same file.
 # The copy with fewer internal links points at the other one.
