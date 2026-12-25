@@ -36,6 +36,10 @@
 .pay{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
 .pay span{background:#fbf8f0;border:1px solid #e6e0d0;border-radius:999px;padding:6px 14px;font-size:14px}
 .note{font-size:13.5px;color:#5d6b7a;line-height:1.7}
+.price del{color:#8a94a3;font-weight:400;font-size:13.5px}
+.off{display:inline-block;background:#e8f2ec;color:#0f5132;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;margin-inline-start:6px;white-space:nowrap}
+.offnote{font-size:13px;color:#5d6b7a;margin:6px 0 0;line-height:1.7}
+
 #order{scroll-margin-top:95px}
 .svc-form{margin:14px 0 0;background:#fff;border:1px solid #e6e0d0;border-radius:14px;padding:16px}
 .svc-form label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 6px;color:#1b2430}
@@ -81,15 +85,16 @@
 <table>
 <thead><tr><th>الخدمة</th><th>السعر</th><th>مدة التسليم</th></tr></thead>
 <tbody>
-<tr><td><b>تحويل PDF إلى Word والعكس</b><small>ملف واحد حتى 10 صفحات · 25 ج.م لكل 10 صفحات زيادة · الملفات الممسوحة بتتحول نص قابل للتعديل</small></td><td class="price">يبدأ من 50 ج.م</td><td class="when">24 ساعة</td></tr>
-<tr><td><b>دمج · تقسيم · ضغط PDF</b><small>طلب واحد حتى 20 ملف أو 100 ميجا · ترتيب الصفحات زي ما تحب</small></td><td class="price">يبدأ من 25 ج.م</td><td class="when">من ساعة إلى 3 ساعات</td></tr>
-<tr><td><b>كتابة وتنسيق سيرة ذاتية</b><small>صفحة أو صفحتين · عربي أو إنجليزي · ملف Word وملف PDF · ترتيب يقراه نظام الفرز (ATS)</small></td><td class="price">يبدأ من 120 ج.م</td><td class="when">48 ساعة</td></tr>
-<tr><td><b>ترجمة عربي ↔ إنجليزي</b><small>الصفحة حتى 300 كلمة · ترجمة بشرية مع مراجعة · مجالك (عمل، دراسة، موقع)</small></td><td class="price">يبدأ من 60 ج.م للصفحة</td><td class="when">24 إلى 48 ساعة</td></tr>
-<tr><td><b>تحويل الصور وضغطها</b><small>HEIC وPNG وWebP وJPG · حتى 10 صور · نفس المقاس أو مقاس تحدده</small></td><td class="price">يبدأ من 20 ج.م</td><td class="when">نفس اليوم</td></tr>
-<tr><td><b>تفريغ صوت إلى نص</b><small>تسجيل واضح · عربي أو إنجليزي · ملف Word منسّق · مع توقيتات لو طلبت</small></td><td class="price">يبدأ من 75 ج.م للساعة</td><td class="when">24 إلى 48 ساعة</td></tr>
+<tr><td><b>تحويل PDF إلى Word والعكس</b><small>ملف واحد حتى 10 صفحات · 100 ج.م لكل 10 صفحات زيادة · الملفات الممسوحة بتتحول نص قابل للتعديل</small></td><td class="price"><del>يبدأ من 200 ج.م</del><br>يبدأ من 150 ج.م <span class="off">−25%</span></td><td class="when">24 ساعة</td></tr>
+<tr><td><b>دمج · تقسيم · ضغط PDF</b><small>طلب واحد حتى 20 ملف أو 100 ميجا · ترتيب الصفحات زي ما تحب</small></td><td class="price"><del>يبدأ من 160 ج.م</del><br>يبدأ من 120 ج.م <span class="off">−25%</span></td><td class="when">من ساعة إلى 3 ساعات</td></tr>
+<tr><td><b>كتابة وتنسيق سيرة ذاتية</b><small>صفحة أو صفحتين · عربي أو إنجليزي · ملف Word وملف PDF · ترتيب يقراه نظام الفرز (ATS)</small></td><td class="price"><del>يبدأ من 300 ج.م</del><br>يبدأ من 225 ج.م <span class="off">−25%</span></td><td class="when">48 ساعة</td></tr>
+<tr><td><b>ترجمة عربي ↔ إنجليزي</b><small>الصفحة حتى 300 كلمة · ترجمة بشرية مع مراجعة · مجالك (عمل، دراسة، موقع)</small></td><td class="price"><del>يبدأ من 200 ج.م</del><br>يبدأ من 150 ج.م <span class="off">−25%</span></td><td class="when">24 إلى 48 ساعة</td></tr>
+<tr><td><b>تحويل الصور وضغطها</b><small>HEIC وPNG وWebP وJPG · حتى 10 صور · نفس المقاس أو مقاس تحدده</small></td><td class="price"><del>يبدأ من 160 ج.م</del><br>يبدأ من 120 ج.م <span class="off">−25%</span></td><td class="when">نفس اليوم</td></tr>
+<tr><td><b>تفريغ صوت إلى نص</b><small>تسجيل واضح · عربي أو إنجليزي · ملف Word منسّق · مع توقيتات لو طلبت</small></td><td class="price"><del>يبدأ من 300 ج.م</del><br>يبدأ من 225 ج.م <span class="off">−25%</span></td><td class="when">24 إلى 48 ساعة</td></tr>
 </tbody>
 </table>
 </div>
+<p class="offnote">السعر المشطوب هو سعرنا بعد العرض التعريفي. العرض خصم 25% لأول عملاء، والسعر العادي هو اللي بيتطبق بعد كده.</p>
 <p class="note">ملف أكبر من كده أو شغل مختلف؟ ابعته وقولنا محتاج إيه، ونرد عليك بسعر نهائي ومدة قبل ما تدفع. وفي كل خدمة فيه تعديل واحد مجاني خلال 3 أيام من التسليم.</p>
 
 <h2>خدمات التصميم</h2>
@@ -97,14 +102,15 @@
 <table>
 <thead><tr><th>الخدمة</th><th>السعر الابتدائي</th><th>مدة التسليم</th></tr></thead>
 <tbody>
-<tr><td><b>تصميم شعار</b><small>مقترحين للشعار · ملف PNG وSVG · نسخة بالأبيض والأسود · تعديلين</small></td><td class="price">يبدأ من 350 ج.م</td><td class="when">3 أيام</td></tr>
-<tr><td><b>تصميم صفحة فيسبوك</b><small>صورة غلاف وبروفايل · 3 بوستات تعريفية · إعداد الصفحة (الاسم والوصف وزر التواصل)</small></td><td class="price">يبدأ من 300 ج.م</td><td class="when">يومان</td></tr>
-<tr><td><b>بوستر أو بنر</b><small>تصميم واحد بمقاس تحدده (بوست أو ستوري أو بنر موقع) · تعديلين</small></td><td class="price">يبدأ من 120 ج.م</td><td class="when">24 ساعة</td></tr>
-<tr><td><b>صفحة هبوط</b><small>صفحة واحدة: عنوان ونص وصور وزر تواصل · تفتح على الموبايل · تسليم كود جاهز للنشر</small></td><td class="price">يبدأ من 1,200 ج.م</td><td class="when">4 أيام</td></tr>
-<tr><td><b>موقع بسيط</b><small>حتى 5 صفحات · عربي أو إنجليزي · يفتح على الموبايل · لينك جاهز للمشاركة</small></td><td class="price">يبدأ من 2,500 ج.م</td><td class="when">7 أيام</td></tr>
+<tr><td><b>تصميم شعار</b><small>مقترحين للشعار · ملف PNG وSVG · نسخة بالأبيض والأسود · تعديلين</small></td><td class="price"><del>يبدأ من 800 ج.م</del><br>يبدأ من 600 ج.م <span class="off">−25%</span></td><td class="when">3 أيام</td></tr>
+<tr><td><b>تصميم صفحة فيسبوك</b><small>صورة غلاف وبروفايل · 3 بوستات تعريفية · إعداد الصفحة (الاسم والوصف وزر التواصل)</small></td><td class="price"><del>يبدأ من 600 ج.م</del><br>يبدأ من 450 ج.م <span class="off">−25%</span></td><td class="when">يومان</td></tr>
+<tr><td><b>بوستر أو بنر</b><small>تصميم واحد بمقاس تحدده (بوست أو ستوري أو بنر موقع) · تعديلين</small></td><td class="price"><del>يبدأ من 240 ج.م</del><br>يبدأ من 180 ج.م <span class="off">−25%</span></td><td class="when">24 ساعة</td></tr>
+<tr><td><b>صفحة هبوط</b><small>صفحة واحدة: عنوان ونص وصور وزر تواصل · تفتح على الموبايل · تسليم كود جاهز للنشر</small></td><td class="price"><del>يبدأ من 2,400 ج.م</del><br>يبدأ من 1,800 ج.م <span class="off">−25%</span></td><td class="when">4 أيام</td></tr>
+<tr><td><b>موقع بسيط</b><small>حتى 5 صفحات · عربي أو إنجليزي · يفتح على الموبايل · لينك جاهز للمشاركة</small></td><td class="price"><del>يبدأ من 5,000 ج.م</del><br>يبدأ من 3,750 ج.م <span class="off">−25%</span></td><td class="when">7 أيام</td></tr>
 </tbody>
 </table>
 </div>
+<p class="offnote">السعر المشطوب هو سعرنا بعد العرض التعريفي. العرض خصم 25% لأول عملاء، والسعر العادي هو اللي بيتطبق بعد كده.</p>
 <p class="note">السعر النهائي بيتحدد بعد ما نشوف الشغل نفسه: عدد الصفحات، والمحتوى جاهز ولا محتاج كتابة، وهل فيه صور وهوية ألوان. الأرقام اللي فوق نقطة البداية، والاتفاق بيتم قبل أي دفع.</p>
 
 <h2>برامج المحلات والسوبر ماركت</h2>
@@ -112,15 +118,16 @@
 <table>
 <thead><tr><th>الخدمة</th><th>السعر الابتدائي</th><th>مدة التسليم</th></tr></thead>
 <tbody>
-<tr><td><b>نظام كاشير بسيط</b><small>شاشة بيع سريعة · أصناف وأسعار · طباعة فاتورة · تقرير يومي</small></td><td class="price">يبدأ من 4,000 ج.م</td><td class="when">10 أيام</td></tr>
-<tr><td><b>باركود</b><small>قراءة بالكاميرا أو بالماسح · توليد باركود للأصناف · ربط كل باركود بصنفه وسعره</small></td><td class="price">يبدأ من 1,200 ج.م</td><td class="when">3 أيام</td></tr>
-<tr><td><b>جرد ومخزون</b><small>كميات كل صنف · تنبيه عند النقص · حركة الإضافة والصرف · تصدير Excel</small></td><td class="price">يبدأ من 2,500 ج.م</td><td class="when">7 أيام</td></tr>
-<tr><td><b>فواتير وطباعة</b><small>فاتورة بيع وشراء · ترقيم تلقائي · طباعة حرارية أو A4 · تصدير PDF</small></td><td class="price">يبدأ من 1,500 ج.م</td><td class="when">5 أيام</td></tr>
-<tr><td><b>تسجيل بيانات العملاء</b><small>اسم ورقم · سجل مشتريات · رصيد أو نقاط · بحث سريع</small></td><td class="price">يبدأ من 1,500 ج.م</td><td class="when">5 أيام</td></tr>
-<tr><td><b>نظام كامل للمحل أو السوبر ماركت</b><small>كاشير وباركود ومخزون وفواتير وعملاء في نظام واحد · تدريب على الاستخدام · نسخة احتياطية</small></td><td class="price">يبدأ من 7,000 ج.م</td><td class="when">15 يوم</td></tr>
+<tr><td><b>نظام كاشير بسيط</b><small>شاشة بيع سريعة · أصناف وأسعار · طباعة فاتورة · تقرير يومي</small></td><td class="price"><del>يبدأ من 8,000 ج.م</del><br>يبدأ من 6,000 ج.م <span class="off">−25%</span></td><td class="when">10 أيام</td></tr>
+<tr><td><b>باركود</b><small>قراءة بالكاميرا أو بالماسح · توليد باركود للأصناف · ربط كل باركود بصنفه وسعره</small></td><td class="price"><del>يبدأ من 2,000 ج.م</del><br>يبدأ من 1,500 ج.م <span class="off">−25%</span></td><td class="when">3 أيام</td></tr>
+<tr><td><b>جرد ومخزون</b><small>كميات كل صنف · تنبيه عند النقص · حركة الإضافة والصرف · تصدير Excel</small></td><td class="price"><del>يبدأ من 4,000 ج.م</del><br>يبدأ من 3,000 ج.م <span class="off">−25%</span></td><td class="when">7 أيام</td></tr>
+<tr><td><b>فواتير وطباعة</b><small>فاتورة بيع وشراء · ترقيم تلقائي · طباعة حرارية أو A4 · تصدير PDF</small></td><td class="price"><del>يبدأ من 2,400 ج.م</del><br>يبدأ من 1,800 ج.م <span class="off">−25%</span></td><td class="when">5 أيام</td></tr>
+<tr><td><b>تسجيل بيانات العملاء</b><small>اسم ورقم · سجل مشتريات · رصيد أو نقاط · بحث سريع</small></td><td class="price"><del>يبدأ من 2,000 ج.م</del><br>يبدأ من 1,500 ج.م <span class="off">−25%</span></td><td class="when">5 أيام</td></tr>
+<tr><td><b>نظام كامل للمحل أو السوبر ماركت</b><small>كاشير وباركود ومخزون وفواتير وعملاء في نظام واحد · تدريب على الاستخدام · نسخة احتياطية</small></td><td class="price"><del>يبدأ من 12,000 ج.م</del><br>يبدأ من 9,000 ج.م <span class="off">−25%</span></td><td class="when">15 يوم</td></tr>
 </tbody>
 </table>
 </div>
+<p class="offnote">السعر المشطوب هو سعرنا بعد العرض التعريفي. العرض خصم 25% لأول عملاء، والسعر العادي هو اللي بيتطبق بعد كده.</p>
 <p class="note">النظام بيتبني على جهاز المحل أو يشتغل في المتصفح، والشغل بيتم على مراحل: بنبدأ بالكاشير وبعدين نضيف الباقي. <a href="/services/shop/">شوف الشكل بالصور وإيه اللي بتستلمه</a>.</p>
 
 <h2>طريقة الطلب</h2>
