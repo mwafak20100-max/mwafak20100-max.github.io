@@ -63,7 +63,7 @@ def crumbs_from_body(body):
     return [c for c in out if c[0]]
 
 
-def head_for(slug, title, description, styles, keep_ld):
+def head_for(slug, title, description, links, styles, keep_ld):
     url = page_url(slug)
     _, card = CARDS.get(slug, ("", "router.png"))
     image = f"{SITE}/{OG_DIR}/{card}"
@@ -102,8 +102,12 @@ def head_for(slug, title, description, styles, keep_ld):
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{t}</title>",
         f'<meta name="description" content="{d}">',
-        '<link rel="icon" href="/assets/img/icon-64.png">',
-        '<link rel="stylesheet" href="/assets/style.css?v=2"><link rel="stylesheet" href="/assets/nav.css?v=1">',
+    ]
+    # Reuse whatever icon/stylesheet links the page already carries, so another
+    # script bumping a cache-busting version is not undone here.
+    parts.extend(links or ['<link rel="icon" href="/assets/img/icon-64.png">',
+                           '<link rel="stylesheet" href="/assets/style.css?v=2">'])
+    parts += [
         f'<link rel="canonical" href="{url}">',
         f'<meta property="og:type" content="article">',
         '<meta property="og:site_name" content="مكتبة تولز">',
@@ -134,6 +138,8 @@ def rebuild(slug):
     description = one(r'<meta name="description" content="(.*?)"', src)
     if not title or not description:
         raise SystemExit(f"{path}: no title/description, refusing to guess")
+    head_end = src.find("</head>")
+    links = re.findall(r'<link rel="(?:icon|stylesheet)"[^>]*>', src[:head_end] if head_end > 0 else src)
     styles = re.findall(r"<style>.*?</style>", src, re.S)
     keep_ld = [
         f'<script type="application/ld+json">{b}</script>'
@@ -143,7 +149,7 @@ def rebuild(slug):
     i = src.find("<body")
     if i < 0:
         raise SystemExit(f"{path}: no <body>")
-    new = head_for(slug, title, description, styles, keep_ld) + src[i:]
+    new = head_for(slug, title, description, links, styles, keep_ld) + src[i:]
     return path, new, title, description
 
 
