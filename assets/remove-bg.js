@@ -1,8 +1,11 @@
 /* Remove background from a picture, entirely in the browser.
-   Models: RMBG-1.4 by BRIA (Apache-2.0), quantised ONNX build, for quality;
-           U-2-Netp by Xuebin Qin (Apache-2.0), ONNX build by BritishWerewolf,
-           for the light/fast option.
+   Quality model: ORMBG (Apache-2.0) by schirrmacher, int8 ONNX build by
+   onnx-community, downloaded from huggingface.co on first use.
+   Fast model: U-2-Netp (Apache-2.0) by Xuebin Qin, ONNX build by
+   BritishWerewolf, served from this site.
    Runtime: onnxruntime-web (MIT), loaded from a CDN on first use.
+   Every licence above allows commercial use with attribution; the credit
+   line in the page footer names each one.
    Nothing is uploaded: the picture is read, cut and re-encoded in this tab. */
 (function () {
   'use strict';
@@ -100,11 +103,11 @@
       mb: 5
     },
     hq: {
-      url: 'https://huggingface.co/briaai/RMBG-1.4/resolve/main/onnx/model_quantized.onnx',
+      url: 'https://huggingface.co/onnx-community/ormbg-ONNX/resolve/main/onnx/model_int8.onnx',
       size: 1024,
-      mean: [0.5, 0.5, 0.5],
+      mean: [0, 0, 0],
       std: [1, 1, 1],
-      bytes: 44403226,
+      bytes: 44315136,
       mb: 44
     }
   };
