@@ -36,6 +36,17 @@
 .pay{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
 .pay span{background:#fbf8f0;border:1px solid #e6e0d0;border-radius:999px;padding:6px 14px;font-size:14px}
 .note{font-size:13.5px;color:#5d6b7a;line-height:1.7}
+.svc-form{margin:14px 0 0;background:#fff;border:1px solid #e6e0d0;border-radius:14px;padding:16px}
+.svc-form label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 6px;color:#1b2430}
+.svc-form input,.svc-form select,.svc-form textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:11px 12px;border:1px solid #e6e0d0;border-radius:12px;background:#fbf8f0;color:#1b2430}
+.svc-form textarea{min-height:110px;resize:vertical;line-height:1.7}
+.svc-form button{margin-top:14px;width:100%;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-size:16px;font-weight:700;background:#0f5132;color:#fff;cursor:pointer}
+.svc-form button[disabled]{opacity:.6;cursor:default}
+.svc-form .msg{margin:10px 0 0;font-weight:700;font-size:14px;min-height:20px}
+.svc-form .msg.err{color:#a4262c}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;clip:rect(0 0 0 0);clip-path:inset(50%);margin:-1px;padding:0;border:0}
+.tg{display:inline-block;margin:10px 0 0;padding:11px 16px;border:1px solid #0f5132;border-radius:12px;color:#0f5132;font-weight:700;text-decoration:none;font-size:15px}
+
 </style>
 </head>
 <body>
@@ -113,12 +124,39 @@
 
 <h2>طريقة الطلب</h2>
 <ol class="steps">
-<li><b>ابعت الملف على واتساب</b> مع سطر واحد عن اللي محتاجه: اللغة، والصيغة اللي تسلم عليها، ولو فيه حاجة معينة في التنسيق.</li>
+<li><b>ابعت الطلب من الفورم تحت</b> أو على تليجرام: الخدمة، والملف، وسطر عن اللي محتاجه.</li>
 <li><b>نرد عليك بالسعر النهائي والمدة</b> قبل أي دفع. لو الطلب مش واضح بنسأل قبل ما نبدأ.</li>
-<li><b>تدفع وتستلم على نفس المحادثة.</b> الملف بيوصلك على واتساب أو على إيميلك لو الملف كبير.</li>
+<li><b>تدفع وتستلم</b> على نفس وسيلة التواصل اللي اخترتها.</li>
 </ol>
 
-<a class="wa" href="https://wa.me/201066013482">اطلب على واتساب — 0106 601 3482<small>من 10 صباحًا لـ10 مساءً · الرد في نفس اليوم</small></a>
+<h2 id="order">اطلب من هنا</h2>
+<p class="note">اكتب الطلب في الفورم وهنرد عليك بالسعر النهائي والمدة. مش مطلوب تسجيل، ومش بنطلب بيانات أكتر من اللي تكتبها بنفسك.</p>
+<form class="svc-form" id="svcform" novalidate>
+<label for="sf-name">الاسم</label>
+<input id="sf-name" name="name" maxlength="60" autocomplete="name" placeholder="اسمك">
+<label for="sf-contact">إيميل أو حساب تليجرام</label>
+<input id="sf-contact" name="contact" maxlength="120" placeholder="name@example.com أو @username">
+<label for="sf-service">الخدمة المطلوبة</label>
+<select id="sf-service" name="service"><option>تحويل PDF إلى Word أو العكس</option>
+<option>دمج أو تقسيم أو ضغط PDF</option>
+<option>كتابة وتنسيق سيرة ذاتية</option>
+<option>ترجمة عربي ↔ إنجليزي</option>
+<option>تحويل أو ضغط صور</option>
+<option>تفريغ صوت إلى نص</option>
+<option>تصميم شعار</option>
+<option>تصميم صفحة فيسبوك</option>
+<option>بوستر أو بنر</option>
+<option>صفحة هبوط</option>
+<option>موقع بسيط</option>
+<option>نظام كاشير ومخزون</option>
+<option>حاجة تانية</option></select>
+<label for="sf-details">تفاصيل الطلب</label>
+<textarea id="sf-details" name="details" maxlength="1500" placeholder="اكتب: نوع الملف أو الشغل، عدد الصفحات أو الصور، اللغة، والمدة اللي محتاجها"></textarea>
+<div class="hp" aria-hidden="true"><label>موقعك<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" id="sf-send">ابعت الطلب</button>
+<p class="msg" id="sf-msg" role="status" aria-live="polite"></p>
+</form>
+<p class="note">أو كلّمنا على تليجرام: <a class="tg" href="https://t.me/Mwafak1984">@Mwafak1984</a></p>
 
 <h2>الدفع</h2>
 <div class="pay"><span>فودافون كاش</span><span>USDT (TRC20)</span></div>
@@ -139,5 +177,33 @@
 
 <p class="footline">الخدمات دي بتنفيذ بشري، والسعر ثابت لكل خدمة زي ما هو مكتوب فوق. لو عندك سؤال قبل الطلب: <a href="/contact/">صفحة التواصل</a> · <a href="/">الرئيسية</a></p>
 </div>
+<script>
+(function(){
+ var f=document.getElementById('svcform'); if(!f) return;
+ var msg=document.getElementById('sf-msg'), btn=document.getElementById('sf-send');
+ function say(t,e){msg.textContent=t;msg.className='msg'+(e?' err':'');}
+ f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var name=document.getElementById('sf-name').value.trim();
+  var contact=document.getElementById('sf-contact').value.trim();
+  var service=document.getElementById('sf-service').value;
+  var details=document.getElementById('sf-details').value.trim();
+  var hp=f.querySelector('input[name=website]').value;
+  if(details.length<5){say('اكتب تفاصيل الطلب الأول.',true);return;}
+  if(!contact){say('سيب إيميل أو حساب تليجرام عشان نقدر نرد.',true);return;}
+  var body='خدمة: '+service+'\nالاسم: '+(name||'-')+'\nالتواصل: '+contact+'\nالتفاصيل: '+details;
+  var email=(contact.indexOf('@')>0 && contact.indexOf('.')>0 && contact.indexOf(' ')<0)?contact:'';
+  btn.disabled=true; say('بنبعت…');
+  fetch('/contact/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'service',body:body,email:email,website:hp})})
+   .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{ok:r.ok,status:r.status,j:j};});})
+   .then(function(res){
+     if(res.ok&&res.j&&res.j.ok){f.innerHTML='<p class="msg" style="color:#0f5132">وصل الطلب. هنرد عليك على وسيلة التواصل اللي كتبتها.</p>';return;}
+     if(res.status===429){say('بعّتت طلبات كتير النهاردة. جرّب تاني بكرة.',true);btn.disabled=false;return;}
+     say('مش قادر أبعت دلوقتي. جرّب تاني بعد شوية أو كلّمنا على تليجرام.',true);btn.disabled=false;
+   })
+   .catch(function(){say('مش قادر أبعت دلوقتي. اتأكد من الاتصال وجرّب تاني.',true);btn.disabled=false;});
+ });
+})();
+</script>
 </body>
 </html>
