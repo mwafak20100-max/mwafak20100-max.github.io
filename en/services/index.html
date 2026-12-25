@@ -36,6 +36,17 @@
 .pay{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
 .pay span{background:#fbf8f0;border:1px solid #e6e0d0;border-radius:999px;padding:6px 14px;font-size:14px}
 .note{font-size:13.5px;color:#5d6b7a;line-height:1.7}
+.svc-form{margin:14px 0 0;background:#fff;border:1px solid #e6e0d0;border-radius:14px;padding:16px}
+.svc-form label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 6px;color:#1b2430}
+.svc-form input,.svc-form select,.svc-form textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:11px 12px;border:1px solid #e6e0d0;border-radius:12px;background:#fbf8f0;color:#1b2430}
+.svc-form textarea{min-height:110px;resize:vertical;line-height:1.7}
+.svc-form button{margin-top:14px;width:100%;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-size:16px;font-weight:700;background:#0f5132;color:#fff;cursor:pointer}
+.svc-form button[disabled]{opacity:.6;cursor:default}
+.svc-form .msg{margin:10px 0 0;font-weight:700;font-size:14px;min-height:20px}
+.svc-form .msg.err{color:#a4262c}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;clip:rect(0 0 0 0);clip-path:inset(50%);margin:-1px;padding:0;border:0}
+.tg{display:inline-block;margin:10px 0 0;padding:11px 16px;border:1px solid #0f5132;border-radius:12px;color:#0f5132;font-weight:700;text-decoration:none;font-size:15px}
+
 </style>
 </head>
 <body>
@@ -112,12 +123,27 @@
 
 <h2>How to order</h2>
 <ol class="steps">
-<li><b>Send the file on WhatsApp</b> with one line about what you need: the language, the format you want it back in, and anything specific about the layout.</li>
+<li><b>Send the request in the form below</b>, or on Telegram: the service, the file, and one line about what you need.</li>
 <li><b>You get the final price and the delivery time</b> before any payment. If the request is unclear, we ask first.</li>
-<li><b>Pay, then get the file back in the same chat.</b> It arrives on WhatsApp, or by email if it is large.</li>
+<li><b>Pay, then get the file back</b> on the same channel you chose.</li>
 </ol>
 
-<a class="wa" href="https://wa.me/201066013482">Order on WhatsApp — 0106 601 3482<small>10am to 10pm · same-day reply</small></a>
+<h2 id="order">Order here</h2>
+<p class="note">Fill in the form and you get the final price and delivery time back. No account needed, and nothing is asked beyond what you choose to write.</p>
+<form class="svc-form" id="svcform" novalidate>
+<label for="sf-name">Name</label>
+<input id="sf-name" name="name" maxlength="60" autocomplete="name" placeholder="Your name">
+<label for="sf-contact">Email or Telegram</label>
+<input id="sf-contact" name="contact" maxlength="120" placeholder="name@example.com or @username">
+<label for="sf-service">Service</label>
+<select id="sf-service" name="service"><option>PDF to Word, or Word to PDF</option><option>Merge, split or compress PDF</option><option>CV writing and formatting</option><option>Arabic to English translation</option><option>Image conversion or compression</option><option>Audio transcription</option><option>Logo design</option><option>Facebook page design</option><option>Poster or banner</option><option>Landing page</option><option>Simple website</option><option>Cashier and stock system</option><option>Something else</option></select>
+<label for="sf-details">Details</label>
+<textarea id="sf-details" name="details" maxlength="1500" placeholder="What the file or job is, page or image count, language, and when you need it"></textarea>
+<div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" id="sf-send">Send the request</button>
+<p class="msg" id="sf-msg" role="status" aria-live="polite"></p>
+</form>
+<p class="note">Or message on Telegram: <a class="tg" href="https://t.me/Mwafak1984">@Mwafak1984</a></p>
 
 <h2>Payment</h2>
 <div class="pay"><span>Vodafone Cash</span><span>USDT (TRC20)</span></div>
@@ -138,5 +164,33 @@
 
 <p class="footline">These services are done by a person, and each price is fixed as listed above. Questions before ordering: <a href="/contact/">contact page</a> · <a href="/en/">home</a></p>
 </div>
+<script>
+(function(){
+ var f=document.getElementById('svcform'); if(!f) return;
+ var msg=document.getElementById('sf-msg'), btn=document.getElementById('sf-send');
+ function say(t,e){msg.textContent=t;msg.className='msg'+(e?' err':'');}
+ f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var name=document.getElementById('sf-name').value.trim();
+  var contact=document.getElementById('sf-contact').value.trim();
+  var service=document.getElementById('sf-service').value;
+  var details=document.getElementById('sf-details').value.trim();
+  var hp=f.querySelector('input[name=website]').value;
+  if(details.length<5){say('Write the details of the job first.',true);return;}
+  if(!contact){say('Leave an email or Telegram handle so we can reply.',true);return;}
+  var body='خدمة: '+service+'\nالاسم: '+(name||'-')+'\nالتواصل: '+contact+'\nالتفاصيل: '+details;
+  var email=(contact.indexOf('@')>0 && contact.indexOf('.')>0 && contact.indexOf(' ')<0)?contact:'';
+  btn.disabled=true; say('Sending…');
+  fetch('/contact/send',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'service',body:body,email:email,website:hp})})
+   .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{ok:r.ok,status:r.status,j:j};});})
+   .then(function(res){
+     if(res.ok&&res.j&&res.j.ok){f.innerHTML='<p class="msg" style="color:#0f5132">Request received. The reply comes to the contact you left.</p>';return;}
+     if(res.status===429){say('Too many requests today. Try again tomorrow.',true);btn.disabled=false;return;}
+     say('Could not send just now. Try again shortly, or message on Telegram.',true);btn.disabled=false;
+   })
+   .catch(function(){say('Could not send just now. Check the connection and try again.',true);btn.disabled=false;});
+ });
+})();
+</script>
 </body>
 </html>
