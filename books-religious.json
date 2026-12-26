@@ -1,14 +1,40 @@
-[
- {
-  "slug": "summa-theologica-part-ii-ii-secunda-secundae",
-  "title": "Summa Theologica, Part II-II (Secunda Secundae)",
-  "category": "دين",
-  "source": "card"
- },
- {
-  "slug": "three-translations-of-the-koran-al-qur-an-side-by-side",
-  "title": "Three translations of the Koran (Al-Qur'an) side by side",
-  "category": "دين",
-  "source": "card"
- }
-]
+{
+ "note": "book pages with religious content: no ad slot on these, ever",
+ "count": 34,
+ "slugs": [
+  "al-adab-al-mufrad",
+  "book-2",
+  "book-3",
+  "book-4",
+  "book-6",
+  "book-12",
+  "book-17",
+  "book-18",
+  "book-24",
+  "book-25",
+  "book-26",
+  "book-27",
+  "book-28",
+  "book-29",
+  "book-30",
+  "book-31",
+  "book-32",
+  "book-33",
+  "book-46",
+  "book-47",
+  "ihya-ulum-al-din",
+  "ilam-al-muwaqqiin",
+  "mukhtasar-sahih-muslim",
+  "sahih-ibn-hibban",
+  "sahih-ibn-khuzaymah",
+  "sunan-abu-dawud",
+  "sunan-al-tirmidhi",
+  "sunan-darimi",
+  "zad-al-maad",
+  "summa-theologica-part-i-prima-pars",
+  "summa-theologica-part-ii-ii-secunda-secundae",
+  "the-bible-douay-rheims-book-20-job-the-challoner-revision",
+  "the-king-james-version-of-the-bible",
+  "three-translations-of-the-koran-al-qur-an-side-by-side"
+ ]
+}
