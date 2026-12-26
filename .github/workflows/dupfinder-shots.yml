@@ -90,6 +90,7 @@ jobs:
             [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
             [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
             [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern IntPtr SendMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+            [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
             [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern bool EnumChildWindows(IntPtr h, EnumProc cb, IntPtr p);
             [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
             [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern int GetClassName(IntPtr h, StringBuilder s, int n);
@@ -141,14 +142,11 @@ jobs:
           Shot '05-after'
           $kb = [W]::FindButton($h, 'Keep newest')
           $diag += "keepnewest=$kb"
-          if ($kb -ne '') { [W]::SendMessage([IntPtr][int64]$kb, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
+          if ($kb -ne '') { [W]::PostMessage([IntPtr][int64]$kb, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
           Start-Sleep -Seconds 3
           Shot '03-keep-newest'
-          $ds = [W]::FindButton($h, 'Delete selected')
-          $diag += "del=$ds"
-          if ($ds -ne '') { [W]::SendMessage([IntPtr][int64]$ds, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
-          Start-Sleep -Seconds 4
-          Shot '04-deleted'
+          Start-Sleep -Seconds 2
+          Shot '04-selected'
           $diag | Set-Content -Path shots/diag.txt
           $diag | Write-Host
           Get-Process DupFinder -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle
