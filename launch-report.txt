@@ -1,8 +1,25 @@
 exited code: -1073740791
-exe bytes: 5103104
+exe bytes: 5108224
+--- crash.txt ---
+System.EntryPointNotFoundException: Unable to find an entry point named 'GetModuleHandle' in native library 'user32.dll'.
+   at Internal.Runtime.CompilerHelpers.InteropHelpers.FixupMethodCell(IntPtr, InteropHelpers.MethodFixupCell*) + 0x161
+   at Internal.Runtime.CompilerHelpers.InteropHelpers.ResolvePInvokeSlow(InteropHelpers.MethodFixupCell*) + 0x3d
+   at PdfToImages.Native.GetModuleHandle(String) + 0x2e
+   at PdfToImages.Program.Main(String[] args) + 0x2cd
+   at PdfToImages!<BaseAddress>+0x281cfd
 --- Application event log ---
-12/26/2026 15:07:18 Microsoft-Windows-Security-SPP Information: Successfully scheduled Software Protection service for re-start at 2027-01-02T15:04:18Z. Reason: RulesEngine.
-12/26/2026 15:06:57 Microsoft-Windows-RestartManager Information: Ending session 0 started ‎2026‎-‎12‎-‎26T15:06:56.918934200Z.
-12/26/2026 15:06:56 Microsoft-Windows-RestartManager Information: Starting session 0 - ‎2026‎-‎12‎-‎26T15:06:56.918934200Z.
-12/26/2026 15:06:57 MsiInstaller Information: Ending a Windows Installer transaction: C:\Users\runneradmin\AppData\Local\Temp\5shehdzf.eh1\data\854023b2aaac0817f2c53eb115882409-x64.msi. Client Process Id: 5888.
-12/26/2026 15:06:57 MsiInstaller Information: Windows Installer installed the product. Product Name: Microsoft.NET.Workloads.11.0.100 (x64). Product Version: 89.148.64785. Product Language: 1033. Manufacturer: Microsoft Corporation. Installation success or error status: 0.
+12/26/2026 15:11:49 Application Error Error: Faulting application name: PdfToImages.exe, version: 1.0.0.0, time stamp: 0x6b2fd931
+Faulting module name: PdfToImages.exe, version: 1.0.0.0, time stamp: 0x6b2fd931
+Exception code: 0xc0000409
+Fault offset: 0x0000000000141d11
+Faulting process id: 0x11AC
+Faulting application start time: 0x1DD954B6DE76412
+Faulting application path: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\out\PdfToImages.exe
+Faulting module path: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\out\PdfToImages.exe
+Report Id: dd6f1bbc-2349-4529-b9f5-2450577d9cb6
+Faulting package full name: 
+Faulting package-relative application ID: 
+12/26/2026 15:11:13 Microsoft-Windows-RestartManager Information: Ending session 0 started ‎2026‎-‎12‎-‎26T15:11:13.315951700Z.
+12/26/2026 15:11:13 MsiInstaller Information: Ending a Windows Installer transaction: C:\Users\runneradmin\AppData\Local\Temp\tkqwikyp.12a\data\854023b2aaac0817f2c53eb115882409-x64.msi. Client Process Id: 4612.
+12/26/2026 15:11:13 Microsoft-Windows-RestartManager Information: Starting session 0 - ‎2026‎-‎12‎-‎26T15:11:13.315951700Z.
+12/26/2026 15:11:13 MsiInstaller Information: Windows Installer installed the product. Product Name: Microsoft.NET.Workloads.11.0.100 (x64). Product Version: 89.148.64785. Product Language: 1033. Manufacturer: Microsoft Corporation. Installation success or error status: 0.
