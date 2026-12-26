@@ -112,6 +112,27 @@ jobs:
           if (Test-Path window.png) { git add -f window.png }
           if (-not (git diff --cached --quiet)) { git commit -m "Add videogif window proof from the runner" ; git push }
 
+      - name: Publish the exe into the site folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path videogif -Force | Out-Null
+          Copy-Item out\VideoGif.exe videogif\VideoGif.exe -Force
+          $bytes = (Get-Item videogif\VideoGif.exe).Length
+          $sha = (Get-FileHash videogif\VideoGif.exe -Algorithm SHA256).Hash.ToLower()
+          @(
+            "file: VideoGif.exe",
+            "bytes: $bytes",
+            "sha256: $sha",
+            "built: $(Get-Date -Format o)",
+            "built by: workflow run $env:GITHUB_RUN_ID",
+            ""
+          ) | Set-Content videogif\build-info.txt
+          Get-Content videogif\build-info.txt
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f videogif/VideoGif.exe videogif/build-info.txt
+          if (-not (git diff --cached --quiet)) { git commit -m "Publish VideoGif from the runner" ; git push }
+
       - name: Upload the test output
         if: always()
         uses: actions/upload-artifact@v4
