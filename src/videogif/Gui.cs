@@ -72,6 +72,7 @@ namespace VideoGif
         {
             if (msg == 0x0001)
             {
+                _hwnd = h;
                 Label("VideoGif turns one clip into a GIF. Pick the part you want, the width and the frame rate.", 16, 12, 580);
                 Button("Add a video...", ID_OPEN, 16, 46, 150, 32);
                 Label("Start", 16, 96, 60);
@@ -205,12 +206,12 @@ namespace VideoGif
             public int ptY;
         }
 
-        [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true, ExactSpelling = true, EntryPoint = "RegisterClassExW")]
         public static extern ushort RegisterClassEx(ref WNDCLASSEX wc);
-        [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true, ExactSpelling = true, EntryPoint = "CreateWindowExW")]
         public static extern IntPtr CreateWindowEx(int exStyle, string className, string windowName, int style,
             int x, int y, int w, int h, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr param);
-        [DllImport("user32.dll")] public static extern IntPtr DefWindowProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+        [DllImport("user32.dll", ExactSpelling = true, EntryPoint = "DefWindowProcW")] public static extern IntPtr DefWindowProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
         [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int cmd);
         [DllImport("user32.dll")] public static extern bool UpdateWindow(IntPtr hWnd);
         [DllImport("user32.dll")] public static extern int GetMessage(out MSG msg, IntPtr hWnd, uint min, uint max);
@@ -221,8 +222,8 @@ namespace VideoGif
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern bool SetWindowTextW(IntPtr hWnd, string text);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowTextW(IntPtr hWnd, char[] text, int max);
         [DllImport("gdi32.dll")] public static extern IntPtr GetStockObject(int index);
-        [DllImport("user32.dll")] public static extern IntPtr LoadCursor(IntPtr instance, IntPtr cursor);
-        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr GetModuleHandle(string? name);
-        [DllImport("comdlg32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern bool GetOpenFileName(ref OPENFILENAME ofn);
+        [DllImport("user32.dll", ExactSpelling = true, EntryPoint = "LoadCursorW")] public static extern IntPtr LoadCursor(IntPtr instance, IntPtr cursor);
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, EntryPoint = "GetModuleHandleW")] public static extern IntPtr GetModuleHandle(string? name);
+        [DllImport("comdlg32.dll", CharSet = CharSet.Unicode, SetLastError = true, ExactSpelling = true, EntryPoint = "GetOpenFileNameW")] public static extern bool GetOpenFileName(ref OPENFILENAME ofn);
     }
 }
