@@ -1,5 +1,6 @@
 audiomate OK window 880x640 client 864x601 -> assets/img/tools/win-audiomate.png
-audioshift SMALL 287x127
+audioshift compact 287x127 (accepted)
+audioshift OK window 303x166 client 287x127 -> assets/img/tools/win-audioshift.png
 collagekit OK window 800x640 client 784x601 -> assets/img/tools/win-collagekit.png
 cueshift OK window 1044x700 client 1028x661 -> assets/img/tools/win-cueshift.png
 dupfinder OK window 980x620 client 964x581 -> assets/img/tools/win-dupfinder.png
@@ -13,13 +14,16 @@ pdfmate OK window 900x680 client 884x641 -> assets/img/tools/win-pdfmate.png
 pdfpages OK window 980x600 client 964x561 -> assets/img/tools/win-pdfpages.png
 pdfslim OK window 980x600 client 964x561 -> assets/img/tools/win-pdfslim.png
 pdftarget OK window 980x600 client 964x561 -> assets/img/tools/win-pdftarget.png
-pdftoimages SMALL 299x127
+pdftoimages compact 299x127 (accepted)
+pdftoimages OK window 315x166 client 299x127 -> assets/img/tools/win-pdftoimages.png
 picstopdf OK window 1000x700 client 984x661 -> assets/img/tools/win-picstopdf.png
 resizemate OK window 780x640 client 764x601 -> assets/img/tools/win-resizemate.png
 shredmate OK window 800x600 client 784x561 -> assets/img/tools/win-shredmate.png
 sizefit OK window 820x660 client 804x621 -> assets/img/tools/win-sizefit.png
 squeezemate OK window 880x660 client 864x621 -> assets/img/tools/win-squeezemate.png
 toneclip OK window 720x520 client 704x481 -> assets/img/tools/win-toneclip.png
-videogif SMALL 404x120
-videosqueeze SMALL 384x120
+videogif compact 404x120 (accepted)
+videogif OK window 420x159 client 404x120 -> assets/img/tools/win-videogif.png
+videosqueeze compact 384x120 (accepted)
+videosqueeze OK window 400x159 client 384x120 -> assets/img/tools/win-videosqueeze.png
 videotrim OK window 900x620 client 884x581 -> assets/img/tools/win-videotrim.png
