@@ -1119,7 +1119,13 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const path = url.pathname;
 
-  if (OLD_HOSTS.has(url.hostname.toLowerCase())) {
+  /* Search-engine ownership files must stay reachable on the old host with a
+     200, so the old property can still be re-verified after the move. */
+  const verifyName = path.replace(/^\/+/, "");
+  const isVerifyFile = /^google[0-9a-z_-]*\.html$/i.test(verifyName) ||
+    verifyName === "BingSiteAuth.xml" || /^yandex_[0-9a-z]+\.html$/i.test(verifyName) ||
+    /^[0-9a-f]{12,}\.html$/i.test(verifyName);
+  if (OLD_HOSTS.has(url.hostname.toLowerCase()) && !isVerifyFile) {
     return new Response(null, {
       status: 301,
       headers: {
