@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T18:01:48Z",
+ "generated_at": "2026-12-26T20:04:43Z",
  "date": "2026-12-26",
  "timezone": "Africa/Cairo",
  "count": 7,
@@ -72,7 +72,7 @@
    "away": "Liverpool",
    "kickoff_utc": "2026-12-26T17:30:00Z",
    "kickoff_local": "19:30",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "بي إن سبورت",
    "page": "/sport/premier-league/"
