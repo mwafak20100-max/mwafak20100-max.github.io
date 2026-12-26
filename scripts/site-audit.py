@@ -317,7 +317,7 @@ def main():
         }
         ok_patterns = [
             re.compile(r"^google[0-9a-f]+\.html$"),
-            re.compile(r"^[0-9a-f]{32}\.html$"),
+            re.compile(r"^[0-9a-f]{8,32}\.html$"),   # Google Search Console verification files
             re.compile(r"^yandex_[0-9a-f]+\.html$"),
             re.compile(r"^seznam-wmt-[\w-]+\.txt$"),
             re.compile(r"^[0-9a-f]{32}\.txt$"),
