@@ -1,2 +1,0 @@
-window title: VideoSqueeze - a video file, smaller
-window.png written
