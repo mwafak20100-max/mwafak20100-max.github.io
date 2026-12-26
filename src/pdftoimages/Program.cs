@@ -146,7 +146,7 @@ namespace PdfToImages
         [DllImport("user32.dll")]
         public static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int index);
 
-        [DllImport("user32.dll")]
+        [DllImport("gdi32.dll")]
         public static extern IntPtr GetStockObject(int index);
 
         [DllImport("user32.dll")]
@@ -155,7 +155,7 @@ namespace PdfToImages
         [DllImport("user32.dll")]
         public static extern IntPtr LoadIcon(IntPtr instance, IntPtr icon);
 
-        [DllImport("user32.dll")]
+        [DllImport("kernel32.dll")]
         public static extern IntPtr GetModuleHandle(string? name);
 
         [DllImport("kernel32.dll")]
