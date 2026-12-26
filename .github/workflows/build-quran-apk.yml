@@ -103,10 +103,16 @@ jobs:
           git add quran/index.html
           if git diff --cached --quiet; then echo "the page already matches this build"; exit 0; fi
           git commit -m "صفحة المصحف: الرابط والبصمة من البناء [page-sync]"
+          pushed=0
           for i in 1 2 3; do
             if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
               echo "download page updated"
+              pushed=1
               break
             fi
             sleep 5
           done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::the download page could not be pushed after 3 attempts - it is now behind this build"
+            exit 1
+          fi
