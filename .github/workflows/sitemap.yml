@@ -118,9 +118,8 @@ jobs:
                   if u in SKIP:
                       continue
                   pages[u] = p
-          # These two pages are rendered by the Cloudflare middleware, not files.
-          for u in ("/shortener", "/shortener/ar"):
-              pages.setdefault(u, None)
+          # The link shortener is rendered by the Cloudflare middleware, not a
+          # file, and it carries noindex, so it stays out of the sitemap.
           # Drop deleted pages and keep only URLs represented by a current page.
           have = {u: b for u, b in have.items()
                   if u in pages and not u.startswith("/_partials")}
