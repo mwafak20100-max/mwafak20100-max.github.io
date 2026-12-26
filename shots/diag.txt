@@ -1,0 +1,4 @@
+handle=524406 title=DupFinder - duplicate file finder
+btn=196896
+bm_click sent
+keepnewest=66078
