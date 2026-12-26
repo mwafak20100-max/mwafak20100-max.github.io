@@ -1,0 +1,3 @@
+System.Exception: Cannot finish the file (0xC00D4A44)
+   at VideoSqueeze.Program.Squeeze(String, String, Int32, Int32) + 0x89a
+   at VideoSqueeze.Program.Main(String[] args) + 0x12a
