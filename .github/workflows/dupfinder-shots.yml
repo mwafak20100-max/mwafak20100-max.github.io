@@ -139,6 +139,16 @@ jobs:
           Shot '04-scan'
           Start-Sleep -Seconds 5
           Shot '05-after'
+          $kb = [W]::FindButton($h, 'Keep newest')
+          $diag += "keepnewest=$kb"
+          if ($kb -ne '') { [W]::SendMessage([IntPtr][int64]$kb, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
+          Start-Sleep -Seconds 3
+          Shot '03-keep-newest'
+          $ds = [W]::FindButton($h, 'Delete selected')
+          $diag += "del=$ds"
+          if ($ds -ne '') { [W]::SendMessage([IntPtr][int64]$ds, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
+          Start-Sleep -Seconds 4
+          Shot '04-deleted'
           $diag | Set-Content -Path shots/diag.txt
           $diag | Write-Host
           Get-Process DupFinder -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle
