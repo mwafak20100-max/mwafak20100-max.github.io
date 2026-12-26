@@ -22,10 +22,19 @@ namespace VideoSqueeze
                     string dir = Path.GetDirectoryName(Path.GetFullPath(input)) ?? ".";
                     string outp = Path.Combine(dir, "selftest-small.mp4");
                     long before = new FileInfo(input).Length;
-                    long after = Squeeze(input, outp, 50, 360);
-                    Console.WriteLine("before: " + before + " bytes");
-                    Console.WriteLine("after: " + after + " bytes");
-                    Console.WriteLine("ratio: " + Math.Round(100.0 * after / before) + "%");
+                    long after = Squeeze(input, outp, 50, 360, false);
+                    Console.WriteLine("video only before: " + before + " bytes");
+                    Console.WriteLine("video only after: " + after + " bytes");
+                    Console.WriteLine("video only ratio: " + Math.Round(100.0 * after / before) + "%");
+                    try
+                    {
+                        long withA = Squeeze(input, Path.Combine(dir, "selftest-audio.mp4"), 50, 360, true);
+                        Console.WriteLine("with audio: OK " + withA + " bytes");
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("with audio: FAILED " + ex.Message);
+                    }
                     return after > 1000 && after < before ? 0 : 2;
                 }
                 if (args.Length >= 3 && args[0] == "--squeeze")
@@ -65,7 +74,9 @@ namespace VideoSqueeze
             }
         }
 
-        public static long Squeeze(string input, string output, int percent, int maxHeight)
+        public static long Squeeze(string input, string output, int percent, int maxHeight) => Squeeze(input, output, percent, maxHeight, true);
+
+        public static long Squeeze(string input, string output, int percent, int maxHeight, bool withAudio)
         {
             if (percent < 5) percent = 5;
             if (percent > 100) percent = 100;
@@ -134,7 +145,7 @@ namespace VideoSqueeze
                 if (hr < 0) throw new Exception("The encoder rejected the frame size (0x" + hr.ToString("X8") + ")");
 
                 int aIndex = -1;
-                hr = Mf.SetStreamSelection(reader, Mf.FIRST_AUDIO_STREAM, 1);
+                hr = withAudio ? Mf.SetStreamSelection(reader, Mf.FIRST_AUDIO_STREAM, 1) : -1;
                 if (hr >= 0 && Mf.GetNativeMediaType(reader, Mf.FIRST_AUDIO_STREAM, 0, out IntPtr nativeAudio) >= 0)
                 {
                     if (Mf.SetCurrentMediaType(reader, Mf.FIRST_AUDIO_STREAM, nativeAudio) >= 0)
