@@ -22,6 +22,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # التزامن بيكتب الصفحة من غير [skip ci] عشان Cloudflare Pages ينشره،
+    # والشرط ده بيمنع الالتزام نفسه إنه يشغّل بناء تاني (مفيش حلقة).
+    if: ${{ !contains(github.event.head_commit.message, '[page-sync]') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -99,7 +102,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add quran/index.html
           if git diff --cached --quiet; then echo "the page already matches this build"; exit 0; fi
-          git commit -m "صفحة المصحف: الرابط والبصمة من البناء [skip ci]"
+          git commit -m "صفحة المصحف: الرابط والبصمة من البناء [page-sync]"
           for i in 1 2 3; do
             if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
               echo "download page updated"
