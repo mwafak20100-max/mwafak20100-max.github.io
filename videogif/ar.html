@@ -101,7 +101,7 @@ html[dir="rtl"] .artop{display:none}
     {"@type": "Question", "name": "Does it keep the file dates?",
      "acceptedAnswer": {"@type": "Answer", "text": "Yes. The converted file gets the original file's date and time, so sorting a folder by date still works after converting."}},
     {"@type": "Question", "name": "How big is the download?",
-     "acceptedAnswer": {"@type": "Answer", "text": "The .exe is 1,843,988 bytes. The converter is packed inside it and unpacks once into %LOCALAPPDATA%\\VideoGif (about 4.3 MB) the first time you convert; it is reused after that."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "The .exe is 1,542,144 bytes. It reads the video with the decoders Windows already has and writes the GIF itself, so nothing is packed inside it and nothing unpacks on first run."}},
     {"@type": "Question", "name": "Windows says Windows protected your PC",
      "acceptedAnswer": {"@type": "Answer", "text": "That is SmartScreen: the .exe on this page is not code-signed, so Windows warns about any new .exe from the internet. Check that you downloaded the file from tools-library.pages.dev itself, then match its SHA-256 against the fingerprint printed on this page, and only then click More info, then Run anyway. The .exe downloads on this site are unsigned; the Microsoft Store signature covers the MSIX installed from the Store only, not the .exe downloaded from this page."}}
    ]
@@ -213,7 +213,7 @@ html[dir="rtl"] .artop{display:none}
       <h3>الـGIF بيلف؟</h3>
       <p>أيوه، بيلف على طول.</p>
       <h3>حجم التحميل قد إيه؟</h3>
-      <p>الـexe حجمه 2,405,212 بايت. المشفّر مضغوط جواه وبيتفك مرة واحدة في <code>%LOCALAPPDATA%\VideoGif</code> (حوالي ٦٫٤ ميجا) أول مرة، وبعد كده بيستخدمه.</p>
+      <p>الـexe حجمه 1,542,144 بايت. بيقرا الفيديو بالديكودرز اللي ويندوز فيه أصلًا وبيعمل الـGIF بنفسه، فمفيش حاجة متعبّاة جواه ومفيش حاجة بتتفك أول مرة.</p>
       <h3>ويندوز بيقول "Windows protected your PC"</h3>
       <p>ده SmartScreen: ملف الـexe اللي على الصفحة دي مش موقّع رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من tools-library.pages.dev نفسه، الصفحة دي مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة فوق. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
     <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً. توقيع متجر مايكروسوفت بيخص حزمة MSIX اللي بتتثبت من المتجر، وبيغطي الحزمة دي بس، مش الـexe اللي بيتنزّل من الصفحة دي.</p>
@@ -221,8 +221,8 @@ html[dir="rtl"] .artop{display:none}
 
     <h2>بيانات الملف</h2>
     <div class="card">
-      <p style="margin:0 0 8px"><code>VideoGif.exe</code> &middot; إصدار ١٫٠ &middot; 2,405,212 بايت &middot; ويندوز ٦٤ بت</p>
-      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>ab035975b74c66214d1a247d2cba6180bb89a86284725beb5b0e5a2048a5a2fd</code></p>
+      <p style="margin:0 0 8px"><code>VideoGif.exe</code> &middot; إصدار ١٫٠ &middot; 1,542,144 بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0" class="meta">بصمة الملف (SHA-256)<br><code>e99b5d0d55c06b64e9cc804aa25879358c115d766978ae2ebe2a5cc9e782be4c</code></p>
     </div>
   </main>
 
