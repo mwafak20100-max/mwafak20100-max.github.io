@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T16:18:38Z",
+ "generated_at": "2026-12-26T18:01:48Z",
  "date": "2026-12-26",
  "timezone": "Africa/Cairo",
  "count": 7,
@@ -24,7 +24,7 @@
    "away": "Brentford",
    "kickoff_utc": "2026-12-26T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "بي إن سبورت",
    "page": "/sport/premier-league/"
@@ -36,7 +36,7 @@
    "away": "Brighton & Hove Albion",
    "kickoff_utc": "2026-12-26T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "بي إن سبورت",
    "page": "/sport/premier-league/"
@@ -48,7 +48,7 @@
    "away": "AFC Bournemouth",
    "kickoff_utc": "2026-12-26T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "بي إن سبورت",
    "page": "/sport/premier-league/"
@@ -60,7 +60,7 @@
    "away": "Sunderland",
    "kickoff_utc": "2026-12-26T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "بي إن سبورت",
    "page": "/sport/premier-league/"
