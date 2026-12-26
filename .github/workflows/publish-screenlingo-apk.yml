@@ -1,0 +1,40 @@
+name: publish-screenlingo-apk
+# One-off: the APK sits in the repo in two parts because a single file over
+# 25 MiB cannot be uploaded through the web editor. This job reassembles them,
+# checks the recorded SHA-256, publishes the APK on the screenlingo-apk release
+# and removes the parts again.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble the APK
+        run: |
+          set -euo pipefail
+          cat sl-parts/part_00 sl-parts/part_01 > ScreenLingo-1.0.8-universal.apk
+          echo "403444862c992c31d08f8669771e3eabe33b767cecb3016aa339fc1a53c3d99e  ScreenLingo-1.0.8-universal.apk" | sha256sum -c -
+          ls -l ScreenLingo-1.0.8-universal.apk
+      - name: Publish the APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release view screenlingo-apk -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create screenlingo-apk -R "$GITHUB_REPOSITORY" \
+                 --title "تطبيق ScreenLingo (أندرويد)" \
+                 --notes "ترجمة أي نص على الشاشة على الجهاز نفسه: قراءة النص وترجمته بدون إنترنت بعد تحميل اللغة."
+          gh release upload screenlingo-apk ScreenLingo-1.0.8-universal.apk -R "$GITHUB_REPOSITORY" --clobber
+          gh release view screenlingo-apk -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | .name + " " + (.size|tostring)'
+      - name: Remove the temporary parts
+        run: |
+          set -euo pipefail
+          git checkout -B "${GITHUB_REF_NAME}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r --quiet sl-parts
+          git commit -m "شيل أجزاء الـAPK المؤقتة [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || (git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}")
