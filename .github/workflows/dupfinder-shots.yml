@@ -101,7 +101,9 @@ jobs:
           }
           Start-Sleep -Seconds 2
           Shot '01-start'
-          ClickAt 937 108
+          ClickAt 944 48
+          Start-Sleep -Seconds 1
+          ClickAt 944 48
           Start-Sleep -Seconds 15
           Shot '02-scan'
           Start-Sleep -Seconds 5
