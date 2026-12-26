@@ -2,7 +2,8 @@ name: dupfinder-shots
 
 # Runs the published DupFinder.exe on Windows and captures real screenshots of
 # the app scanning a folder that holds duplicates with different names and the
-# same size. Manual, or on the push that adds this file.
+# same size. Manual, or on any push that touches this file.
+# retry 3
 
 on:
   workflow_dispatch:
