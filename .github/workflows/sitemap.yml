@@ -4,6 +4,11 @@ name: sitemap
 on:
   push:
     branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'sitemap-*.xml'
+      - 'audio/sitemap.xml'
   # a bot push made with GITHUB_TOKEN does not fire "push", so the rebuild
   # workflow has to wake this one up explicitly
   workflow_run:
