@@ -25,10 +25,10 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
-      - name: Publish (single file, self contained)
+      - name: Publish (NativeAOT)
         shell: pwsh
         run: |
-          dotnet publish src/videogif/VideoGif.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=none -o out 2>&1 | Tee-Object -FilePath build-log.txt
+          dotnet publish src/videogif/VideoGif.csproj -c Release -r win-x64 -o out 2>&1 | Tee-Object -FilePath build-log.txt
           $code = $LASTEXITCODE
           if ($code -ne 0) {
             git config user.name "build bot"
