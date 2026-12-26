@@ -1,2 +1,0 @@
-window title: VideoGif - a video clip into a GIF
-window.png written
