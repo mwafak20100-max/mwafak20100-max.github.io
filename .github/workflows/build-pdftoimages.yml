@@ -56,6 +56,7 @@ jobs:
             $diag = @()
             $diag += "exited code: $($p.ExitCode)"
             $diag += "exe bytes: " + (Get-Item .\out\PdfToImages.exe).Length
+            if (Test-Path crash.txt) { $diag += "--- crash.txt ---" ; $diag += (Get-Content crash.txt -Raw) }
             $diag += "--- Application event log ---"
             $diag += (Get-WinEvent -FilterHashtable @{LogName='Application'; StartTime=(Get-Date).AddMinutes(-5)} -ErrorAction SilentlyContinue |
                       Select-Object -First 5 |
