@@ -48,6 +48,23 @@ namespace VideoSqueeze
             }
         }
 
+
+        static void WriteAll(int stream, IntPtr reader, IntPtr writer, int index)
+        {
+            while (true)
+            {
+                int hr = Mf.ReadSample(reader, stream, out int actual, out int flags, out long ts, out IntPtr sample);
+                if (hr < 0) throw new Exception("Read failed 0x" + hr.ToString("X8"));
+                if ((flags & Mf.ENDOFSTREAM) != 0) return;
+                if (sample == IntPtr.Zero) continue;
+                Mf.GetSampleDuration(sample, out long dur);
+                if (dur <= 0) Mf.SetSampleDuration(sample, 330000);
+                hr = Mf.WriteSample(writer, index, sample);
+                Mf.Release(sample);
+                if (hr < 0) throw new Exception("Write failed 0x" + hr.ToString("X8"));
+            }
+        }
+
         public static long Squeeze(string input, string output, int percent, int maxHeight)
         {
             if (percent < 5) percent = 5;
@@ -132,18 +149,8 @@ namespace VideoSqueeze
                 hr = Mf.BeginWriting(writer);
                 if (hr < 0) throw new Exception("Cannot start writing (0x" + hr.ToString("X8") + ")");
 
-                bool videoDone = false, audioDone = aIndex < 0;
-                while (!videoDone || !audioDone)
-                {
-                    hr = Mf.ReadSample(reader, Mf.ANY_STREAM, out int actual, out int flags, out long ts, out IntPtr sample);
-                    if (hr < 0) throw new Exception("Read failed 0x" + hr.ToString("X8"));
-                    if ((flags & Mf.ENDOFSTREAM) != 0) { if (videoDone) audioDone = true; else videoDone = true; if (audioDone && videoDone) break; continue; }
-                    if (sample == IntPtr.Zero) continue;
-                    if (actual == Mf.FIRST_VIDEO_STREAM) { if (!videoDone) Mf.WriteSample(writer, vIndex, sample); }
-                    else if (aIndex >= 0 && actual == Mf.FIRST_AUDIO_STREAM) { if (!audioDone) Mf.WriteSample(writer, aIndex, sample); }
-                    Mf.Release(sample);
-                    if (videoDone && audioDone) break;
-                }
+                WriteAll(Mf.FIRST_VIDEO_STREAM, reader, writer, vIndex);
+                if (aIndex >= 0) WriteAll(Mf.FIRST_AUDIO_STREAM, reader, writer, aIndex);
 
                 hr = Mf.FinalizeWriter(writer);
                 if (hr < 0) throw new Exception("Cannot finish the file (0x" + hr.ToString("X8") + ")");
