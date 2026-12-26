@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ملفات صوت لـMP3 أو WAV، مجلد كامل مرة واحدة. | مكتبة تولز</title>
-<meta name="description" content="ملف واحد صغير ومشفّر الـMP3 جواه. تحط الملفات أو مجلد كامل، تختار MP3 أو WAV والجودة، وتدوس Convert. مفيش رفع، والملفات الأصلية مش بتتلمس.">
+<meta name="description" content="ملف واحد صغير بيستخدم مشفّر الـMP3 اللي في ويندوز أصلًا. تحط الملفات أو مجلد كامل، تختار MP3 أو WAV والجودة، وتدوس Convert. مفيش رفع، والملفات الأصلية مش بتتلمس.">
 <link rel="icon" href="../assets/img/icon-64-v2.png">
 <style>
   :root{
@@ -80,7 +80,7 @@ html[dir="rtl"] .artop{display:none}
    "description": "AudioShift is a free portable Windows tool that converts a whole batch of audio files to MP3 or WAV: WAV, MP3, M4A/AAC and WMA in, MP3 at 128 to 320 kbps or 16-bit WAV out. FLAC, OGG and OPUS are not supported. No upload, no install.",
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "Windows 10, Windows 11",
-   "fileSize": "1548848",
+   "fileSize": "1806336",
    "softwareVersion": "1.0",
    "datePublished": "2026-12-15",
    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -93,14 +93,14 @@ html[dir="rtl"] .artop{display:none}
    "mainEntity": [
     {"@type": "Question", "name": "Does AudioShift need internet or an account?",
      "acceptedAnswer": {"@type": "Answer", "text": "No. There is no network code in the program. No account, no install, no upload. Delete the .exe and it is gone."}},
-    {"@type": "Question", "name": "What if it cannot reach the size I asked for?",
-     "acceptedAnswer": {"@type": "Answer", "text": "It says so and writes nothing. A PDF that is mostly text has almost no images to shrink, so a hard limit may not be reachable without splitting the file."}},
-    {"@type": "Question", "name": "Does it keep all the pages?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every page stays, in the same order, with the same size. Only the pictures inside them are re-encoded."}},
+    {"@type": "Question", "name": "Which formats does it open?",
+     "acceptedAnswer": {"@type": "Answer", "text": "WAV, MP3, M4A/AAC and WMA: the four formats Windows itself reads. It does not open FLAC, OGG or OPUS, and it says so instead of writing a broken file."}},
+    {"@type": "Question", "name": "What if two files have the same name?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Nothing is overwritten. The second file is written as name (2).mp3 and the third as name (3).mp3."}},
     {"@type": "Question", "name": "How much does the quality drop?",
-     "acceptedAnswer": {"@type": "Answer", "text": "As little as possible. It starts at high quality and steps down only until the file fits your limit, then stops."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "MP3 is lossy: 192 kbps already throws away some detail and 320 keeps nearly all of it. WAV output is lossless."}},
     {"@type": "Question", "name": "How big is the download?",
-     "acceptedAnswer": {"@type": "Answer", "text": "The .exe is 230,912 bytes. Nothing is packed inside it and nothing unpacks: it uses the image codec that is already in Windows."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "The .exe is 1,806,336 bytes. The MP3 encoder is the one Windows already has, so nothing is packed inside the file and nothing unpacks on first run."}},
     {"@type": "Question", "name": "Windows says Windows protected your PC",
      "acceptedAnswer": {"@type": "Answer", "text": "That is SmartScreen: the .exe on this page is not code-signed, so Windows warns about any new .exe from the internet. Check that you downloaded the file from tools-library.pages.dev itself, then match its SHA-256 against the fingerprint printed on this page, and only then click More info, then Run anyway. The .exe downloads on this site are unsigned; the Microsoft Store signature covers the MSIX installed from the Store only, not the .exe downloaded from this page."}}
    ]
@@ -155,10 +155,12 @@ html[dir="rtl"] .artop{display:none}
     <h1>ملفات صوت لـMP3 أو WAV، مجلد كامل مرة واحدة.</h1>
     <p class="lead">ملف واحد صغير ومشفّر الـMP3 جواه. تحط الملفات أو مجلد كامل، تختار MP3 أو WAV والجودة، وتدوس Convert. مفيش رفع، والملفات الأصلية مش بتتلمس.</p>
 
+    <img class="shot" src="../assets/img/tools/win-audioshift-2.png" alt="شباك AudioShift على ويندوز" loading="lazy" style="max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:10px;margin:14px 0">
     <div class="cta">
+      <a class="btn" href="AudioShift.exe" download>نزّل AudioShift 1.0</a>
       <a class="btn alt" href="README.txt">Read the README</a>
     </div>
-    <p class="meta"><b>التحميل موقوف مؤقتًا.</b> نسخة ويندوز بتتصلّح وهترجع بعد ما تتأكد.</p>
+    <p class="meta"><b>1,806,336 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
 
     <h2>بيعمل إيه</h2>
     <div class="card">
@@ -210,7 +212,7 @@ html[dir="rtl"] .artop{display:none}
       <h3>ولو ملفين بنفس الاسم؟</h3>
       <p>مفيش حاجة بتتكتب فوق غيرها. التاني بيبقى name (2).mp3 والتالت name (3).mp3.</p>
       <h3>حجم التحميل؟</h3>
-      <p>الـexe بـ1,548,848 بايت. المشفّر جواه وبيتفك مرة واحدة في <code>LOCALAPPDATA\AudioShift</code> وبعدها بيستخدم زي ما هو.</p>
+      <p>الـexe بـ1,806,336 بايت. مشفّر الـMP3 هو اللي في ويندوز أصلًا، فمفيش حاجة متعبّاة جواه ومفيش حاجة بتتفك أول مرة.</p>
       <h3>ويندوز بيقول "Windows protected your PC"</h3>
       <p>ده SmartScreen: ملف الـexe اللي على الصفحة دي مش موقّع رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من tools-library.pages.dev نفسه، الصفحة دي مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة فوق. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
     <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً. توقيع متجر مايكروسوفت بيخص حزمة MSIX اللي بتتثبت من المتجر، وبيغطي الحزمة دي بس، مش الـexe اللي بيتنزّل من الصفحة دي.</p>
@@ -218,8 +220,8 @@ html[dir="rtl"] .artop{display:none}
 
     <h2>بيانات الملف</h2>
     <div class="card">
-      <p style="margin:0 0 8px"><b>AudioShift.exe</b> &middot; إصدار 1.0 &middot; 1,548,848 بايت &middot; ويندوز 64 بت</p>
-      <p style="margin:0" class="meta">SHA-256 لـAudioShift.exe<br><code>3814fd69bbd1b41e637c171518a6a9ceb79dd4fa50f67ce52ded048b74cfc775</code></p>
+      <p style="margin:0 0 8px"><b>AudioShift.exe</b> &middot; إصدار 1.0 &middot; 1,806,336 بايت &middot; ويندوز 64 بت</p>
+      <p style="margin:0" class="meta">SHA-256 لـAudioShift.exe<br><code>a9096757c67cb46613d56585ed694688b54a75cc019182aaa6e6f2ae8e2fb09d</code></p>
     </div>
   </main>
 
