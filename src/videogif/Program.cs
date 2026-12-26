@@ -367,7 +367,7 @@ namespace VideoGif
                     Console.WriteLine("gif bytes: " + n);
                     return 0;
                 }
-                MessageBox(IntPtr.Zero, "VideoGif is being rebuilt.\n\nThe converter engine works; the window comes next.", "VideoGif", 0x40);
+                Gui.Run();
                 return 0;
             }
             catch (Exception ex)
@@ -379,7 +379,7 @@ namespace VideoGif
             }
         }
 
-        static double ParseTime(string s)
+        internal static double ParseTime(string s)
         {
             var parts = s.Split(':');
             double v = 0;
@@ -387,7 +387,7 @@ namespace VideoGif
             return v;
         }
 
-        static long Run(string video, double start, double end, int width, int fps, string outp)
+        internal static long Run(string video, double start, double end, int width, int fps, string outp)
         {
             if (fps < 2) fps = 2;
             if (fps > 30) fps = 30;
