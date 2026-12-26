@@ -1,0 +1,111 @@
+name: build videosqueeze
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/videosqueeze/**"
+      - ".github/workflows/build-videosqueeze.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-videosqueeze
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Publish (NativeAOT)
+        shell: pwsh
+        run: |
+          dotnet publish src/videosqueeze/VideoSqueeze.csproj -c Release -r win-x64 -o out 2>&1 | Tee-Object -FilePath build-log.txt
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            git config user.name "build bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add -f build-log.txt
+            git commit -m "Add videosqueeze build log from the runner"
+            git push
+            throw "publish failed with $code"
+          }
+          Get-Item out/VideoSqueeze.exe | Select-Object Name, Length | Format-List
+
+      - name: Check the test clip
+        shell: pwsh
+        run: |
+          if (-not (Test-Path testmedia/sample.mp4)) { throw "test clip missing from the repo" }
+          Get-Item testmedia/sample.mp4 | Select-Object Name, Length | Format-List
+
+      - name: Self test on a real video
+        shell: pwsh
+        run: |
+          $v = Join-Path $PWD "testmedia/sample.mp4"
+          $p = Start-Process -FilePath .\out\VideoSqueeze.exe -ArgumentList "--selftest","$v" -Wait -PassThru
+          $code = $p.ExitCode
+          "selftest exit: $code"
+          $o = Join-Path $PWD "testmedia/selftest-small.mp4"
+          if (-not (Test-Path $o)) {
+            if (Test-Path vsq-error.txt) { git config user.name "build bot" ; git config user.email "actions@users.noreply.github.com" ; git add -f vsq-error.txt ; git commit -m "Add videosqueeze error from the runner" ; git push }
+            throw "no output file produced"
+          }
+          Get-Item $o | Select-Object Name, Length | Format-List
+          if ($code -ne 0) {
+            if (Test-Path vsq-error.txt) { git config user.name "build bot" ; git config user.email "actions@users.noreply.github.com" ; git add -f vsq-error.txt ; git commit -m "Add videosqueeze error from the runner" ; git push }
+            throw "selftest failed"
+          }
+
+      - name: Prove the window appears
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath .\out\VideoSqueeze.exe -PassThru
+          $deadline = (Get-Date).AddSeconds(30)
+          while (-not $p.HasExited -and $p.MainWindowHandle -eq 0 -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 400; $p.Refresh() }
+          if ($p.HasExited) { "window: none, exited $($p.ExitCode)" | Set-Content window-report.txt ; throw "exited before showing a window" }
+          Start-Sleep -Seconds 2
+          $p.Refresh()
+          "window title: $($p.MainWindowTitle)" | Set-Content window-report.txt
+          Add-Type -AssemblyName System.Drawing
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class W { [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            public struct RECT { public int Left, Top, Right, Bottom; } }
+          "@
+          $r = New-Object W+RECT
+          [void][W]::GetWindowRect($p.MainWindowHandle, [ref]$r)
+          $bmp = New-Object System.Drawing.Bitmap ($r.Right - $r.Left), ($r.Bottom - $r.Top)
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
+          $bmp.Save("$PWD\window.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          $g.Dispose(); $bmp.Dispose()
+          Stop-Process -Id $p.Id -Force
+          "window.png written" | Add-Content window-report.txt
+
+      - name: Commit the window proof
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          if (Test-Path window-report.txt) { git add -f window-report.txt }
+          if (Test-Path window.png) { git add -f window.png }
+          if (-not (git diff --cached --quiet)) { git commit -m "Add videosqueeze window proof from the runner" ; git push }
+
+      - name: Upload the test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videosqueeze-test-output
+          path: |
+            testmedia/selftest-small.mp4
+            window.png
