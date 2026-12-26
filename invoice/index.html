@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Invoice Generator — invoice PDF in your browser</title>
+<meta name="description" content="Make an invoice in the browser: your details, the client, line items, tax and discount, a logo, three templates, and a print-ready A4 PDF. Free, no account, nothing uploaded.">
+<link rel="canonical" href="https://tools-library.pages.dev/invoice/">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/invoice/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/invoice/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/invoice/">
+<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="stylesheet" href="/assets/nav.css?v=3">
+<link rel="stylesheet" href="/invoice/invoice.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Invoice Generator — invoice PDF in your browser">
+<meta property="og:description" content="Fill the form, pick a template, download a print-ready A4 PDF. No account, no upload.">
+<meta property="og:url" content="https://tools-library.pages.dev/invoice/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/index.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","@id":"https://tools-library.pages.dev/invoice/#app",
+  "name":"Free invoice generator","url":"https://tools-library.pages.dev/invoice/",
+  "description":"Build an invoice in the browser with line items, tax, discount, a logo and three templates, then download a print-ready A4 PDF. Nothing is uploaded.",
+  "applicationCategory":"BusinessApplication","operatingSystem":"Any browser","browserRequirements":"Needs JavaScript",
+  "datePublished":"2026-12-26",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "featureList":["Line items with quantity and unit price","Tax rate and discount","Logo upload from your device","Three invoice templates","A4 PDF export","Saved clients and products in the browser","Arabic and English"]},
+ {"@type":"FAQPage","@id":"https://tools-library.pages.dev/invoice/#faq","mainEntity":[
+  {"@type":"Question","name":"Is my invoice uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The invoice is drawn inside the page and the PDF is written by your own browser. There is no server in between, no account and no tracking of what you type."}},
+  {"@type":"Question","name":"Is the PDF really A4?","acceptedAnswer":{"@type":"Answer","text":"Yes. The page size is exactly A4 (210 x 297 mm), so it prints without scaling and matches the paper in a normal printer."}},
+  {"@type":"Question","name":"Where are my clients and products saved?","acceptedAnswer":{"@type":"Answer","text":"In this browser, on your own device, using local storage. They stay after you close the tab. Clearing the browser data deletes them, and they are not copied to any other device."}},
+  {"@type":"Question","name":"Can I write the invoice in Arabic?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Arabic page lays the whole invoice out right to left, with the same templates and the same A4 PDF."}},
+  {"@type":"Question","name":"Do I need to sign up or pay?","acceptedAnswer":{"@type":"Answer","text":"No. There is no account, no watermark, no limit on how many invoices you make, and no paid step to remove something from the PDF."}},
+  {"@type":"Question","name":"What must an invoice contain?","acceptedAnswer":{"@type":"Answer","text":"An invoice number, the date, your name and address, the client's name and address, a description of each item with quantity and price, the tax rate and amount if you charge tax, the total, and how and when to pay."}}]},
+ {"@type":"BreadcrumbList","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://tools-library.pages.dev/"},
+  {"@type":"ListItem","position":2,"name":"Tools","item":"https://tools-library.pages.dev/all/"},
+  {"@type":"ListItem","position":3,"name":"Invoice generator","item":"https://tools-library.pages.dev/invoice/"}]}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="inv">
+    <img src="/assets/img/icon-64.png" alt="">
+    <span class="brand">Invoice generator</span>
+    <a class="topbtn" href="/en/#tools">All tools</a>
+    <a class="topbtn" href="/invoice/ar" hreflang="ar" lang="ar" style="margin-inline-start:0">العربية</a>
+  </header>
+
+  <div class="sitebar"><nav class="sitenav" aria-label="Site sections">
+    <a href="/en/services/">Services</a>
+    <a href="/books/">Books</a>
+    <a href="/islamic-books/">Islamic books</a>
+    <a href="/school/">School books</a>
+    <a href="/learn/">Learning</a>
+    <a href="/research/">Research</a>
+    <a href="/templates/">Templates</a>
+    <a href="/audio/">Audio</a>
+    <a href="/sport/">Sport</a>
+    <a href="/en/#tools" aria-current="page">Tools</a>
+    <a href="/ai/en/">AI tools</a>
+    <a href="/en/#programs">Programs</a>
+  </nav></div>
+  <p class="crumbs"><a href="/">Home</a> / <a href="/en/#tools">Tools</a> / <span>Invoice generator</span></p>
+
+  <h1>Free invoice generator: a print-ready invoice PDF, made in your browser</h1>
+  <p class="lead">Fill in your details, the client and the line items, pick one of three templates, and download an A4 PDF that prints without scaling. No account, no watermark, no upload: the invoice is drawn on your own device.</p>
+
+  <div class="app">
+    <div class="panel" id="form"></div>
+    <div class="preview">
+      <div class="bar">
+        <span class="sp" id="pages-info"></span>
+      </div>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+      <div id="pages"></div>
+    </div>
+  </div>
+
+  <article class="content">
+    <h2>How to make an invoice here</h2>
+    <div class="card">
+      <p><b>1. Your details.</b> The business name, address, phone, email and tax number go on the invoice, and you can add a logo from your device. The form keeps them for the next invoice.</p>
+      <p><b>2. The client and the items.</b> Pick a saved client or type a new one, then add a line for each product or service with a description, a quantity and a unit price. The amount of every line is worked out as you type.</p>
+      <p><b>3. Download the PDF.</b> Choose a template and a colour, then download. The file is A4 at 200 dpi, ready for a home printer or a print shop, and the preview on the right is exactly what the PDF contains.</p>
+    </div>
+
+    <h2>The fields an invoice needs</h2>
+    <div class="card">
+      <table>
+        <tr><th>Field</th><th>Why it matters</th></tr>
+        <tr><td>Invoice number</td><td>One number per invoice, never repeated. It is how you and the client refer to the same document later, and it is the first thing an accountant asks for.</td></tr>
+        <tr><td>Invoice date and payment due date</td><td>The date starts the payment clock. A due date turns "sometime" into "by the 9th".</td></tr>
+        <tr><td>Your name, address and tax number</td><td>The client needs to know who is billing them, and a tax number is required on the invoice wherever tax is charged.</td></tr>
+        <tr><td>Client name and address</td><td>The invoice has to name the party that owes the money, not just the person who ordered.</td></tr>
+        <tr><td>Description, quantity and unit price</td><td>Each line says what was sold and at what price, so a dispute is settled by reading the invoice.</td></tr>
+        <tr><td>Tax rate and tax amount</td><td>Shown as a separate line, with the rate, so the client can check the arithmetic.</td></tr>
+        <tr><td>Total and payment terms</td><td>The amount due, and how and when to pay it: bank details, a link, or cash on delivery.</td></tr>
+      </table>
+    </div>
+
+    <h2>Tax, discount and the total</h2>
+    <div class="card">
+      <p>The subtotal is the sum of every line. A discount is taken off the subtotal, either as an amount or as a percentage. Tax is then worked out on what is left, and the total is that plus the tax. If you do not charge tax, leave the rate at zero and the tax line disappears from the invoice.</p>
+      <p>Rates belong to your own registration, not to this page: use the rate that applies to what you sell, and check it with your accountant if you are not sure.</p>
+    </div>
+
+    <h2>Three templates, one A4 page size</h2>
+    <div class="card">
+      <p><b>Modern</b> puts a coloured band at the top with the logo and your name, and highlights the total. <b>Classic</b> is a black-and-white sheet with rules and a bordered table: the safest choice for a formal client or a government office. <b>Minimal</b> is mostly white space with thin lines, which suits a design or consulting business.</p>
+      <p>All three keep the same page size, so switching template never changes how the invoice prints. A long invoice continues onto a second page by itself, with the header repeated and the page number at the bottom.</p>
+    </div>
+
+    <h2>Numbering, currency and repeat clients</h2>
+    <div class="card">
+      <p>Start at <code>INV-0001</code> and let the "New invoice" button raise the number by one each time. Any pattern works as long as it never repeats: a year and a month, a client code, a project code.</p>
+      <p>The currency list covers the currencies small businesses bill in, and the amounts are formatted with two decimals. The invoice does not convert between currencies: one invoice, one currency.</p>
+      <p>Clients and products you save stay in this browser on this device, so the next invoice takes seconds. They are never sent anywhere.</p>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <div class="card">
+      <h3>Does the invoice leave my device?</h3>
+      <p>No. The drawing and the PDF happen in the page. Nothing is uploaded, and there is no account to sign into.</p>
+      <h3>Can I edit the PDF afterwards?</h3>
+      <p>The PDF is a finished document, the way a printed invoice is. To change something, edit the form here and download again; the draft stays in the browser.</p>
+      <h3>Will it print the same size everywhere?</h3>
+      <p>Yes. The page is exactly A4, 210 by 297 mm. Print at 100% (not "fit to page") and the margins come out as designed.</p>
+      <h3>Can I use it on a phone?</h3>
+      <p>Yes. The form stacks above the preview, and the PDF downloads to the phone's files, where it can be sent straight to the client.</p>
+      <h3>What about the Arabic version?</h3>
+      <p><a href="/invoice/ar">مولّد الفواتير بالعربي</a> lays the same invoice out right to left, with Arabic labels and the same PDF.</p>
+    </div>
+
+    <h2>Related tools</h2>
+    <div class="card">
+      <p><a href="/invoicemate/">InvoiceMate</a> — a portable Windows program for invoices. ·
+      <a href="/templates/">Invoice and receipt templates</a> in Word and PDF. ·
+      <a href="/pdf-sign/">Sign a PDF</a> — put a signature on a finished invoice. ·
+      <a href="/merge-pdf/">Merge PDFs</a> — join an invoice with a purchase order. ·
+      <a href="/word-to-pdf/">Word to PDF</a>.</p>
+    </div>
+  </article>
+
+  <footer class="site">
+    Invoice generator · <a href="/privacy">Privacy</a> · Your invoice never leaves your device.
+  </footer>
+</div>
+<script src="/invoice/invoice.js?v=1"></script>
+<script>window.TLInvoice.init({lang:'en'});</script>
+</body>
+</html>
