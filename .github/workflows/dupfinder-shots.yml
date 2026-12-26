@@ -81,6 +81,7 @@ jobs:
             Start-Sleep -Milliseconds 400
           }
           $folder = (Resolve-Path testdata).Path
+          $diag = @()
           Add-Type @"
           using System;
           using System.Runtime.InteropServices;
@@ -89,25 +90,44 @@ jobs:
             [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
           }
           "@
-          # hand the folder straight to the app in case it takes a path argument
           $p = Start-Process -FilePath 'dupfinder\DupFinder.exe' -ArgumentList $folder -PassThru
           Start-Sleep -Seconds 7
           $p.Refresh()
           $h = $p.MainWindowHandle
-          Write-Host "handle=$h title=$($p.MainWindowTitle)"
-          if ($h -ne [IntPtr]::Zero) {
-            [W]::ShowWindow($h, 9) | Out-Null
-            [W]::SetForegroundWindow($h) | Out-Null
-          }
+          $diag += "handle=$h title=$($p.MainWindowTitle)"
+          if ($h -ne [IntPtr]::Zero) { [W]::ShowWindow($h, 9) | Out-Null; [W]::SetForegroundWindow($h) | Out-Null }
           Start-Sleep -Seconds 2
           Shot '01-start'
-          ClickAt 944 48
-          Start-Sleep -Seconds 1
-          ClickAt 944 48
+          Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+          $AE = [System.Windows.Automation.AutomationElement]
+          $root = $AE::RootElement
+          $nameCond = New-Object System.Windows.Automation.PropertyCondition($AE::NameProperty, 'DupFinder - duplicate file finder')
+          $win = $root.FindFirst([System.Windows.Automation.TreeScope]::Children, $nameCond)
+          $diag += "win=$($win -ne $null)"
+          if ($win) {
+            $btnCond = New-Object System.Windows.Automation.AndCondition(
+              (New-Object System.Windows.Automation.PropertyCondition($AE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)),
+              (New-Object System.Windows.Automation.PropertyCondition($AE::NameProperty, 'Start scan')))
+            $btn = $win.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $btnCond)
+            $diag += "btn=$($btn -ne $null)"
+            if ($btn) {
+              $r = $btn.Current.BoundingRectangle
+              $diag += "btnrect=$($r.X),$($r.Y),$($r.Width),$($r.Height)"
+              try {
+                $ip = $btn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
+                $ip.Invoke()
+                $diag += "invoked"
+              } catch { $diag += "invoke-failed: $_" }
+            }
+            # also try a coordinate click on the button centre
+            if ($btn) { ClickAt ([int]($r.X + $r.Width / 2)) ([int]($r.Y + $r.Height / 2)) }
+          }
           Start-Sleep -Seconds 15
           Shot '02-scan'
-          Start-Sleep -Seconds 5
+          Start-Sleep -Seconds 6
           Shot '03-after'
+          $diag | Set-Content -Path shots/diag.txt
+          $diag | Write-Host
           Get-Process DupFinder -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle
 
       - name: Upload the screenshots as an artifact
