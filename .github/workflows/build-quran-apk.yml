@@ -77,3 +77,33 @@ jobs:
           gh release upload quran-apk "android/$ASSET" -R "$GITHUB_REPOSITORY" --clobber
           sha256sum "android/$ASSET"
           ls -l "android/$ASSET"
+      - name: Keep the download page's checksum in sync
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF'
+          import hashlib, pathlib, re
+          digest = hashlib.sha256(pathlib.Path('android/quran.apk').read_bytes()).hexdigest()
+          man = pathlib.Path('android/AndroidManifest.xml').read_text(encoding='utf-8')
+          vname = re.search(r'android:versionName="([^"]+)"', man).group(1)
+          page = pathlib.Path('quran/index.html')
+          html = page.read_text(encoding='utf-8')
+          ar = str.maketrans('0123456789.', '٠١٢٣٤٥٦٧٨٩٫')
+          new = re.sub(r'quran-\d+(?:\.\d+)*\.apk', 'quran-%s.apk' % vname, html)
+          new = re.sub(r'(الإصدار\s*)[٠-٩]+(?:٫[٠-٩]+)*', lambda m: m.group(1) + vname.translate(ar), new)
+          new = re.sub(r'(SHA-256:\s*<code[^>]*>)[0-9a-f]{64}', lambda m: m.group(1) + digest, new)
+          page.write_text(new, encoding='utf-8')
+          print('download page -> version', vname, 'sha256', digest)
+          PYEOF
+          git checkout -B "${GITHUB_REF_NAME}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add quran/index.html
+          if git diff --cached --quiet; then echo "the page already matches this build"; exit 0; fi
+          git commit -m "صفحة المصحف: الرابط والبصمة من البناء [skip ci]"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "download page updated"
+              break
+            fi
+            sleep 5
+          done
