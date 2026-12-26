@@ -372,6 +372,7 @@ namespace VideoGif
             }
             catch (Exception ex)
             {
+                try { File.WriteAllText(Path.Combine(Directory.GetCurrentDirectory(), "videogif-error.txt"), ex.ToString()); } catch { }
                 if (args.Length > 0 && args[0].StartsWith("--")) Console.Error.WriteLine(ex.Message);
                 else MessageBox(IntPtr.Zero, ex.Message, "VideoGif", 0x10);
                 return 1;
