@@ -41,7 +41,7 @@ jobs:
                   if not f.endswith(".html"):
                       continue
                   p = os.path.join(root, f)[2:]
-                  if re.match(r"^(404\.html|google|0be5)", p):
+                  if re.match(r"^(404\.html|google|0be5|yandex_)", p):
                       continue
                   if p.startswith("_partials/"):
                       continue  # fragments, not pages
@@ -103,7 +103,7 @@ jobs:
                   if not f.endswith(".html"):
                       continue
                   p = os.path.join(root, f)[2:]
-                  if re.match(r"^(404\.html|google|0be5)", p):
+                  if re.match(r"^(404\.html|google|0be5|yandex_)", p):
                       continue
                   if p.startswith("_partials/"):
                       continue  # fragments, not pages
