@@ -1,0 +1,25 @@
+audiomate OK 864x601 -> assets/img/tools/win-audiomate.png
+audioshift SMALL 287x127
+collagekit OK 784x601 -> assets/img/tools/win-collagekit.png
+cueshift OK 1028x661 -> assets/img/tools/win-cueshift.png
+dupfinder OK 964x581 -> assets/img/tools/win-dupfinder.png
+dupshift OK 1028x661 -> assets/img/tools/win-dupshift.png
+gridsplit OK 704x461 -> assets/img/tools/win-gridsplit.png
+imagemate OK 864x621 -> assets/img/tools/win-imagemate.png
+invoicemate OK 1024x741 -> assets/img/tools/win-invoicemate.png
+jpg2pdf OK 884x581 -> assets/img/tools/win-jpg2pdf.png
+nameshift OK 1004x681 -> assets/img/tools/win-nameshift.png
+pdfmate OK 884x641 -> assets/img/tools/win-pdfmate.png
+pdfpages OK 964x561 -> assets/img/tools/win-pdfpages.png
+pdfslim OK 964x561 -> assets/img/tools/win-pdfslim.png
+pdftarget OK 964x561 -> assets/img/tools/win-pdftarget.png
+pdftoimages SMALL 299x127
+picstopdf OK 984x661 -> assets/img/tools/win-picstopdf.png
+resizemate OK 764x601 -> assets/img/tools/win-resizemate.png
+shredmate OK 784x561 -> assets/img/tools/win-shredmate.png
+sizefit OK 804x621 -> assets/img/tools/win-sizefit.png
+squeezemate OK 864x621 -> assets/img/tools/win-squeezemate.png
+toneclip OK 704x481 -> assets/img/tools/win-toneclip.png
+videogif SMALL 404x120
+videosqueeze SMALL 384x120
+videotrim OK 884x581 -> assets/img/tools/win-videotrim.png
