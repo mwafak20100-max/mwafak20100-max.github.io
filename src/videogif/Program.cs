@@ -5,116 +5,7 @@ using System.Runtime.InteropServices;
 
 namespace VideoGif
 {
-    [ComImport, Guid("2cd2d921-c447-44a7-a13c-4adabfc247e3"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    internal interface IMFAttributes
-    {
-        [PreserveSig] int GetItem(ref Guid guidKey, IntPtr pValue);
-        [PreserveSig] int GetItemType(ref Guid guidKey, out int pType);
-        [PreserveSig] int CompareItem(ref Guid guidKey, IntPtr value, out int pbResult);
-        [PreserveSig] int Compare(IMFAttributes pTheirs, int matchType, out int pbResult);
-        [PreserveSig] int GetUINT32(ref Guid guidKey, out int punValue);
-        [PreserveSig] int GetUINT64(ref Guid guidKey, out long punValue);
-        [PreserveSig] int GetDouble(ref Guid guidKey, out double pfValue);
-        [PreserveSig] int GetGUID(ref Guid guidKey, out Guid pguidValue);
-        [PreserveSig] int GetStringLength(ref Guid guidKey, out int pcchLength);
-        [PreserveSig] int GetString(ref Guid guidKey, IntPtr pwszValue, int cchBufSize, IntPtr pcchLength);
-        [PreserveSig] int GetAllocatedString(ref Guid guidKey, out IntPtr ppwszValue, out int pcchLength);
-        [PreserveSig] int GetBlobSize(ref Guid guidKey, out int pcbBlobSize);
-        [PreserveSig] int GetBlob(ref Guid guidKey, IntPtr pBuf, int cbBufSize, IntPtr pcbBlobSize);
-        [PreserveSig] int GetAllocatedBlob(ref Guid guidKey, out IntPtr ppBuf, out int pcbSize);
-        [PreserveSig] int GetUnknown(ref Guid guidKey, ref Guid riid, out IntPtr ppv);
-        [PreserveSig] int SetItem(ref Guid guidKey, IntPtr value);
-        [PreserveSig] int DeleteItem(ref Guid guidKey);
-        [PreserveSig] int DeleteAllItems();
-        [PreserveSig] int SetUINT32(ref Guid guidKey, int unValue);
-        [PreserveSig] int SetUINT64(ref Guid guidKey, long unValue);
-        [PreserveSig] int SetDouble(ref Guid guidKey, double fValue);
-        [PreserveSig] int SetGUID(ref Guid guidKey, ref Guid guidValue);
-        [PreserveSig] int SetString(ref Guid guidKey, [MarshalAs(UnmanagedType.LPWStr)] string wszValue);
-        [PreserveSig] int SetBlob(ref Guid guidKey, byte[] pBuf, int cbBufSize);
-        [PreserveSig] int SetUnknown(ref Guid guidKey, [MarshalAs(UnmanagedType.IUnknown)] object pUnknown);
-        [PreserveSig] int LockStore();
-        [PreserveSig] int UnlockStore();
-        [PreserveSig] int GetCount(out int pcItems);
-        [PreserveSig] int GetItemByIndex(int unIndex, out Guid pguidKey, IntPtr pValue);
-        [PreserveSig] int CopyAllItems(IMFAttributes pDest);
-    }
-
-    [ComImport, Guid("c40a00f2-b93a-4d80-ae8c-5a1c634f58e4"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    internal interface IMFSample
-    {
-        [PreserveSig] int GetItem(ref Guid guidKey, IntPtr pValue);
-        [PreserveSig] int GetItemType(ref Guid guidKey, out int pType);
-        [PreserveSig] int CompareItem(ref Guid guidKey, IntPtr value, out int pbResult);
-        [PreserveSig] int Compare(IMFAttributes pTheirs, int matchType, out int pbResult);
-        [PreserveSig] int GetUINT32(ref Guid guidKey, out int punValue);
-        [PreserveSig] int GetUINT64(ref Guid guidKey, out long punValue);
-        [PreserveSig] int GetDouble(ref Guid guidKey, out double pfValue);
-        [PreserveSig] int GetGUID(ref Guid guidKey, out Guid pguidValue);
-        [PreserveSig] int GetStringLength(ref Guid guidKey, out int pcchLength);
-        [PreserveSig] int GetString(ref Guid guidKey, IntPtr pwszValue, int cchBufSize, IntPtr pcchLength);
-        [PreserveSig] int GetAllocatedString(ref Guid guidKey, out IntPtr ppwszValue, out int pcchLength);
-        [PreserveSig] int GetBlobSize(ref Guid guidKey, out int pcbBlobSize);
-        [PreserveSig] int GetBlob(ref Guid guidKey, IntPtr pBuf, int cbBufSize, IntPtr pcbBlobSize);
-        [PreserveSig] int GetAllocatedBlob(ref Guid guidKey, out IntPtr ppBuf, out int pcbSize);
-        [PreserveSig] int GetUnknown(ref Guid guidKey, ref Guid riid, out IntPtr ppv);
-        [PreserveSig] int SetItem(ref Guid guidKey, IntPtr value);
-        [PreserveSig] int DeleteItem(ref Guid guidKey);
-        [PreserveSig] int DeleteAllItems();
-        [PreserveSig] int SetUINT32(ref Guid guidKey, int unValue);
-        [PreserveSig] int SetUINT64(ref Guid guidKey, long unValue);
-        [PreserveSig] int SetDouble(ref Guid guidKey, double fValue);
-        [PreserveSig] int SetGUID(ref Guid guidKey, ref Guid guidValue);
-        [PreserveSig] int SetString(ref Guid guidKey, [MarshalAs(UnmanagedType.LPWStr)] string wszValue);
-        [PreserveSig] int SetBlob(ref Guid guidKey, byte[] pBuf, int cbBufSize);
-        [PreserveSig] int SetUnknown(ref Guid guidKey, [MarshalAs(UnmanagedType.IUnknown)] object pUnknown);
-        [PreserveSig] int LockStore();
-        [PreserveSig] int UnlockStore();
-        [PreserveSig] int GetCount(out int pcItems);
-        [PreserveSig] int GetItemByIndex(int unIndex, out Guid pguidKey, IntPtr pValue);
-        [PreserveSig] int CopyAllItems(IMFAttributes pDest);
-        [PreserveSig] int GetSampleFlags(out int pdwSampleFlags);
-        [PreserveSig] int SetSampleFlags(int dwSampleFlags);
-        [PreserveSig] int GetSampleTime(out long phnsSampleTime);
-        [PreserveSig] int SetSampleTime(long hnsSampleTime);
-        [PreserveSig] int GetSampleDuration(out long phnsSampleDuration);
-        [PreserveSig] int SetSampleDuration(long hnsSampleDuration);
-        [PreserveSig] int GetBufferCount(out int pdwBufferCount);
-        [PreserveSig] int GetBufferByIndex(int dwIndex, out IMFMediaBuffer ppBuffer);
-        [PreserveSig] int ConvertToContiguousBuffer(out IMFMediaBuffer ppBuffer);
-        [PreserveSig] int AddBuffer(IMFMediaBuffer pBuffer);
-        [PreserveSig] int RemoveBufferByIndex(int dwIndex);
-        [PreserveSig] int RemoveAllBuffers();
-        [PreserveSig] int GetTotalLength(out int pcbTotalLength);
-        [PreserveSig] int CopyToBuffer(IMFMediaBuffer pBuffer);
-    }
-
-    [ComImport, Guid("045fa593-8799-42b8-bc8d-8968c6453507"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    internal interface IMFMediaBuffer
-    {
-        [PreserveSig] int Lock(out IntPtr ppbBuffer, out int pcbMaxLength, out int pcbCurrentLength);
-        [PreserveSig] int Unlock();
-        [PreserveSig] int GetCurrentLength(out int pcbCurrentLength);
-        [PreserveSig] int SetCurrentLength(int cbCurrentLength);
-        [PreserveSig] int GetMaxLength(out int pcbMaxLength);
-    }
-
-    [ComImport, Guid("70ae66f2-c809-4e4f-8915-bdcb406b7993"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-    internal interface IMFSourceReader
-    {
-        [PreserveSig] int GetStreamSelection(int dwStreamIndex, out int pfSelected);
-        [PreserveSig] int SetStreamSelection(int dwStreamIndex, int fSelected);
-        [PreserveSig] int GetNativeMediaType(int dwStreamIndex, int dwMediaTypeIndex, out IntPtr ppMediaType);
-        [PreserveSig] int GetCurrentMediaType(int dwStreamIndex, out IMFAttributes ppMediaType);
-        [PreserveSig] int SetCurrentMediaType(int dwStreamIndex, IntPtr pdwReserved, IMFAttributes pMediaType);
-        [PreserveSig] int SetCurrentPosition(ref Guid guidTimeFormat, IntPtr varPosition);
-        [PreserveSig] int ReadSample(int dwStreamIndex, int dwControlFlags, out int pdwActualStreamIndex, out int pdwStreamFlags, out long pllTimestamp, out IMFSample ppSample);
-        [PreserveSig] int Flush(int dwStreamIndex);
-        [PreserveSig] int GetServiceForStream(int dwStreamIndex, ref Guid guidService, ref Guid riid, out IntPtr ppvObject);
-        [PreserveSig] int GetPresentationAttribute(int dwStreamIndex, ref Guid guidAttribute, IntPtr pvarAttribute);
-    }
-
-    internal static class MF
+    internal static unsafe class MF
     {
         public static Guid MF_MT_MAJOR_TYPE = new Guid("48eba18e-f8c9-4687-bf11-0a74c9f96a8f");
         public static Guid MF_MT_SUBTYPE = new Guid("f7e34c9a-42e8-4714-b74b-cb29d72c35e5");
@@ -129,10 +20,80 @@ namespace VideoGif
 
         [DllImport("mfplat.dll", ExactSpelling = true)] public static extern int MFStartup(int version, int dwFlags);
         [DllImport("mfplat.dll", ExactSpelling = true)] public static extern int MFShutdown();
-        [DllImport("mfplat.dll", ExactSpelling = true)] public static extern int MFCreateAttributes(out IMFAttributes ppMFAttributes, int cInitialSize);
-        [DllImport("mfplat.dll", ExactSpelling = true)] public static extern int MFCreateMediaType(out IMFAttributes ppMFType);
-        [DllImport("mfreadwrite.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
-        public static extern int MFCreateSourceReaderFromURL([MarshalAs(UnmanagedType.LPWStr)] string pwszURL, IMFAttributes pAttributes, out IMFSourceReader ppSourceReader);
+        [DllImport("mfplat.dll", ExactSpelling = true)] public static extern int MFCreateAttributes(out IntPtr ppMFAttributes, int cInitialSize);
+        [DllImport("mfplat.dll", ExactSpelling = true)] public static extern int MFCreateMediaType(out IntPtr ppMFType);
+        [DllImport("mfreadwrite.dll", CharSet = CharSet.Unicode)]
+        public static extern int MFCreateSourceReaderFromURL(string pwszURL, IntPtr pAttributes, out IntPtr ppSourceReader);
+
+        static IntPtr Slot(IntPtr o, int i) => ((IntPtr*)(*(IntPtr*)o))[i];
+
+        public static int SetU32(IntPtr o, ref Guid key, int v)
+        {
+            var f = (delegate* unmanaged<IntPtr, Guid*, int, int>)Slot(o, 21);
+            fixed (Guid* k = &key) return f(o, k, v);
+        }
+
+        public static int SetGuid(IntPtr o, ref Guid key, ref Guid v)
+        {
+            var f = (delegate* unmanaged<IntPtr, Guid*, Guid*, int>)Slot(o, 24);
+            fixed (Guid* k = &key) fixed (Guid* vv = &v) return f(o, k, vv);
+        }
+
+        public static int GetU64(IntPtr o, ref Guid key, out long v)
+        {
+            var f = (delegate* unmanaged<IntPtr, Guid*, long*, int>)Slot(o, 8);
+            fixed (Guid* k = &key) fixed (long* pv = &v) return f(o, k, pv);
+        }
+
+        public static int SetStreamSelection(IntPtr r, int stream, int sel)
+        {
+            var f = (delegate* unmanaged<IntPtr, int, int, int>)Slot(r, 4);
+            return f(r, stream, sel);
+        }
+
+        public static int GetCurrentMediaType(IntPtr r, int stream, out IntPtr type)
+        {
+            var f = (delegate* unmanaged<IntPtr, int, IntPtr*, int>)Slot(r, 6);
+            fixed (IntPtr* p = &type) return f(r, stream, p);
+        }
+
+        public static int SetCurrentMediaType(IntPtr r, int stream, IntPtr type)
+        {
+            var f = (delegate* unmanaged<IntPtr, int, IntPtr, IntPtr, int>)Slot(r, 7);
+            return f(r, stream, IntPtr.Zero, type);
+        }
+
+        public static int ReadSample(IntPtr r, int stream, out int actual, out int flags, out long ts, out IntPtr sample)
+        {
+            var f = (delegate* unmanaged<IntPtr, int, int, int*, int*, long*, IntPtr*, int>)Slot(r, 9);
+            fixed (int* pa = &actual) fixed (int* pf = &flags) fixed (long* pt = &ts) fixed (IntPtr* ps = &sample)
+                return f(r, stream, 0, pa, pf, pt, ps);
+        }
+
+        public static int ConvertToContiguousBuffer(IntPtr sample, out IntPtr buf)
+        {
+            var f = (delegate* unmanaged<IntPtr, IntPtr*, int>)Slot(sample, 41);
+            fixed (IntPtr* p = &buf) return f(sample, p);
+        }
+
+        public static int Lock(IntPtr buf, out IntPtr data, out int max, out int cur)
+        {
+            var f = (delegate* unmanaged<IntPtr, IntPtr*, int*, int*, int>)Slot(buf, 3);
+            fixed (IntPtr* pd = &data) fixed (int* pm = &max) fixed (int* pc = &cur) return f(buf, pd, pm, pc);
+        }
+
+        public static int Unlock(IntPtr buf)
+        {
+            var f = (delegate* unmanaged<IntPtr, int>)Slot(buf, 4);
+            return f(buf);
+        }
+
+        public static void Release(IntPtr o)
+        {
+            if (o == IntPtr.Zero) return;
+            var f = (delegate* unmanaged<IntPtr, uint>)Slot(o, 2);
+            f(o);
+        }
     }
 
     internal sealed class Frame
@@ -151,24 +112,23 @@ namespace VideoGif
             var frames = new List<Frame>();
             int hr = MF.MFStartup(MF.MF_VERSION, 0);
             if (hr < 0) throw new Exception("MFStartup failed 0x" + hr.ToString("X8"));
-            IMFSourceReader? reader = null;
-            IMFAttributes? attrs = null;
+            IntPtr attrs = IntPtr.Zero, reader = IntPtr.Zero, mt = IntPtr.Zero;
             try
             {
                 MF.MFCreateAttributes(out attrs, 2);
-                attrs.SetUINT32(ref MF.MF_SOURCE_READER_ENABLE_VIDEO_PROCESSING, 1);
+                MF.SetU32(attrs, ref MF.MF_SOURCE_READER_ENABLE_VIDEO_PROCESSING, 1);
                 hr = MF.MFCreateSourceReaderFromURL(path, attrs, out reader);
                 if (hr < 0) throw new Exception("Cannot open the video (0x" + hr.ToString("X8") + ")");
-                hr = reader.SetStreamSelection(MF.FIRST_VIDEO_STREAM, 1);
+                hr = MF.SetStreamSelection(reader, MF.FIRST_VIDEO_STREAM, 1);
                 if (hr < 0) throw new Exception("No video stream (0x" + hr.ToString("X8") + ")");
-                MF.MFCreateMediaType(out IMFAttributes mt);
-                mt.SetGUID(ref MF.MF_MT_MAJOR_TYPE, ref MF.MFMediaType_Video);
-                mt.SetGUID(ref MF.MF_MT_SUBTYPE, ref MF.MFVideoFormat_RGB32);
-                hr = reader.SetCurrentMediaType(MF.FIRST_VIDEO_STREAM, IntPtr.Zero, mt);
+                MF.MFCreateMediaType(out mt);
+                MF.SetGuid(mt, ref MF.MF_MT_MAJOR_TYPE, ref MF.MFMediaType_Video);
+                MF.SetGuid(mt, ref MF.MF_MT_SUBTYPE, ref MF.MFVideoFormat_RGB32);
+                hr = MF.SetCurrentMediaType(reader, MF.FIRST_VIDEO_STREAM, mt);
                 if (hr < 0) throw new Exception("This video cannot be decoded to RGB (0x" + hr.ToString("X8") + ")");
-                hr = reader.GetCurrentMediaType(MF.FIRST_VIDEO_STREAM, out IMFAttributes cur);
-                long packed;
-                cur.GetUINT64(ref MF.MF_MT_FRAME_SIZE, out packed);
+                hr = MF.GetCurrentMediaType(reader, MF.FIRST_VIDEO_STREAM, out IntPtr cur);
+                if (hr < 0) throw new Exception("No output type (0x" + hr.ToString("X8") + ")");
+                MF.GetU64(cur, ref MF.MF_MT_FRAME_SIZE, out long packed);
                 srcWidth = (int)(packed >> 32);
                 srcHeight = (int)(packed & 0xFFFFFFFF);
                 if (srcWidth <= 0 || srcHeight <= 0) throw new Exception("Unknown frame size");
@@ -176,28 +136,28 @@ namespace VideoGif
                 long startHns = (long)(startSec * 10000000.0);
                 while (frames.Count < maxFrames)
                 {
-                    hr = reader.ReadSample(MF.FIRST_VIDEO_STREAM, 0, out int actual, out int flags, out long ts, out IMFSample sample);
+                    hr = MF.ReadSample(reader, MF.FIRST_VIDEO_STREAM, out int actual, out int flags, out long ts, out IntPtr sample);
                     if (hr < 0) throw new Exception("Read failed 0x" + hr.ToString("X8"));
                     if ((flags & MF.ENDOFSTREAM) != 0) break;
-                    if (sample == null) continue;
-                    if (ts > endHns) { Marshal.ReleaseComObject(sample); break; }
-                    if (ts < startHns) { Marshal.ReleaseComObject(sample); continue; }
-                    sample.ConvertToContiguousBuffer(out IMFMediaBuffer buf);
-                    buf.Lock(out IntPtr p, out int maxLen, out int curLen);
-                    var data = new byte[curLen];
-                    Marshal.Copy(p, data, 0, curLen);
-                    buf.Unlock();
-                    Marshal.ReleaseComObject(buf);
-                    Marshal.ReleaseComObject(sample);
-                    frames.Add(new Frame { Time = ts / 10000000.0, Pixels = data, Width = srcWidth, Height = srcHeight });
+                    if (sample == IntPtr.Zero) continue;
+                    if (ts > endHns) { MF.Release(sample); break; }
+                    if (ts < startHns) { MF.Release(sample); continue; }
+                    MF.ConvertToContiguousBuffer(sample, out IntPtr buf);
+                    MF.Lock(buf, out IntPtr data, out int maxLen, out int curLen);
+                    var bytes = new byte[curLen];
+                    Marshal.Copy(data, bytes, 0, curLen);
+                    MF.Unlock(buf);
+                    MF.Release(buf);
+                    MF.Release(sample);
+                    frames.Add(new Frame { Time = ts / 10000000.0, Pixels = bytes, Width = srcWidth, Height = srcHeight });
                 }
                 if (frames.Count == 0) throw new Exception("No frames in that range");
                 return frames;
             }
             finally
             {
-                if (reader != null) Marshal.ReleaseComObject(reader);
-                if (attrs != null) Marshal.ReleaseComObject(attrs);
+                MF.Release(reader);
+                MF.Release(attrs);
                 MF.MFShutdown();
             }
         }
