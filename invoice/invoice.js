@@ -312,21 +312,19 @@
     setFont(g, o.size, o.weight, o.fam);
     var words = String(str == null ? '' : str).replace(/\s+/g, ' ').trim().split(' ');
     var out = [], cur = '';
-    for (var i = 0; i < words.length; i++) {
-      var t = cur ? cur + ' ' + words[i] : words[i];
-      if (meas(g, t) <= maxW || !cur) {
-        if (meas(g, t) > maxW && !cur) {
-          var piece = '', chars = String(t).split('');
-          for (var k = 0; k < chars.length; k++) {
-            if (meas(g, piece + chars[k]) > maxW && piece) { out.push(piece); piece = chars[k]; }
-            else { piece += chars[k]; }
-          }
-          cur = piece;
-          continue;
-        }
-        cur = t;
-      } else { out.push(cur); cur = words[i]; }
+    function addWord(w) {
+      var t = cur ? cur + ' ' + w : w;
+      if (meas(g, t) <= maxW) { cur = t; return; }
+      if (cur) { out.push(cur); cur = ''; }
+      if (meas(g, w) <= maxW) { cur = w; return; }
+      var piece = '';
+      for (var k = 0; k < w.length; k++) {
+        if (piece && meas(g, piece + w[k]) > maxW) { out.push(piece); piece = w[k]; }
+        else { piece += w[k]; }
+      }
+      cur = piece;
     }
+    for (var i = 0; i < words.length; i++) addWord(words[i]);
     if (cur) out.push(cur);
     return out;
   }
@@ -373,7 +371,11 @@
         drawLogo(g, d._logo, rtl ? startX - lw : startX, 26, 118, 44);
         nameX = rtl ? startX - lw - 14 : startX + lw + 14;
       }
-      draw(g, s.name || '', nameX, 46, {size:15, weight:700, color:'#fff', align:startA, fam:fam});
+      var nameSize = 15, nameTxt = s.name || '';
+      var room = Math.abs((rtl ? startX - lw - 14 : startX + lw + 14) - endX) - 150;
+      setFont(g, nameSize, 700, fam);
+      while (nameSize > 9 && meas(g, nameTxt) > room) { nameSize -= 1; setFont(g, nameSize, 700, fam); }
+      draw(g, nameTxt, nameX, 46, {size:nameSize, weight:700, color:'#fff', align:startA, fam:fam});
       var c = contactLine(s);
       if (c) draw(g, c, nameX, 62, {size:8.6, color:'#fff', align:startA, alpha:.86, fam:fam});
       draw(g, L.sInvoice, endX, 54, {size:22, weight:700, color:'#fff', align:endA, fam:fam});
@@ -489,6 +491,7 @@
       ['desc', 'qty', 'price', 'amt'].forEach(function (k) {
         line(g, cols[k][rtl ? 1 : 0], y, cols[k][rtl ? 1 : 0], y + rh, LINE, .7);
       });
+      line(g, cols.amt[rtl ? 0 : 1], y, cols.amt[rtl ? 0 : 1], y + rh, LINE, .7);
     } else if (tpl === 'minimal') {
       line(g, M, y + rh, A4W - M, y + rh, LINE, .6);
     }
@@ -564,7 +567,7 @@
 
     draw(g, L.sBillTo, startX, y + 8, {size:8, weight:700, color:MUTED, align:startA, fam:fam});
     var cy = y + 24;
-    var nl = wrapLines(g, d.client.name || '', colW, {size:11.5, weight:700, fam:fam});
+    var nl = wrapLines(g, d.client.name || '', colW, {size:11.5, weight:700, fam:fam}).slice(0, 2);
     nl.forEach(function (t, i) { draw(g, t, startX, cy + i * 14, {size:11.5, weight:700, align:startA, fam:fam}); });
     cy += Math.max(1, nl.length) * 14;
     if (d.client.addr) {
@@ -773,7 +776,6 @@
   }
   function saveDraft() {
     store(KEY_DRAFT, readForm());
-    if (App.logo) { try { localStorage.setItem(KEY_LOGO, App.logo); } catch (e) {} }
   }
 
   function setTpl(v) {
@@ -791,8 +793,9 @@
     refresh(false);
   }
 
-  function setLogo(dataUrl) {
+  function setLogo(dataUrl, persist) {
     App.logo = dataUrl || '';
+    if (persist) { try { dataUrl ? localStorage.setItem(KEY_LOGO, dataUrl) : localStorage.removeItem(KEY_LOGO); } catch (e) {} }
     var img = $('f-logo-img'), clear = $('f-logo-clear');
     if (!dataUrl) {
       App.logoImg = null;
@@ -937,7 +940,7 @@
     if (!file) return;
     if (file.size > 2 * 1024 * 1024) { toast($('msg'), App.L.logoBig, 'err'); return; }
     var fr = new FileReader();
-    fr.onload = function () { setLogo(String(fr.result)); scheduleSave(); };
+    fr.onload = function () { setLogo(String(fr.result), true); scheduleSave(); };
     fr.readAsDataURL(file);
   }
 
@@ -1037,11 +1040,7 @@
       }
       if ((el = t.closest('#f-client-save'))) { saveClient(); return; }
       if ((el = t.closest('#f-client-del'))) { deleteClient(); return; }
-      if ((el = t.closest('#f-logo-clear'))) {
-        setLogo('');
-        try { localStorage.removeItem(KEY_LOGO); } catch (e2) {}
-        return;
-      }
+      if ((el = t.closest('#f-logo-clear'))) { setLogo('', true); return; }
       if ((el = t.closest('#f-pdf'))) { exportPDF(); return; }
       if ((el = t.closest('#f-print'))) {
         refresh(true);
