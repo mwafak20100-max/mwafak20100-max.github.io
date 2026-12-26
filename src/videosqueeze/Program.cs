@@ -83,8 +83,10 @@ namespace VideoSqueeze
         static int CountFrames(string path)
         {
             IntPtr reader = IntPtr.Zero, attrs = IntPtr.Zero;
+            int started = Mf.MFStartup(Mf.MF_VERSION, 0);
             try
             {
+                if (started < 0) throw new Exception("MFStartup failed 0x" + started.ToString("X8"));
                 Mf.MFCreateAttributes(out attrs, 1);
                 if (Mf.MFCreateSourceReaderFromURL(path, attrs, out reader) < 0) throw new Exception("cannot open the new file");
                 if (Mf.SetStreamSelection(reader, Mf.FIRST_VIDEO_STREAM, 1) < 0) throw new Exception("no video stream in the new file");
@@ -102,6 +104,7 @@ namespace VideoSqueeze
             {
                 Mf.Release(reader);
                 Mf.Release(attrs);
+                if (started >= 0) Mf.MFShutdown();
             }
         }
 
