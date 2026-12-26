@@ -21,21 +21,32 @@ namespace VideoSqueeze
                     string input = args[1];
                     string dir = Path.GetDirectoryName(Path.GetFullPath(input)) ?? ".";
                     string outp = Path.Combine(dir, "selftest-small.mp4");
+                    var log = new System.Text.StringBuilder();
                     long before = new FileInfo(input).Length;
-                    long after = Squeeze(input, outp, 50, 360, false);
-                    Console.WriteLine("video only before: " + before + " bytes");
-                    Console.WriteLine("video only after: " + after + " bytes");
-                    Console.WriteLine("video only ratio: " + Math.Round(100.0 * after / before) + "%");
+                    long after = 0;
+                    bool videoOk = true;
                     try
                     {
-                        long withA = Squeeze(input, Path.Combine(dir, "selftest-audio.mp4"), 50, 360, true);
-                        Console.WriteLine("with audio: OK " + withA + " bytes");
+                        after = Squeeze(input, outp, 50, 360, false);
+                        log.AppendLine("video only: OK " + after + " bytes from " + before + " bytes");
                     }
                     catch (Exception ex)
                     {
-                        Console.WriteLine("with audio: FAILED " + ex.Message);
+                        videoOk = false;
+                        log.AppendLine("video only: FAILED " + ex.Message);
                     }
-                    return after > 1000 && after < before ? 0 : 2;
+                    try
+                    {
+                        long withA = Squeeze(input, Path.Combine(dir, "selftest-audio.mp4"), 50, 360, true);
+                        log.AppendLine("with audio: OK " + withA + " bytes");
+                    }
+                    catch (Exception ex)
+                    {
+                        log.AppendLine("with audio: FAILED " + ex.Message);
+                    }
+                    File.WriteAllText(Path.Combine(Directory.GetCurrentDirectory(), "vsq-selftest.txt"), log.ToString());
+                    Console.WriteLine(log.ToString());
+                    return videoOk && after > 1000 && after < before ? 0 : 2;
                 }
                 if (args.Length >= 3 && args[0] == "--squeeze")
                 {
