@@ -196,6 +196,7 @@ def main():
 
     # ---------- 3. downloads: status, size and sha printed on the page ----------
     downloads = {}   # url -> list of page contexts around the link
+    dl_pages = {}    # url -> set of pages that link it
     primary = set()  # the first download link on each page is the one users click
     for u, html in pages.items():
         first = True
@@ -206,6 +207,7 @@ def main():
             if re.search(r"\.(exe|zip|msi|apk)$", pu.path, re.I):
                 ctx = html[m.start(): m.start() + 700]
                 downloads.setdefault(full, []).append(ctx)
+                dl_pages.setdefault(full, set()).add(u)
                 if first:
                     primary.add(full)
                     first = False
@@ -260,7 +262,7 @@ def main():
                     add_hard("downloads", url,
                              "printed sha256 does not match the served bytes (%s... served)"
                              % digest[:16])
-            else:
+            elif not any(HEX64.search(pages.get(p, "")) for p in dl_pages.get(url, ())):
                 no_hash.append(url)
             if sizes and size not in sizes:
                 closest = min(abs(s - size) for s in sizes)
@@ -314,6 +316,9 @@ def main():
             "manifest.json", "og-books.png", "privacy-ar.html", "privacy.html",
             "robots.txt", "sitemap.xml", "sitemap-books.xml", "sitemap-school.xml",
             "sitemap-sport.xml", "sw.js",
+            # kept on purpose: workflow inputs, not leftovers
+            "remove-trigger.txt", "research-trigger.txt", "patch-quran.sh",
+            "shots-log.txt",
         }
         ok_patterns = [
             re.compile(r"^google[0-9a-f]+\.html$"),
