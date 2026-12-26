@@ -1,0 +1,109 @@
+name: downloads fingerprint
+# مرة واحدة: بيحط حجم الملف المنشور فعلاً وبصمة SHA-256 جنب كل زرار تحميل،
+# بدل الأرقام القديمة اللي كانت متأخرة عن الملفات اللي بتتخدم فعلاً.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Match every download button to the bytes actually served
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF'
+          import hashlib, os, re, urllib.parse, urllib.request, concurrent.futures
+
+          BASE = "https://tools-library.pages.dev"
+          UA = "tools-library-page-fix/1.0"
+          ROOT = "."
+          DL = re.compile(r'href="([^"#?]+\.(?:exe|zip|msi|apk))"', re.I)
+          SIZE = re.compile(r"([\d][\d,]{3,})(\s*(?:bytes|بايت))")
+          HASHLINE = '<p class="meta">SHA-256: <code dir="ltr" style="font-size:11px;word-break:break-all">%s</code></p>'
+          cache = {}
+
+          def served(url):
+              if url in cache:
+                  return cache[url]
+              req = urllib.request.Request(url, headers={"User-Agent": UA})
+              try:
+                  with urllib.request.urlopen(req, timeout=90) as r:
+                      data = b""
+                      while True:
+                          chunk = r.read(1 << 20)
+                          if not chunk:
+                              break
+                          data += chunk
+                          if len(data) > 60 * 1024 * 1024:
+                              break
+                  cache[url] = (len(data), hashlib.sha256(data).hexdigest())
+              except Exception as e:
+                  cache[url] = (0, "ERR " + str(e)[:60])
+              return cache[url]
+
+          jobs = []
+          for dirpath, dirnames, filenames in os.walk(ROOT):
+              dirnames[:] = [d for d in dirnames if d not in (".git", "node_modules", "assets")]
+              for name in filenames:
+                  if not name.endswith(".html"):
+                      continue
+                  path = os.path.join(dirpath, name)
+                  try:
+                      html = open(path, encoding="utf-8").read()
+                  except (OSError, UnicodeDecodeError):
+                      continue
+                  for m in DL.finditer(html):
+                      href = m.group(1)
+                      if href.startswith(("http://", "https://", "/", "//")):
+                          continue
+                      target = os.path.normpath(os.path.join(dirpath, href))
+                      if not os.path.isfile(target):
+                          continue
+                      rel = os.path.relpath(target, ROOT).replace(os.sep, "/")
+                      jobs.append((path, href, rel))
+
+          urls = sorted({BASE + "/" + rel for _, _, rel in jobs})
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+              list(ex.map(served, urls))
+
+          changed = []
+          for path, href, rel in jobs:
+              html = open(path, encoding="utf-8").read()
+              size, digest = served(BASE + "/" + rel)
+              if not size or digest.startswith("ERR"):
+                  print("SKIP", rel, digest)
+                  continue
+              new = html
+              for m in re.finditer(r'href="%s"' % re.escape(href), html):
+                  window = html[m.start(): m.start() + 600]
+                  sm = SIZE.search(window)
+                  if not sm:
+                      continue
+                  line_start = html.rfind("\n", 0, m.start() + sm.start()) + 1
+                  line_end = html.find("\n", m.start() + sm.end())
+                  if line_end == -1:
+                      continue
+                  line = html[line_start:line_end]
+                  fixed = SIZE.sub("{:,}\\2".format(size), line, count=1)
+                  indent = re.match(r"\s*", line).group(0)
+                  if "SHA-256" in html[line_end: line_end + 400]:
+                      replacement = fixed
+                  else:
+                      replacement = fixed + "\n" + indent + (HASHLINE % digest)
+                  new = new.replace(line, replacement, 1)
+              if new != html:
+                  open(path, "w", encoding="utf-8").write(new)
+                  changed.append(path)
+
+          print("pages updated:", len(changed))
+          for p in changed:
+              print("  ", p)
+          PYEOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; exit 0; fi
+          git commit -m "downloads: الحجم والبصمة من الملفات اللي بتتخدم فعلاً"
+          git push origin HEAD:main
