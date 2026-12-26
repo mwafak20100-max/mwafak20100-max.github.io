@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PdfToImages - every page of a PDF as a picture | Tools Library</title>
+<meta name="description" content="PdfToImages is a free portable Windows tool that saves every page of a PDF as a picture: PNG or JPG, 72 to 300 DPI, a page range if you want one.">
+<link rel="icon" href="../assets/img/icon-64-v2.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+</style>
+<link rel="canonical" href="https://tools-library.pages.dev/pdftoimages/">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/pdftoimages/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/pdftoimages/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/pdftoimages/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="PdfToImages - every page of a PDF as a picture | Tools Library">
+<meta property="og:description" content="PdfToImages is a free portable Windows tool that saves every page of a PDF as a picture: PNG or JPG, 72 to 300 DPI, a page range if you want one.">
+<meta property="og:url" content="https://tools-library.pages.dev/pdftoimages/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/pdftoimages.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PdfToImages - every page of a PDF as a picture | Tools Library">
+<meta name="twitter:description" content="PdfToImages is a free portable Windows tool that saves every page of a PDF as a picture: PNG or JPG, 72 to 300 DPI, a page range if you want one. Text and drawings are really drawn, not only the photos inside. No upload, no install.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/pdftoimages.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://tools-library.pages.dev/pdftoimages/#app",
+   "name": "PdfToImages",
+   "url": "https://tools-library.pages.dev/pdftoimages/",
+   "description": "PdfToImages is a free portable Windows tool that saves every page of a PDF as a picture: PNG or JPG, 72 to 300 DPI, a page range if you want one. Text and drawings are really drawn, not only the photos inside. No upload, no install.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Windows 10, Windows 11",
+   "fileSize": "5108224",
+   "downloadUrl": "https://tools-library.pages.dev/pdftoimages/PdfToImages.exe",
+   "softwareVersion": "1.0",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "screenshot": "https://tools-library.pages.dev/assets/img/og/pdftoimages.png",
+   "featureList": ["Every page as PNG or JPG", "72 to 300 DPI", "A page range", "Text and drawings rendered", "Works offline"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tools-library.pages.dev/pdftoimages/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Does PdfToImages need internet or an account?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. There is no network code in the program. No account, no install, no upload. Delete the .exe and it is gone."}},
+    {"@type": "Question", "name": "What if it cannot reach the size I asked for?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It says so and writes nothing. A PDF that is mostly text has almost no images to shrink, so a hard limit may not be reachable without splitting the file."}},
+    {"@type": "Question", "name": "Does it keep all the pages?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every page stays, in the same order, with the same size. Only the pictures inside them are re-encoded."}},
+    {"@type": "Question", "name": "How much does the quality drop?",
+     "acceptedAnswer": {"@type": "Answer", "text": "As little as possible. It starts at high quality and steps down only until the file fits your limit, then stops."}},
+    {"@type": "Question", "name": "How big is the download?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The .exe is 5,108,224 bytes. Nothing is packed inside it and nothing unpacks: it renders with the PDF engine that is already in Windows."}},
+    {"@type": "Question", "name": "Windows says Windows protected your PC",
+     "acceptedAnswer": {"@type": "Answer", "text": "That is SmartScreen: the .exe on this page is not code-signed, so Windows warns about any new .exe from the internet. Check that you downloaded the file from tools-library.pages.dev itself, then match its SHA-256 against the fingerprint printed on this page, and only then click More info, then Run anyway. The .exe downloads on this site are unsigned; the Microsoft Store signature covers the MSIX installed from the Store only, not the .exe downloaded from this page."}}
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://tools-library.pages.dev/pdftoimages/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tools-library.pages.dev/"},{"@type":"ListItem","position":2,"name":"Programs / Every page of a PDF as a picture."}]}]}</script>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128-v2.png" alt="">
+    <span class="brand">PdfToImages</span>
+    <a class="langbtn" href="../" style="text-decoration:none;margin-inline-start:auto">All tools</a>
+    <button class="langbtn" id="langbtn" style="margin-inline-start:0" type="button">العربية</button>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="Site sections">
+<a href="/en/services/">Services</a>
+<a href="/books/">Books</a>
+<a href="/islamic-books/">Islamic books</a>
+<a href="/school/">School books</a>
+<a href="/learn/">Learning</a>
+<a href="/research/">Research</a>
+<a href="/templates/">Templates</a>
+<a href="/ar/codes/">Operator codes</a>
+<a href="/audio/">Audio</a>
+<a href="/sport/">Sport</a>
+<a href="/en/#tools">Tools</a>
+<a href="/ai/en/">AI tools</a>
+<a href="/en/#programs">Programs</a>
+</nav></div>
+<p class="crumbs"><a href="/">Home</a> / <span>Programs</span> / <span>Every page of a PDF as a picture.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">كل صفحة في الـPDF تبقى صورة.</p>
+    <p class="t2">تختار الـPDF والمجلد والمقاس، وكل صفحة تتحفظ PNG أو JPG — والنص والرسومات بتترسم فعلًا، من غير أي رفع.</p>
+  </div>
+
+  <main class="en">
+    <h1>Every page of a PDF as a picture.</h1>
+    <p class="lead">One .exe with a real PDF renderer inside it. Pick a PDF and a folder, choose the size and the format, press Convert. Text, tables, charts and drawings are drawn properly, not just the photos inside the file.</p>
+
+    <img class="shot" src="../assets/img/tools/win-pdftoimages-2.png" alt="The PdfToImages window on Windows" loading="lazy" style="max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:10px;margin:14px 0">
+    <div class="cta">
+      <a class="btn" href="PdfToImages.exe" download>Download PdfToImages 1.0</a>
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>5,108,224 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
+
+    <h2>What it does</h2>
+    <div class="card">
+      <ul>
+        <li>Saves each page as <code>page-001.png</code>, <code>page-002.png</code> and so on, in the folder you pick.</li>
+        <li>Size: 72, 96, 150, 200 or 300 DPI. An A4 page at 150 DPI comes out 1240x1754 pixels.</li>
+        <li>Format: PNG (sharp, bigger) or JPG (smaller).</li>
+        <li>A page range when you only need part of the file: 1-3, or a single page.</li>
+        <li>Pages with a 90 or 270 degree rotation come out the right way round, the way a reader shows them.</li>
+        <li>It draws the page itself, so text is real pixels, not an empty page.</li>
+      </ul>
+    </div>
+
+    <h2>How to use it</h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div><b>Pick the PDF.</b> Drag it onto the window, or Browse. The page count shows up straight away.</div></div>
+      <div class="step"><div class="num">2</div><div><b>Pick the folder.</b> The pictures land there, nothing else is touched.</div></div>
+      <div class="step"><div class="num">3</div><div><b>Choose size and format.</b> 150 DPI PNG is a good default; 300 DPI when it has to be printed.</div></div>
+      <div class="step"><div class="num">4</div><div><b>Press Convert.</b> The bar shows the progress and the status bar tells you how many pages were written.</div></div>
+    </div>
+
+    <h2>Who needs this</h2>
+    <div class="card">
+      <ul>
+        <li>A page of a PDF that has to go into a slide, a chat or a website as a picture.</li>
+        <li>A scanned invoice that has to become a JPG for an online form.</li>
+        <li>Preview pictures of a brochure for a shop page.</li>
+        <li>Anyone who does not want to upload the document to a website.</li>
+      </ul>
+    </div>
+
+    <h2>What it does not do</h2>
+    <div class="card">
+      <ul>
+        <li>No OCR: text becomes pixels, so you cannot select or search it afterwards.</li>
+        <li>Annotations and form fields are not drawn; only the page itself.</li>
+        <li>Password-protected PDFs cannot be opened.</li>
+        <li>It is not code-signed yet, so SmartScreen warns the first time.</li>
+      </ul>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <div class="card">
+      <h3>Is this the same as the JPG tab in PdfSlim?</h3>
+      <p>No. PdfSlim only pulls out pictures that are already stored inside a PDF, so a page of text comes out empty. This one draws the page, so text and drawings come out too.</p>
+      <h3>What size are the pictures?</h3>
+      <p>It follows the DPI. An A4 page at 150 DPI is 1240x1754 pixels; at 300 DPI it is 2480x3508.</p>
+      <h3>Why is the .exe bigger than the other tools?</h3>
+      <p>Because it is compiled ahead of time with the .NET runtime inside it, and it renders through the PDF engine that is already in Windows. Nothing unpacks on first run and nothing else is installed.</p>
+      <h3>How big is the download?</h3>
+      <p>The .exe is 5,108,224 bytes.</p>
+      <h3>Windows says "Windows protected your PC"</h3>
+      <p>That is SmartScreen: the .exe on this page is not code-signed, so Windows warns about any new .exe from the internet. Take it in this order. <b>1.</b> Check that you downloaded the file from tools-library.pages.dev itself, this page and not a mirror or a repost. <b>2.</b> Compute the file's SHA-256 and match it against the fingerprint printed above. <b>3.</b> Only when the two match, click <b>More info</b>, then <b>Run anyway</b>. If the fingerprint does not match, the file is not the one published here, so do not run it.</p>
+    <p>The .exe downloads on this site are unsigned. The Microsoft Store signature belongs to the MSIX package installed from the Store, and covers that package only, not the .exe downloaded from this page.</p>
+    </div>
+
+    <h2>File details</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>PdfToImages.exe</b> &middot; version 1.0 &middot; 5,108,224 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0" class="meta">SHA-256 of PdfToImages.exe<br><code>5bf8b3abeb0bac63e9edf21993c9748cdf19a1709cc7011aa5a649fbcb3d155a</code></p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>كل صفحة في الـPDF تبقى صورة.</h1>
+    <p class="lead">ملف واحد فيه مشغّل PDF حقيقي جواه. تختار الـPDF والمجلد، تحدد المقاس والصيغة، وتدوس Convert. النص والجداول والرسومات بتترسم فعلًا، مش الصور المدمجة بس.</p>
+
+    <div class="cta">
+      <a class="btn alt" href="README.txt">Read the README</a>
+    </div>
+    <p class="meta"><b>5,108,224 بايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت &middot; من غير تثبيت ومن غير حساب</p>
+
+    <h2>بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>بيحفظ كل صفحة باسم <code>page-001.png</code> و<code>page-002.png</code> وهكذا في المجلد اللي تختاره.</li>
+        <li>المقاس: 72 أو 96 أو 150 أو 200 أو 300 DPI. صفحة A4 بـ150 DPI بتطلع 1240x1754 بكسل.</li>
+        <li>الصيغة: PNG (أوضح وأكبر) أو JPG (أصغر).</li>
+        <li>مدى صفحات لو محتاج جزء بس: 1-3 أو صفحة واحدة.</li>
+        <li>الصفحات الملفوفة 90 أو 270 درجة بتطلع بالاتجاه الصح زي ما القارئ بيوريها.</li>
+        <li>بيرسم الصفحة بنفسه، فالنص بيتحول بكسل حقيقي مش صفحة فاضية.</li>
+      </ul>
+    </div>
+
+    <h2>طريقة الاستخدام</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>اختار الـPDF.</b> اسحبه على الشباك أو Browse، وعدد الصفحات بيظهر على طول.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>اختار المجلد.</b> الصور بتتحفظ هناك، ومفيش أي حاجة تانية بتتلمس.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>اختار المقاس والصيغة.</b> 150 DPI وPNG بداية كويسة، و300 DPI لو لازم للطبع.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>دوس Convert.</b> الشريط بيوري التقدم، وشريط الحالة بيقولك كام صفحة اتكتبت.</div></div>
+    </div>
+
+    <h2>مين محتاجه</h2>
+    <div class="card">
+      <ul>
+        <li>صفحة من PDF محتاجة تدخل سلايد أو شات أو موقع كصورة.</li>
+        <li>فاتورة ممسوحة محتاجة تبقى JPG لاستمارة أونلاين.</li>
+        <li>صور معاينة لبروشور لصفحة متجر.</li>
+        <li>أي حد مش عايز يرفع المستند على موقع.</li>
+      </ul>
+    </div>
+
+    <h2>مش بيعمل إيه</h2>
+    <div class="card">
+      <ul>
+        <li>مفيش OCR: النص بيتحول بكسل، فمش هتقدر تحدده أو تدور فيه بعد كده.</li>
+        <li>التعليقات وحقول الاستمارات مش بتترسم، الصفحة نفسها بس.</li>
+        <li>الملفات المحمية بكلمة سر مش بتتفتح.</li>
+        <li>مش موقّع رقميًا لسه، فـSmartScreen بينبّه أول مرة.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>ده زي تاب الـJPG في PdfSlim؟</h3>
+      <p>لأ. PdfSlim بيطلّع الصور المدمجة في الـPDF بس، فصفحة النص بتطلع فاضية. ده بيرسم الصفحة، فالنص والرسومات بيطلعوا كمان.</p>
+      <h3>الصور بتطلع بمقاس إيه؟</h3>
+      <p>على حسب الـDPI. صفحة A4 بـ150 DPI بتطلع 1240x1754 بكسل، وبـ300 DPI بتطلع 2480x3508.</p>
+      <h3>ليه الـexe أكبر من باقي البرامج؟</h3>
+      <p>لأنه متجمّع مسبقًا وجواه الـ.NET runtime، وبيستخدم محرّك الـPDF اللي ويندوز فيه أصلًا. مفيش حاجة بتتفك أول مرة ومفيش حاجة تانية بتتثبت.</p>
+      <h3>حجم التحميل؟</h3>
+      <p>الـexe بـ5,108,224 بايت.</p>
+      <h3>ويندوز بيقول "Windows protected your PC"</h3>
+      <p>ده SmartScreen: ملف الـexe اللي على الصفحة دي مش موقّع رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من tools-library.pages.dev نفسه، الصفحة دي مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة فوق. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
+    <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً. توقيع متجر مايكروسوفت بيخص حزمة MSIX اللي بتتثبت من المتجر، وبيغطي الحزمة دي بس، مش الـexe اللي بيتنزّل من الصفحة دي.</p>
+    </div>
+
+    <h2>بيانات الملف</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><b>PdfToImages.exe</b> &middot; إصدار 1.0 &middot; 5,108,224 بايت &middot; ويندوز 64 بت</p>
+      <p style="margin:0" class="meta">SHA-256 لـPdfToImages.exe<br><code>5bf8b3abeb0bac63e9edf21993c9748cdf19a1709cc7011aa5a649fbcb3d155a</code></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">PdfToImages 1.0 &middot; <a href="../privacy">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">PdfToImages 1.0 &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('pdftoimages-lang', ar ? 'ar' : 'en'); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('pdftoimages-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+<script src="../assets/adslot.js?v=26"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
