@@ -18,6 +18,8 @@ namespace VideoSqueeze
         public static Guid MFMediaType_Audio = new Guid("73647561-0000-0010-8000-00AA00389B71");
         public static Guid MFVideoFormat_NV12 = new Guid("3231564e-0000-0010-8000-00AA00389b71");
         public static Guid MFVideoFormat_H264 = new Guid("34363248-0000-0010-8000-00AA00389b71");
+        public static Guid MF_TRANSCODE_CONTAINERTYPE = new Guid("150ff23f-4abc-478b-ac4f-e1916fba1cca");
+        public static Guid MFTranscodeContainerType_MPEG4 = new Guid("dc6cd05d-b9d0-40ef-bd35-fa622c1ab28a");
         public static Guid MF_SOURCE_READER_ENABLE_VIDEO_PROCESSING = new Guid("fb394f3d-ccf1-42ee-bbb3-f9b845d5681d");
 
         public const int FIRST_VIDEO_STREAM = unchecked((int)0xFFFFFFFC);
