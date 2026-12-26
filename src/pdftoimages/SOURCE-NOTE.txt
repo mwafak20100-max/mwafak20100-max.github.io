@@ -1,0 +1,7 @@
+Source published for build transparency only.
+
+This folder holds the source of PdfToImages so that the .exe served on this site
+can be built and checked by anyone, including by the workflow in this repository.
+
+No licence is granted. Being able to read this code does not give you permission
+to copy, reuse, modify or redistribute it.
