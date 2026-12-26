@@ -85,7 +85,8 @@ html[dir="rtl"] .artop{display:none}
    "description": "VideoSqueeze is a free portable Windows tool that makes a video file smaller: pick 1080p, 720p, 480p or 360p and how much smaller you want, and it shows the size before and after. No upload, no install, no account.",
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "Windows 10, Windows 11",
-   "fileSize": "1843988",
+   "fileSize": "1502208",
+   "downloadUrl": "https://tools-library.pages.dev/videosqueeze/VideoSqueeze.exe",
    "softwareVersion": "1.0",
    "datePublished": "2026-12-14",
    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -154,19 +155,20 @@ html[dir="rtl"] .artop{display:none}
     <p class="lead">One small .exe with the encoder inside it. Add a video, pick a resolution and how much smaller you want, press Compress. Every row shows the size before and after and the percentage saved.</p>
 
     <div class="cta">
+      <a class="btn" href="VideoSqueeze.exe" download>Download VideoSqueeze 1.0</a>
       <a class="btn alt" href="README.txt">Read the README</a>
     </div>
-    <p class="meta"><b>Download paused.</b> The Windows build is being repaired and will be back once it is verified.</p>
+    <p class="meta"><b>1,502,208 bytes</b> &middot; Windows 10 / 11 &middot; 64-bit &middot; no install, no account</p>
 
     <h2>What it does</h2>
     <div class="card">
       <ul>
-        <li>Add one video or a whole folder. MP4, MOV, MKV, AVI, WEBM, M4V, TS and FLV are read.</li>
-        <li>Resolution: keep it, or 1080p, 720p, 480p, 360p.</li>
-        <li>How much smaller: about half (50%), two thirds (66%), a third (33%), a quarter (25%).</li>
-        <li>Every row shows the result: <code>854x480  1.1 -> 0.3 MB  -74%</code>.</li>
-        <li>The length stays the same and the sound stays in sync: the audio is re-encoded to AAC and muxed with the video.</li>
-        <li>Results land next to the original with <code>_small</code> added, or in a folder you pick.</li>
+        <li>Add one video. It reads MP4, M4V, MOV, AVI and WMV: the video files Windows itself opens. MKV, WEBM and FLV are not opened.</li>
+        <li>Max height: type 1080, 720, 480 or 360, or 0 to keep the height it has.</li>
+        <li>How much smaller: type 50 for about half, 33 for a third, 25 for a quarter. The encoder aims at that share of the original bitrate.</li>
+        <li>The status line shows the result: <code>clip_small.mp4  |  1.1 MB -> 0.3 MB</code>.</li>
+        <li>The length stays the same and the sound is copied across from the original, so it stays in sync.</li>
+        <li>The result lands next to the original with <code>_small</code> added.</li>
         <li>H.264 in MP4, which every phone, TV and player opens.</li>
       </ul>
     </div>
