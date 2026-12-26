@@ -35,6 +35,7 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add -f build-log.txt
             git commit -m "Add videogif build log from the runner"
+            git pull --rebase
             git push
             throw "publish failed with $code"
           }
@@ -62,7 +63,7 @@ jobs:
           "gif header: $head"
           if ($head -ne "GIF89a") { throw "not a GIF" }
           if ($code -ne 0) {
-            if (Test-Path videogif-error.txt) { git add -f videogif-error.txt ; git commit -m "Add videogif error from the runner" ; git push }
+            if (Test-Path videogif-error.txt) { git add -f videogif-error.txt ; git commit -m "Add videogif error from the runner" ; git pull --rebase ; git push }
             throw "selftest failed"
           }
 
@@ -121,7 +122,7 @@ jobs:
           git config user.name "build bot"
           git config user.email "actions@users.noreply.github.com"
           git add -f videogif/VideoGif.exe videogif/build-info.txt
-          if (-not (git diff --cached --quiet)) { git commit -m "Publish VideoGif from the runner" ; git push }
+          if (-not (git diff --cached --quiet)) { git commit -m "Publish VideoGif from the runner" ; git pull --rebase ; git push }
 
       - name: Upload the test output
         if: always()
