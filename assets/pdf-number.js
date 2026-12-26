@@ -6,6 +6,13 @@
   var status = document.getElementById('status');
   var result = document.getElementById('result');
   var go = document.getElementById('go');
+  function notReady() {
+    status.textContent = t('The file is still loading. Give it a moment, then press again.',
+                           'الملف لسه بيتحمّل. استنى لحظة ودوس تاني.');
+  }
+  var goLabel = go.textContent;
+  var LOADING_LABEL = t('Loading the file…', 'بيحمّل الملف...');
+
   var whereSel = document.getElementById('where');
   var formatSel = document.getElementById('format');
   var startEl = document.getElementById('start');
@@ -40,6 +47,7 @@
     if (libMissing()) return;
     result.innerHTML = '';
     file = null; go.disabled = true;
+    go.textContent = LOADING_LABEL;
     f.arrayBuffer().then(function (buf) {
       var bytes = new Uint8Array(buf);
       if (!looksLikePdf(bytes)) {
@@ -52,6 +60,7 @@
         status.textContent = t(f.name + ' - ' + n + ' pages, ' + fmt(bytes.length) + '.',
                                f.name + ' - ' + n + ' صفحة، ' + fmt(bytes.length) + '.');
         go.disabled = false;
+        go.textContent = goLabel;
       }).catch(function (e) {
         var msg = String((e && e.message) || e);
         status.textContent = /encrypt|password/i.test(msg)
@@ -65,7 +74,7 @@
   }
 
   function run() {
-    if (!file) return;
+    if (!file) { notReady(); return; }
     if (libMissing()) return;
     var PDFDocument = PDFLib.PDFDocument;
     var StandardFonts = PDFLib.StandardFonts;

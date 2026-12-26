@@ -31,6 +31,10 @@
     return b && b.length > 4 && b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46;
   }
   function say(msg) { statusEl.textContent = msg; }
+  function notReady() {
+    say(t('The file is still loading. Give it a moment, then press again.',
+          'الملف لسه بيتحمّل. استنى لحظة ودوس تاني.'));
+  }
   function progress(p) {
     if (p === null) { bar.style.display = 'none'; barfill.style.width = '0'; return; }
     bar.style.display = 'block';
@@ -367,7 +371,11 @@
   }
 
   async function convert() {
-    if (!file || busy) return;
+    if (busy) return;
+    if (!file) {
+      say(t('Choose a PDF first, then press again.', 'اختار ملف PDF الأول وبعدين دوس تاني.'));
+      return;
+    }
     busy = true;
     btn.disabled = true;
     resultEl.innerHTML = '';

@@ -11,6 +11,13 @@
   var status = document.getElementById('status');
   var result = document.getElementById('result');
   var btn = document.getElementById('go');
+  function notReady() {
+    status.textContent = t('The file is still loading. Give it a moment, then press again.',
+                           'الملف لسه بيتحمّل. استنى لحظة ودوس تاني.');
+  }
+  var goLabel = btn.textContent;
+  var LOADING_LABEL = t('Loading the file…', 'بيحمّل الملف...');
+
   var resetBtn = document.getElementById('reset');
   var drop = document.getElementById('drop');
   var PDFLib = window.PDFLib || {};
@@ -163,7 +170,12 @@
   }
 
   function save() {
-    if (!file || !items.length) return;
+    if (!file) { notReady(); return; }
+    if (!items.length) {
+      status.textContent = t('No pages left in the list. Load the file again.',
+                             'مفيش صفحات باقية في اللستة. حمّل الملف تاني.');
+      return;
+    }
     var PDFDocument = PDFLib.PDFDocument;
     var degrees = PDFLib.degrees;
     btn.disabled = true;

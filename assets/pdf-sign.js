@@ -16,6 +16,13 @@
   var status = document.getElementById('status');
   var result = document.getElementById('result');
   var go = document.getElementById('go');
+  function notReady() {
+    status.textContent = t('The file is still loading. Give it a moment, then press again.',
+                           'الملف لسه بيتحمّل. استنى لحظة ودوس تاني.');
+  }
+  var goLabel = go.textContent;
+  var LOADING_LABEL = t('Loading the file…', 'بيحمّل الملف...');
+
   var prev = document.getElementById('prev');
   var next = document.getElementById('next');
   var pageInfo = document.getElementById('pageinfo');
@@ -198,6 +205,7 @@
     if (!f) return;
     result.innerHTML = '';
     file = null; pdfDoc = null; go.disabled = true;
+    go.textContent = LOADING_LABEL;
     f.arrayBuffer().then(function (buf) {
       var bytes = new Uint8Array(buf);
       if (!looksLikePdf(bytes)) {
@@ -208,10 +216,11 @@
       window.pdfjsLib.getDocument({ data: bytes.slice(0) }).promise.then(function (pdf) {
         pdfDoc = pdf;
         pageNum = 1;
-        go.disabled = false;
         return showPage(1).then(function () {
           status.textContent = t(f.name + ' - ' + pdf.numPages + ' pages, ' + fmt(bytes.length) + '.',
                                  f.name + ' - ' + pdf.numPages + ' صفحة، ' + fmt(bytes.length) + '.');
+          go.disabled = false;
+          go.textContent = goLabel;
         });
       }).catch(function (e) {
         var msg = String((e && e.message) || e);
@@ -235,7 +244,12 @@
   }
 
   function run() {
-    if (!file || !pdfDoc || !sigData || !vp) return;
+    if (!file || !pdfDoc || !vp) { notReady(); return; }
+    if (!sigData) {
+      status.textContent = t('Draw your signature first, or load a picture of it, then press again.',
+                             'ارسم توقيعك الأول، أو حمّل صورة ليه، وبعدين دوس تاني.');
+      return;
+    }
     go.disabled = true;
     result.innerHTML = '';
     status.textContent = t('Writing the signature...', 'بيحط التوقيع...');

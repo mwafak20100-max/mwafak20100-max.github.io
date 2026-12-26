@@ -8,6 +8,13 @@
   var format = document.getElementById('format');
   var dpi = document.getElementById('dpi');
   var btn = document.getElementById('go');
+  function notReady() {
+    status.textContent = t('The file is still loading. Give it a moment, then press again.',
+                           'الملف لسه بيتحمّل. استنى لحظة ودوس تاني.');
+  }
+  var goLabel = btn.textContent;
+  var LOADING_LABEL = t('Loading the file…', 'بيحمّل الملف...');
+
   var drop = document.getElementById('drop');
 
   if (window.pdfjsLib) {
@@ -44,6 +51,7 @@
         info.textContent = t(f.name + ' - ' + doc.numPages + ' pages.', f.name + ' - ' + doc.numPages + ' صفحة.');
         status.textContent = t('Ready. Pick a format and a size, then press Convert.', 'جاهز. اختار الصيغة والمقاس وبعدين دوس Convert.');
         btn.disabled = false;
+        btn.textContent = goLabel;
       }).catch(function (e) {
         info.textContent = '';
         btn.disabled = true;
@@ -59,7 +67,7 @@
   }
 
   function render() {
-    if (!file) return;
+    if (!file) { notReady(); return; }
     var scale = parseInt(dpi.value, 10) / 72;
     var type = format.value === 'jpg' ? 'image/jpeg' : 'image/png';
     var ext = format.value === 'jpg' ? 'jpg' : 'png';
