@@ -1,0 +1,179 @@
+name: build audioshift
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/audioshift/**"
+      - ".github/workflows/build-audioshift.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-audioshift
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Publish (NativeAOT)
+        shell: pwsh
+        run: |
+          dotnet publish src/audioshift/AudioShift.csproj -c Release -r win-x64 -o out 2>&1 | Tee-Object -FilePath build-log.txt
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            New-Item -ItemType Directory -Path logs -Force | Out-Null
+            Copy-Item build-log.txt logs/audioshift-build-log.txt -Force
+            git config user.name "build bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add -f logs/audioshift-build-log.txt
+            if (-not (git diff --cached --quiet)) { git commit -m "Add audioshift build log from the runner"; git pull --rebase; git push }
+            throw "publish failed with $code"
+          }
+          Get-Item out/AudioShift.exe | Select-Object Name, Length | Format-List
+
+      - name: Make a test tone
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path testmedia -Force | Out-Null
+          $sr = 44100
+          $n = $sr * 3
+          $ms = New-Object System.IO.MemoryStream
+          $bw = New-Object System.IO.BinaryWriter($ms)
+          $bw.Write([byte[]][char[]]'RIFF')
+          $bw.Write([int](36 + $n * 4))
+          $bw.Write([byte[]][char[]]'WAVE')
+          $bw.Write([byte[]][char[]]'fmt ')
+          $bw.Write([int]16)
+          $bw.Write([int16]1)
+          $bw.Write([int16]2)
+          $bw.Write([int]$sr)
+          $bw.Write([int]($sr * 4))
+          $bw.Write([int16]4)
+          $bw.Write([int16]16)
+          $bw.Write([byte[]][char[]]'data')
+          $bw.Write([int]($n * 4))
+          for ($i = 0; $i -lt $n; $i++) {
+            $v = [int16](8000 * [math]::Sin(2 * [math]::PI * 440 * $i / $sr))
+            $bw.Write($v)
+            $bw.Write($v)
+          }
+          $bw.Flush()
+          [System.IO.File]::WriteAllBytes((Join-Path $PWD "testmedia/tone.wav"), $ms.ToArray())
+          Get-Item testmedia/tone.wav | Select-Object Name, Length | Format-List
+
+      - name: Self test on a real tone
+        shell: pwsh
+        run: |
+          $t = Join-Path $PWD "testmedia/tone.wav"
+          $p = Start-Process -FilePath .\out\AudioShift.exe -ArgumentList "--selftest","$t" -Wait -PassThru
+          $code = $p.ExitCode
+          "selftest exit: $code"
+          $need = @("testmedia/selftest-192.mp3","testmedia/selftest-320.mp3","testmedia/selftest-from-mp3.mp3","testmedia/selftest-out.wav")
+          $missing = @()
+          foreach ($f in $need) {
+            if (Test-Path $f) { Get-Item $f | Select-Object Name, Length | Format-List } else { $missing += $f }
+          }
+          if ($code -ne 0 -or $missing.Count -gt 0) {
+            New-Item -ItemType Directory -Path logs -Force | Out-Null
+            if (Test-Path as-selftest.txt) { Copy-Item as-selftest.txt logs/audioshift-selftest.txt -Force }
+            if (Test-Path as-error.txt) { Copy-Item as-error.txt logs/audioshift-error.txt -Force }
+            git config user.name "build bot"
+            git config user.email "actions@users.noreply.github.com"
+            if (Test-Path logs/audioshift-selftest.txt) { git add -f logs/audioshift-selftest.txt }
+            if (Test-Path logs/audioshift-error.txt) { git add -f logs/audioshift-error.txt }
+            if (-not (git diff --cached --quiet)) { git commit -m "Add audioshift selftest output from the runner"; git pull --rebase; git push }
+            throw "selftest failed (exit $code), missing: $($missing -join ', ')"
+          }
+
+      - name: Prove the window appears
+        shell: pwsh
+        run: |
+          $t = Join-Path $PWD "testmedia/tone.wav"
+          $p = Start-Process -FilePath .\out\AudioShift.exe -ArgumentList "$t" -PassThru
+          $deadline = (Get-Date).AddSeconds(40)
+          while (-not $p.HasExited -and $p.MainWindowHandle -eq 0 -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 400; $p.Refresh() }
+          if ($p.HasExited) { "window: none, exited $($p.ExitCode)" | Set-Content window-report.txt; throw "exited before showing a window" }
+          Start-Sleep -Seconds 2
+          $p.Refresh()
+          "window title: $($p.MainWindowTitle)" | Set-Content window-report.txt
+          Add-Type -AssemblyName System.Drawing
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class W { [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            public struct RECT { public int Left, Top, Right, Bottom; } }
+          "@
+          $r = New-Object W+RECT
+          [void][W]::GetWindowRect($p.MainWindowHandle, [ref]$r)
+          $w = $r.Right - $r.Left
+          $h = $r.Bottom - $r.Top
+          "window size: $w x $h" | Add-Content window-report.txt
+          if ($w -lt 100 -or $h -lt 100) { Stop-Process -Id $p.Id -Force; throw "window too small to be real" }
+          $bmp = New-Object System.Drawing.Bitmap $w, $h
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
+          $bmp.Save("$PWD\window.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          $g.Dispose()
+          $bmp.Dispose()
+          Stop-Process -Id $p.Id -Force
+          "window.png written" | Add-Content window-report.txt
+          Get-Content window-report.txt
+
+      - name: Keep the window proof
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path logs -Force | Out-Null
+          if (Test-Path window.png) { Copy-Item window.png logs/window-audioshift.png -Force }
+          if (Test-Path window-report.txt) { Copy-Item window-report.txt logs/window-audioshift.txt -Force }
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          if (Test-Path logs/window-audioshift.png) { git add -f logs/window-audioshift.png }
+          if (Test-Path logs/window-audioshift.txt) { git add -f logs/window-audioshift.txt }
+          if (-not (git diff --cached --quiet)) { git commit -m "Add the audioshift window proof from the runner"; git pull --rebase; git push }
+
+      - name: Publish the exe into the site folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path audioshift -Force | Out-Null
+          Copy-Item out\AudioShift.exe audioshift\AudioShift.exe -Force
+          $bytes = (Get-Item audioshift\AudioShift.exe).Length
+          $sha = (Get-FileHash audioshift\AudioShift.exe -Algorithm SHA256).Hash.ToLower()
+          @(
+            "file: AudioShift.exe",
+            "bytes: $bytes",
+            "sha256: $sha",
+            "built: $(Get-Date -Format o)",
+            "built by: workflow run $env:GITHUB_RUN_ID",
+            ""
+          ) | Set-Content audioshift\build-info.txt
+          Get-Content audioshift\build-info.txt
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f audioshift/AudioShift.exe audioshift/build-info.txt
+          if (-not (git diff --cached --quiet)) { git commit -m "Publish AudioShift from the runner"; git pull --rebase; git push }
+
+      - name: Upload the test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audioshift-test-output
+          path: |
+            testmedia/selftest-192.mp3
+            testmedia/selftest-320.mp3
+            testmedia/selftest-from-mp3.mp3
+            testmedia/selftest-out.wav
+            window.png
+            window-report.txt
+            as-selftest.txt
+            as-error.txt

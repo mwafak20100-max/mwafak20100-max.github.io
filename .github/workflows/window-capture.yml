@@ -1,0 +1,76 @@
+name: capture the real window
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/window-capture.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: window-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Capture the window of each shipped program
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class W { [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            public struct RECT { public int Left, Top, Right, Bottom; } }
+          "@
+          New-Item -ItemType Directory -Path logs -Force | Out-Null
+          $list = @(
+            @{ exe = "pdftoimages/PdfToImages.exe";    out = "logs/window-pdftoimages.png" },
+            @{ exe = "videogif/VideoGif.exe";         out = "logs/window-videogif.png" },
+            @{ exe = "videosqueeze/VideoSqueeze.exe"; out = "logs/window-videosqueeze.png" }
+          )
+          foreach ($item in $list) {
+            $p = Start-Process -FilePath $item.exe -PassThru
+            $deadline = (Get-Date).AddSeconds(40)
+            while (-not $p.HasExited -and $p.MainWindowHandle -eq 0 -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 400; $p.Refresh() }
+            if ($p.HasExited) { "$($item.exe): exited before showing a window, code $($p.ExitCode)" | Write-Host; continue }
+            Start-Sleep -Seconds 2
+            $p.Refresh()
+            $r = New-Object W+RECT
+            [void][W]::GetWindowRect($p.MainWindowHandle, [ref]$r)
+            $w = $r.Right - $r.Left
+            $h = $r.Bottom - $r.Top
+            if ($w -lt 100 -or $h -lt 100) { "$($item.exe): window too small ($w x $h)" | Write-Host; Stop-Process -Id $p.Id -Force; continue }
+            $bmp = New-Object System.Drawing.Bitmap $w, $h
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
+            $bmp.Save((Join-Path $PWD $item.out), [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose()
+            $bmp.Dispose()
+            "$($item.exe): window $w x $h, saved $($item.out)" | Write-Host
+            Stop-Process -Id $p.Id -Force
+            Start-Sleep -Seconds 1
+          }
+
+      - name: Commit the captures
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f logs/window-pdftoimages.png logs/window-videogif.png logs/window-videosqueeze.png
+          if (-not (git diff --cached --quiet)) { git commit -m "Capture the real window of the rebuilt programs"; git pull --rebase; git push }
+
+      - name: Upload the captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: window-captures
+          path: logs/window-*.png
