@@ -1,0 +1,76 @@
+name: build videogif
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/videogif/**"
+      - ".github/workflows/build-videogif.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-videogif
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Publish (single file, self contained)
+        shell: pwsh
+        run: |
+          dotnet publish src/videogif/VideoGif.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=none -o out
+          Get-Item out/VideoGif.exe | Select-Object Name, Length | Format-List
+
+      - name: Make a test clip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path testmedia -Force | Out-Null
+          $ff = Get-Command ffmpeg -ErrorAction SilentlyContinue
+          if (-not $ff) { throw "ffmpeg is not on this runner" }
+          & ffmpeg -hide_banner -loglevel error -f lavfi -i "testsrc=size=320x240:rate=12:duration=2" -c:v libx264 -pix_fmt yuv420p -preset veryfast -crf 32 -movflags +faststart -y testmedia/sample.mp4
+          if (-not (Test-Path testmedia/sample.mp4)) { throw "ffmpeg produced no clip" }
+          Get-Item testmedia/sample.mp4 | Select-Object Name, Length | Format-List
+
+      - name: Self test on a real video
+        shell: pwsh
+        run: |
+          $v = Join-Path $PWD "testmedia/sample.mp4"
+          if (-not (Test-Path $v)) { throw "test clip missing" }
+          & .\out\VideoGif.exe --selftest $v
+          "selftest exit: $LASTEXITCODE"
+          $g = Join-Path $PWD "testmedia/selftest.gif"
+          if (-not (Test-Path $g)) { throw "no gif produced" }
+          Get-Item $g | Select-Object Name, Length | Format-List
+          $bytes = [IO.File]::ReadAllBytes($g)
+          $head = [Text.Encoding]::ASCII.GetString($bytes[0..5])
+          "gif header: $head"
+          if ($head -ne "GIF89a") { throw "not a GIF" }
+          if ($LASTEXITCODE -ne 0) { throw "selftest failed" }
+
+      - name: Convert with explicit settings
+        shell: pwsh
+        run: |
+          $v = Join-Path $PWD "testmedia/sample.mp4"
+          & .\out\VideoGif.exe --convert $v "0" "2" 480 12 (Join-Path $PWD "testmedia/out480.gif")
+          "convert exit: $LASTEXITCODE"
+          if ($LASTEXITCODE -ne 0) { throw "convert failed" }
+          Get-Item testmedia/out480.gif | Select-Object Name, Length | Format-List
+
+      - name: Upload the test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videogif-test-output
+          path: |
+            testmedia/selftest.gif
+            testmedia/out480.gif
