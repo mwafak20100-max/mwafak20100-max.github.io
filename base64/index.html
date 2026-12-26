@@ -50,6 +50,8 @@
 .card2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .card2 a.t{font-weight:700;color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.35}
 .card2 .d{font-size:14.5px;line-height:1.6;color:#374151}
+.chip{display:inline-block;border:1px solid #d7dbe3;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;background:#fbfcfe;color:#1f2328;margin:0 0 6px}
+.chip:hover{background:#eef4ff;border-color:#9db9f0}
 </style></head>
 <body><div class="wrap">
 <header><div class="brand"><img src="/assets/img/icon-64-v2.png" alt="">Tools Library</div><a class="langbtn" href="/#tools">All tools</a></header>
@@ -60,7 +62,7 @@
 
     <img class="shot" src="/assets/img/tools/base64-en.png" alt="Base64 encoder turning a line of text into Base64 in the browser, with the encoded result and a 48 character count" width="900" height="350" loading="lazy" style="max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:12px;margin:2px 0 22px">
 
-<div class="tool2" dir="ltr">
+<div class="calc" dir="ltr">
   <label style="display:block;font-weight:600;font-size:14.5px">Text
     <textarea id="src" placeholder="Plain text or Base64, depending on the button you press."></textarea>
   </label>
@@ -80,7 +82,7 @@
       <input type="file" id="file" style="display:none">
     </label>
   </p>
-  <div class="out2" id="out" aria-live="polite"><span class="small">Text stays in this page. Files are read locally and never uploaded.</span></div>
+  <div class="out" id="out" aria-live="polite"><span class="small">Text stays in this page. Files are read locally and never uploaded.</span></div>
 </div>
 <script>
 (function(){
