@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل PDF إلى صور JPG أو PNG مجانًا — من غير رفع</title>
+<meta name="description" content="حوّل ملف PDF لصور JPG أو PNG: كل صفحة تنزل صورة لوحدها، بمقاس وجودة تختارهم. التحويل بيحصل في متصفحك على جهازك، من غير رفع ومن غير تثبيت.">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+.row .name{flex:1;font-size:15px;word-break:break-all}
+.row .size{color:var(--muted);font-size:14px;white-space:nowrap}
+button.mini{border:1px solid var(--line);background:#f8fafc;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;line-height:1}
+button.mini:disabled{opacity:.35;cursor:default}
+#drop{border:2px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;background:#fbfcfe;margin:6px 0 10px}
+#drop.over{border-color:var(--brand);background:#eef4ff}
+#drop p{margin:0 0 10px;color:var(--muted)}
+.empty{color:var(--muted);margin:10px 0}
+button.btn{border:0;font:inherit;cursor:pointer}
+button.btn:disabled{opacity:.5;cursor:default}
+#result .btn{display:inline-block;margin-top:12px}
+html[dir="rtl"] .en-i{display:none}
+html:not([dir="rtl"]) .ar-i{display:none}
+.en-i,.ar-i{display:inline}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF to images in your browser, with no upload | Tools Library">
+<meta property="og:description" content="Turn every page of a PDF into a picture in your browser: pick PNG or JPG and the size, and each page comes out as its own image with its own download.">
+<meta property="og:url" content="https://tools-library.pages.dev/pdf-to-images/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/pdf-to-images.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF to images in your browser, with no upload | Tools Library">
+<meta name="twitter:description" content="Turn every page of a PDF into a picture in your browser: pick PNG or JPG and the size, and each page comes out as its own image with its own download. Nothing is uploaded.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/pdf-to-images.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://tools-library.pages.dev/pdf-to-images/#app",
+   "name": "PDF to images",
+   "url": "https://tools-library.pages.dev/pdf-to-images/",
+   "description": "Turn every page of a PDF into a picture in your browser: pick PNG or JPG and the size, and each page comes out as its own image with its own download. Nothing is uploaded.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "browserRequirements": "Needs JavaScript",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "featureList": ["Every page as an image", "PNG or JPG", "72, 150 or 300 DPI", "Runs on your device", "No upload"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tools-library.pages.dev/pdf-to-images/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Are my files uploaded?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The PDF is read and drawn on your device by the page itself. There is no server side and the tool has no network code."}},
+    {"@type": "Question", "name": "Which size should I pick?",
+     "acceptedAnswer": {"@type": "Answer", "text": "72 DPI is screen size, 150 is good for reading and printing small, and 300 is print quality with a bigger file."}},
+    {"@type": "Question", "name": "Is the text still text?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The page is drawn as a picture, so the text becomes part of the image and cannot be selected or searched in the picture."}},
+    {"@type": "Question", "name": "Can it open a password protected PDF?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. It says the file is encrypted and stops."}}
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/pdf-to-images/ar">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/pdf-to-images/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/pdf-to-images/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/pdf-to-images/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://tools-library.pages.dev/pdf-to-images/ar#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://tools-library.pages.dev/"},{"@type":"ListItem","position":2,"name":"الأدوات","item":"https://tools-library.pages.dev/#tools"},{"@type":"ListItem","position":3,"name":"كل صفحة في الـPDF، صورة."}]}]}</script>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-64.png" alt="">
+    <span class="brand">PDF to images</span>
+    <a class="langbtn" href="/#tools" style="text-decoration:none;margin-inline-start:auto">كل الأدوات</a>
+    <a class="langbtn" href="/pdf-to-images/" hreflang="en" lang="en" style="margin-inline-start:0">English</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/services/">الخدمات</a>
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#tools">الأدوات</a> / <span>كل صفحة في الـPDF، صورة.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">حوّل كل صفحة PDF لصورة، على جهازك انت.</p>
+    <p class="t2">PNG أو JPG، بمقاس تختاره، وكل صفحة تنزل صورة لوحدها — من غير رفع ولا حساب.</p>
+  </div>
+
+  <div class="card" id="tool">
+    <div id="drop">
+      <p><b><span class="en-i">Drop a PDF here</span><span class="ar-i">اسحب ملف PDF هنا</span></b>
+         <span class="en-i">or choose it below.</span><span class="ar-i">أو اختاره من الزرار.</span></p>
+      <label class="btn" style="display:inline-block;cursor:pointer">
+        <span class="en-i">Choose a PDF file</span><span class="ar-i">اختار ملف PDF</span>
+        <input type="file" id="file" accept="application/pdf,.pdf" style="display:none">
+      </label>
+    </div>
+
+    <p class="meta" id="info" style="margin:8px 0"></p>
+
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-top:6px">
+      <label class="f" style="display:block">
+        <span class="en-i">Format</span><span class="ar-i">الصيغة</span>
+        <select id="format" style="display:block;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit;min-width:150px">
+          <option value="png">PNG</option>
+          <option value="jpg">JPG</option>
+        </select>
+      </label>
+      <label class="f" style="display:block">
+        <span class="en-i">Size</span><span class="ar-i">المقاس</span>
+        <select id="dpi" style="display:block;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font:inherit;min-width:200px">
+          <option value="72">72 DPI - screen</option>
+          <option value="150" selected>150 DPI - reading</option>
+          <option value="300">300 DPI - print</option>
+        </select>
+      </label>
+    </div>
+
+    <div style="margin-top:16px">
+      <button class="btn" id="go" type="button" disabled>
+        <span class="en-i">Convert every page</span><span class="ar-i">حوّل كل الصفحات</span>
+      </button>
+    </div>
+
+    <p class="meta" id="status" style="margin-top:14px">Choose a PDF to begin.</p>
+    <div id="result"></div>
+  </div>
+
+  
+
+  <main>
+    <h1>حوّل PDF إلى صور JPG، صفحة صفحة.</h1>
+    <p class="lead">اختار ملف، اختار PNG أو JPG والمقاس، وكل صفحة تنزل صورة لوحدها بلينك تحميل. الصفحة بترسم الـPDF على جهازك: مفيش رفع ومفيش حاجة تتثبت.</p>
+
+    <img class="shot" src="/assets/img/tools/pdf-to-images-ar.png" alt="تحويل صفحتين PDF إلى PNG بمقاس 150 DPI مع تنزيل لكل صفحة" width="900" height="670" loading="lazy" style="max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:12px;margin:2px 0 22px">
+
+    <h2>بيشتغل إزاي</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حط ملف الـPDF.</b> السطر اللي تحت الصندوق بيقول كام صفحة.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>اختار الصيغة والمقاس.</b> 150 DPI وسط كويس، و300 DPI لو هتطبع.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>دوس حوّل.</b> بيظهر لينك تحميل لكل صفحة، مع مقاسها بالبكسل وحجمها.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>اتأكد من العدد.</b> السطر اللي تحت الزرار بيقول كام صفحة خلصت.</div></div>
+    </div>
+
+    <h2>بتطلع إيه</h2>
+    <div class="card">
+      <ul>
+        <li>صورة لكل صفحة، بترتيب المستند.</li>
+        <li>PNG للنص الحاد والسكرين شوت، وJPG لملفات أصغر وصور فوتوغرافية.</li>
+        <li>مقاس البكسل مكتوب جنب كل لينك تحميل.</li>
+        <li>النص بيبقى جزء من الصورة، فمش ينفع تحدده أو تبحث فيه جوه الصورة.</li>
+        <li>الملف الأصلي بيتقرا بس، ومش بيتغير.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>ملفاتي بتترفع؟</h3>
+      <p>لأ. الصفحة بتقرا وترسم الـPDF على جهازك.</p>
+      <h3>اختار أنهي مقاس؟</h3>
+      <p>72 DPI للشاشة، و150 للقراية، و300 للطبع. الأكبر أوضح وأثقل.</p>
+      <h3>بتفتح ملف محمي بكلمة سر؟</h3>
+      <p>لأ. بتقولك الملف مشفّر وتقف.</p>
+      <h3>بتشتغل على الموبايل؟</h3>
+      <p>أيوه، في المتصفح على أندرويد وiOS. والمستند الطويل أحسن على كمبيوتر.</p>
+    </div>
+  <h2>أمثلة عملية</h2>
+  <div class="card">
+    <ul>
+      <li><b>فاتورة أو عقد PDF عايز تبعته على واتساب.</b> حوّله صور، وكل صفحة تتبعت لوحدها زي أي صورة على الموبايل.</li>
+      <li><b>سلايدات محاضرة عايز تحطها في عرض تاني.</b> نزّل الصفحات PNG وحطها في العرض زي ما هي، من غير ما تعيد كتابة حاجة.</li>
+      <li><b>صفحة واحدة من كتالوج عايز تقصها.</b> حوّل الصفحات، وبعدها افتح الصورة في أداة القص واقصص الجزء اللي محتاجه.</li>
+    </ul>
+  </div>
+    <div class="card tl-related"><p><b>أدوات قريبة</b></p><p><a href="/merge-pdf/ar">دمج PDF</a> · <a href="/split-pdf/ar">تقسيم PDF</a> · <a href="/compress-pdf/ar">ضغط PDF</a></p></div>
+</main>
+
+  <footer>
+    <div class="en">PDF to images &middot; <a href="../privacy">Privacy</a> &middot; The PDF never leaves your device.</div>
+    <div class="ar">PDF لصور &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الملف مش بيسيب جهازك.</div>
+  </footer>
+</div>
+
+<script src="../assets/vendor/pdfjs/pdf.min.js"></script>
+<script src="../assets/pdf-to-images.js?v=2"></script>
+
+</body>
+</html>
