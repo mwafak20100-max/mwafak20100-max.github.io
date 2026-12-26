@@ -62,7 +62,7 @@
 
     <img class="shot" src="/assets/img/tools/barcode-en.png" alt="Barcode generator making a CODE128 barcode for the value TOOLS-2026-0042, with the Download PNG and Download SVG buttons" width="900" height="384" loading="lazy" style="max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:12px;margin:2px 0 22px">
 
-<div class="tool2" dir="ltr">
+<div class="calc" dir="ltr">
   <div class="row">
     <label>Format
       <select id="fmt">
@@ -85,7 +85,7 @@
   </div>
   <button type="button" id="go">Make the barcode</button>
   <div class="bcid" id="box"><svg id="bc"></svg></div>
-  <div class="out2" id="out" aria-live="polite">Type a value and press the button.</div>
+  <div class="out" id="out" aria-live="polite">Type a value and press the button.</div>
   <p style="margin:12px 0 0">
     <button type="button" id="png" class="ghost" disabled>Download PNG</button>
     <button type="button" id="svg" class="ghost" disabled>Download SVG</button>
@@ -107,7 +107,7 @@
   };
   function draw(){
     var v=val.value.trim(), f=fmt.value;
-    out.className='out2';
+    out.className='out';
     if(!v){ out.innerHTML='<span class="err">Type a value first.</span>'; return; }
     try{
       JsBarcode(svg, v, {
