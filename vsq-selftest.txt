@@ -1,3 +1,0 @@
-video only: OK 31097 bytes from 25859 bytes
-with audio: OK 48157 bytes
-read back: FAILED cannot open the new file
