@@ -3,7 +3,7 @@
    another domain (the ad) is ever stored here. Network first, cache as the
    fallback, so a visitor with a connection always gets the current page. */
 var CACHE = 'prayer-times-v1';
-var SHELL = ['/prayer-times/', '/assets/style.css', '/assets/img/icon-64.png'];
+var SHELL = ['/prayer-times/', '/assets/style.css', '/assets/img/icon-64-v2.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

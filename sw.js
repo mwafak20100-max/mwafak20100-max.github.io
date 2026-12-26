@@ -6,7 +6,7 @@
  * so a returning visitor always gets the page the server has now.
  */
 const CACHE = "tools-library-offline-v2";
-const PRECACHE = ["/manifest.json", "/assets/img/pwa-192.png", "/assets/img/pwa-512.png"];
+const PRECACHE = ["/manifest.json", "/assets/img/pwa-192-v2.png", "/assets/img/pwa-512-v2.png"];
 
 const OFFLINE_HTML =
   "<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>" +

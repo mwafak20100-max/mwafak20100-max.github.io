@@ -6,7 +6,7 @@ var CORE = [
   '/quran/data/index.json',
   '/quran/fonts/amiri-quran.woff2',
   '/assets/style.css',
-  '/assets/img/icon-64.png'
+  '/assets/img/icon-64-v2.png'
 ];
 
 self.addEventListener('install', function (e) {

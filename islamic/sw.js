@@ -8,7 +8,7 @@ var FILES = [
   "/islamic/app.css?v=8", "/islamic/app.js?v=8", "/islamic/manifest.webmanifest",
   "/islamic/data/azkar.js?v=8", "/islamic/data/tasbih.js?v=8", "/islamic/data/names.js?v=8",
   "/islamic/data/duas.js?v=8", "/islamic/data/arbaeen.js?v=8",
-  "/islamic/audio/names-full.mp3", "/islamic/icons/icon-192.png", "/islamic/icons/icon-512.png", "/islamic/icons/icon-maskable-512.png"
+  "/islamic/audio/names-full.mp3", "/islamic/icons/icon-192-v2.png", "/islamic/icons/icon-512-v2.png", "/islamic/icons/icon-maskable-512.png"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(V).then(function (c) {

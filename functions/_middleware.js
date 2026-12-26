@@ -370,14 +370,14 @@ function shell(options) {
 ${options.description ? `<meta name="description" content="${esc(options.description)}">` : ""}
 ${options.canonical ? `<link rel="canonical" href="${esc(options.canonical)}">` : ""}
 <meta name="robots" content="${options.robots || "index,follow"}">
-<link rel="icon" href="/assets/img/icon-64.png">
+<link rel="icon" href="/assets/img/icon-64-v2.png">
 <link rel="stylesheet" href="/assets/style.css">
 ${options.head || ""}
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><img src="/assets/img/icon-64.png" alt="${lang === "ar" ? "مكتبة تولز" : "Tools Library"}">${lang === "ar" ? "مكتبة تولز" : "Tools Library"}</div>
+    <div class="brand"><img src="/assets/img/icon-64-v2.png" alt="${lang === "ar" ? "مكتبة تولز" : "Tools Library"}">${lang === "ar" ? "مكتبة تولز" : "Tools Library"}</div>
     ${options.langSwitch || ""}
   </header>
 ${options.body}
