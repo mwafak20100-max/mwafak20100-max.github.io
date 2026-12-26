@@ -40,14 +40,10 @@ jobs:
           }
           Get-Item out/VideoGif.exe | Select-Object Name, Length | Format-List
 
-      - name: Make a test clip
+      - name: Check the test clip
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Path testmedia -Force | Out-Null
-          $ff = Get-Command ffmpeg -ErrorAction SilentlyContinue
-          if (-not $ff) { throw "ffmpeg is not on this runner" }
-          & ffmpeg -hide_banner -loglevel error -f lavfi -i "testsrc=size=320x240:rate=12:duration=2" -c:v libx264 -pix_fmt yuv420p -preset veryfast -crf 32 -movflags +faststart -y testmedia/sample.mp4
-          if (-not (Test-Path testmedia/sample.mp4)) { throw "ffmpeg produced no clip" }
+          if (-not (Test-Path testmedia/sample.mp4)) { throw "test clip missing from the repo" }
           Get-Item testmedia/sample.mp4 | Select-Object Name, Length | Format-List
 
       - name: Self test on a real video
