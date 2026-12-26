@@ -172,7 +172,10 @@ namespace VideoSqueeze
                 hr = Mf.SetCurrentMediaType(reader, Mf.FIRST_VIDEO_STREAM, inVideo);
                 if (hr < 0) throw new Exception("This video cannot be decoded to NV12 (0x" + hr.ToString("X8") + ")");
 
-                hr = Mf.MFCreateSinkWriterFromURL(output, IntPtr.Zero, IntPtr.Zero, out writer);
+                IntPtr writerAttrs;
+                Mf.MFCreateAttributes(out writerAttrs, 1);
+                Mf.SetGuid(writerAttrs, ref Mf.MF_TRANSCODE_CONTAINERTYPE, ref Mf.MFTranscodeContainerType_MPEG4);
+                hr = Mf.MFCreateSinkWriterFromURL(output, IntPtr.Zero, writerAttrs, out writer);
                 if (hr < 0) throw new Exception("Cannot write the output file (0x" + hr.ToString("X8") + ")");
 
                 int targetBitrate = srcBitrate > 0 ? (int)(srcBitrate * (percent / 100.0)) : (int)(3000000 * (percent / 100.0));
