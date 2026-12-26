@@ -159,17 +159,18 @@ jobs:
               Start-Sleep -Seconds 1
               $size = Client-Size $handle
               $w = $size[0]; $h = $size[1]
-              if ($w -lt 240 -or $h -lt 180) {
-                [void]$log.Add("$slug SMALL ${w}x${h}")
+              if ($w -lt 120 -or $h -lt 80) {
+                [void]$log.Add("$slug TINY ${w}x${h}")
                 continue
               }
+              if ($w -lt 240 -or $h -lt 180) { [void]$log.Add("$slug compact ${w}x${h} (accepted)") }
 
               # capture the whole window: a bitmap sized to the client rect clips the bottom of the app
               $wr = New-Object Win+RECT
               [void][Win]::GetWindowRect($handle, [ref]$wr)
               $ww = $wr.Right - $wr.Left
               $wh = $wr.Bottom - $wr.Top
-              if ($ww -lt 240 -or $wh -lt 180) { $ww = $w; $wh = $h }
+              if ($ww -lt 120 -or $wh -lt 80) { $ww = $w; $wh = $h }
               $pt = New-Object Win+POINT
               $pt.X = $wr.Left; $pt.Y = $wr.Top
 
