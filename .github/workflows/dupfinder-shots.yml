@@ -81,23 +81,31 @@ jobs:
             Start-Sleep -Milliseconds 400
           }
           $folder = (Resolve-Path testdata).Path
-          $p = Start-Process -FilePath 'dupfinder\DupFinder.exe' -PassThru
-          Start-Sleep -Seconds 6
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class W {
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
+          }
+          "@
+          # hand the folder straight to the app in case it takes a path argument
+          $p = Start-Process -FilePath 'dupfinder\DupFinder.exe' -ArgumentList $folder -PassThru
+          Start-Sleep -Seconds 7
+          $p.Refresh()
+          $h = $p.MainWindowHandle
+          Write-Host "handle=$h title=$($p.MainWindowTitle)"
+          if ($h -ne [IntPtr]::Zero) {
+            [W]::ShowWindow($h, 9) | Out-Null
+            [W]::SetForegroundWindow($h) | Out-Null
+          }
+          Start-Sleep -Seconds 2
           Shot '01-start'
-          # The Folder field is set by the picker, so drive the picker: Choose folder, type the path, Enter, then Start scan
-          ClickAt 818 108
-          Start-Sleep -Seconds 3
-          Shot '02-picker'
-          [System.Windows.Forms.SendKeys]::SendWait($folder)
-          Start-Sleep -Milliseconds 800
-          [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
-          Start-Sleep -Seconds 3
-          Shot '03-folder'
           ClickAt 937 108
-          Start-Sleep -Seconds 14
-          Shot '04-scan'
+          Start-Sleep -Seconds 15
+          Shot '02-scan'
           Start-Sleep -Seconds 5
-          Shot '05-after'
+          Shot '03-after'
           Get-Process DupFinder -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle
 
       - name: Upload the screenshots as an artifact
