@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T23:26:16Z",
+ "generated_at": "2026-12-26T10:54:36Z",
  "date": "2026-12-26",
  "timezone": "Africa/Cairo",
  "count": 7,
@@ -32,8 +32,8 @@
   {
    "league": "epl",
    "label": "البريميرليج",
-   "home": "Tottenham Hotspur",
-   "away": "AFC Bournemouth",
+   "home": "Fulham",
+   "away": "Brighton & Hove Albion",
    "kickoff_utc": "2026-12-26T15:00:00Z",
    "kickoff_local": "17:00",
    "status": "not_started",
@@ -44,8 +44,8 @@
   {
    "league": "epl",
    "label": "البريميرليج",
-   "home": "Fulham",
-   "away": "Brighton & Hove Albion",
+   "home": "Tottenham Hotspur",
+   "away": "AFC Bournemouth",
    "kickoff_utc": "2026-12-26T15:00:00Z",
    "kickoff_local": "17:00",
    "status": "not_started",
