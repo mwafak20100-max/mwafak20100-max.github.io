@@ -144,6 +144,8 @@ namespace VideoGif
 
     internal static class Native
     {
+        public const int COLOR_WINDOW = 5;
+
         public delegate IntPtr WndProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
@@ -218,7 +220,7 @@ namespace VideoGif
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr SendMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern bool SetWindowTextW(IntPtr hWnd, string text);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowTextW(IntPtr hWnd, char[] text, int max);
-        [DllImport("user32.dll")] public static extern IntPtr GetStockObject(int index);
+        [DllImport("gdi32.dll")] public static extern IntPtr GetStockObject(int index);
         [DllImport("user32.dll")] public static extern IntPtr LoadCursor(IntPtr instance, IntPtr cursor);
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr GetModuleHandle(string? name);
         [DllImport("comdlg32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern bool GetOpenFileName(ref OPENFILENAME ofn);
