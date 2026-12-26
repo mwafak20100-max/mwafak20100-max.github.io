@@ -83,13 +83,24 @@ jobs:
           Shot '04-after'
           Get-Process DupFinder -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle
 
-      - name: Commit the screenshots
+      - name: Upload the screenshots as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dupfinder-shots
+          path: shots
+          if-no-files-found: warn
+
+      - name: Also put the screenshots on a branch
+        if: always()
+        continue-on-error: true
         shell: bash
         run: |
           set -e
           ls -l shots || true
           git config user.name 'tools-library-bot'
           git config user.email 'bot@users.noreply.github.com'
+          git checkout -B shots/dupfinder
           git add shots
           git commit -m 'DupFinder: screenshots from a real Windows run' || echo 'nothing to commit'
-          git push
+          git push -u origin shots/dupfinder --force
