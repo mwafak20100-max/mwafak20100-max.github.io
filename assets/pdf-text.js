@@ -80,6 +80,12 @@
       status.textContent = t(f.name + ' - ' + fmt(bytes.length) + '. Press the button to read the text.',
                              f.name + ' - ' + fmt(bytes.length) + '. دوس الزرار عشان يقرا النص.');
       btn.disabled = false;
+      if (!window.pdfjsLib) {
+        console.error('pdf-text: pdfjsLib is missing (the PDF engine script did not load)');
+        status.textContent = t('The PDF reader did not load on this page. Reload the page and try again.',
+                               'قارئ الـPDF ماحملش على الصفحة دي. اعمل تحديث للصفحة وجرب تاني.');
+        return;
+      }
       window.pdfjsLib.getDocument({ data: bytes.slice(0) }).promise.then(function (pdf) {
         file.pages = pdf.numPages;
         status.textContent = t(f.name + ' - ' + pdf.numPages + ' pages. Press the button to read the text.',
@@ -90,10 +96,13 @@
         status.textContent = /password/i.test(msg)
           ? t('That PDF is locked with a password, so its text cannot be read here.',
               'الملف مقفول بكلمة سر، فمش ممكن نقرا النص بتاعه هنا.')
-          : t('Could not read that file: ' + msg, 'مقدرتش أقرا الملف: ' + msg);
+          : t('That PDF could not be opened: ' + msg, 'الملف ده مش مقروء كـPDF: ' + msg);
+        if (!/password/i.test(msg)) { console.error('pdf-text: getDocument failed', f.name, e); }
       });
-    }).catch(function () {
-      status.textContent = t('Could not read "' + f.name + '".', 'مقدرتش اقرا "' + f.name + '".');
+    }).catch(function (e) {
+      console.error('pdf-text: the browser could not open the file', f.name, e);
+      status.textContent = t('The browser could not open "' + f.name + '". Pick the file again, or save it to your device and choose it from there.',
+                             'المتصفح مقدرش يفتح "' + f.name + '". اختار الملف تاني، أو نزّله على جهازك واختاره من هناك.');
     });
   }
 
@@ -160,8 +169,9 @@
       });
     }).catch(function (e) {
       btn.disabled = false;
-      status.textContent = t('Could not read the text: ' + ((e && e.message) || e),
-                             'مقدرتش اقرا النص: ' + ((e && e.message) || e));
+      console.error('pdf-text: the PDF opened but its text could not be extracted', file && file.name, e);
+      status.textContent = t('The PDF opened, but its text could not be extracted: ' + ((e && e.message) || e),
+                             'الملف اتفتح، بس النص بتاعه مقدرناش نستخرجه: ' + ((e && e.message) || e));
     });
   }
 
