@@ -60,7 +60,10 @@ jobs:
           $head = [Text.Encoding]::ASCII.GetString($bytes[0..5])
           "gif header: $head"
           if ($head -ne "GIF89a") { throw "not a GIF" }
-          if ($LASTEXITCODE -ne 0) { throw "selftest failed" }
+          if ($LASTEXITCODE -ne 0) {
+            if (Test-Path videogif-error.txt) { git add -f videogif-error.txt ; git commit -m "Add videogif error from the runner" ; git push }
+            throw "selftest failed"
+          }
 
       - name: Convert with explicit settings
         shell: pwsh
