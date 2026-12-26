@@ -1,0 +1,10 @@
+The source in this folder is published for build transparency only: so anyone
+can see how the program is built and check that the shipped .exe matches it.
+
+It is not offered under an open-source licence and it is not described as open
+source anywhere. Copyright stays with the author.
+
+Build: GitHub Actions, workflow .github/workflows/build-videosqueeze.yml, on a
+Windows runner, compiled ahead of time. The program uses the video codecs that
+ship with Windows (Media Foundation) for both reading and writing, so there is
+no separate encoder to unpack.
