@@ -118,6 +118,7 @@ namespace AudioShift
                 _hStatus = Native.CreateWindowEx(0, "STATIC", "No files chosen yet. Add them, or drop a folder on this window.", 0x50000000, 16, 378, 680, 80, _hwnd, (IntPtr)ID_STATUS, Native.GetModuleHandle(null), IntPtr.Zero);
                 Native.SendMessage(_hStatus, 0x0030, (IntPtr)Native.GetStockObject(17), IntPtr.Zero);
                 RefreshList();
+                if (_files.Count > 0) SetStatus(_files.Count + " file(s) ready. Press Convert.");
                 return IntPtr.Zero;
             }
             if (msg == 0x0111)
