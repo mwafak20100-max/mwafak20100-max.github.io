@@ -84,10 +84,28 @@ jobs:
           $diag = @()
           Add-Type @"
           using System;
+          using System.Text;
           using System.Runtime.InteropServices;
           public class W {
             [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
             [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
+            [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern IntPtr SendMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+            [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern bool EnumChildWindows(IntPtr h, EnumProc cb, IntPtr p);
+            [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+            [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern int GetClassName(IntPtr h, StringBuilder s, int n);
+            [DllImport("user32.dll")] public static extern int GetDlgCtrlID(IntPtr h);
+            public delegate bool EnumProc(IntPtr h, IntPtr p);
+            public static string FindButton(IntPtr parent, string text) {
+              string found = "";
+              EnumChildWindows(parent, delegate(IntPtr h, IntPtr p) {
+                var t = new StringBuilder(256); GetWindowText(h, t, 256);
+                var c = new StringBuilder(256); GetClassName(h, c, 256);
+                if (t.ToString() == text) found = h.ToString();
+                Console.WriteLine("child " + h + " class=" + c + " text=" + t + " id=" + GetDlgCtrlID(h));
+                return true;
+              }, IntPtr.Zero);
+              return found;
+            }
           }
           "@
           $p = Start-Process -FilePath 'dupfinder\DupFinder.exe' -ArgumentList $folder -PassThru
@@ -98,34 +116,29 @@ jobs:
           if ($h -ne [IntPtr]::Zero) { [W]::ShowWindow($h, 9) | Out-Null; [W]::SetForegroundWindow($h) | Out-Null }
           Start-Sleep -Seconds 2
           Shot '01-start'
-          Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-          $AE = [System.Windows.Automation.AutomationElement]
-          $root = $AE::RootElement
-          $nameCond = New-Object System.Windows.Automation.PropertyCondition($AE::NameProperty, 'DupFinder - duplicate file finder')
-          $win = $root.FindFirst([System.Windows.Automation.TreeScope]::Children, $nameCond)
-          $diag += "win=$($win -ne $null)"
-          if ($win) {
-            $btnCond = New-Object System.Windows.Automation.AndCondition(
-              (New-Object System.Windows.Automation.PropertyCondition($AE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)),
-              (New-Object System.Windows.Automation.PropertyCondition($AE::NameProperty, 'Start scan')))
-            $btn = $win.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $btnCond)
-            $diag += "btn=$($btn -ne $null)"
-            if ($btn) {
-              $r = $btn.Current.BoundingRectangle
-              $diag += "btnrect=$($r.X),$($r.Y),$($r.Width),$($r.Height)"
-              try {
-                $ip = $btn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
-                $ip.Invoke()
-                $diag += "invoked"
-              } catch { $diag += "invoke-failed: $_" }
-            }
-            # also try a coordinate click on the button centre
-            if ($btn) { ClickAt ([int]($r.X + $r.Width / 2)) ([int]($r.Y + $r.Height / 2)) }
+          $btn = [W]::FindButton($h, 'Start scan')
+          $diag += "btn=$btn"
+          if ($btn -ne '') {
+            $bh = [IntPtr][int64]$btn
+            [W]::SendMessage($bh, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
+            $diag += "bm_click sent"
           }
-          Start-Sleep -Seconds 15
-          Shot '02-scan'
-          Start-Sleep -Seconds 6
-          Shot '03-after'
+          Start-Sleep -Seconds 3
+          Shot '02-click'
+          # keyboard fallback: walk focus with TAB and press space on each stop
+          if ($btn -eq '') {
+            foreach ($i in 1..6) {
+              [System.Windows.Forms.SendKeys]::SendWait('{TAB}')
+              Start-Sleep -Milliseconds 400
+              [System.Windows.Forms.SendKeys]::SendWait(' ')
+              Start-Sleep -Seconds 2
+            }
+            Shot '03-tab'
+          }
+          Start-Sleep -Seconds 12
+          Shot '04-scan'
+          Start-Sleep -Seconds 5
+          Shot '05-after'
           $diag | Set-Content -Path shots/diag.txt
           $diag | Write-Host
           Get-Process DupFinder -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle
