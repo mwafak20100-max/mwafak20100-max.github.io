@@ -50,6 +50,12 @@
 .card2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .card2 a.t{font-weight:700;color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.35}
 .card2 .d{font-size:14.5px;line-height:1.6;color:#374151}
+.rows2{width:100%;border-collapse:collapse}
+.rows2 th{font-size:13.5px;color:#6b7280;font-weight:600;padding:0 4px 6px;text-align:right}
+.rows2 td{padding:4px 3px;vertical-align:middle}
+.rows2 input,.rows2 select{width:100%;padding:8px 10px;border:1px solid #d7dbe3;border-radius:8px;font:inherit;font-size:15px;background:#fbfcfe;color:#1f2328}
+.rows2 .cr{max-width:84px}
+.rows2 .rm{width:36px;padding:6px 0;font-size:18px;line-height:1}
 </style></head>
 <body><div class="wrap">
 <header><div class="brand"><img src="/assets/img/icon-64-v2.png" alt="">مكتبة تولز</div><a class="langbtn" href="/#tools">كل الأدوات</a></header>
@@ -59,7 +65,7 @@
 <p class="lead">اكتب المواد وساعاتها ودرجاتها، واعرف معدل الفصل والمعدل التراكمي على مقياس ٤.٠٠. الحساب كله في متصفحك.</p>
 <p style="margin:-6px 0 14px"><a href="/gpa-calculator/en">GPA calculator in English (4.00 scale)</a></p>
 
-<div class="tool2" dir="rtl">
+<div class="calc" dir="rtl">
   <p class="small" style="margin:0 0 10px">اكتب الساعات المعتمدة والدرجة لكل مادة. لو المادة من غير ساعات، سيب الخانة فاضية وهتتحسب بوزن ١.</p>
   <div class="tbl" style="margin:0 0 10px">
     <table class="rows2">
@@ -73,7 +79,7 @@
     <label>الساعات المتراكمة قبل كده<input type="number" id="pc" step="1" min="0" placeholder="60"></label>
   </div>
   <button type="button" id="go">احسب المعدل</button>
-  <div class="out2" id="out" aria-live="polite">املأ الساعات والدرجات واضغط الحساب.</div>
+  <div class="out" id="out" aria-live="polite">املأ الساعات والدرجات واضغط الحساب.</div>
 </div>
 <script>
 (function(){
