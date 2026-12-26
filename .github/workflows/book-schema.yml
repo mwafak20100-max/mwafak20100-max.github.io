@@ -51,25 +51,7 @@ jobs:
 
           print('schema image added:', n_img, '| schema url added:', n_url)
 
-          # --- IndexNow: submit every URL in the sitemaps ---
-          urls = []
-          for f in ('sitemap.xml', 'sitemap-books.xml'):
-              try:
-                  urls += re.findall(r'<loc>([^<]+)</loc>', pathlib.Path(f).read_text(encoding='utf-8'))
-              except FileNotFoundError:
-                  pass
-          urls = sorted(set(urls))
-          key = pathlib.Path('indexnow_key.txt').read_text(encoding='utf-8').strip()
-          payload = {'host': 'tools-library.pages.dev', 'key': key,
-                     'keyLocation': '%s/%s.txt' % (BASE, key), 'urlList': urls[:10000]}
-          req = urllib.request.Request('https://api.indexnow.org/indexnow',
-                                       data=json.dumps(payload).encode(),
-                                       headers={'Content-Type': 'application/json; charset=utf-8'})
-          try:
-              r = urllib.request.urlopen(req, timeout=30)
-              print('indexnow status', r.status, 'urls', len(urls))
-          except Exception as e:
-              print('indexnow error', e)
+          print('indexnow: not sent from here; indexnow.yml owns submissions')
           PYEOF
           python3 /tmp/book_schema.py
           git add -A

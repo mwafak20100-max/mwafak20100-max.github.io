@@ -1,13 +1,19 @@
 name: indexnow
 # Submits URLs to IndexNow (Bing, Yandex, Seznam).
-# Runs on every push to main, but only sends the pages that push changed,
-# plus a manual full run when someone needs it.
+# Rules (2026-12-26, after a 117k-submission flood): only the pages the last
+# push actually changed, at most 100 URLs per run, at most one submission an
+# hour (checked against this workflow's own runs). The full sitemap is never
+# sent automatically. sitemap.yml and book-schema.yml no longer submit at all;
+# this file is the only sender.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: indexnow
   cancel-in-progress: false
@@ -21,43 +27,81 @@ jobs:
       - name: Submit changed URLs to IndexNow
         env:
           EVENT_NAME: ${{ github.event_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          THIS_RUN: ${{ github.run_id }}
         run: |
           python3 - <<'PY'
-          import json, os, re, subprocess, urllib.request
+          import json, os, re, subprocess, urllib.request, datetime
 
+          MAX_PER_RUN = 100
+          MIN_GAP_MIN = 55
           key = open("indexnow_key.txt", encoding="utf-8").read().strip()
           host = "tools-library.pages.dev"
           manual = os.environ.get("EVENT_NAME") == "workflow_dispatch"
+          token = os.environ.get("GH_TOKEN", "")
+          repo = os.environ.get("REPO", "")
 
-          def sitemap_urls():
-              urls = []
-              for f in ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml", "sitemap-sport.xml"):
-                  try:
-                      urls += re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
-                  except FileNotFoundError:
-                      pass
-              return sorted(set(urls))
+          def last_send_minutes():
+              if not token or not repo:
+                  return None
+              url = "https://api.github.com/repos/%s/actions/workflows/indexnow.yml/runs?per_page=10&status=success" % repo
+              req = urllib.request.Request(url, headers={"Authorization": "token " + token,
+                                                         "Accept": "application/vnd.github+json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as r:
+                      data = json.load(r)
+              except Exception as e:
+                  print("throttle check skipped:", e)
+                  return None
+              newest = None
+              for run in data.get("workflow_runs", []):
+                  if str(run.get("id")) == os.environ.get("THIS_RUN"):
+                      continue
+                  ts = run.get("updated_at") or run.get("created_at")
+                  if not ts:
+                      continue
+                  t = datetime.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+                  if newest is None or t > newest:
+                      newest = t
+              if newest is None:
+                  return None
+              now = datetime.datetime.now(datetime.timezone.utc)
+              return (now - newest).total_seconds() / 60.0
+
+          if not manual:
+              gap = last_send_minutes()
+              if gap is not None and gap < MIN_GAP_MIN:
+                  print("throttled: last submission %.0f min ago, limit one per %d min" % (gap, MIN_GAP_MIN))
+                  raise SystemExit(0)
+
+          urls = []
+          try:
+              changed = subprocess.run(["git", "diff", "--name-only", "HEAD^", "HEAD"],
+                                       capture_output=True, text=True, check=True).stdout.split()
+          except Exception as e:
+              print("no diff:", e)
+              changed = []
+          for path in changed:
+              if not path.endswith(".html"):
+                  continue
+              if path.startswith(("functions/", ".github/")):
+                  continue
+              slug = path[:-len("index.html")] if path.endswith("index.html") else path
+              urls.append("https://%s/%s" % (host, slug.lstrip("/")))
+          urls = sorted(set(urls))
 
           if manual:
-              urls = sitemap_urls()
-          else:
-              try:
-                  changed = subprocess.run(
-                      ["git", "diff", "--name-only", "HEAD^", "HEAD"],
-                      capture_output=True, text=True, check=True).stdout.split()
-              except Exception as e:
-                  print("no diff, skipping:", e)
-                  urls = []
-              urls = []
-              for path in changed:
-                  if not path.endswith(".html"):
-                      continue
-                  if path.startswith(("functions/", ".github/")):
-                      continue
-                  slug = path[:-len("index.html")] if path.endswith("index.html") else path
-                  urls.append("https://%s/%s" % (host, slug.lstrip("/")))
-              urls = sorted(set(urls))[:200]
+              allurls = []
+              for f in ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml", "sitemap-sport.xml", "audio/sitemap.xml"):
+                  try:
+                      allurls += re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
+                  except FileNotFoundError:
+                      pass
+              print("manual run: sitemaps hold %d urls, capped to %d" % (len(set(allurls)), MAX_PER_RUN))
+              urls = sorted(set(allurls))
 
+          urls = urls[:MAX_PER_RUN]
           if not urls:
               print("nothing to submit")
               raise SystemExit(0)

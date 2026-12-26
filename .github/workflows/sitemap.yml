@@ -177,23 +177,3 @@ jobs:
             git push && break
             sleep 5
           done
-          python3 - <<'PY'
-          import json, os, re, urllib.request
-          key = open("indexnow_key.txt", encoding="utf-8").read().strip()
-          urls = []
-          for f in ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml", "sitemap-sport.xml", "audio/sitemap.xml"):
-              if os.path.exists(f):
-                  urls += re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
-          urls = sorted(set(urls))
-          payload = {"host": "tools-library.pages.dev", "key": key,
-                     "keyLocation": "https://tools-library.pages.dev/%s.txt" % key,
-                     "urlList": urls[:10000]}
-          req = urllib.request.Request("https://api.indexnow.org/indexnow",
-                                       data=json.dumps(payload).encode(),
-                                       headers={"Content-Type": "application/json; charset=utf-8"})
-          try:
-              r = urllib.request.urlopen(req, timeout=30)
-              print("indexnow", r.status, "urls", len(urls))
-          except Exception as e:
-              print("indexnow error", e)
-          PY
