@@ -38,6 +38,7 @@ jobs:
           public class Win {
             [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr dc, uint f);
             [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
             [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref POINT p);
             [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
             [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
@@ -158,27 +159,34 @@ jobs:
               Start-Sleep -Seconds 1
               $size = Client-Size $handle
               $w = $size[0]; $h = $size[1]
-              $pt = New-Object Win+POINT
-              [void][Win]::ClientToScreen($handle, [ref]$pt)
               if ($w -lt 240 -or $h -lt 180) {
                 [void]$log.Add("$slug SMALL ${w}x${h}")
                 continue
               }
 
-              $bmp = New-Object System.Drawing.Bitmap($w, $h)
+              # capture the whole window: a bitmap sized to the client rect clips the bottom of the app
+              $wr = New-Object Win+RECT
+              [void][Win]::GetWindowRect($handle, [ref]$wr)
+              $ww = $wr.Right - $wr.Left
+              $wh = $wr.Bottom - $wr.Top
+              if ($ww -lt 240 -or $wh -lt 180) { $ww = $w; $wh = $h }
+              $pt = New-Object Win+POINT
+              $pt.X = $wr.Left; $pt.Y = $wr.Top
+
+              $bmp = New-Object System.Drawing.Bitmap($ww, $wh)
               $g = [System.Drawing.Graphics]::FromImage($bmp)
               $hdc = $g.GetHdc()
               $ok = [Win]::PrintWindow($handle, $hdc, 2)
               $g.ReleaseHdc($hdc)
               $g.Dispose()
-              $uniq = Sample-Unique $bmp $w $h
+              $uniq = Sample-Unique $bmp $ww $wh
               if (-not $ok -or $uniq -le 1) {
                 $bmp.Dispose()
-                $bmp = New-Object System.Drawing.Bitmap($w, $h)
+                $bmp = New-Object System.Drawing.Bitmap($ww, $wh)
                 $g = [System.Drawing.Graphics]::FromImage($bmp)
-                try { $g.CopyFromScreen($pt.X, $pt.Y, 0, 0, (New-Object System.Drawing.Size($w, $h))) } catch { [void]$log.Add("$slug SCREEN_FAIL $($_.Exception.Message)") }
+                try { $g.CopyFromScreen($pt.X, $pt.Y, 0, 0, (New-Object System.Drawing.Size($ww, $wh))) } catch { [void]$log.Add("$slug SCREEN_FAIL $($_.Exception.Message)") }
                 $g.Dispose()
-                $uniq2 = Sample-Unique $bmp $w $h
+                $uniq2 = Sample-Unique $bmp $ww $wh
                 [void]$log.Add("$slug FALLBACK printwindow=$ok uniq=$uniq screen_uniq=$uniq2")
                 if ($uniq2 -le 1) { [void]$log.Add("$slug BLANK"); $bmp.Dispose(); continue }
               }
@@ -186,7 +194,7 @@ jobs:
               $out = "assets/img/tools/win-$slug.png"
               $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Png)
               $bmp.Dispose()
-              [void]$log.Add("$slug OK ${w}x${h} -> $out")
+              [void]$log.Add("$slug OK window ${ww}x${wh} client ${w}x${h} -> $out")
             } catch {
               [void]$log.Add("$slug ERROR $($_.Exception.Message)")
             } finally {
