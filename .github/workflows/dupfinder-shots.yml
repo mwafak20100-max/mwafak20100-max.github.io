@@ -50,12 +50,20 @@ jobs:
           }
           Get-ChildItem testdata | Select-Object Name, Length
 
-      - name: Launch, set the folder by UI Automation, scan, capture
+      - name: Launch, click the folder box, type the path, scan, capture
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           New-Item -ItemType Directory -Force -Path shots | Out-Null
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing, UIAutomationClient, UIAutomationTypes
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class M {
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int X, int Y);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, IntPtr e);
+          }
+          "@
           function Shot($name) {
             $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
             $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
@@ -65,38 +73,30 @@ jobs:
             $g.Dispose(); $bmp.Dispose()
             Write-Host "saved $name"
           }
+          function ClickAt($x, $y) {
+            [M]::SetCursorPos($x, $y) | Out-Null
+            Start-Sleep -Milliseconds 250
+            [M]::mouse_event(0x0002, 0, 0, 0, [IntPtr]::Zero)
+            [M]::mouse_event(0x0004, 0, 0, 0, [IntPtr]::Zero)
+            Start-Sleep -Milliseconds 400
+          }
           $folder = (Resolve-Path testdata).Path
           $p = Start-Process -FilePath 'dupfinder\DupFinder.exe' -PassThru
           Start-Sleep -Seconds 6
           Shot '01-start'
-          $AE = [System.Windows.Automation.AutomationElement]
-          $root = $AE::RootElement
-          $cond = New-Object System.Windows.Automation.PropertyCondition($AE::ProcessIdProperty, $p.Id)
-          $win = $root.FindFirst([System.Windows.Automation.TreeScope]::Children, $cond)
-          if (-not $win) { Write-Host 'window not found'; exit 1 }
-          Write-Host "window: $($win.Current.Name)"
-          $editCond = New-Object System.Windows.Automation.PropertyCondition($AE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)
-          $edit = $win.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $editCond)
-          if ($edit) {
-            $vp = $edit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
-            $vp.SetValue($folder)
-            Write-Host "folder set to $folder"
-          } else { Write-Host 'no folder edit found' }
-          Start-Sleep -Milliseconds 800
+          # Folder box in the 1024x768 window, then the Start scan button next to it
+          ClickAt 400 108
+          [System.Windows.Forms.SendKeys]::SendWait('^a')
+          Start-Sleep -Milliseconds 200
+          [System.Windows.Forms.SendKeys]::SendWait($folder)
+          Start-Sleep -Milliseconds 600
           Shot '02-folder'
-          $btnCond = New-Object System.Windows.Automation.AndCondition(
-            (New-Object System.Windows.Automation.PropertyCondition($AE::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)),
-            (New-Object System.Windows.Automation.PropertyCondition($AE::NameProperty, 'Start scan')))
-          $btn = $win.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $btnCond)
-          if ($btn) {
-            $ip = $btn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
-            $ip.Invoke()
-            Write-Host 'start scan clicked'
-          } else { Write-Host 'no Start scan button' }
-          Start-Sleep -Seconds 14
+          ClickAt 937 108
+          Start-Sleep -Seconds 12
           Shot '03-scan'
           Start-Sleep -Seconds 6
           Shot '04-after'
+          Get-Process DupFinder -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle
 
       - name: Upload the screenshots as an artifact
         if: always()
