@@ -28,7 +28,16 @@ jobs:
       - name: Publish (single file, self contained)
         shell: pwsh
         run: |
-          dotnet publish src/videogif/VideoGif.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=none -o out
+          dotnet publish src/videogif/VideoGif.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:DebugType=none -o out 2>&1 | Tee-Object -FilePath build-log.txt
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            git config user.name "build bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add -f build-log.txt
+            git commit -m "Add videogif build log from the runner"
+            git push
+            throw "publish failed with $code"
+          }
           Get-Item out/VideoGif.exe | Select-Object Name, Length | Format-List
 
       - name: Make a test clip
