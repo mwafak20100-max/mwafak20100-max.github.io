@@ -1,0 +1,3 @@
+  Determining projects to restore...
+  Restored D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\src\videogif\VideoGif.csproj (in 11.27 sec).
+C:\Program Files\dotnet\sdk\11.0.101\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.TargetFrameworkInference.targets(254,5): error NETSDK1135: SupportedOSPlatformVersion 10.0.17763.0 cannot be higher than TargetPlatformVersion 7.0. [D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\src\videogif\VideoGif.csproj]
