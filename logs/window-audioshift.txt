@@ -1,0 +1,3 @@
+window title: AudioShift - audio files to MP3 or WAV
+window size: 720 x 500
+window.png written
