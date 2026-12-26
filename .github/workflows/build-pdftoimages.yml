@@ -1,0 +1,114 @@
+name: build pdftoimages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/pdftoimages/**"
+      - ".github/workflows/build-pdftoimages.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pdftoimages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Publish (NativeAOT, single file)
+        shell: pwsh
+        run: |
+          dotnet publish src/pdftoimages/PdfToImages.csproj -c Release -r win-x64 -o out
+          Get-Item out/PdfToImages.exe | Select-Object Name, Length | Format-List
+
+      - name: Self test on a real PDF
+        shell: pwsh
+        run: |
+          $pdf = Join-Path $PWD "test.pdf"
+          $body = @"
+          %PDF-1.4
+          1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj
+          2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj
+          3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj
+          4 0 obj<</Length 44>>stream
+          BT /F1 18 Tf 20 100 Td (Hello from PdfToImages) Tj ET
+          endstream
+          endobj
+          5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj
+          trailer<</Root 1 0 R>>
+          %%EOF
+          "@
+          [IO.File]::WriteAllText($pdf, $body)
+          New-Item -ItemType Directory -Force -Path shots | Out-Null
+          & .\out\PdfToImages.exe --selftest $pdf
+          "selftest exit: $LASTEXITCODE"
+          & .\out\PdfToImages.exe --render $pdf (Join-Path $PWD "shots") png 150
+          "render exit: $LASTEXITCODE"
+          Get-ChildItem shots | Select-Object Name, Length | Format-Table
+          if (-not (Get-ChildItem shots -Filter *.png)) { throw "no image was produced" }
+
+      - name: Launch it and prove a window appears
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath .\out\PdfToImages.exe -PassThru
+          $deadline = (Get-Date).AddSeconds(30)
+          while (-not $p.HasExited -and $p.MainWindowHandle -eq 0 -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 400; $p.Refresh() }
+          if ($p.HasExited) { throw "exited before showing a window (code $($p.ExitCode))" }
+          Start-Sleep -Seconds 2
+          $p.Refresh()
+          "title: $($p.MainWindowTitle)"
+          Add-Type -AssemblyName System.Drawing
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class W { [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            public struct RECT { public int Left, Top, Right, Bottom; } }
+          "@
+          $r = New-Object W+RECT
+          [void][W]::GetWindowRect($p.MainWindowHandle, [ref]$r)
+          $bmp = New-Object System.Drawing.Bitmap ($r.Right - $r.Left), ($r.Bottom - $r.Top)
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
+          $bmp.Save("$PWD\window.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          $g.Dispose(); $bmp.Dispose()
+          Stop-Process -Id $p.Id -Force
+          "window.png written"
+
+      - name: Publish the binary into the site folder
+        shell: pwsh
+        run: |
+          Copy-Item out\PdfToImages.exe pdftoimages\PdfToImages.exe -Force
+          $bytes = (Get-Item pdftoimages\PdfToImages.exe).Length
+          $sha = (Get-FileHash pdftoimages\PdfToImages.exe -Algorithm SHA256).Hash.ToLower()
+          @(
+            "file: PdfToImages.exe",
+            "bytes: $bytes",
+            "sha256: $sha",
+            "built: $(Get-Date -Format o)",
+            "built by: workflow run $env:GITHUB_RUN_ID"
+          ) | Set-Content pdftoimages\build-info.txt -Encoding utf8
+          Get-Content pdftoimages\build-info.txt
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add pdftoimages/PdfToImages.exe pdftoimages/build-info.txt
+          if (git diff --cached --quiet) { "nothing to commit" } else { git commit -m "Rebuild PdfToImages from source (NativeAOT, Windows PDF renderer)" ; git push }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pdftoimages-build
+          path: |
+            out/PdfToImages.exe
+            window.png
+            shots/**
+            pdftoimages/build-info.txt
