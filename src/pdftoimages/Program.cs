@@ -158,6 +158,9 @@ namespace PdfToImages
         [DllImport("user32.dll")]
         public static extern IntPtr GetModuleHandle(string? name);
 
+        [DllImport("kernel32.dll")]
+        public static extern bool AttachConsole(int pid);
+
         [DllImport("user32.dll")]
         public static extern bool SetProcessDPIAware();
 
@@ -205,6 +208,7 @@ namespace PdfToImages
         static void Main(string[] args)
         {
             Native.SetProcessDPIAware();
+            if (args.Length > 0 && args[0].StartsWith("--")) Native.AttachConsole(-1);
 
             if (args.Length >= 2 && args[0] == "--render")
             {
