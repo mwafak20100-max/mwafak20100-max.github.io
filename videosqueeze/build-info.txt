@@ -1,0 +1,6 @@
+file: VideoSqueeze.exe
+bytes: 1502208
+sha256: 5ca58872b5df6bd582e20d8488a53a32b041193cad46f481582125086d7ad1c2
+built: 2026-12-26T17:30:13.1056390+00:00
+built by: workflow run 51982704606
+
