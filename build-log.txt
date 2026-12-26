@@ -1,3 +1,0 @@
-  Determining projects to restore...
-  Restored D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\src\videogif\VideoGif.csproj (in 8.73 sec).
-D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\src\videogif\Gui.cs(27,49): error CS0117: 'Native' does not contain a definition for 'COLOR_WINDOW' [D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\src\videogif\VideoGif.csproj]
