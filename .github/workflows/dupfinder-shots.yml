@@ -1,0 +1,95 @@
+name: dupfinder-shots
+
+# Runs the published DupFinder.exe on Windows and captures real screenshots of
+# the app scanning a folder that holds duplicates with different names and the
+# same size. Manual, or on the push that adds this file.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/dupfinder-shots.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    name: Run DupFinder on Windows and capture it
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the exe and build a duplicate test folder
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path dupfinder, testdata | Out-Null
+          Invoke-WebRequest -Uri 'https://tools-library.pages.dev/dupfinder/DupFinder.exe' -OutFile 'dupfinder/DupFinder.exe'
+          Get-Item dupfinder/DupFinder.exe | Select-Object Name, Length
+          Add-Type -AssemblyName System.Drawing
+          1..3 | ForEach-Object {
+            $i = $_
+            $bmp = New-Object System.Drawing.Bitmap 800, 600
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.Clear([System.Drawing.Color]::FromArgb(30 * $i, 90, 160))
+            $font = New-Object System.Drawing.Font 'Segoe UI', 48
+            $g.DrawString("Holiday photo $i", $font, [System.Drawing.Brushes]::White, 60, 260)
+            $g.Dispose()
+            $bmp.Save("testdata\photo-$i.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg)
+            $bmp.Dispose()
+            Copy-Item "testdata\photo-$i.jpg" "testdata\copy-$i-a.jpg"
+            Copy-Item "testdata\photo-$i.jpg" "testdata\copy-$i-b.jpg"
+          }
+          1..3 | ForEach-Object {
+            $bmp = New-Object System.Drawing.Bitmap 400, 300
+            $bmp.Save("testdata\unique-$_.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            $bmp.Dispose()
+          }
+          Get-ChildItem testdata | Select-Object Name, Length
+
+      - name: Launch, pick the folder, scan, capture
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path shots | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save((Join-Path (Get-Location) "shots\$name.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose(); $bmp.Dispose()
+            Write-Host "saved $name"
+          }
+          $p = Start-Process -FilePath 'dupfinder\DupFinder.exe' -PassThru
+          Start-Sleep -Seconds 5
+          Shot '01-start'
+          $p.Refresh()
+          Write-Host "title=$($p.MainWindowTitle)"
+          $folder = (Resolve-Path testdata).Path
+          [System.Windows.Forms.SendKeys]::SendWait("{TAB}")
+          Start-Sleep -Milliseconds 500
+          [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
+          Start-Sleep -Seconds 3
+          Shot '02-picker'
+          [System.Windows.Forms.SendKeys]::SendWait($folder)
+          Start-Sleep -Milliseconds 700
+          [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
+          Start-Sleep -Seconds 10
+          Shot '03-scan'
+          Shot '04-after'
+          Get-Process DupFinder -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle
+
+      - name: Commit the screenshots
+        shell: bash
+        run: |
+          set -e
+          ls -l shots || true
+          git config user.name 'tools-library-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git add shots
+          git commit -m 'DupFinder: screenshots from a real Windows run' || echo 'nothing to commit'
+          git push
