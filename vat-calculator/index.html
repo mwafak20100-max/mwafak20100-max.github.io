@@ -31,6 +31,8 @@
 .calc button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .out{margin-top:14px;font-size:17px;line-height:1.9}
 .out b{font-size:23px}
+.chip{display:inline-block;border:1px solid #d7dbe3;border-radius:999px;padding:4px 12px;margin-inline-start:6px;font-size:14px;font-weight:700;cursor:pointer;background:#fbfcfe;color:#1f2328}
+.chip:hover{background:#eef4ff;border-color:#9db9f0}
 .badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;margin-inline-start:6px}
 .ok{background:#e8f5ec;color:#146c2e}.mid{background:#fff4e5;color:#a35b00}.hi{background:#fdecea;color:#a12a1f}
 .tbl{overflow-x:auto;margin:14px 0 18px}
@@ -58,7 +60,7 @@
 <h1>حاسبة ضريبة القيمة المضافة</h1>
 <p class="lead">أضف الضريبة على مبلغ، أو استخرجها من مبلغ شامل، وشوف قيمة الضريبة والإجمالي. الحساب في متصفحك، وبتكتب النسبة اللي تخصك.</p>
 
-<div class="tool2" dir="rtl">
+<div class="calc" dir="rtl">
   <div class="row">
     <label>المبلغ<input type="number" id="amt" inputmode="decimal" placeholder="1000" min="0" step="0.01"></label>
     <label>نسبة الضريبة ٪<input type="number" id="rate" inputmode="decimal" value="15" min="0" max="100" step="0.5"></label>
@@ -73,7 +75,7 @@
   </div>
   <p style="margin:2px 0 6px"><span class="chip" data-r="5">٥٪</span><span class="chip" data-r="10">١٠٪</span><span class="chip" data-r="14">١٤٪</span><span class="chip" data-r="15">١٥٪</span><span class="chip" data-r="20">٢٠٪</span></p>
   <button type="button" id="go">احسب</button>
-  <div class="out2" id="out" aria-live="polite">اكتب المبلغ والنسبة واضغط احسب.</div>
+  <div class="out" id="out" aria-live="polite">اكتب المبلغ والنسبة واضغط احسب.</div>
 </div>
 <script>
 (function(){
