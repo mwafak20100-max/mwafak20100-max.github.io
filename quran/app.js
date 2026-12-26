@@ -28,6 +28,20 @@
   var rec = 0;
   var scale = 1;   /* تكبير المستخدم فوق مقاس الصفحة */
   var busy = false;
+
+  /* ---------- الوضع الليلي ---------- */
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    var b = document.getElementById('themebtn');
+    if (b) {
+      b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      b.textContent = t === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+    try { localStorage.setItem('quran.theme', t); } catch (e) {}
+  }
+  var savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('quran.theme') || 'light'; } catch (e) {}
+  applyTheme(savedTheme);
   var audio = null;
 
   function $(id) { return document.getElementById(id); }
@@ -577,6 +591,9 @@
     $('prev').addEventListener('click', function () { hideSheets(); goPage(cur - 1); window.scrollTo({ top: 0 }); });
     $('next').addEventListener('click', function () { hideSheets(); goPage(cur + 1); window.scrollTo({ top: 0 }); });
     $('zoomin').addEventListener('click', function () { setScale(scale + 0.1); });
+    $('themebtn').addEventListener('click', function () {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
     $('zoomout').addEventListener('click', function () { setScale(scale - 0.1); });
 
     $('menubtn').addEventListener('click', function () { openSheet('sheetmenu'); });
