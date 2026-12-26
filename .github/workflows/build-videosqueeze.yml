@@ -55,12 +55,12 @@ jobs:
           "selftest exit: $code"
           $o = Join-Path $PWD "testmedia/selftest-small.mp4"
           if (-not (Test-Path $o)) {
-            if (Test-Path vsq-error.txt) { git config user.name "build bot" ; git config user.email "actions@users.noreply.github.com" ; git add -f vsq-error.txt ; git commit -m "Add videosqueeze error from the runner" ; git push }
+            if (Test-Path vsq-selftest.txt) { git config user.name "build bot" ; git config user.email "actions@users.noreply.github.com" ; git add -f vsq-selftest.txt ; if (Test-Path vsq-error.txt) { git add -f vsq-error.txt } ; git commit -m "Add videosqueeze selftest output from the runner" ; git push }
             throw "no output file produced"
           }
           Get-Item $o | Select-Object Name, Length | Format-List
           if ($code -ne 0) {
-            if (Test-Path vsq-error.txt) { git config user.name "build bot" ; git config user.email "actions@users.noreply.github.com" ; git add -f vsq-error.txt ; git commit -m "Add videosqueeze error from the runner" ; git push }
+            if (Test-Path vsq-selftest.txt) { git config user.name "build bot" ; git config user.email "actions@users.noreply.github.com" ; git add -f vsq-selftest.txt ; if (Test-Path vsq-error.txt) { git add -f vsq-error.txt } ; git commit -m "Add videosqueeze selftest output from the runner" ; git push }
             throw "selftest failed"
           }
 
