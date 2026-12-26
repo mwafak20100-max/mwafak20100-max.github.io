@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotate, reorder and delete PDF pages free, in your browser</title>
+<meta name="description" content="Rotate, move and delete pages of a PDF in your browser: load the file, turn any page, change the order, drop the pages you do not want, and download a new…">
+<link rel="icon" href="../assets/img/icon-64.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+.row .name{flex:1;font-size:15px;word-break:break-all}
+.row .size{color:var(--muted);font-size:14px;white-space:nowrap}
+button.mini{border:1px solid var(--line);background:#f8fafc;border-radius:8px;width:32px;height:32px;font-size:16px;cursor:pointer;line-height:1}
+button.mini:disabled{opacity:.35;cursor:default}
+#drop{border:2px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;background:#fbfcfe;margin:6px 0 10px}
+#drop.over{border-color:var(--brand);background:#eef4ff}
+#drop p{margin:0 0 10px;color:var(--muted)}
+.empty{color:var(--muted);margin:10px 0}
+button.btn{border:0;font:inherit;cursor:pointer}
+button.btn:disabled{opacity:.5;cursor:default}
+#result .btn{display:inline-block;margin-top:12px}
+html[dir="rtl"] .en-i{display:none}
+html:not([dir="rtl"]) .ar-i{display:none}
+.en-i,.ar-i{display:inline}
+
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:14px 0}
+.pg{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pg .thumb{width:100%;height:170px;display:flex;align-items:center;justify-content:center;background:#f8fafc;border-radius:8px;overflow:hidden}
+.pg .thumb canvas{max-width:100%;max-height:100%;box-shadow:0 1px 4px rgba(15,23,42,.18);background:#fff}
+.pg .pgno{font-size:13px;color:var(--muted)}
+.pg .ctrls{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.pg .ctrls button.mini{width:28px;height:28px;font-size:15px}
+</style>
+<link rel="canonical" href="https://tools-library.pages.dev/pdf-pages/">
+<link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/pdf-pages/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/pdf-pages/ar">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/pdf-pages/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rotate, reorder and delete PDF pages in your browser | Tools Library">
+<meta property="og:description" content="Turn any page, change the order, drop the pages you do not want, and download a new PDF. Everything happens on your device.">
+<meta property="og:url" content="https://tools-library.pages.dev/pdf-pages/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/pdf-pages.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rotate, reorder and delete PDF pages in your browser | Tools Library">
+<meta name="twitter:description" content="Turn any page, change the order, drop the pages you do not want, and download a new PDF. Everything happens on your device.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/pdf-pages.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://tools-library.pages.dev/pdf-pages/#app",
+   "name": "PDF page editor",
+   "url": "https://tools-library.pages.dev/pdf-pages/",
+   "description": "Rotate, move and delete pages of a PDF in your browser and download a new file. Nothing is uploaded.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "browserRequirements": "Needs JavaScript",
+   "datePublished": "2026-12-15",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "featureList": ["Turn a page 90 degrees left or right", "Move a page earlier or later", "Delete pages", "A new PDF on your device", "No upload"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tools-library.pages.dev/pdf-pages/#faq",
+   "mainEntity": [
+    {"@type": "Question", "name": "Is my PDF uploaded?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read and rebuilt inside the page, on your own device. The tool has no network code."}},
+    {"@type": "Question", "name": "Does turning a page change its quality?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The pages are copied as they are; only their rotation and order change. Text stays text and pictures are not re-compressed."}},
+    {"@type": "Question", "name": "Can I open a PDF that has a password?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Locked files are refused with a clear message. Unlock the file first, then come back."}},
+    {"@type": "Question", "name": "Is the original file changed?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Never. You download a new file and the original stays as it is."}}
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="/assets/nav.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://tools-library.pages.dev/pdf-pages/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tools-library.pages.dev/"},{"@type":"ListItem","position":2,"name":"Tools / Turn, move and delete PDF pages, right here."}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-64.png" alt="">
+    <span class="brand">PDF page editor</span>
+    <a class="langbtn" href="../" style="text-decoration:none;margin-inline-start:auto">All tools</a>
+    <button class="langbtn" id="langbtn" style="margin-inline-start:0" type="button">العربية</button>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="Site sections">
+<a href="/en/services/">Services</a>
+<a href="/books/">Books</a>
+<a href="/islamic-books/">Islamic books</a>
+<a href="/school/">School books</a>
+<a href="/learn/">Learning</a>
+<a href="/research/">Research</a>
+<a href="/templates/">Templates</a>
+<a href="/ar/codes/">Operator codes</a>
+<a href="/audio/">Audio</a>
+<a href="/sport/">Sport</a>
+<a href="/en/#tools">Tools</a>
+<a href="/ai/en/">AI tools</a>
+<a href="/en/#programs">Programs</a>
+</nav></div>
+<p class="crumbs"><a href="/">Home</a> / <span>Tools</span> / <span>Turn, move and delete PDF pages, right here.</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">لفّ وترتيب وامسح صفحات PDF، على جهازك انت.</p>
+    <p class="t2">حمّل الملف، لفّ أي صفحة، بدّل مكانها، امسح اللي مش عايزه، ونزّل ملف جديد — مفيش رفع ولا حساب.</p>
+  </div>
+
+  <div class="card" id="tool">
+    <div id="drop">
+      <p><b><span class="en-i">Drop a PDF here</span><span class="ar-i">اسحب ملف PDF هنا</span></b>
+         <span class="en-i">or choose it below. One file at a time.</span>
+         <span class="ar-i">أو اختاره من الزرار. ملف واحد في المرة.</span></p>
+      <label class="btn" style="display:inline-block;cursor:pointer">
+        <span class="en-i">Choose a PDF</span><span class="ar-i">اختار ملف PDF</span>
+        <input type="file" id="file" accept="application/pdf,.pdf" style="display:none">
+      </label>
+    </div>
+
+    <div id="grid"></div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="go" type="button" disabled>
+        <span class="en-i">Make the new PDF</span><span class="ar-i">اعمل الملف الجديد</span>
+      </button>
+      <button class="btn alt" id="reset" type="button">
+        <span class="en-i">Back to the original order</span><span class="ar-i">رجّع الترتيب الأصلي</span>
+      </button>
+    </div>
+
+    <p class="meta" id="status" style="margin-top:14px">No file yet.</p>
+    <div id="result"></div>
+  </div>
+
+  <main class="en">
+    <h1>Turn, move and delete PDF pages, right here.</h1>
+    <p class="lead">Load a PDF, look at every page, turn the ones that came out sideways, put them in the order you want, delete the pages you do not need, and download a new file. The page does it on your device: nothing is uploaded and there is nothing to install.</p>
+
+    <img class="shot" src="/assets/img/tools/pdf-pages-en.png" alt="Page thumbnails with rotate, move and delete controls and the Make the new PDF button" width="900" height="640" loading="lazy" style="max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:12px;margin:2px 0 22px">
+
+    <h2>How it works</h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div><b>Load the PDF.</b> Every page shows up as a small picture, numbered.</div></div>
+      <div class="step"><div class="num">2</div><div><b>Turn a page.</b> The two round arrows turn it 90 degrees left or right. The number under the page shows the angle.</div></div>
+      <div class="step"><div class="num">3</div><div><b>Move or delete.</b> The straight arrows move a page one place earlier or later; the x takes it out of the new file.</div></div>
+      <div class="step"><div class="num">4</div><div><b>Press Make the new PDF.</b> The link shows the page count and the file size.</div></div>
+    </div>
+
+    <h2>What you get</h2>
+    <div class="card">
+      <ul>
+        <li>A new PDF with the pages in the order you left them, each one turned the way you set it.</li>
+        <li>Text stays text: the pages are copied, not photographed or re-compressed.</li>
+        <li>The original file is only read, never changed.</li>
+        <li>Nothing is uploaded. The tool has no network code at all.</li>
+      </ul>
+    </div>
+
+    <h2>Questions people actually ask</h2>
+    <div class="card">
+      <h3>Is my PDF uploaded?</h3>
+      <p>No. The file is read and rebuilt inside the page, on your own device.</p>
+      <h3>Does turning a page lose quality?</h3>
+      <p>No. Only the rotation and the order change; the page content is copied as it is.</p>
+      <h3>What about a PDF with a password?</h3>
+      <p>It is refused with a clear message. Unlock it first, then come back with the open file.</p>
+      <h3>Can I undo?</h3>
+      <p>Yes. Back to the original order puts every page back where it was and clears the turns.</p>
+    </div>
+  </main>
+
+  <main class="ar">
+    <h1>لفّ وحرّك وامسح صفحات PDF، من هنا.</h1>
+    <p class="lead">حمّل ملف PDF، شوف كل صفحة، لفّ اللي طالع بالعرض، رتّبهم بالترتيب اللي عايزه، امسح اللي مش محتاجه، ونزّل ملف جديد. الصفحة بتعمل ده على جهازك: مفيش رفع ومفيش حاجة تتثبت.</p>
+
+    <h2>بيشتغل إزاي</h2>
+    <div class="card">
+      <div class="step"><div class="num">١</div><div><b>حمّل الملف.</b> كل صفحة بتظهر كصورة صغيرة ورَقَمها جانبها.</div></div>
+      <div class="step"><div class="num">٢</div><div><b>لفّ الصفحة.</b> السهمين الدايريين بيلفوها ٩٠ درجة شمال أو يمين، والرقم تحت الصفحة بيوري الزاوية.</div></div>
+      <div class="step"><div class="num">٣</div><div><b>حرّك أو امسح.</b> السهمين المستقيمين بيحركوا الصفحة مكان واحد قبل أو بعد، والـ× بيشيلها من الملف الجديد.</div></div>
+      <div class="step"><div class="num">٤</div><div><b>دوس اعمل الملف الجديد.</b> اللينك بيوري عدد الصفحات وحجم الملف.</div></div>
+    </div>
+
+    <h2>بتطلع إيه</h2>
+    <div class="card">
+      <ul>
+        <li>ملف PDF جديد بالصفحات بالترتيب اللي سيبته، وكل صفحة ملفوفة زي ما ظبطتها.</li>
+        <li>النص بيفضل نص: الصفحات بتتنقل زي ما هي، مش بتتصوّر ومش بتتعاد ضغطها.</li>
+        <li>الملف الأصلي بيتقرا بس، ومش بيتغير.</li>
+        <li>مفيش رفع خالص. الأداة مفيهاش أي كود شبكة.</li>
+      </ul>
+    </div>
+
+    <h2>أسئلة الناس بتسألها فعلًا</h2>
+    <div class="card">
+      <h3>ملفي بيترفع؟</h3>
+      <p>لأ. الملف بيتقرا ويتبني جوه الصفحة نفسها، على جهازك.</p>
+      <h3>لفّ الصفحة بينزّل الجودة؟</h3>
+      <p>لأ. اللي بيتغير هو الدور والترتيب بس، ومحتوى الصفحة بيتنقل زي ما هو.</p>
+      <h3>وملف عليه كلمة سر؟</h3>
+      <p>بيترفض برسالة واضحة. افتحه الأول وبعدين ارجع بالملف المفتوح.</p>
+      <h3>أقدر أرجّع كل حاجة؟</h3>
+      <p>أيوه. زرار رجّع الترتيب الأصلي بيرجّع كل صفحة مكانها وبيصفّر اللفّات.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="en">PDF page editor &middot; <a href="../privacy">Privacy</a> &middot; Your file never leaves your device.</div>
+    <div class="ar">محرّر صفحات PDF &middot; <a href="../privacy-ar">الخصوصية</a> &middot; ملفك مش بيسيب جهازك.</div>
+  </footer>
+</div>
+
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script src="../assets/vendor/pdfjs/pdf.min.js"></script>
+<script src="../assets/pdf-pages.js?v=2"></script>
+<script>
+  var btn = document.getElementById('langbtn');
+  var root = document.documentElement;
+  function setLang(ar) {
+    root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    root.setAttribute('lang', ar ? 'ar' : 'en');
+    btn.textContent = ar ? 'English' : 'العربية';
+    try { localStorage.setItem('pdfpages-lang', ar ? 'ar' : 'en'); } catch (e) {}
+    window.dispatchEvent(new Event('langchange'));
+  }
+  btn.addEventListener('click', function () { setLang(root.getAttribute('dir') !== 'rtl'); });
+  try { if (localStorage.getItem('pdfpages-lang') === 'ar') setLang(true); } catch (e) {}
+</script>
+</body>
+</html>
