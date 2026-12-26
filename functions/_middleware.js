@@ -567,6 +567,10 @@ function toolPage(lang) {
     title: t.title,
     description: t.description,
     canonical: "https://" + SELF_HOST + (lang === "ar" ? "/shortener/ar" : "/shortener"),
+    /* The shortener is a working tool, not an article: it should not sit in
+       the index next to the real pages. The ad page on the way is already
+       noindex; this makes the tool page itself consistent with it. */
+    robots: "noindex,follow",
     langSwitch: `<a class="langbtn" href="/shortener${other === "ar" ? "/ar" : ""}" hreflang="${other}" lang="${other}">${other === "ar" ? "العربية" : "English"}</a>`,
     body,
     scripts
