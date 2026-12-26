@@ -113,6 +113,9 @@ jobs:
               [void]$log.Add("$slug DOWNLOAD_FAIL $($_.Exception.Message)")
               continue
             }
+            $bytes = (Get-Item $exe).Length
+            $sha = (Get-FileHash -Path $exe -Algorithm SHA256).Hash.ToLower()
+            [void]$log.Add("$slug FILE bytes=$bytes sha256=$sha")
             Unblock-File -Path $exe -ErrorAction SilentlyContinue
             $proc = $null
             try {
@@ -132,6 +135,8 @@ jobs:
               }
               [void][Win]::ShowWindow($handle, 9)
               [void][Win]::SetForegroundWindow($handle)
+              $proc.Refresh()
+              [void]$log.Add("$slug WINDOW title=$($proc.MainWindowTitle)")
 
               # wait until the window has settled at a usable size, and follow a splash -> main window swap
               $w = 0; $h = 0; $stable = 0; $best = 0
