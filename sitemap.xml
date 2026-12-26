@@ -927,14 +927,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://tools-library.pages.dev/json-formatter/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/json-formatter/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/json-formatter/ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/json-formatter/"/>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
     <loc>https://tools-library.pages.dev/json-formatter/ar</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/json-formatter/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/json-formatter/ar"/>
