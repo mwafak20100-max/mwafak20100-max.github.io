@@ -96,6 +96,12 @@ jobs:
             return @($vals | Sort-Object -Unique).Count
           }
 
+          function Client-Size($handle) {
+            $cr = New-Object Win+RECT
+            [void][Win]::GetClientRect($handle, [ref]$cr)
+            return @(($cr.Right - $cr.Left), ($cr.Bottom - $cr.Top))
+          }
+
           foreach ($slug in $apps.Keys) {
             if ($only.Count -gt 0 -and ($only -notcontains $slug)) { continue }
             $rel = $apps[$slug]
@@ -125,14 +131,35 @@ jobs:
               }
               [void][Win]::ShowWindow($handle, 9)
               [void][Win]::SetForegroundWindow($handle)
-              Start-Sleep -Seconds 3
 
-              $cr = New-Object Win+RECT
-              [void][Win]::GetClientRect($handle, [ref]$cr)
+              # wait until the window has settled at a usable size, and follow a splash -> main window swap
+              $w = 0; $h = 0; $stable = 0; $best = 0
+              for ($i = 0; $i -lt 44; $i++) {
+                Start-Sleep -Milliseconds 500
+                $proc.Refresh()
+                if ($proc.HasExited) { break }
+                if ($proc.MainWindowHandle -ne [IntPtr]::Zero -and $proc.MainWindowHandle -ne $handle) {
+                  $handle = $proc.MainWindowHandle
+                  [void][Win]::ShowWindow($handle, 9)
+                  [void][Win]::SetForegroundWindow($handle)
+                  $stable = 0
+                }
+                $size = Client-Size $handle
+                $nw = $size[0]; $nh = $size[1]
+                if ($nw -ge 420 -and $nh -ge 320) {
+                  if ($nw -eq $w -and $nh -eq $h) { $stable++ } else { $stable = 0 }
+                  $best = 1
+                } else {
+                  $stable = 0
+                }
+                $w = $nw; $h = $nh
+                if ($stable -ge 2 -and $i -ge 6) { break }
+              }
+              Start-Sleep -Seconds 1
+              $size = Client-Size $handle
+              $w = $size[0]; $h = $size[1]
               $pt = New-Object Win+POINT
               [void][Win]::ClientToScreen($handle, [ref]$pt)
-              $w = $cr.Right - $cr.Left
-              $h = $cr.Bottom - $cr.Top
               if ($w -lt 240 -or $h -lt 180) {
                 [void]$log.Add("$slug SMALL ${w}x${h}")
                 continue
