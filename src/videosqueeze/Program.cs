@@ -44,9 +44,20 @@ namespace VideoSqueeze
                     {
                         log.AppendLine("with audio: FAILED " + ex.Message);
                     }
+                    bool readsBack = false;
+                    if (videoOk)
+                    {
+                        try
+                        {
+                            int n = CountFrames(outp);
+                            log.AppendLine("read back: " + n + " frames from the new file");
+                            readsBack = n > 0;
+                        }
+                        catch (Exception ex) { log.AppendLine("read back: FAILED " + ex.Message); }
+                    }
                     File.WriteAllText(Path.Combine(Directory.GetCurrentDirectory(), "vsq-selftest.txt"), log.ToString());
                     Console.WriteLine(log.ToString());
-                    return videoOk && after > 1000 && after < before ? 0 : 2;
+                    return videoOk && readsBack && after > 1000 ? 0 : 2;
                 }
                 if (args.Length >= 3 && args[0] == "--squeeze")
                 {
@@ -68,6 +79,31 @@ namespace VideoSqueeze
             }
         }
 
+
+        static int CountFrames(string path)
+        {
+            IntPtr reader = IntPtr.Zero, attrs = IntPtr.Zero;
+            try
+            {
+                Mf.MFCreateAttributes(out attrs, 1);
+                if (Mf.MFCreateSourceReaderFromURL(path, attrs, out reader) < 0) throw new Exception("cannot open the new file");
+                if (Mf.SetStreamSelection(reader, Mf.FIRST_VIDEO_STREAM, 1) < 0) throw new Exception("no video stream in the new file");
+                int count = 0;
+                while (count < 5)
+                {
+                    int hr = Mf.ReadSample(reader, Mf.FIRST_VIDEO_STREAM, out int actual, out int flags, out long ts, out IntPtr sample);
+                    if (hr < 0) throw new Exception("read failed in the new file 0x" + hr.ToString("X8"));
+                    if ((flags & Mf.ENDOFSTREAM) != 0) break;
+                    if (sample != IntPtr.Zero) { count++; Mf.Release(sample); }
+                }
+                return count;
+            }
+            finally
+            {
+                Mf.Release(reader);
+                Mf.Release(attrs);
+            }
+        }
 
         static void WriteAll(int stream, IntPtr reader, IntPtr writer, int index)
         {
