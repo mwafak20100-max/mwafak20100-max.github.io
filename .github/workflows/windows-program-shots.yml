@@ -1,0 +1,196 @@
+name: windows program shots
+
+on:
+  workflow_dispatch:
+    inputs:
+      programs:
+        description: "space separated slugs, empty = every program"
+        required: false
+        default: ""
+  push:
+    paths:
+      - ".github/workflows/windows-program-shots.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-program-shots
+  cancel-in-progress: false
+
+jobs:
+  shots:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: One screenshot per program
+        shell: pwsh
+        env:
+          ONLY: ${{ inputs.programs }}
+        run: |
+          $ErrorActionPreference = "Continue"
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -TypeDefinition @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class Win {
+            [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr dc, uint f);
+            [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref POINT p);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
+            [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+            public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
+            public struct POINT { public int X; public int Y; }
+          }
+          "@
+          [void][Win]::SetProcessDPIAware()
+
+          $apps = [ordered]@{
+            audiomate     = "audiomate/AudioMate.exe"
+            audioshift    = "audioshift/AudioShift.exe"
+            collagekit    = "collagekit/CollageKit.exe"
+            cueshift      = "cueshift/CueShift.exe"
+            dupfinder     = "dupfinder/DupFinder.exe"
+            dupshift      = "dupshift/DupShift.exe"
+            gridsplit     = "gridsplit/GridSplit.exe"
+            imagemate     = "imagemate/ImageMate.exe"
+            invoicemate   = "invoicemate/InvoiceMate.exe"
+            jpg2pdf       = "jpg2pdf/JPG2PDF.exe"
+            nameshift     = "nameshift/NameShift.exe"
+            pdfmate       = "pdfmate/PDFMate.exe"
+            pdfpages      = "pdfpages/PdfPages.exe"
+            pdfslim       = "pdfslim/PdfSlim.exe"
+            pdftarget     = "pdftarget/PdfTarget.exe"
+            pdftoimages   = "pdftoimages/PdfToImages.exe"
+            picstopdf     = "picstopdf/PicsToPdf.exe"
+            resizemate    = "resizemate/ResizeMate.exe"
+            shredmate     = "shredmate/ShredMate.exe"
+            sizefit       = "sizefit/SizeFit.exe"
+            squeezemate   = "squeezemate/SqueezeMate.exe"
+            toneclip      = "toneclip/ToneClip.exe"
+            videogif      = "videogif/VideoGif.exe"
+            videosqueeze  = "videosqueeze/VideoSqueeze.exe"
+            videotrim     = "videotrim/VideoTrim.exe"
+          }
+
+          $only = @()
+          if ($env:ONLY) { $only = @($env:ONLY -split "\s+" | Where-Object { $_ }) }
+
+          $dir = Join-Path $env:RUNNER_TEMP "apps"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          New-Item -ItemType Directory -Force -Path "assets/img/tools" | Out-Null
+          $log = New-Object System.Collections.ArrayList
+
+          function Sample-Unique($bmp, $w, $h) {
+            $vals = @()
+            foreach ($x in @(6, [int]($w / 2), ($w - 7))) {
+              foreach ($y in @(6, [int]($h / 2), ($h - 7))) {
+                if ($x -ge 0 -and $y -ge 0 -and $x -lt $w -and $y -lt $h) {
+                  $vals += $bmp.GetPixel($x, $y).ToArgb()
+                }
+              }
+            }
+            return @($vals | Sort-Object -Unique).Count
+          }
+
+          foreach ($slug in $apps.Keys) {
+            if ($only.Count -gt 0 -and ($only -notcontains $slug)) { continue }
+            $rel = $apps[$slug]
+            $exe = Join-Path $dir ("{0}.exe" -f $slug)
+            try {
+              Invoke-WebRequest -Uri ("https://tools-library.pages.dev/" + $rel) -OutFile $exe -UseBasicParsing -TimeoutSec 180
+            } catch {
+              [void]$log.Add("$slug DOWNLOAD_FAIL $($_.Exception.Message)")
+              continue
+            }
+            Unblock-File -Path $exe -ErrorAction SilentlyContinue
+            $proc = $null
+            try {
+              $proc = Start-Process -FilePath $exe -PassThru
+              $handle = [IntPtr]::Zero
+              for ($i = 0; $i -lt 50; $i++) {
+                Start-Sleep -Milliseconds 400
+                if ($proc.HasExited) { break }
+                $proc.Refresh()
+                if ($proc.MainWindowHandle -ne [IntPtr]::Zero) { $handle = $proc.MainWindowHandle; break }
+              }
+              if ($handle -eq [IntPtr]::Zero) {
+                $exited = "no"
+                if ($proc.HasExited) { $exited = "yes code=$($proc.ExitCode)" }
+                [void]$log.Add("$slug NO_WINDOW exited=$exited")
+                continue
+              }
+              [void][Win]::ShowWindow($handle, 9)
+              [void][Win]::SetForegroundWindow($handle)
+              Start-Sleep -Seconds 3
+
+              $cr = New-Object Win+RECT
+              [void][Win]::GetClientRect($handle, [ref]$cr)
+              $pt = New-Object Win+POINT
+              [void][Win]::ClientToScreen($handle, [ref]$pt)
+              $w = $cr.Right - $cr.Left
+              $h = $cr.Bottom - $cr.Top
+              if ($w -lt 240 -or $h -lt 180) {
+                [void]$log.Add("$slug SMALL ${w}x${h}")
+                continue
+              }
+
+              $bmp = New-Object System.Drawing.Bitmap($w, $h)
+              $g = [System.Drawing.Graphics]::FromImage($bmp)
+              $hdc = $g.GetHdc()
+              $ok = [Win]::PrintWindow($handle, $hdc, 2)
+              $g.ReleaseHdc($hdc)
+              $g.Dispose()
+              $uniq = Sample-Unique $bmp $w $h
+              if (-not $ok -or $uniq -le 1) {
+                $bmp.Dispose()
+                $bmp = New-Object System.Drawing.Bitmap($w, $h)
+                $g = [System.Drawing.Graphics]::FromImage($bmp)
+                try { $g.CopyFromScreen($pt.X, $pt.Y, 0, 0, (New-Object System.Drawing.Size($w, $h))) } catch { [void]$log.Add("$slug SCREEN_FAIL $($_.Exception.Message)") }
+                $g.Dispose()
+                $uniq2 = Sample-Unique $bmp $w $h
+                [void]$log.Add("$slug FALLBACK printwindow=$ok uniq=$uniq screen_uniq=$uniq2")
+                if ($uniq2 -le 1) { [void]$log.Add("$slug BLANK"); $bmp.Dispose(); continue }
+              }
+
+              $out = "assets/img/tools/win-$slug.png"
+              $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Png)
+              $bmp.Dispose()
+              [void]$log.Add("$slug OK ${w}x${h} -> $out")
+            } catch {
+              [void]$log.Add("$slug ERROR $($_.Exception.Message)")
+            } finally {
+              if ($proc -and -not $proc.HasExited) { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue }
+              Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe } | Stop-Process -Force -ErrorAction SilentlyContinue
+              Start-Sleep -Milliseconds 700
+            }
+          }
+
+          $log | ForEach-Object { Write-Host $_ }
+          $log | Out-File -FilePath shots-log.txt -Encoding utf8
+
+      - name: Commit the screenshots
+        shell: pwsh
+        run: |
+          git config user.name "screenshot bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/img/tools/win-*.png
+          git add shots-log.txt
+          if (git diff --cached --quiet) {
+            Write-Host "nothing new to commit"
+          } else {
+            git commit -m "Add Windows program screenshots from the runner"
+            git push
+          }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: program-shots
+          path: |
+            assets/img/tools/win-*.png
+            shots-log.txt
+          if-no-files-found: warn
