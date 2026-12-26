@@ -1,0 +1,36 @@
+name: site audit
+# فحص الموقع الحقيقي (tools-library.pages.dev) بعد كل تعديل على main وكل يوم:
+# كل رابط في الـsitemap، اللينكات الداخلية، ملفات التحميل (الحجم والبصمة)، الصور،
+# ونضافة الريبو. الفشل بيوقف الـrun، والتحذيرات بتتطبع من غير ما تفشّل.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit the live site
+        run: |
+          set -o pipefail
+          if [ "${{ github.event_name }}" = "push" ]; then tries=3; else tries=1; fi
+          for i in $(seq 1 $tries); do
+            if python3 scripts/site-audit.py --repo .; then
+              echo "audit passed"
+              exit 0
+            fi
+            if [ "$i" -lt "$tries" ]; then
+              echo "attempt $i failed - the deploy may still be landing, retrying in 60s"
+              sleep 60
+            fi
+          done
+          echo "::error::site audit failed - see the failures listed above"
+          exit 1
