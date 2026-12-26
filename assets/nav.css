@@ -80,3 +80,7 @@ body.reading .bka,body.reading .bkm{font-size:14px}
 @media (max-width:760px){
   table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 }
+
+/* Arabic one-line summary box is an AR-page element: keep it out of the
+   English pages, where the page already has its own English lead. */
+.artop{display:none}
