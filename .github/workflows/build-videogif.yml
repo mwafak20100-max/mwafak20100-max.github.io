@@ -51,8 +51,9 @@ jobs:
         run: |
           $v = Join-Path $PWD "testmedia/sample.mp4"
           if (-not (Test-Path $v)) { throw "test clip missing" }
-          & .\out\VideoGif.exe --selftest $v
-          "selftest exit: $LASTEXITCODE"
+          $p = Start-Process -FilePath .\out\VideoGif.exe -ArgumentList "--selftest","$v" -Wait -PassThru
+          $code = $p.ExitCode
+          "selftest exit: $code"
           $g = Join-Path $PWD "testmedia/selftest.gif"
           if (-not (Test-Path $g)) { throw "no gif produced" }
           Get-Item $g | Select-Object Name, Length | Format-List
@@ -60,7 +61,7 @@ jobs:
           $head = [Text.Encoding]::ASCII.GetString($bytes[0..5])
           "gif header: $head"
           if ($head -ne "GIF89a") { throw "not a GIF" }
-          if ($LASTEXITCODE -ne 0) {
+          if ($code -ne 0) {
             if (Test-Path videogif-error.txt) { git add -f videogif-error.txt ; git commit -m "Add videogif error from the runner" ; git push }
             throw "selftest failed"
           }
@@ -69,9 +70,9 @@ jobs:
         shell: pwsh
         run: |
           $v = Join-Path $PWD "testmedia/sample.mp4"
-          & .\out\VideoGif.exe --convert $v "0" "2" 480 12 (Join-Path $PWD "testmedia/out480.gif")
-          "convert exit: $LASTEXITCODE"
-          if ($LASTEXITCODE -ne 0) { throw "convert failed" }
+          $p2 = Start-Process -FilePath .\out\VideoGif.exe -ArgumentList "--convert","$v","0","2","480","12",(Join-Path $PWD "testmedia/out480.gif") -Wait -PassThru
+          "convert exit: $($p2.ExitCode)"
+          if ($p2.ExitCode -ne 0) { throw "convert failed" }
           Get-Item testmedia/out480.gif | Select-Object Name, Length | Format-List
 
       - name: Upload the test output
