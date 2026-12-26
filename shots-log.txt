@@ -1,29 +1,79 @@
+audiomate FILE bytes=1529876 sha256=1dcbebfc5b00c6fd6330bacedf7b20c46ad8945e09261da541a1d4148ced6ada
+audiomate WINDOW title=AudioMate 1.0 - video to MP3
 audiomate OK window 880x640 client 864x601 -> assets/img/tools/win-audiomate.png
+audioshift FILE bytes=1548336 sha256=3814fd69bbd1b41e637c171518a6a9ceb79dd4fa50f67ce52ded048b74cfc775
+audioshift WINDOW title=AudioShift
 audioshift compact 287x127 (accepted)
 audioshift OK window 303x166 client 287x127 -> assets/img/tools/win-audioshift.png
+collagekit FILE bytes=194560 sha256=0279718ea38851b789695c453805fad3a0236a2e3ab25336675102285adf3104
+collagekit WINDOW title=CollageKit 1.0 - photo collage maker
 collagekit OK window 800x640 client 784x601 -> assets/img/tools/win-collagekit.png
+cueshift FILE bytes=188928 sha256=bdb043a05ee3ce25681e7bab8a8cd516b94db5ad55580d7a7e524cff5baa7257
+cueshift WINDOW title=CueShift
 cueshift OK window 1044x700 client 1028x661 -> assets/img/tools/win-cueshift.png
+dupfinder FILE bytes=184832 sha256=7a32039e4f3cfdd69c2cc0d310dff815e4ab78f694182949c545a86a310890e9
+dupfinder WINDOW title=DupFinder - duplicate file finder
 dupfinder OK window 980x620 client 964x581 -> assets/img/tools/win-dupfinder.png
+dupshift FILE bytes=183296 sha256=b136e70eab9ca57cc21eed3be918fca48458a9d2a7b2b96748019bd6634e4c8c
+dupshift WINDOW title=DupShift
 dupshift OK window 1044x700 client 1028x661 -> assets/img/tools/win-dupshift.png
+gridsplit FILE bytes=185856 sha256=11d9dca35eee68f536d22e274dd061dd42835f96f280f6917c897854d1b79d20
+gridsplit WINDOW title=GridSplit 1.0 - split an image into a grid
 gridsplit OK window 720x500 client 704x461 -> assets/img/tools/win-gridsplit.png
+imagemate FILE bytes=1843988 sha256=158b5e34c8ac843d59d389cedc332fda92a0561e5d85562ac641888a98ad7403
+imagemate WINDOW title=ImageMate 1.0 - image converter
 imagemate OK window 880x660 client 864x621 -> assets/img/tools/win-imagemate.png
+invoicemate FILE bytes=223744 sha256=1b43919c676a692c685cada759ee690a5ff23fce9f5f828ea321e18a9826e194
+invoicemate WINDOW title=InvoiceMate 1.0 - invoices on your own machine
 invoicemate OK window 1040x780 client 1024x741 -> assets/img/tools/win-invoicemate.png
+jpg2pdf FILE bytes=183808 sha256=a763178c5a3c52f5cd1b5df52e5a2ae52a320a1a9575c54c059b487ebccb1ff5
+jpg2pdf WINDOW title=JPG2PDF - images to one PDF
 jpg2pdf OK window 900x620 client 884x581 -> assets/img/tools/win-jpg2pdf.png
+nameshift FILE bytes=187904 sha256=ebdae6230d818398ed93116ab1af94f4eb7b5a88dd05bc43aeabe494a560689b
+nameshift WINDOW title=NameShift 1.0 - rename a folder of files
 nameshift OK window 1020x720 client 1004x681 -> assets/img/tools/win-nameshift.png
+pdfmate FILE bytes=224256 sha256=8f3c74569aa15f7341a154535513d2bc1dc5b8f4ea8447ee42525a381b3a6b39
+pdfmate WINDOW title=PDFMate 1.0 - merge, split and rotate PDFs
 pdfmate OK window 900x680 client 884x641 -> assets/img/tools/win-pdfmate.png
+pdfpages FILE bytes=240640 sha256=1198ec7f1711ceb017ac0db2cee27993a84d614b48f817cc1b87007c210e7565
+pdfpages WINDOW title=PdfPages 1.0 - reorder and delete PDF pages
 pdfpages OK window 980x600 client 964x561 -> assets/img/tools/win-pdfpages.png
+pdfslim FILE bytes=231936 sha256=ca456d099cbdaddf9e4159983d6d83ed5388e03ef6912be3f2d62199dc69a4db
+pdfslim WINDOW title=PdfSlim 1.0 - smaller PDFs and JPG pages
 pdfslim OK window 980x600 client 964x561 -> assets/img/tools/win-pdfslim.png
+pdftarget FILE bytes=230912 sha256=a8904462ea4225e77df936587a39ce580df5b71924ffaf09b93ff6f7f4dfd685
+pdftarget WINDOW title=PdfTarget 1.0 - a PDF under the size you set
 pdftarget OK window 980x600 client 964x561 -> assets/img/tools/win-pdftarget.png
+pdftoimages FILE bytes=3301864 sha256=f21a60a68381cf06f19ad54d95491d0df206b8a3205220fdc86e87cc875c8e82
+pdftoimages WINDOW title=PdfToImages
 pdftoimages compact 299x127 (accepted)
 pdftoimages OK window 315x166 client 299x127 -> assets/img/tools/win-pdftoimages.png
+picstopdf FILE bytes=188928 sha256=edb3f5eeda2f8e860a8d617c51e66878adff623f78c7a0ceccadc0bfa18ad533
+picstopdf WINDOW title=PicsToPdf 1.0 - images into one PDF
 picstopdf OK window 1000x700 client 984x661 -> assets/img/tools/win-picstopdf.png
+resizemate FILE bytes=195584 sha256=16f49d89d7806ed8d05a351fab5ff4ead96d4b1da1fae7447ac943d4cd008243
+resizemate WINDOW title=ResizeMate 1.0 - batch image resizer
 resizemate OK window 780x640 client 764x601 -> assets/img/tools/win-resizemate.png
+shredmate FILE bytes=180736 sha256=c00bb2669246e142cdf3401d3d0a9e12030848a8666125095e5d58ad85545bfe
+shredmate WINDOW title=ShredMate 1.0 - wipe files for good
 shredmate OK window 800x600 client 784x561 -> assets/img/tools/win-shredmate.png
+sizefit FILE bytes=197632 sha256=9168edbd1ebcf0e01d34d4a8fc2179833fae78af9d5d0f3f02405995531759e6
+sizefit WINDOW title=SizeFit 1.0 - shrink images to a size you choose
 sizefit OK window 820x660 client 804x621 -> assets/img/tools/win-sizefit.png
+squeezemate FILE bytes=1842964 sha256=00b5c03cb502e4b4e457136124be85b4a10cf76f9e59df23bc6198654b3b2fa7
+squeezemate WINDOW title=SqueezeMate 1.0 - compress a folder of images
 squeezemate OK window 880x660 client 864x621 -> assets/img/tools/win-squeezemate.png
+toneclip FILE bytes=188416 sha256=dd47c14f071ba741b4b02d5b5995b6f1ab85146bc41b867c0a4631b566dc1423
+toneclip WINDOW title=ToneClip 1.0 - MP3 cutter
 toneclip OK window 720x520 client 704x481 -> assets/img/tools/win-toneclip.png
+videogif FILE bytes=2404700 sha256=ab035975b74c66214d1a247d2cba6180bb89a86284725beb5b0e5a2048a5a2fd
+videogif WINDOW title=VideoGif
 videogif compact 404x120 (accepted)
 videogif OK window 420x159 client 404x120 -> assets/img/tools/win-videogif.png
+videosqueeze FILE bytes=2390284 sha256=4757ee565c60d987334c11505b66e3bf8bb0c1c8adf615b44c66c665bb3ccbac
+videosqueeze WINDOW title=VideoSqueeze
 videosqueeze compact 384x120 (accepted)
 videosqueeze OK window 400x159 client 384x120 -> assets/img/tools/win-videosqueeze.png
+videotrim FILE bytes=2387212 sha256=86d7f474d4efaf2f5dcbeeea8118ca55e24c6e14830bff330c5543cdcb7bc75d
+videotrim WINDOW title=VideoTrim 1.0 - cut a video without re-encoding
 videotrim OK window 900x620 client 884x581 -> assets/img/tools/win-videotrim.png
