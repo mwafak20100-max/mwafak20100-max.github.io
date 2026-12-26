@@ -204,6 +204,8 @@ namespace PdfToImages
         static string _format = "png";
         static int _dpi = 150;
 
+        static Native.WndProc? _wndProcKeepAlive;
+
         [STAThread]
         static void Main(string[] args)
         {
@@ -221,11 +223,13 @@ namespace PdfToImages
                 return;
             }
 
+            AppDomain.CurrentDomain.UnhandledException += (s, e) => { try { System.IO.File.WriteAllText(System.IO.Path.Combine(System.IO.Directory.GetCurrentDirectory(), "crash.txt"), e.ExceptionObject?.ToString() ?? "unknown"); } catch { } };
+            _wndProcKeepAlive = new Native.WndProc(WndProc);
             var instance = Native.GetModuleHandle(null);
             var wc = new Native.WNDCLASSEX
             {
                 cbSize = Marshal.SizeOf<Native.WNDCLASSEX>(),
-                lpfnWndProc = Marshal.GetFunctionPointerForDelegate(new Native.WndProc(WndProc)),
+                lpfnWndProc = Marshal.GetFunctionPointerForDelegate(_wndProcKeepAlive),
                 hInstance = instance,
                 hCursor = Native.LoadCursor(IntPtr.Zero, (IntPtr)32512),
                 hbrBackground = (IntPtr)(Native.COLOR_WINDOW + 1),
