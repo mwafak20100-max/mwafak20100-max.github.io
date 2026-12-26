@@ -1,6 +1,7 @@
 name: tell the two editions apart
 on:
-  push:
+  # push trigger removed 2026-12-26: this workflow writes commits, so a push
+  # trigger made every push re-run it (workflow cascade). Run it by hand instead.
   workflow_dispatch:
 permissions:
   contents: write
