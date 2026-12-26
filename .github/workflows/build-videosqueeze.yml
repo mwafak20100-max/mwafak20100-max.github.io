@@ -91,16 +91,6 @@ jobs:
           Stop-Process -Id $p.Id -Force
           "window.png written" | Add-Content window-report.txt
 
-      - name: Commit the window proof
-        if: always()
-        shell: pwsh
-        run: |
-          git config user.name "build bot"
-          git config user.email "actions@users.noreply.github.com"
-          if (Test-Path window-report.txt) { git add -f window-report.txt }
-          if (Test-Path window.png) { git add -f window.png }
-          if (-not (git diff --cached --quiet)) { git commit -m "Add videosqueeze window proof from the runner" ; git push }
-
       - name: Publish the exe into the site folder
         shell: pwsh
         run: |
