@@ -998,7 +998,7 @@
     <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
   </url>
-  <url>
+<url>
     <loc>https://tools-library.pages.dev/passportsnap/privacy/</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
@@ -1963,10 +1963,14 @@
     <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
   </url>
-<url>
-    <loc>https://tools-library.pages.dev/sport/today/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+  <url>
+    <loc>https://tools-library.pages.dev/yandex_7f51d16a3631d5fa</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/yandex_e0881c248262723d</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>
