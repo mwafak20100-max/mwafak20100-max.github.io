@@ -58,12 +58,29 @@ def partial_links(text):
 
 
 def merge(existing, shared, english):
-    """Add every shared link the page lacks, at its shared position."""
+    """Add every shared link the page lacks, at its shared position.
+
+    Links are unique by label. When a page carries its own link with the same
+    label as a shared one (an English page with /services/ next to the shared
+    /en/services/), the shared link wins and the page's copy is dropped, so no
+    page shows the same entry twice.
+    """
     wrong = AR_ONLY_ANCHORS if english else EN_ONLY_ANCHORS
     labels = dict(shared)
+    shared_labels = {t.strip().casefold() for _, t in shared}
     # a shared link always carries the shared label, so an English page never
     # shows an Arabic label (and the other way round)
-    out = [(h, labels.get(h, t)) for h, t in existing if h not in wrong]
+    out = []
+    seen = set()
+    for h, t in existing:
+        if h in wrong:
+            continue
+        lab = labels.get(h, t).strip()
+        key = lab.casefold()
+        if key in shared_labels or key in seen:
+            continue
+        seen.add(key)
+        out.append((h, lab))
     for idx, (href, label) in enumerate(shared):
         if any(h == href for h, _ in out):
             continue
