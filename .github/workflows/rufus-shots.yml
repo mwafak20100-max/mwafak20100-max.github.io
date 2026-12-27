@@ -59,7 +59,7 @@ jobs:
           # جرّب تختار العربي من قائمة اللغة
           try {
             $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
-            $btns = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button))
+            $btns = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)))
             Say ("buttons found: " + $btns.Count)
             $lang = $null
             foreach ($b in $btns) { $n = $b.Current.Name; Say ("  button: [" + $n + "]"); if ($n -match "language|Language|لغة") { $lang = $b } }
@@ -85,7 +85,7 @@ jobs:
           # نافذة المعلومات (About)
           try {
             $root = [System.Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
-            $btns = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button))
+            $btns = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)))
             $info = $null
             foreach ($b in $btns) { if ($b.Current.Name -match "about|About|معلومات") { $info = $b } }
             if ($info) {
