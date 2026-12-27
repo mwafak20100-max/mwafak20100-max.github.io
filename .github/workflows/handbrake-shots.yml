@@ -45,7 +45,7 @@ jobs:
           }
           $zip = Join-Path $PWD "hb.zip"
           try {
-            Invoke-WebRequest -Uri "https://handbrake.fr/rotation.php?file=HandBrake-1.12.0-x86_64-Win_GUI.zip" -OutFile $zip -UseBasicParsing
+            Invoke-WebRequest -Uri "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-x86_64-Win_GUI.zip" -OutFile $zip -UseBasicParsing
             Say ("download " + (Get-Item $zip).Length)
           } catch { Say ("download failed: " + $_.Exception.Message) }
           $dir = Join-Path $PWD "hb"
