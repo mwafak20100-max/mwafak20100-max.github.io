@@ -141,7 +141,17 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           if (Test-Path assets/video) { Get-ChildItem assets/video -Filter "*.mp4" | ForEach-Object { git add -f $_.FullName } }
           if (Test-Path logs/video-rufus.txt) { git add -f logs/video-rufus.txt }
-          if (-not (git diff --cached --quiet)) { git commit -m "video: فيديو Rufus [shots]"; git pull --rebase; git push }
+          if (-not (git diff --cached --quiet)) {
+            git commit -m "video: فيديو Rufus [shots]"
+            $ok = $false
+            for ($i = 0; $i -lt 5; $i++) {
+              git pull --rebase 2>&1 | Out-Null
+              git push 2>&1 | Out-Null
+              if ($LASTEXITCODE -eq 0) { $ok = $true; break }
+              Start-Sleep -Seconds 8
+            }
+            if (-not $ok) { Write-Host "::error::push failed after retries"; exit 1 }
+          }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
