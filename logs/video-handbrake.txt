@@ -1,0 +1,22 @@
+ffmpeg before: 
+installing ffmpeg with choco
+choco: 
+choco: Chocolatey installed 1/1 packages. 
+choco:  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+ffmpeg after: ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+exe D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\hb\HandBrake\HandBrake.exe
+sample 991017
+cap c1 True
+cap c2 True
+cap c3 True
+cap c4 True
+cap c5 True
+main 393778
+hidden 3
+loaded, fg 'HandBrake'
+after start, fg 'HandBrake'
+rec: True 632602
+ffmpeg: [libx264 @ 000001dabeef8000] ref B L0: 69.9% 28.6%  1.5%
+ffmpeg: [libx264 @ 000001dabeef8000] ref B L1: 94.2%  5.8%
+ffmpeg: [libx264 @ 000001dabeef8000] kb/s:112.61
+final 628731
