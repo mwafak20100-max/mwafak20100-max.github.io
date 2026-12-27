@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rufus: اعمل فلاشة ويندوز USB من ملف ISO | مكتبة تولز</title>
+<meta name="description" content="Rufus بتحوّل ملف ISO لفلاشة USB تبدأ منها تسطيب ويندوز. شرح عربي بالخطوات، بأي إعدادات تختار، وإيه اللي تعمله لو الفلاشة مش ظاهرة.">
+<link rel="icon" href="../assets/img/icon-64-v2.png">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-dark:#1d4ed8; --green:#147a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:40px;height:40px;border-radius:9px}
+  .brand{font-size:22px;font-weight:650;letter-spacing:-.2px}
+  .langbtn{margin-inline-start:auto;border:1px solid var(--line);background:#fff;
+           color:var(--ink);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .langbtn:hover{border-color:#cbd5e1}
+  h1{font-size:34px;line-height:1.25;margin:26px 0 10px;letter-spacing:-.6px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:640px}
+  .cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;
+       padding:14px 26px;border-radius:10px;font-weight:600;font-size:17px}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.alt{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .meta{color:var(--muted);font-size:14px}
+  .meta b{color:var(--ink);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.2px}
+  h3{font-size:17px;margin:22px 0 6px}
+  ul{padding-inline-start:22px;margin:10px 0}
+  li{margin:6px 0}
+  .step{display:flex;gap:14px;margin:14px 0}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;background:#e8efff;color:var(--brand-dark);
+       font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+  code{background:#eef1f6;padding:2px 6px;border-radius:5px;font-size:13px;
+       word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+       direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .note{border-inline-start:3px solid #f0b429;background:#fffaeb;padding:12px 16px;border-radius:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .ar{display:none}
+  html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  html[dir="rtl"] .en{display:none}
+  html[dir="rtl"] .ar{display:block}
+  .tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;
+       padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.3px}
+.artop{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:20px 0 4px}
+.artop .t1{margin:0 0 5px;font-size:19px;font-weight:650;line-height:1.45}
+.artop .t2{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+html[dir="rtl"] .artop{display:none}
+</style>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tools Library">
+<meta property="og:title" content="Rufus: اعمل فلاشة ويندوز USB من ملف ISO">
+<meta property="og:description" content="شرح عربي لـ Rufus: تحويل ملف ISO لفلاشة USB تبدأ منها تسطيب ويندوز، بالخطوات والإعدادات الصحيحة.">
+<meta property="og:url" content="https://tools-library.pages.dev/rufus/">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/tools/rufus-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rufus: اعمل فلاشة ويندوز USB من ملف ISO">
+<meta name="twitter:description" content="شرح عربي لـ Rufus: تحويل ملف ISO لفلاشة USB تبدأ منها تسطيب ويندوز، بالخطوات والإعدادات الصحيحة.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/tools/rufus-1.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://tools-library.pages.dev/rufus/#app", "name": "Rufus", "url": "https://tools-library.pages.dev/rufus/", "description": "شرح عربي لبرنامج Rufus: تحويل ملف ISO لفلاشة USB تبدأ منها تسطيب ويندوز، بالخطوات والإعدادات وعلاج المشاكل الشائعة.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": "https://rufus.ie/"}, {"@type": "FAQPage", "@id": "https://tools-library.pages.dev/rufus/#faq", "mainEntity": [{"@type": "Question", "name": "هل Rufus بيمسح الفلاشة كلها؟", "acceptedAnswer": {"@type": "Answer", "text": "آه، Rufus بيعمل بارتيشن جديد على الفلاشة، فكل اللي عليها بيتمسح. انقل ملفاتك منها قبل ما تبدأ."}}, {"@type": "Question", "name": "هل محتاج إنترنت وأنا بعمل الفلاشة؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. النت محتاجه بس في تنزيل Rufus وتنزيل ملف ISO. بعد كده البرنامج بيشتغل من غير اتصال."}}, {"@type": "Question", "name": "هل Rufus مجاني؟", "acceptedAnswer": {"@type": "Answer", "text": "آه، مجاني ومفتوح المصدر، ومفيش نسخة مدفوعة ولا نسخة فيها إعلانات."}}]}]}</script>
+<link rel="stylesheet" href="/assets/nav.css?v=2">
+<link rel="canonical" href="https://tools-library.pages.dev/rufus/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/rufus/">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/rufus/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://tools-library.pages.dev/rufus/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://tools-library.pages.dev/"},{"@type":"ListItem","position":2,"name":"البرامج","item":"https://tools-library.pages.dev/#programs"},{"@type":"ListItem","position":3,"name":"Rufus"}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="../assets/img/icon-128-v2.png" alt="">
+    <span class="brand">Rufus</span>
+    <a class="langbtn" href="/#tools" style="text-decoration:none;margin-inline-start:auto">كل الأدوات</a>
+    
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/services/">الخدمات</a>
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/#programs">البرامج</a> / <span>Rufus</span></p>
+
+
+  <div class="artop" dir="rtl" lang="ar">
+    <p class="t1">اعمل فلاشة ويندوز بـ Rufus</p>
+    <p class="t2">برنامج صغير بيفتح على طول: تحط ملف الـ ISO، تختار الفلاشة، وتطلع فلاشة تبدأ منها تسطيب ويندوز. مفيش تثبيت، مفيش حساب، ومفيش حاجة بتترفع على أي سيرفر.</p>
+  </div>
+
+  <main>
+    <h1>اعمل فلاشة ويندوز بـ Rufus</h1>
+    <p class="lead">برنامج صغير بيفتح على طول: تحط ملف الـ ISO، تختار الفلاشة، وتطلع فلاشة تبدأ منها تسطيب ويندوز. مفيش تثبيت، مفيش حساب، ومفيش حاجة بتترفع على أي سيرفر.</p>
+
+    <div class="cta">
+      <a class="btn" href="https://rufus.ie/ar/" rel="noopener">نزّل Rufus من موقع المطوّر</a>
+    </div>
+    <p class="meta">الملف جاي من المطوّر نفسه على rufus.ie. إحنا مش بنستضيفه ولا بنعمل نسخ منه، والصفحة دي مش بتحمّل الملف.</p>
+
+    <img class="shot" src="../assets/img/tools/rufus-1.png" alt="شباك Rufus زي ما بيفتح على ويندوز" loading="lazy" style="max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:10px;margin:14px 0">
+
+    <h2>بيعمل إيه بالظبط</h2>
+    <div class="card">
+      <p>بياخد ملف ISO (صورة نسخة ويندوز أو لينكس) ويكتبه على فلاشة USB بطريقة تخلي الجهاز يقوم منه ويبدأ التسطيب. الكتابة مش مجرد نسخ ملف: Rufus بيعمل بارتيشن الإقلاع ويحط الملفات في مكانها الصح، عشان الجهاز يشوف الفلاشة كأنها سواقة تسطيب.</p>
+      <p>بيشتغل على ويندوز ٧ و ٨ و ١٠ و ١١، وبيقرأ ISO بتاع ويندوز ١٠ و ١١ و ٨.١ و نسخ لينكس. ومش محتاج نت بعد ما تنزّله.</p>
+    </div>
+
+    <h2>إمتى تحتاجه</h2>
+    <ul>
+      <li>تسطّب ويندوز جديد على جهاز مفيش فيه سواقة أقراص.</li>
+      <li>تسطّب ويندوز على جهاز مش راضي يقوم من الفلاشة القديمة أو الفلاشة بقت بطيئة.</li>
+      <li>تعمل فلاشة إقلاع لأداة صيانة أو نسخة لينكس تجرّبها من غير تثبيت.</li>
+      <li>تصلّح جهاز مش راضي يقلع خالص، وتحتاج تشتغل من فلاشة.</li>
+    </ul>
+
+    <h2>قبل ما تبدأ</h2>
+    <div class="card">
+      <ul>
+        <li>فلاشة USB بحجم ٨ جيجا على الأقل لو بتسطّب ويندوز ١١، و٤ جيجا تكفي ويندوز ١٠ القديم.</li>
+        <li>ملف ISO للنسخة اللي عايزها، متأكد إنه نزّل كامل.</li>
+        <li>الفلاشة هتتمسح بالكامل — انقل أي حاجة عليها الأول.</li>
+        <li>اقفل أي برنامج شغّال على الفلاشة، وافصل أي هارد خارجي مش محتاجه.</li>
+      </ul>
+    </div>
+
+    <h2>الخطوات</h2>
+    <div class="step"><div class="num">١</div><div><b>نزّل Rufus وشغّله.</b> ملف واحد، مش محتاج تثبيت. لو ويندوز حذّرك إن الملف من مصدر غير معروف، اختار More info وبعدها Run anyway.</div></div>
+    <div class="step"><div class="num">٢</div><div><b>اختار الفلاشة من قائمة Device.</b> راجع الحجم وحرف السواقة قبل ما تكمل: الاختيار الغلط هنا بيمسح قرص تاني بالكامل.</div></div>
+    <div class="step"><div class="num">٣</div><div><b>عند Boot selection اختار Disk or ISO image</b>، وبعدها دوس SELECT واختار ملف الـ ISO من الجهاز. Rufus هيقرا الملف ويعرض اسم النسخة.</div></div>
+    <div class="step"><div class="num">٤</div><div><b>سيب Partition scheme على GPT و Target system على UEFI</b> لو الجهاز حديث. الجهاز القديم (قبل ٢٠١٢ تقريبًا) بيحتاج MBR و BIOS.</div></div>
+    <div class="step"><div class="num">٥</div><div><b>دوس START.</b> هيطلعلك تحذير إن كل حاجة على الفلاشة هتتمسح، راجع الاسم ودوس OK.</div></div>
+    <div class="step"><div class="num">٦</div><div><b>استنى لحد ما الشريط يوصل READY</b> — من ٣ لـ ١٥ دقيقة حسب سرعة الفلاشة وحجم الملف. بعدها اقفل Rufus وشيل الفلاشة.</div></div>
+
+    <img class="shot" src="../assets/img/tools/rufus-2.png" alt="Rufus بعد ما تفتح الخيارات المتقدمة" loading="lazy" style="max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:10px;margin:14px 0">
+
+    <h2>إعدادات الخيارات المتقدمة</h2>
+    <p>أغلب الناس مش محتاجة تلمسها. لو فتحتها، أهم حاجتين:</p>
+    <ul>
+      <li><b>Add fixes for old BIOSes</b> — تختارها لو الجهاز قديم ومش عارف يقلع من الفلاشة.</li>
+      <li><b>Use Rufus MBR with BIOS ID</b> — للاجهزة القديمة اللي محتاجة MBR مخصوص.</li>
+    </ul>
+
+    <h2>لو حصلت مشكلة</h2>
+    <div class="card">
+      <h3>الفلاشة مش ظاهرة في Device</h3>
+      <p>اقفل Rufus، شيل الفلاشة وحطها في منفذ تاني (المنافذ اللي قدام في الديسكتوب ساعات مش بتوصّل بيانات)، وبعدها افتح Rufus تاني. لو لسه مش ظاهرة، جرّب تفورمتها من Disk Management مرة.</p>
+      <h3>«This image is not a valid ISO»</h3>
+      <p>الملف ناقص أو مش ISO أصلاً. نزّله تاني من المصدر، وتأكد إن حجمه زي ما هو مكتوب على الموقع.</p>
+      <h3>الجهاز مش راضي يقلع من الفلاشة</h3>
+      <p>ادخل إعدادات BIOS وحدّد الفلاشة في ترتيب الإقلاع (Boot order). لو بتسطّب ويندوز ١١ على جهاز قديم، لازم Secure Boot و TPM يكونوا مضبوطين، وده موضوع تاني غير الفلاشة.</p>
+      <h3>Rufus بيسأل عن تحميل ملفات إضافية</h3>
+      <p>ده بيظهر لما تختار ISO معدّل فيه اختيارات زيادة. لو مش عارف إيه ده، دوس No وكمل عادي.</p>
+      <h3>العملية بتفشل عند ٩٠٪ أو بتقف</h3>
+      <p>غالبًا الفلاشة بايظة أو مضروبة. جرّب فلاشة تانية، وابعد عن الفلاشات الرخيصة المجهولة.</p>
+    </div>
+
+
+    <h2>أسئلة بتتكرر</h2>
+    <div class="card">
+      <h3>Rufus بيمسح الفلاشة كلها؟</h3>
+      <p>آه. بيعمل بارتيشن جديد من الأول، فأي حاجة على الفلاشة بتتمسح.</p>
+      <h3>أقدر أستخدم الفلاشة في تخزين عادي بعد كده؟</h3>
+      <p>آه، بس محتاج تعملها فورمات من جديد من File Explorer عشان ترجع سواقة عادية.</p>
+      <h3>محتاج نت وأنا بعمل الفلاشة؟</h3>
+      <p>لأ. النت محتاجه بس في تنزيل Rufus وتنزيل ملف الـ ISO.</p>
+      <h3>إصدار ٣٢ بت ولا ٦٤؟</h3>
+      <p>ده بيفرق في نسخة الويندوز اللي بتسطّبها مش في Rufus نفسه.</p>
+      <h3>هو مجاني؟</h3>
+      <p>آه، ومفتوح المصدر، ومفيش نسخة مدفوعة ولا نسخة فيها إعلانات.</p>
+    </div>
+
+    <p class="meta">Rufus 4.16 · آخر تحديث للصفحة: ديسمبر ٢٠٢٦</p>
+  </main>
+
+  <footer>
+    <div class="en">Rufus 4.16 &middot; <a href="../privacy">Privacy</a> &middot; This page loads nothing from other servers.</div>
+    <div class="ar">Rufus 4.16 &middot; <a href="../privacy-ar">الخصوصية</a> &middot; الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية.</div>
+  </footer>
+</div>
+
+
+<script src="../assets/adslot.js?v=26"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b7903adb534d43debfe998e05844c17d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
