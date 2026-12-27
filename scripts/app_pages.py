@@ -55,9 +55,18 @@ HOME = """<!DOCTYPE html>
 
 # Old Android WebViews (Android 9 and before) lack Blob.arrayBuffer, which both
 # converters use to read the chosen file.
-POLYFILL = """<script>if(!Blob.prototype.arrayBuffer){Blob.prototype.arrayBuffer=function(){var b=this;
+POLYFILL = """<script>
+if(!Blob.prototype.arrayBuffer){Blob.prototype.arrayBuffer=function(){var b=this;
 return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};
-r.onerror=function(){no(r.error)};r.readAsArrayBuffer(b)})}}</script>"""
+r.onerror=function(){no(r.error)};r.readAsArrayBuffer(b)})}}
+if(typeof globalThis==="undefined")self.globalThis=self;
+if(!Object.fromEntries)Object.fromEntries=function(e){var o={};Array.prototype.forEach.call(e,function(p){o[p[0]]=p[1]});return o};
+if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+if(!Promise.allSettled)Promise.allSettled=function(a){return Promise.all(Array.prototype.map.call(a,function(p){
+return Promise.resolve(p).then(function(v){return{status:"fulfilled",value:v}},function(e){return{status:"rejected",reason:e}})}))};
+if(!String.prototype.matchAll)String.prototype.matchAll=function(re){var s=String(this),g=re.global?re:new RegExp(re.source,(re.flags||"")+"g"),m,out=[];
+while((m=g.exec(s))){out.push(m);if(m[0]==="")g.lastIndex++}return out};
+</script>"""
 
 
 def main():
