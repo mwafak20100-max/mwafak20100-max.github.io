@@ -1,0 +1,195 @@
+name: 7zip screenshots
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture 7-Zip windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Continue"
+          $log = New-Object System.Collections.Generic.List[string]
+          function Say($m) { $log.Add([string]$m); Write-Host $m }
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName UIAutomationClient
+          Add-Type -AssemblyName UIAutomationTypes
+          Add-Type @"
+          using System;
+          using System.Text;
+          using System.Runtime.InteropServices;
+          public class W {
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
+            [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+            [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+            public struct RECT { public int Left, Top, Right, Bottom; }
+          }
+          "@
+          function Shot($handle, $path) {
+            $r = New-Object W+RECT
+            [void][W]::GetWindowRect($handle, [ref]$r)
+            $w = $r.Right - $r.Left; $h = $r.Bottom - $r.Top
+            if ($w -lt 120 -or $h -lt 120) { Say "  too small: $w x $h"; return }
+            $bmp = New-Object System.Drawing.Bitmap $w, $h
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $hdc = $g.GetHdc()
+            [void][W]::PrintWindow($handle, $hdc, 2)
+            $g.ReleaseHdc($hdc)
+            $g.Dispose()
+            $bmp.Save((Join-Path $PWD $path), [System.Drawing.Imaging.ImageFormat]::Png)
+            $bmp.Dispose()
+            Say ("  saved " + $path + " " + (Get-Item $path).Length + " bytes (" + $w + "x" + $h + ")")
+          }
+          function TitleOf($h) { $sb = New-Object System.Text.StringBuilder 512; [void][W]::GetWindowText($h, $sb, 512); return $sb.ToString() }
+          function UiaDump($root, $label) {
+            try {
+              $cond = [System.Windows.Automation.Condition]::TrueCondition
+              $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
+              Say ("  uia " + $label + ": " + $all.Count + " elements")
+              $i = 0
+              foreach ($e in $all) {
+                if ($i -ge 60) { break }
+                $c = $e.Current
+                if ($c.ControlType.ProgrammaticName -match "Button|MenuItem|ListItem") {
+                  Say ("    " + $c.ControlType.ProgrammaticName + " name='" + $c.Name + "' id='" + $c.AutomationId + "'")
+                }
+                $i++
+              }
+            } catch { Say ("  uia dump failed: " + $_.Exception.Message) }
+          }
+          function InvokeNamed($root, $pattern) {
+            $cond = [System.Windows.Automation.Condition]::TrueCondition
+            $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
+            foreach ($e in $all) {
+              $c = $e.Current
+              if ($c.ControlType.ProgrammaticName -match "Button|MenuItem" -and $c.Name -match $pattern) {
+                $pat = $null
+                if ($e.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$pat)) {
+                  $pat.Invoke(); Say ("  invoked '" + $c.Name + "' via " + $c.ControlType.ProgrammaticName); return $true
+                }
+              }
+            }
+            Say ("  no invokable element matching " + $pattern)
+            return $false
+          }
+          function WaitWindow($procId, $pattern, $seconds) {
+            $deadline = (Get-Date).AddSeconds($seconds)
+            while ((Get-Date) -lt $deadline) {
+              Start-Sleep -Milliseconds 500
+              $h = [W]::GetForegroundWindow()
+              if ($h -ne [IntPtr]::Zero) {
+                $t = TitleOf $h
+                if ($t -match $pattern) { return $h }
+              }
+            }
+            return [IntPtr]::Zero
+          }
+          New-Item -ItemType Directory -Path logs -Force | Out-Null
+          # ثبّت 7-Zip من إصدار المطوّر
+          $setup = Join-Path $PWD "7zsetup.exe"
+          try {
+            Invoke-WebRequest -Uri "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe" -OutFile $setup -UseBasicParsing
+            Say ("setup downloaded " + (Get-Item $setup).Length)
+            Start-Process -FilePath $setup -ArgumentList "/S" -Wait
+            Start-Sleep -Seconds 3
+          } catch { Say ("install failed: " + $_.Exception.Message) }
+          $fm = "C:\Program Files\7-Zip\7zFM.exe"
+          $cli = "C:\Program Files\7-Zip\7z.exe"
+          Say ("fm exists: " + (Test-Path $fm) + " cli: " + (Test-Path $cli))
+          # فولدر تجربة فيه ملفات مختلفة
+          $root = "C:\7ztest"
+          New-Item -ItemType Directory -Path $root -Force | Out-Null
+          New-Item -ItemType Directory -Path "$root\photos" -Force | Out-Null
+          "notes" | Set-Content "$root\notes.txt"
+          "budget" | Set-Content "$root\budget.txt"
+          "readme" | Set-Content "$root\readme.txt"
+          Copy-Item "C:\Windows\Web\Wallpaper\Windows\img0.jpg" "$root\photos\wallpaper.jpg" -ErrorAction SilentlyContinue
+          Copy-Item "C:\Windows\Web\Screen\img100.jpg" "$root\photos\screen.jpg" -ErrorAction SilentlyContinue
+          if (Test-Path $cli) { & $cli a -t7z "$root\backup.7z" "$root\notes.txt" "$root\budget.txt" | Out-Null }
+          Say ("test folder: " + ((Get-ChildItem $root -Recurse | Measure-Object).Count) + " items")
+          # ١) نافذة البرنامج على الفولدر
+          $p = Start-Process -FilePath $fm -ArgumentList $root -PassThru
+          $deadline = (Get-Date).AddSeconds(40)
+          $main = [IntPtr]::Zero
+          while ((Get-Date) -lt $deadline) {
+            Start-Sleep -Milliseconds 500
+            $p.Refresh()
+            if ($p.HasExited) { Say ("exited early " + $p.ExitCode); break }
+            if ($p.MainWindowHandle -ne 0) { $main = $p.MainWindowHandle; break }
+          }
+          Say ("main handle " + $main + " title '" + (TitleOf $main) + "'")
+          if ($main -ne [IntPtr]::Zero) {
+            [void][W]::SetForegroundWindow($main)
+            Start-Sleep -Seconds 2
+            Shot $main "assets/img/tools/7zip-1.png"
+            $rootEl = [System.Windows.Automation.AutomationElement]::FromHandle($main)
+            UiaDump $rootEl "main"
+            # ٢) نافذة Add to Archive
+            if (InvokeNamed $rootEl "^Add") {
+              $dlg = WaitWindow $p.Id "Add|أضف|إضافة" 15
+              Say ("add dialog " + $dlg + " title '" + (TitleOf $dlg) + "'")
+              if ($dlg -ne [IntPtr]::Zero) {
+                Start-Sleep -Milliseconds 800
+                Shot $dlg "assets/img/tools/7zip-2.png"
+                [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+                Start-Sleep -Seconds 1
+              }
+            }
+            Get-Process -Id $p.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          }
+          Start-Sleep -Seconds 2
+          # ٣) نافذة Extract على الأرشيف
+          if (Test-Path "$root\backup.7z") {
+            $p2 = Start-Process -FilePath $fm -ArgumentList "$root\backup.7z" -PassThru
+            $deadline = (Get-Date).AddSeconds(40)
+            $main2 = [IntPtr]::Zero
+            while ((Get-Date) -lt $deadline) {
+              Start-Sleep -Milliseconds 500
+              $p2.Refresh()
+              if ($p2.HasExited) { break }
+              if ($p2.MainWindowHandle -ne 0) { $main2 = $p2.MainWindowHandle; break }
+            }
+            Say ("archive window " + $main2 + " title '" + (TitleOf $main2) + "'")
+            if ($main2 -ne [IntPtr]::Zero) {
+              [void][W]::SetForegroundWindow($main2)
+              Start-Sleep -Seconds 2
+              $rootEl2 = [System.Windows.Automation.AutomationElement]::FromHandle($main2)
+              UiaDump $rootEl2 "archive"
+              if (InvokeNamed $rootEl2 "^Extract") {
+                $dlg2 = WaitWindow $p2.Id "Extract|استخراج|فك" 15
+                Say ("extract dialog " + $dlg2 + " title '" + (TitleOf $dlg2) + "'")
+                if ($dlg2 -ne [IntPtr]::Zero) {
+                  Start-Sleep -Milliseconds 800
+                  Shot $dlg2 "assets/img/tools/7zip-3.png"
+                  [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+                }
+              }
+              Get-Process -Id $p2.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            }
+          } else { Say "no archive to extract" }
+          Get-Process | Where-Object { $_.ProcessName -like "7z*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+          $log | Out-File -FilePath logs/7zip-capture.txt -Encoding utf8
+          $log | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+      - name: Keep the result
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          if (Test-Path assets/img/tools) { Get-ChildItem assets/img/tools -Filter "7zip-*.png" | ForEach-Object { git add -f $_.FullName } }
+          if (Test-Path logs/7zip-capture.txt) { git add -f logs/7zip-capture.txt }
+          if (-not (git diff --cached --quiet)) { git commit -m "7zip: صور الشباك الحقيقي [shots]"; git pull --rebase; git push }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 7zip-shots
+          path: |
+            assets/img/tools/7zip-*.png
+            logs/7zip-capture.txt
