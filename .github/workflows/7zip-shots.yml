@@ -144,34 +144,47 @@ jobs:
             Shot $main "assets/img/tools/7zip-1.png"
             $rootEl = [System.Windows.Automation.AutomationElement]::FromHandle($main)
             UiaDump $rootEl "main"
-            # ٢) قائمة File نفسها للتشخيص
+            # ٢) قائمة File > 7-Zip الفرعية
+            Get-Process notepad -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
             [void][W]::SetForegroundWindow($main)
-            Start-Sleep -Milliseconds 700
+            Start-Sleep -Milliseconds 800
             [System.Windows.Forms.SendKeys]::SendWait("^a")
-            Start-Sleep -Milliseconds 500
+            Start-Sleep -Milliseconds 400
             [System.Windows.Forms.SendKeys]::SendWait("%f")
-            Start-Sleep -Seconds 1
-            ShotScreen $main "logs/7zip-menu.png"
+            Start-Sleep -Milliseconds 600
+            [System.Windows.Forms.SendKeys]::SendWait("{RIGHT}")
+            Start-Sleep -Milliseconds 900
+            ShotScreen $main "logs/7zip-submenu.png"
             [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
-            Start-Sleep -Milliseconds 700
-            # ٣) نافذة Add to Archive من القائمة
+            Start-Sleep -Milliseconds 400
+            [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+            Start-Sleep -Milliseconds 600
+            # ٣) Add to Archive
             [System.Windows.Forms.SendKeys]::SendWait("%f")
+            Start-Sleep -Milliseconds 600
+            [System.Windows.Forms.SendKeys]::SendWait("{RIGHT}")
             Start-Sleep -Milliseconds 700
             [System.Windows.Forms.SendKeys]::SendWait("a")
             Start-Sleep -Seconds 3
             $fg = [W]::GetForegroundWindow()
-            Say ("after add key: fg " + $fg + " title '" + (TitleOf $fg) + "'")
-            if ((TitleOf $fg) -match "Add|Archive|أرشيف") {
-              Shot $fg "assets/img/tools/7zip-2.png"
+            Say ("try a: " + $fg + " '" + (TitleOf $fg) + "'")
+            if (-not ((TitleOf $fg) -match "Add|Archive|أرشيف")) {
               [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
-              Start-Sleep -Seconds 1
-            } else {
-              # كليك يمين كبديل للتشخيص
-              [void][W]::SetForegroundWindow($main)
               Start-Sleep -Milliseconds 500
-              [System.Windows.Forms.SendKeys]::SendWait("+{F10}")
-              Start-Sleep -Seconds 1
-              ShotScreen $main "logs/7zip-context.png"
+              [System.Windows.Forms.SendKeys]::SendWait("%f")
+              Start-Sleep -Milliseconds 600
+              [System.Windows.Forms.SendKeys]::SendWait("{RIGHT}")
+              Start-Sleep -Milliseconds 700
+              [System.Windows.Forms.SendKeys]::SendWait("{DOWN}")
+              Start-Sleep -Milliseconds 300
+              [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
+              Start-Sleep -Seconds 3
+              $fg = [W]::GetForegroundWindow()
+              Say ("try down-enter: " + $fg + " '" + (TitleOf $fg) + "'")
+            }
+            if ((TitleOf $fg) -match "Add|Archive|أرشيف") {
+              Start-Sleep -Milliseconds 500
+              Shot $fg "assets/img/tools/7zip-2.png"
               [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
               Start-Sleep -Seconds 1
             }
@@ -195,20 +208,36 @@ jobs:
               Start-Sleep -Seconds 2
               $rootEl2 = [System.Windows.Automation.AutomationElement]::FromHandle($main2)
               UiaDump $rootEl2 "archive"
+              Get-Process notepad -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+              [void][W]::SetForegroundWindow($main2)
+              Start-Sleep -Milliseconds 800
               [System.Windows.Forms.SendKeys]::SendWait("%f")
+              Start-Sleep -Milliseconds 600
+              [System.Windows.Forms.SendKeys]::SendWait("{RIGHT}")
               Start-Sleep -Milliseconds 700
               [System.Windows.Forms.SendKeys]::SendWait("e")
               Start-Sleep -Seconds 3
               $fg2 = [W]::GetForegroundWindow()
-              Say ("after extract key: fg " + $fg2 + " title '" + (TitleOf $fg2) + "'")
-              if ((TitleOf $fg2) -match "Extract|استخراج|فك") {
-                Shot $fg2 "assets/img/tools/7zip-3.png"
+              Say ("try e: " + $fg2 + " '" + (TitleOf $fg2) + "'")
+              if (-not ((TitleOf $fg2) -match "Extract|استخراج|فك")) {
                 [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
-              } else {
-                [void][W]::SetForegroundWindow($main2)
-                [System.Windows.Forms.SendKeys]::SendWait("+{F10}")
-                Start-Sleep -Seconds 1
-                ShotScreen $main2 "logs/7zip-context2.png"
+                Start-Sleep -Milliseconds 500
+                [System.Windows.Forms.SendKeys]::SendWait("%f")
+                Start-Sleep -Milliseconds 600
+                [System.Windows.Forms.SendKeys]::SendWait("{RIGHT}")
+                Start-Sleep -Milliseconds 700
+                [System.Windows.Forms.SendKeys]::SendWait("{DOWN}")
+                Start-Sleep -Milliseconds 300
+                [System.Windows.Forms.SendKeys]::SendWait("{DOWN}")
+                Start-Sleep -Milliseconds 300
+                [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
+                Start-Sleep -Seconds 3
+                $fg2 = [W]::GetForegroundWindow()
+                Say ("try down-down-enter: " + $fg2 + " '" + (TitleOf $fg2) + "'")
+              }
+              if ((TitleOf $fg2) -match "Extract|استخراج|فك") {
+                Start-Sleep -Milliseconds 500
+                Shot $fg2 "assets/img/tools/7zip-3.png"
                 [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
               }
               Get-Process -Id $p2.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
