@@ -18,7 +18,9 @@ jobs:
           cp -r pdf-to-word "$A/pdf-to-word"; cp -r word-to-pdf "$A/word-to-pdf"
           cp assets/vendor/docx.umd.js assets/vendor/mammoth.browser.min.js assets/vendor/jspdf.umd.min.js assets/vendor/html2canvas.min.js "$A/assets/vendor/"
           cp assets/pdf-to-word.js assets/word-to-pdf.js assets/nav.css "$A/assets/"
-          cp assets/vendor/pdfjs/pdf.min.js assets/vendor/pdfjs/pdf.worker.min.js "$A/assets/vendor/pdfjs/"
+          # The bundled pdf.js is the legacy build: Android 9 and 11 WebViews are
+          # older than Chrome 80 and cannot parse the modern build.
+          cp android-converters/vendor/pdfjs/pdf.min.js android-converters/vendor/pdfjs/pdf.worker.min.js "$A/assets/vendor/pdfjs/"
           cp assets/img/icon-64.png "$A/assets/img/icon-64.png"
           python3 scripts/app_pages.py
           command -v convert >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick >/dev/null; }
