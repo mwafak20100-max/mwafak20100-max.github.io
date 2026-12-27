@@ -128,26 +128,32 @@ jobs:
           [System.Windows.Forms.SendKeys]::SendWait("^e")
           Start-Sleep -Seconds 2
           Say ("after ctrl-e fg '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
-          if (-not ((TitleOf ([VW]::GetForegroundWindow())) -match "Encoding|Progress")) { Click $main 352 47 }
-          Start-Sleep -Seconds 8
-          Say ("after start, fg '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
-          # استنى لحد ما ملف الناتج يظهر، وسجّل الوقت
-          # الترميز خلص لما حجم ملف الناتج يوقف عن الزيادة
+          # الترميز بدأ فعلاً؟ الملف الناتج بيظهر أول ما الترميز يبدأ
+          function OutFile {
+            $o = Get-ChildItem "$env:USERPROFILE\Videos" -Filter *.mp4 -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+            if ($o) { return $o.FullName } else { return "" }
+          }
+          $of = OutFile
+          if ($of -eq "") {
+            Say "no output file yet, pressing Start Encode once"
+            Click $main 352 47
+            Start-Sleep -Seconds 3
+            $of = OutFile
+          }
+          Say ("output file: '" + $of + "'")
+          # الترميز خلص لما ffprobe يقرأ مدة من الملف (الموف أتوم بيتكتب في الآخر بس)
           $done = $false
           $doneAt = 0
-          $prev = -1
-          $stable = 0
-          $deadline2 = (Get-Date).AddSeconds(22)
+          $dur = ""
+          $deadline2 = (Get-Date).AddSeconds(40)
           while ((Get-Date) -lt $deadline2) {
-            $of = Get-ChildItem "$env:USERPROFILE\Videos" -Filter *.mp4 -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-            $len = 0
-            if ($of) { $len = $of.Length }
-            if ($len -gt 1000 -and $len -eq $prev) { $stable++ } else { $stable = 0 }
-            $prev = $len
-            if ($stable -ge 3) { $done = $true; $doneAt = [int]((Get-Date) - $recStart).TotalSeconds; break }
-            Start-Sleep -Milliseconds 500
+            if ($of -ne "") {
+              $dur = & ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 $of 2>$null
+              if ($dur -and ([double]$dur -gt 5)) { $done = $true; $doneAt = [int]((Get-Date) - $recStart).TotalSeconds; break }
+            }
+            Start-Sleep -Seconds 1
           }
-          Say ("encode done: " + $done + " at " + $doneAt + "s last size " + $prev)
+          Say ("encode done: " + $done + " at " + $doneAt + "s dur '" + $dur + "'")
           Wait-Process -Id $ff.Id -Timeout 90 -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 1
           Get-Process | Where-Object { $_.ProcessName -like "HandBrake*" } | Stop-Process -Force -ErrorAction SilentlyContinue
