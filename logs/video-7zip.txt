@@ -1,0 +1,6 @@
+cap c1 True 10638
+cap c2 True 8666
+cap c3 True 8223
+cap c4 True 6370
+after encode fg 'Email'
+rec: False 0
