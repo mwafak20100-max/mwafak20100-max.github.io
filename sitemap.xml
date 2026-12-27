@@ -1972,4 +1972,44 @@
     <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
   </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/en/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/hp-printer-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/en/hp-printer-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/canon-printer-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/en/canon-printer-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/graphics-card-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/en/graphics-card-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
 </urlset>
