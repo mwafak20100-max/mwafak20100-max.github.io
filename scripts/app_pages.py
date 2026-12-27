@@ -53,13 +53,35 @@ HOME = """<!DOCTYPE html>
 """
 
 
+# Old Android WebViews (Android 9 and before) lack Blob.arrayBuffer, which both
+# converters use to read the chosen file.
+POLYFILL = """<script>
+if(!Blob.prototype.arrayBuffer){Blob.prototype.arrayBuffer=function(){var b=this;
+return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};
+r.onerror=function(){no(r.error)};r.readAsArrayBuffer(b)})}}
+if(typeof globalThis==="undefined")self.globalThis=self;
+if(!Object.fromEntries)Object.fromEntries=function(e){var o={};Array.prototype.forEach.call(e,function(p){o[p[0]]=p[1]});return o};
+if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+if(!Promise.allSettled)Promise.allSettled=function(a){return Promise.all(Array.prototype.map.call(a,function(p){
+return Promise.resolve(p).then(function(v){return{status:"fulfilled",value:v}},function(e){return{status:"rejected",reason:e}})}))};
+if(!String.prototype.matchAll)String.prototype.matchAll=function(re){var s=String(this),g=re.global?re:new RegExp(re.source,(re.flags||"")+"g"),m,out=[];
+while((m=g.exec(s))){out.push(m);if(m[0]==="")g.lastIndex++}return out};
+</script>"""
+
+
 def main():
     for name in ("pdf-to-word", "word-to-pdf"):
-        page = APP / name / "index.html"
-        html = page.read_text(encoding="utf-8")
-        html = re.sub(r'<div class="sitebar">.*?</div>\s*', "", html, count=1, flags=re.S)
-        html = re.sub(r'<p class="crumbs">.*?</p>\s*', "", html, count=1, flags=re.S)
-        page.write_text(html, encoding="utf-8")
+        for page in (APP / name / "index.html", APP / name / "ar.html"):
+            if not page.exists():
+                continue
+            html = page.read_text(encoding="utf-8")
+            html = re.sub(r'<div class="sitebar">.*?</div>\s*', "", html, count=1, flags=re.S)
+            html = re.sub(r'<p class="crumbs">.*?</p>\s*', "", html, count=1, flags=re.S)
+            # The pages offer this very app for download; inside the app that is noise.
+            html = re.sub(r'<div class="cta">\s*<a class="btn" href="[^"]*converters\.apk">.*?</div>\s*'
+                          r'(<p class="meta">SHA-256.*?</p>\s*)?', "", html, flags=re.S)
+            html = html.replace("<head>", "<head>\n" + POLYFILL, 1)
+            page.write_text(html, encoding="utf-8")
     (APP / "index.html").write_text(HOME, encoding="utf-8")
     print("assets ready:", len(list(APP.rglob("*"))))
 
