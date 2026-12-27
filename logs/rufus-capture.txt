@@ -1,9 +1,9 @@
 download 1985016
-waited 24s
-main handle 66058
+waited 2s
+main handle 197128
   saved assets/img/tools/rufus-1.png 17010 bytes (488x550)
-  saved assets/img/tools/rufus-2.png 20675 bytes (488x619)
-  saved assets/img/tools/rufus-3.png 21231 bytes (screen)
-  about handle 66058 main 66058
+  saved assets/img/tools/rufus-2.png 17038 bytes (488x550)
+  saved assets/img/tools/rufus-3.png 20472 bytes (screen)
+  about handle 197128 main 197128
   about did not open a separate window
-  log handle 66058 main 66058
+  log handle 197128 main 197128
