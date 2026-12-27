@@ -1,0 +1,156 @@
+name: video handbrake
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record the 7-Zip video
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Continue"
+          $log = New-Object System.Collections.Generic.List[string]
+          function Say($m) { $log.Add([string]$m); Write-Host $m }
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          Add-Type @"
+          using System;
+          using System.Text;
+          using System.Runtime.InteropServices;
+          public class VW {
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
+            [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+            [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+            [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);
+            [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+            public delegate bool EnumProc(IntPtr h, IntPtr l);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref POINT p);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, IntPtr e);
+            public struct POINT { public int X, Y; }
+          }
+          "@
+          function Click($handle, $dx, $dy) {
+            [void][VW]::SetForegroundWindow($handle)
+            Start-Sleep -Milliseconds 600
+            $pt = New-Object VW+POINT
+            $pt.X = $dx; $pt.Y = $dy
+            [void][VW]::ClientToScreen($handle, [ref]$pt)
+            [void][VW]::SetCursorPos($pt.X, $pt.Y)
+            Start-Sleep -Milliseconds 200
+            [VW]::mouse_event(0x0002, 0, 0, 0, [IntPtr]::Zero)
+            [VW]::mouse_event(0x0004, 0, 0, 0, [IntPtr]::Zero)
+            Start-Sleep -Milliseconds 800
+          }
+          function TitleOf($h) { $sb = New-Object System.Text.StringBuilder 512; [void][VW]::GetWindowText($h, $sb, 512); return $sb.ToString() }
+          $ffver = & ffmpeg -version 2>&1 | Select-Object -First 1
+          Say ("ffmpeg before: " + $ffver)
+          if (-not $ffver -or ("$ffver" -notmatch "ffmpeg version")) {
+            Say "installing ffmpeg with choco"
+            choco install ffmpeg -y --no-progress 2>&1 | Select-Object -Last 3 | ForEach-Object { Say ("choco: " + $_) }
+            $env:Path = "C:\ProgramData\chocolatey\bin;" + $env:Path
+            Start-Sleep -Seconds 3
+          }
+          Say ("ffmpeg after: " + (& ffmpeg -version 2>&1 | Select-Object -First 1))
+          # نزّل HandBrake المحمول والفيديو التجريبي
+          $zip = Join-Path $PWD "hb.zip"
+          Invoke-WebRequest -Uri "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-x86_64-Win_GUI.zip" -OutFile $zip -UseBasicParsing
+          $dir = Join-Path $PWD "hb"
+          Expand-Archive -Path $zip -DestinationPath $dir -Force
+          $exe = Get-ChildItem -Path $dir -Filter "HandBrake.exe" -Recurse | Select-Object -First 1
+          Say ("exe " + $exe.FullName)
+          $video = Join-Path $PWD "sample.mp4"
+          Invoke-WebRequest -Uri "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4" -OutFile $video -UseBasicParsing
+          Say ("sample " + (Get-Item $video).Length)
+          New-Item -ItemType Directory -Path caps -Force | Out-Null
+          $caps = @(
+            @{f="c1"; t="HandBrake: قلّل حجم الفيديو من غير ما تخسر الصورة"},
+            @{f="c2"; t="اختار الفيديو، والبرنامج هيقراه ويعرضه"},
+            @{f="c3"; t="الـpreset الجاهز بيحدد الحجم والجودة"},
+            @{f="c4"; t="دوس Start Encode واستنى الترميز"},
+            @{f="c5"; t="خلص: ملف جديد أصغر، والأصلي زي ما هو"}
+          )
+          $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+          foreach ($c in $caps) {
+            $html = "<html dir='rtl'><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;background:#111827}body{width:1024px;height:96px;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;font-size:38px;font-weight:700}</style></head><body>" + $c.t + "</body></html>"
+            $p = Join-Path $PWD ("caps\" + $c.f + ".html")
+            Set-Content -Path $p -Value $html -Encoding UTF8
+            & $chrome --headless --disable-gpu --hide-scrollbars --window-size=1024,96 --screenshot="$PWD\caps\$($c.f).png" ("file:///" + ($p -replace '\\','/')) 2>&1 | Out-Null
+            Start-Sleep -Milliseconds 700
+            Say ("cap " + $c.f + " " + (Test-Path "$PWD\caps\$($c.f).png"))
+          }
+          # ابدأ التسجيل
+          $rec = Join-Path $PWD "rec.mp4"
+          $ff = Start-Process -FilePath "ffmpeg" -ArgumentList @("-y","-f","gdigrab","-framerate","15","-i","desktop","-t","44","-pix_fmt","yuv420p","-an","$rec") -PassThru -WindowStyle Hidden
+          Start-Sleep -Seconds 2
+          $p7 = Start-Process -FilePath $exe.FullName -PassThru
+          $deadline = (Get-Date).AddSeconds(60)
+          while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 400; $p7.Refresh(); if ($p7.MainWindowHandle -ne 0) { break } }
+          $main = $p7.MainWindowHandle
+          Say ("main " + $main)
+          [void][VW]::ShowWindow($main, 3)
+          [void][VW]::SetForegroundWindow($main)
+          $keep = $main.ToInt64()
+          $script:hidden = 0
+          $cb = [VW+EnumProc]{ param($h,$l)
+            if ([VW]::IsWindowVisible($h) -and $h.ToInt64() -ne $keep) {
+              $sb2 = New-Object System.Text.StringBuilder 256
+              [void][VW]::GetWindowText($h, $sb2, 256)
+              if ($sb2.Length -gt 0) { [void][VW]::ShowWindow($h, 6); $script:hidden++ }
+            }
+            return $true
+          }
+          [void][VW]::EnumWindows($cb, [IntPtr]::Zero)
+          Say ("hidden " + $script:hidden)
+          [void][VW]::SetForegroundWindow($main)
+          Start-Sleep -Seconds 5
+          # افتح الفيديو
+          [System.Windows.Forms.SendKeys]::SendWait("^o")
+          Start-Sleep -Seconds 3
+          [System.Windows.Forms.SendKeys]::SendWait($video)
+          Start-Sleep -Seconds 1
+          [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
+          Start-Sleep -Seconds 10
+          Say ("loaded, fg '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
+          # Start Encode من الشريط
+          [void][VW]::SetForegroundWindow($main)
+          Start-Sleep -Milliseconds 800
+          Click $main 339 44
+          Start-Sleep -Seconds 20
+          Say ("after start, fg '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
+          Start-Sleep -Seconds 12
+          Get-Process | Where-Object { $_.ProcessName -like "HandBrake*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 2
+          Wait-Process -Id $ff.Id -Timeout 60 -ErrorAction SilentlyContinue
+          Say ("rec: " + (Test-Path $rec) + " " + (Get-Item $rec -ErrorAction SilentlyContinue).Length)
+          $args2 = @("-y","-i","rec.mp4","-i","caps\c1.png","-i","caps\c2.png","-i","caps\c3.png","-i","caps\c4.png","-i","caps\c5.png",
+            "-filter_complex","[0:v][1:v]overlay=0:H-h:enable='between(t,0,6)'[v1];[v1][2:v]overlay=0:H-h:enable='between(t,6,14)'[v2];[v2][3:v]overlay=0:H-h:enable='between(t,14,22)'[v3];[v3][4:v]overlay=0:H-h:enable='between(t,22,34)'[v4];[v4][5:v]overlay=0:H-h:enable='between(t,34,44)'[v5]",
+            "-map","[v5]","-c:v","libx264","-preset","medium","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart","-an","handbrake.mp4")
+          & ffmpeg @args2 2>&1 | Select-Object -Last 3 | ForEach-Object { Say ("ffmpeg: " + $_) }
+          New-Item -ItemType Directory -Path assets/video -Force | Out-Null
+          if (Test-Path handbrake.mp4) { Copy-Item handbrake.mp4 "assets/video/handbrake.mp4" -Force; Say ("final " + (Get-Item assets/video/handbrake.mp4).Length) }
+          $log | Out-File -FilePath logs/video-handbrake.txt -Encoding utf8
+          $log | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+      - name: Keep the result
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          if (Test-Path assets/video) { Get-ChildItem assets/video -Filter "*.mp4" | ForEach-Object { git add -f $_.FullName } }
+          if (Test-Path logs/video-handbrake.txt) { git add -f logs/video-handbrake.txt }
+          if (-not (git diff --cached --quiet)) { git commit -m "video: فيديو HandBrake [shots]"; git pull --rebase; git push }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-handbrake
+          path: |
+            assets/video/handbrake.mp4
+            logs/video-handbrake.txt
+            caps/*.png
