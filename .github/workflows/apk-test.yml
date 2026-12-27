@@ -1,5 +1,5 @@
 name: apk-test
-# build 4: legacy pdf.js + globalThis/allSettled shims
+# build 5: old-WebView shims for docx.umd.js + picker retry
 on:
   push:
     branches: [apk-test]
