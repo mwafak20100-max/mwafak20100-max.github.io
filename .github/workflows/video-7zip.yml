@@ -29,7 +29,15 @@ jobs:
           }
           "@
           function TitleOf($h) { $sb = New-Object System.Text.StringBuilder 512; [void][VW]::GetWindowText($h, $sb, 512); return $sb.ToString() }
-          Say ("ffmpeg: " + (& ffmpeg -version 2>&1 | Select-Object -First 1))
+          $ffver = & ffmpeg -version 2>&1 | Select-Object -First 1
+          Say ("ffmpeg before: " + $ffver)
+          if (-not $ffver -or ("$ffver" -notmatch "ffmpeg version")) {
+            Say "installing ffmpeg with choco"
+            choco install ffmpeg -y --no-progress 2>&1 | Select-Object -Last 3 | ForEach-Object { Say ("choco: " + $_) }
+            $env:Path = "C:\ProgramData\chocolatey\bin;" + $env:Path
+            Start-Sleep -Seconds 3
+          }
+          Say ("ffmpeg after: " + (& ffmpeg -version 2>&1 | Select-Object -First 1))
           # ثبّت 7-Zip
           $setup = Join-Path $PWD "7zsetup.exe"
           Invoke-WebRequest -Uri "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe" -OutFile $setup -UseBasicParsing
@@ -77,11 +85,13 @@ jobs:
           [System.Windows.Forms.SendKeys]::SendWait("%f")
           Start-Sleep -Milliseconds 800
           [System.Windows.Forms.SendKeys]::SendWait("{RIGHT}")
-          Start-Sleep -Milliseconds 800
-          [System.Windows.Forms.SendKeys]::SendWait("{DOWN}")
-          Start-Sleep -Milliseconds 300
+          Start-Sleep -Milliseconds 900
+          [System.Windows.Forms.SendKeys]::SendWait("{HOME}")
+          Start-Sleep -Milliseconds 400
           [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
           Start-Sleep -Seconds 4
+          Say ("dialog '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
+          Get-Process -Name "outlook","olk","thunderbird" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
           Start-Sleep -Seconds 6
           Say ("after encode fg '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
