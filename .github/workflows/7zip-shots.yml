@@ -47,6 +47,19 @@ jobs:
             $bmp.Dispose()
             Say ("  saved " + $path + " " + (Get-Item $path).Length + " bytes (" + $w + "x" + $h + ")")
           }
+          function ShotScreen($handle, $path) {
+            $r = New-Object W+RECT
+            [void][W]::GetWindowRect($handle, [ref]$r)
+            $w = $r.Right - $r.Left; $h = $r.Bottom - $r.Top
+            if ($w -lt 120 -or $h -lt 120) { Say "  too small: $w x $h"; return }
+            $bmp = New-Object System.Drawing.Bitmap $w, $h
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
+            $g.Dispose()
+            $bmp.Save((Join-Path $PWD $path), [System.Drawing.Imaging.ImageFormat]::Png)
+            $bmp.Dispose()
+            Say ("  saved " + $path + " " + (Get-Item $path).Length + " bytes (screen)")
+          }
           function TitleOf($h) { $sb = New-Object System.Text.StringBuilder 512; [void][W]::GetWindowText($h, $sb, 512); return $sb.ToString() }
           function UiaDump($root, $label) {
             try {
@@ -131,16 +144,36 @@ jobs:
             Shot $main "assets/img/tools/7zip-1.png"
             $rootEl = [System.Windows.Automation.AutomationElement]::FromHandle($main)
             UiaDump $rootEl "main"
-            # ٢) نافذة Add to Archive
-            if (InvokeNamed $rootEl "^Add") {
-              $dlg = WaitWindow $p.Id "Add|أضف|إضافة" 15
-              Say ("add dialog " + $dlg + " title '" + (TitleOf $dlg) + "'")
-              if ($dlg -ne [IntPtr]::Zero) {
-                Start-Sleep -Milliseconds 800
-                Shot $dlg "assets/img/tools/7zip-2.png"
-                [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
-                Start-Sleep -Seconds 1
-              }
+            # ٢) قائمة File نفسها للتشخيص
+            [void][W]::SetForegroundWindow($main)
+            Start-Sleep -Milliseconds 700
+            [System.Windows.Forms.SendKeys]::SendWait("^a")
+            Start-Sleep -Milliseconds 500
+            [System.Windows.Forms.SendKeys]::SendWait("%f")
+            Start-Sleep -Seconds 1
+            ShotScreen $main "logs/7zip-menu.png"
+            [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+            Start-Sleep -Milliseconds 700
+            # ٣) نافذة Add to Archive من القائمة
+            [System.Windows.Forms.SendKeys]::SendWait("%f")
+            Start-Sleep -Milliseconds 700
+            [System.Windows.Forms.SendKeys]::SendWait("a")
+            Start-Sleep -Seconds 3
+            $fg = [W]::GetForegroundWindow()
+            Say ("after add key: fg " + $fg + " title '" + (TitleOf $fg) + "'")
+            if ((TitleOf $fg) -match "Add|Archive|أرشيف") {
+              Shot $fg "assets/img/tools/7zip-2.png"
+              [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+              Start-Sleep -Seconds 1
+            } else {
+              # كليك يمين كبديل للتشخيص
+              [void][W]::SetForegroundWindow($main)
+              Start-Sleep -Milliseconds 500
+              [System.Windows.Forms.SendKeys]::SendWait("+{F10}")
+              Start-Sleep -Seconds 1
+              ShotScreen $main "logs/7zip-context.png"
+              [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+              Start-Sleep -Seconds 1
             }
             Get-Process -Id $p.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           }
@@ -162,14 +195,21 @@ jobs:
               Start-Sleep -Seconds 2
               $rootEl2 = [System.Windows.Automation.AutomationElement]::FromHandle($main2)
               UiaDump $rootEl2 "archive"
-              if (InvokeNamed $rootEl2 "^Extract") {
-                $dlg2 = WaitWindow $p2.Id "Extract|استخراج|فك" 15
-                Say ("extract dialog " + $dlg2 + " title '" + (TitleOf $dlg2) + "'")
-                if ($dlg2 -ne [IntPtr]::Zero) {
-                  Start-Sleep -Milliseconds 800
-                  Shot $dlg2 "assets/img/tools/7zip-3.png"
-                  [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
-                }
+              [System.Windows.Forms.SendKeys]::SendWait("%f")
+              Start-Sleep -Milliseconds 700
+              [System.Windows.Forms.SendKeys]::SendWait("e")
+              Start-Sleep -Seconds 3
+              $fg2 = [W]::GetForegroundWindow()
+              Say ("after extract key: fg " + $fg2 + " title '" + (TitleOf $fg2) + "'")
+              if ((TitleOf $fg2) -match "Extract|استخراج|فك") {
+                Shot $fg2 "assets/img/tools/7zip-3.png"
+                [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+              } else {
+                [void][W]::SetForegroundWindow($main2)
+                [System.Windows.Forms.SendKeys]::SendWait("+{F10}")
+                Start-Sleep -Seconds 1
+                ShotScreen $main2 "logs/7zip-context2.png"
+                [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
               }
               Get-Process -Id $p2.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
             }
@@ -184,7 +224,7 @@ jobs:
           git config user.name "build bot"
           git config user.email "actions@users.noreply.github.com"
           if (Test-Path assets/img/tools) { Get-ChildItem assets/img/tools -Filter "7zip-*.png" | ForEach-Object { git add -f $_.FullName } }
-          if (Test-Path logs/7zip-capture.txt) { git add -f logs/7zip-capture.txt }
+          if (Test-Path logs) { Get-ChildItem logs -Filter "7zip-*" | ForEach-Object { git add -f $_.FullName } }
           if (-not (git diff --cached --quiet)) { git commit -m "7zip: صور الشباك الحقيقي [shots]"; git pull --rebase; git push }
       - uses: actions/upload-artifact@v4
         if: always()
