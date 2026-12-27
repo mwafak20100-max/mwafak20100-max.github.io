@@ -87,7 +87,7 @@ jobs:
           $p.Refresh()
           $aboutHandle = (Get-Process -Id $p.Id).MainWindowHandle
           Say ("  about handle " + $aboutHandle + " main " + $p.MainWindowHandle)
-          if ($aboutHandle -ne 0) { Shot $aboutHandle "assets/img/tools/rufus-3.png" }
+          if ($aboutHandle -ne 0 -and $aboutHandle -ne $main) { Shot $aboutHandle "assets/img/tools/rufus-3.png" } else { Say "  about did not open a separate window" }
           # اقفل النافذة اللي فتحت
           Click $aboutHandle 240 320
           Start-Sleep -Seconds 1
@@ -108,7 +108,8 @@ jobs:
         run: |
           git config user.name "build bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -f assets/img/tools/rufus-1.png assets/img/tools/rufus-2.png assets/img/tools/rufus-3.png assets/img/tools/rufus-4.png logs/rufus-capture.txt 2>$null 2>$null
+          Get-ChildItem assets/img/tools -Filter "rufus-*.png" | ForEach-Object { git add -f $_.FullName }
+          if (Test-Path logs/rufus-capture.txt) { git add -f logs/rufus-capture.txt } 2>$null
           if (-not (git diff --cached --quiet)) { git commit -m "rufus: صور الشباك الحقيقي"; git pull --rebase; git push }
       - uses: actions/upload-artifact@v4
         if: always()
