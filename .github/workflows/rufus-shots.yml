@@ -1,0 +1,156 @@
+name: rufus screenshots
+# يفتح Rufus على ويندوز ويصوّر شباكه نفسه (مش صور من النت) لصفحة الشرح العربي.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Capture Rufus windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Continue"
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -AssemblyName UIAutomationClient
+          Add-Type -AssemblyName UIAutomationTypes
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          using System.Text;
+          public class W {
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+            [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);
+            [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+            [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr h, StringBuilder s, int n);
+            public delegate bool EnumProc(IntPtr h, IntPtr l);
+            public struct RECT { public int Left, Top, Right, Bottom; }
+          }
+          "@
+          function Shot($handle, $path) {
+            $r = New-Object W+RECT
+            [void][W]::GetWindowRect($handle, [ref]$r)
+            $w = $r.Right - $r.Left; $h = $r.Bottom - $r.Top
+            if ($w -lt 120 -or $h -lt 120) { Write-Host "window too small: $w x $h"; return $false }
+            $bmp = New-Object System.Drawing.Bitmap $w, $h
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
+            $bmp.Save((Join-Path $PWD $path), [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose(); $bmp.Dispose()
+            Write-Host "saved $path ($w x $h)"
+            return $true
+          }
+          New-Item -ItemType Directory -Path logs -Force | Out-Null
+          $exe = Join-Path $PWD "rufus.exe"
+          Invoke-WebRequest -Uri "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe" -OutFile $exe
+          # الإعدادات: عربي ومن غير سؤال تحديث
+          @"
+          [rufus]
+          Language=ar
+          CheckUpdate=0
+          "@ | Set-Content -Path (Join-Path $PWD "rufus.ini") -Encoding ASCII
+          $p = Start-Process -FilePath $exe -PassThru
+          $deadline = (Get-Date).AddSeconds(45)
+          while (-not $p.HasExited -and $p.MainWindowHandle -eq 0 -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 400; $p.Refresh() }
+          if ($p.HasExited) { Write-Host "rufus exited early: $($p.ExitCode)"; exit 0 }
+          Start-Sleep -Seconds 3
+          # اقفل أي ديالوج (تحديث/تحذير) قبل التصوير
+          for ($i = 0; $i -lt 6; $i++) {
+            $found = $false
+            $cb = [W+EnumProc]{ param($h, $l)
+              $pid2 = 0; [void][W]::GetWindowThreadProcessId($h, [ref]$pid2)
+              if ($pid2 -eq $p.Id -and [W]::IsWindowVisible($h)) {
+                $sb = New-Object System.Text.StringBuilder 256
+                [void][W]::GetClassName($h, $sb, 256)
+                if ($sb.ToString() -eq "#32770") { [void][W]::SendMessage($h, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) }
+              }
+              return $true
+            }
+            [void][W]::EnumWindows($cb, [IntPtr]::Zero)
+            Start-Sleep -Seconds 2
+            $p.Refresh()
+          }
+          [void][W]::SetForegroundWindow($p.MainWindowHandle)
+          Start-Sleep -Seconds 1
+          $main = $p.MainWindowHandle
+          Shot $main "logs/rufus-1.png"
+          # جرّب تحوّل اللغة للعربي من الكومبو لو لسه إنجليزي
+          try {
+            $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
+            $cc = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::ComboBox)
+            $combo = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cc)
+            if ($combo) {
+              $ec = $combo.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern)
+              $ec.Expand(); Start-Sleep -Milliseconds 800
+              $ic = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, "العربية")
+              $item = $combo.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $ic)
+              if (-not $item) {
+                $desktop = [System.Windows.Automation.AutomationElement]::RootElement
+                $item = $desktop.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $ic)
+              }
+              if ($item) {
+                $item.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+                Write-Host "language switched to Arabic"
+                Start-Sleep -Seconds 3
+                $p.Refresh(); $main = $p.MainWindowHandle
+                Shot $main "logs/rufus-1.png"
+              } else { Write-Host "Arabic item not found in the combo" }
+            } else { Write-Host "no combobox found" }
+          } catch { Write-Host "language switch failed: $($_.Exception.Message)" }
+          # خيارات متقدمة
+          try {
+            $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
+            $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+            $toggle = $null
+            foreach ($el in $all) {
+              $n = $el.Current.Name
+              if ($n -and ($n -match "advanced drive|خصائص") ) { $toggle = $el; break }
+            }
+            if ($toggle) {
+              $tp = $toggle.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern)
+              if ($tp.Current.ToggleState -eq [System.Windows.Automation.ToggleState]::Off) { $tp.Toggle() }
+              Start-Sleep -Seconds 2
+              $p.Refresh(); Shot $p.MainWindowHandle "logs/rufus-2.png"
+            } else { Write-Host "advanced toggle not found" }
+          } catch { Write-Host "advanced toggle failed: $($_.Exception.Message)" }
+          # نافذة About
+          try {
+            $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
+            $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+            $about = $null
+            foreach ($el in $all) { if ($el.Current.Name -eq "About" -or $el.Current.Name -eq "حول") { $about = $el; break } }
+            if ($about) {
+              $about.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+              Start-Sleep -Seconds 3
+              $dlg = [IntPtr]::Zero
+              $cb2 = [W+EnumProc]{ param($h, $l)
+                $pid3 = 0; [void][W]::GetWindowThreadProcessId($h, [ref]$pid3)
+                if ($pid3 -eq $p.Id -and [W]::IsWindowVisible($h) -and $h -ne $p.MainWindowHandle) {
+                  $sb = New-Object System.Text.StringBuilder 256
+                  [void][W]::GetClassName($h, $sb, 256)
+                  if ($sb.ToString() -eq "#32770") { $script:dlg = $h }
+                }
+                return $true
+              }
+              [void][W]::EnumWindows($cb2, [IntPtr]::Zero)
+              if ($dlg -ne [IntPtr]::Zero) { Shot $dlg "logs/rufus-3.png" }
+              else { Write-Host "about dialog window not found" }
+            } else { Write-Host "about link not found" }
+          } catch { Write-Host "about failed: $($_.Exception.Message)" }
+          Start-Sleep -Seconds 1
+          if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
+          Get-ChildItem logs -Filter "rufus-*.png" | ForEach-Object { "$($_.Name) $($_.Length) bytes" } | Write-Host
+
+      - name: Upload the captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rufus-shots
+          path: logs/rufus-*.png
