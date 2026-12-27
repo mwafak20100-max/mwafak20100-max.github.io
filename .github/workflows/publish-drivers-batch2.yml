@@ -1,0 +1,59 @@
+name: publish drivers batch 2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack the batch, add the sitemap entries, drop the zip
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile
+          z = zipfile.ZipFile("_incoming/drivers-batch2.zip")
+          lines = [l.strip() for l in z.read("manifest.txt").decode("utf-8").splitlines() if l.strip()]
+          written = []
+          for line in lines:
+              src, dst = [x.strip() for x in line.split("->")]
+              if not (dst.startswith("/drivers/") or dst.startswith("/assets/img/drivers/")):
+                  raise SystemExit("refusing unexpected path: " + dst)
+              p = pathlib.Path(dst.lstrip("/"))
+              p.parent.mkdir(parents=True, exist_ok=True)
+              data = z.read(src)
+              p.write_bytes(data)
+              written.append(str(p))
+              print("wrote", p, len(data))
+          pages = [p for p in written if p.startswith("drivers/") and p.endswith("index.html")]
+          sm_path = pathlib.Path("sitemap.xml")
+          sm = sm_path.read_text(encoding="utf-8")
+          add = ""
+          for p in pages:
+              u = "https://tools-library.pages.dev/" + p[: -len("index.html")]
+              if "<loc>%s</loc>" % u in sm:
+                  print("already in sitemap:", u)
+                  continue
+              add += "<url>\n    <loc>%s</loc>\n    <lastmod>2026-12-27</lastmod>\n    <priority>0.6</priority>\n  </url>\n" % u
+              print("sitemap add:", u)
+          if add:
+              sm_path.write_text(sm.replace("</urlset>", add + "</urlset>"), encoding="utf-8")
+              print("sitemap entries added:", add.count("<url>"))
+          PY
+          rm -rf _incoming
+      - name: commit
+        shell: bash
+        run: |
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A drivers assets sitemap.xml _incoming
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "drivers: الدفعة التانية — 18 صفحة و9 صور + sitemap"
+          for i in 1 2 3 4 5; do
+            git pull --rebase >/dev/null 2>&1 || true
+            if git push; then echo pushed; exit 0; fi
+            sleep 8
+          done
+          echo "push failed"; exit 1
