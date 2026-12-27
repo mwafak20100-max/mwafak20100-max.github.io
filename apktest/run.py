@@ -1,6 +1,8 @@
 import os, re, subprocess, sys, time, json, hashlib
 from xml.etree import ElementTree as ET
 PKG = "com.mwafak.converters"
+INPUTS = [("english-test.pdf", "sample-en.pdf"), ("arabic-test.pdf", "sample-ar.pdf"),
+          ("english-test.docx", "letter-en.docx"), ("arabic-test.docx", "letter-ar.docx")]
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[2]; APK = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -80,20 +82,36 @@ def pick(filename, tag):
         n = wait(pat, 30)
     if n is None:
         shot(f"{tag}-picker-nofile"); return "file not listed"
-    for method in ("tap", "tap-again", "longpress-open"):
+    for method in ("tap", "downloads-folder", "keyboard"):
         n = find(pat)
         if n is None: break
         x, y = center(n); say(f"  {method} {filename} at {x},{y}")
-        if method == "longpress-open":
-            adb("shell", "input", "swipe", str(x), str(y), str(x), str(y), "900"); time.sleep(2)
-            o = find(r"(?i)^(open|select)$")
-            if o is not None: tap(o)
+        if method == "downloads-folder":
+            m = find(r"^Show roots$")
+            if m is not None:
+                tap(m)
+                d = find(r"^Downloads?$")
+                if d is not None: tap(d)
+            shot(f"{tag}-downloads-folder")
+            n = wait(pat, 20)
+            if n is None: continue
+            tap(n)
+        elif method == "keyboard":
+            for _ in range(8):
+                adb("shell", "input", "keyevent", "61")
+                f = [c for c in dump().iter("node") if c.get("focused") == "true"]
+                if f and any(re.search(pat, t) for _, t in nodes(f[-1])): break
+            adb("shell", "input", "keyevent", "66")
         else:
             adb("shell", "input", "tap", str(x), str(y))
         time.sleep(4)
         if not picker_open(): return method
         shot(f"{tag}-picker-after-{method}")
     return "picker stayed open" if picker_open() else "closed"
+def allow():
+    a = find(r"(?i)^allow$")
+    if a is not None:
+        say("  storage permission dialog: Allow"); shot("permission-dialog"); tap(a)
 def convert(tag, card, choose, make, dl_label, filename, outname, arabic=False):
     adb("shell", "am", "force-stop", PKG)
     adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
@@ -103,7 +121,7 @@ def convert(tag, card, choose, make, dl_label, filename, outname, arabic=False):
     if arabic:
         b = wait(r"^العربية$", 30)
         if b is not None: tap(b)
-        choose, make, dl_label = r"اختار|اختر", r"اعمل", r"^نزّل"
+        choose, make, dl_label = r"^اختار ملف", r"^(اعمل|Make the)", r"^(نزّل (ملف|الـ)|Download the)"
     n = wait_scroll(choose, 40)
     time.sleep(1); shot(f"{tag}-page")
     if not check(f"{tag}: page loaded", n is not None): return
@@ -114,9 +132,12 @@ def convert(tag, card, choose, make, dl_label, filename, outname, arabic=False):
     if not check(f"{tag}: file picked", n is not None, how): return
     b = wait_scroll(make, 20)
     if not check(f"{tag}: convert button", b is not None): return
+    before_convert = set(downloads())
     tap(b)
     end = time.time() + 120
-    while time.time() < end and outname not in downloads(): time.sleep(3)
+    while time.time() < end and outname not in downloads():
+        allow()
+        time.sleep(3)
     time.sleep(2); shot(f"{tag}-converted")
     if not check(f"{tag}: converted and saved to Downloads", outname in downloads(), str(downloads())):
         swipe_up(); shot(f"{tag}-converted-fail"); say(f"  visible: {texts(dump())[:60]}"); return
@@ -127,7 +148,7 @@ def convert(tag, card, choose, make, dl_label, filename, outname, arabic=False):
     check(f"{tag}: output format", head == want, f"{os.path.getsize(local)} bytes")
     d = wait_scroll(dl_label, 30)
     if not check(f"{tag}: download button shown", d is not None): return
-    before = set(downloads()); tap(d); time.sleep(6); shot(f"{tag}-download-tapped")
+    before = set(downloads()); tap(d); time.sleep(3); allow(); time.sleep(5); shot(f"{tag}-download-tapped")
     new = sorted(set(downloads()) - before)
     check(f"{tag}: download button saves a file", new, str(new))
     adb("shell", "input", "keyevent", "4"); time.sleep(2)
@@ -139,20 +160,24 @@ say("Android " + adb("shell", "getprop", "ro.build.version.release").strip())
 say(adb("shell", "dumpsys", "webviewupdate")[:600])
 adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
 adb("shell", "mkdir", "-p", "/sdcard/Download")
-for f in ("english-test.pdf", "arabic-test.pdf", "english-test.docx", "arabic-test.docx"):
-    say(adb("push", f"{HERE}/{f}", f"/sdcard/Download/{f}"))
+for src, f in INPUTS:
+    say(adb("push", f"{HERE}/{src}", f"/sdcard/Download/{f}"))
     adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", f"file:///sdcard/Download/{f}")
 adb("logcat", "-c")
+OLD = os.environ.get("OLD_APK")
+if OLD and os.path.exists(OLD):
+    out = adb("install", OLD, timeout=180)
+    check("install published 1.0.4", "Success" in out, out.strip()[-200:])
 out = adb("install", "-r", APK, timeout=180)
-check("install", "Success" in out, out.strip()[-200:])
+check("install / update over 1.0.4", "Success" in out, out.strip()[-200:])
 adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
 h = wait(r"^PDF to Word", 90); time.sleep(3); shot("home")
 check("app opens (home not blank)", h is not None)
 cases = [
-    ("p2w-en", "PDF to Word", "Choose a PDF", "Make the Word file", "Download the Word file", "english-test.pdf", "english-test.docx", False),
-    ("w2p-en", "Word to PDF", "Choose a Word file", "Make the PDF", "Download the PDF", "english-test.docx", "english-test.pdf", False),
-    ("p2w-ar", "PDF to Word", "", "", "", "arabic-test.pdf", "arabic-test.docx", True),
-    ("w2p-ar", "Word to PDF", "", "", "", "arabic-test.docx", "arabic-test.pdf", True),
+    ("p2w-en", "PDF to Word", "Choose a PDF", "Make the Word file", "Download the Word file", "sample-en.pdf", "sample-en.docx", False),
+    ("w2p-en", "Word to PDF", "Choose a Word file", "Make the PDF", "Download the PDF", "letter-en.docx", "letter-en.pdf", False),
+    ("p2w-ar", "PDF to Word", "", "", "", "sample-ar.pdf", "sample-ar.docx", True),
+    ("w2p-ar", "Word to PDF", "", "", "", "letter-ar.docx", "letter-ar.pdf", True),
 ]
 for c in cases:
     try:
