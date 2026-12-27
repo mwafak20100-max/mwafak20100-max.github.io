@@ -14,6 +14,8 @@ permissions:
   contents: write
 jobs:
   build:
+    # كوميت الصفحة نفسه بيمس islamic/**، فمن غير الجارد ده البناء هيعيد نفسه في حلقة
+    if: ${{ !contains(github.event.head_commit.message, '[page-sync]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -43,6 +45,7 @@ jobs:
           cd android-adhkari
           chmod +x build.sh
           KEYSTORE="$RUNNER_TEMP/adhkari-key.jks" KS_PASS="$KS_PASS" ./build.sh
+          sha256sum adhkari.apk
 
       - name: Publish the APK
         env:
@@ -54,5 +57,57 @@ jobs:
                  --notes "أذكار الصباح والمساء بعدّاد، سبحة إلكترونية، أسماء الله الحسنى بالترتيب، أدعية، الأربعين النووية، واتجاه القبلة. بيشتغل بدون إنترنت."
           gh release upload adhkari-apk android-adhkari/adhkari.apk -R "$GITHUB_REPOSITORY" --clobber
           ls -l android-adhkari/adhkari.apk
+          sha256sum android-adhkari/adhkari.apk
 
-# rebuild v8: contact link in the rating widget
+      - name: Keep the download pages' size and checksum in sync
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF'
+          import hashlib, pathlib, re
+
+          apk = pathlib.Path('android-adhkari/adhkari.apk')
+          data = apk.read_bytes()
+          digest = hashlib.sha256(data).hexdigest()
+          size = len(data)
+
+          AR = ('<p class="note" style="margin:8px 0 12px">حجم الملف %d بايت &middot; '
+                'SHA-256: <code dir="ltr" style="font-size:11px;word-break:break-all">%s</code></p>')
+          EN = ('<p class="note" style="margin:8px 0 12px">File size %d bytes &middot; '
+                'SHA-256: <code dir="ltr" style="font-size:11px;word-break:break-all">%s</code></p>')
+          META = re.compile(r'<p class="note" style="margin:8px 0 12px">[^<]*'
+                            r'(?:حجم الملف|File size)[^<]*SHA-256: '
+                            r'<code[^>]*>[0-9a-f]{64}</code></p>')
+          LINK = r'(<a class="btn sec" href="[^"]*adhkari\.apk"[^>]*>[^<]*</a>)'
+
+          for path, template in (('islamic/index.html', AR), ('islamic/en/index.html', EN)):
+              page = pathlib.Path(path)
+              html = page.read_text(encoding='utf-8')
+              line = template % (size, digest)
+              if META.search(html):
+                  html = META.sub(lambda _m: line, html, count=1)
+              else:
+                  html, hits = re.subn(LINK, lambda m: m.group(1) + "\n" + line, html, count=1)
+                  if hits != 1:
+                      raise SystemExit('the APK link was not found in ' + path)
+              page.write_text(html, encoding='utf-8')
+              print(path, '-> size', size, 'sha256', digest)
+          PYEOF
+          git checkout -B "${GITHUB_REF_NAME}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add islamic/index.html islamic/en/index.html
+          if git diff --cached --quiet; then echo "the pages already match this build"; exit 0; fi
+          git commit -m "صفحة الأذكار: الحجم والبصمة من البناء [page-sync]"
+          pushed=0
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "download pages updated"
+              pushed=1
+              break
+            fi
+            sleep 5
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::the download pages could not be pushed after 3 attempts - they are now behind this build"
+            exit 1
+          fi
