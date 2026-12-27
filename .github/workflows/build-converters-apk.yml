@@ -1,5 +1,5 @@
 name: build-converters-apk
-# Build 1.0.5, verify the exact APK on Android 11, and publish only that tested artifact.
+# Build 1.0.6, verify the exact APK on Android 11, and publish only that tested artifact.
 on:
   workflow_dispatch:
 permissions:
@@ -23,7 +23,10 @@ jobs:
           cp assets/vendor/docx.umd.js assets/vendor/mammoth.browser.min.js \
              assets/vendor/jspdf.umd.min.js assets/vendor/html2canvas.min.js "$A/assets/vendor/"
           cp assets/pdf-to-word.js assets/word-to-pdf.js "$A/assets/"
-          cp assets/vendor/pdfjs/pdf.min.js assets/vendor/pdfjs/pdf.worker.min.js "$A/assets/vendor/pdfjs/"
+          # The bundled pdf.js is the legacy build with the old-WebView shims:
+          # Android 9 and 11 WebViews are older than Chrome 71 and cannot run the
+          # modern build (globalThis, optional chaining).
+          cp android-converters/vendor/pdfjs/pdf.min.js android-converters/vendor/pdfjs/pdf.worker.min.js "$A/assets/vendor/pdfjs/"
           cp assets/nav.css "$A/assets/nav.css"
           cp assets/img/icon-64.png "$A/assets/img/icon-64.png"
           cp android-converters/test-pages/*.html "$A/tests/"
@@ -71,7 +74,7 @@ jobs:
           umask 077
           printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/converters-key.jks"
 
-      - name: Build APK version 1.0.5
+      - name: Build APK version 1.0.6
         env:
           KS_PASS: ${{ secrets.CONVERTERS_KS_PASS }}
         run: |
@@ -80,12 +83,12 @@ jobs:
           cd android-converters
           chmod +x build.sh
           KEYSTORE="$RUNNER_TEMP/converters-key.jks" KS_PASS="$KS_PASS" \
-          VERSION_CODE="5" VERSION_NAME="1.0.5" ./build.sh
+          VERSION_CODE="6" VERSION_NAME="1.0.6" ./build.sh
 
       - name: Upload the built APK for verification and Android testing
         uses: actions/upload-artifact@v4
         with:
-          name: converters-apk-built-1.0.5
+          name: converters-apk-built-1.0.6
           path: android-converters/converters.apk
           retention-days: 7
 
@@ -101,7 +104,7 @@ jobs:
       - name: Download the built APK artifact
         uses: actions/download-artifact@v4
         with:
-          name: converters-apk-built-1.0.5
+          name: converters-apk-built-1.0.6
           path: artifact
 
       - name: Verify APK manifest and bundled test assets before Android testing
@@ -120,8 +123,8 @@ jobs:
           VERSION_NAME=$("$ANALYZER" manifest version-name artifact/converters.apk)
           VERSION_CODE=$("$ANALYZER" manifest version-code artifact/converters.apk)
           echo "Verified artifact manifest: versionName=$VERSION_NAME; versionCode=$VERSION_CODE"
-          test "$VERSION_NAME" = '1.0.5'
-          test "$VERSION_CODE" = '5'
+          test "$VERSION_NAME" = '1.0.6'
+          test "$VERSION_CODE" = '6'
           unzip -t artifact/converters.apk | tail -2
           python3 - <<'PY'
           import zipfile
@@ -151,7 +154,7 @@ jobs:
       - name: Keep the manifest-verified APK for the Android test and release
         uses: actions/upload-artifact@v4
         with:
-          name: converters-apk-verified-1.0.5
+          name: converters-apk-verified-1.0.6
           path: artifact/converters.apk
           retention-days: 7
 
@@ -168,7 +171,7 @@ jobs:
       - name: Download the exact manifest-verified build artifact
         uses: actions/download-artifact@v4
         with:
-          name: converters-apk-verified-1.0.5
+          name: converters-apk-verified-1.0.6
           path: artifact
 
       - name: Pin this test to the exact artifact bytes
@@ -179,7 +182,7 @@ jobs:
           sha=$(sha256sum artifact/converters.apk | cut -d' ' -f1)
           echo "CONVERTERS_EXPECTED_SIZE=$size" >> "$GITHUB_ENV"
           echo "CONVERTERS_EXPECTED_SHA256=$sha" >> "$GITHUB_ENV"
-          echo "CONVERTERS_APK_SOURCE=verified 1.0.5 build artifact from run $GITHUB_RUN_ID" >> "$GITHUB_ENV"
+          echo "CONVERTERS_APK_SOURCE=verified 1.0.6 build artifact from run $GITHUB_RUN_ID" >> "$GITHUB_ENV"
           echo "Android test input: $size bytes, SHA-256 $sha"
 
       - name: Enable KVM for the Android emulator
@@ -205,14 +208,14 @@ jobs:
           emulator-boot-timeout: 600
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: python3 scripts/converters_android_smoke.py --apk artifact/converters.apk --report-dir test-results/converters-1.0.5-android11
+          script: python3 scripts/converters_android_smoke.py --apk artifact/converters.apk --report-dir test-results/converters-1.0.6-android11
 
       - name: Keep the test report, screenshots, and emulator logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: converters-apk-1.0.5-android11-test
-          path: test-results/converters-1.0.5-android11/
+          name: converters-apk-1.0.6-android11-test
+          path: test-results/converters-1.0.6-android11/
           if-no-files-found: warn
           retention-days: 7
 
@@ -226,7 +229,7 @@ jobs:
       - name: Download the same APK that passed Android 11
         uses: actions/download-artifact@v4
         with:
-          name: converters-apk-verified-1.0.5
+          name: converters-apk-verified-1.0.6
           path: artifact
 
       - name: Replace the release APK only after Android 11 passes
