@@ -99,7 +99,7 @@ jobs:
           $ff = Start-Process -FilePath "ffmpeg" -ArgumentList @("-y","-f","gdigrab","-framerate","15","-i","desktop","-t","28","-pix_fmt","yuv420p","-an","$rec") -PassThru -WindowStyle Hidden
           Start-Sleep -Seconds 2
           [void][VW]::SetForegroundWindow($p7.MainWindowHandle)
-          Start-Sleep -Seconds 4
+          Start-Sleep -Seconds 3
           [System.Windows.Forms.SendKeys]::SendWait("^a")
           Start-Sleep -Seconds 2
           [System.Windows.Forms.SendKeys]::SendWait("%f")
@@ -109,7 +109,7 @@ jobs:
           [System.Windows.Forms.SendKeys]::SendWait("{HOME}")
           Start-Sleep -Milliseconds 400
           [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
-          Start-Sleep -Seconds 4
+          Start-Sleep -Seconds 7
           Say ("dialog '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
           Get-Process -Name "outlook","olk","thunderbird" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
@@ -123,7 +123,7 @@ jobs:
           Say ("rec: " + (Test-Path $rec) + " " + (Get-Item $rec -ErrorAction SilentlyContinue).Length)
           # ادمج الكروت
           $args2 = @("-y","-i","rec.mp4","-i","caps\c1.png","-i","caps\c2.png","-i","caps\c3.png","-i","caps\c4.png",
-            "-filter_complex","[0:v][1:v]overlay=0:H-h:enable='between(t,0,6)'[v1];[v1][2:v]overlay=0:H-h:enable='between(t,6,13)'[v2];[v2][3:v]overlay=0:H-h:enable='between(t,13,19)'[v3];[v3][4:v]overlay=0:H-h:enable='between(t,19,28)'[v4]",
+            "-filter_complex","[0:v][1:v]overlay=0:H-h:enable='between(t,0,5)'[v1];[v1][2:v]overlay=0:H-h:enable='between(t,5,10)'[v2];[v2][3:v]overlay=0:H-h:enable='between(t,10,20)'[v3];[v3][4:v]overlay=0:H-h:enable='between(t,20,28)'[v4]",
             "-map","[v4]","-c:v","libx264","-preset","medium","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart","-an","7zip.mp4")
           & ffmpeg @args2 2>&1 | Select-Object -Last 4 | ForEach-Object { Say ("ffmpeg: " + $_) }
           New-Item -ItemType Directory -Path assets/video -Force | Out-Null
@@ -138,7 +138,17 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           if (Test-Path assets/video) { Get-ChildItem assets/video -Filter "*.mp4" | ForEach-Object { git add -f $_.FullName } }
           if (Test-Path logs/video-7zip.txt) { git add -f logs/video-7zip.txt }
-          if (-not (git diff --cached --quiet)) { git commit -m "video: فيديو 7-Zip [shots]"; git pull --rebase; git push }
+          if (-not (git diff --cached --quiet)) {
+            git commit -m "video: فيديو 7-Zip [shots]"
+            $ok = $false
+            for ($i = 0; $i -lt 5; $i++) {
+              git pull --rebase 2>&1 | Out-Null
+              git push 2>&1 | Out-Null
+              if ($LASTEXITCODE -eq 0) { $ok = $true; break }
+              Start-Sleep -Seconds 8
+            }
+            if (-not $ok) { Write-Host "::error::push failed after retries"; exit 1 }
+          }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
