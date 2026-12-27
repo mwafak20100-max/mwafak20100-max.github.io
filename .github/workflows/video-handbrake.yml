@@ -74,7 +74,8 @@ jobs:
             @{f="c2"; t="اختار الفيديو، والبرنامج هيقراه ويعرضه"},
             @{f="c3"; t="الـpreset الجاهز بيحدد الحجم والجودة"},
             @{f="c4"; t="دوس Start Encode واستنى الترميز"},
-            @{f="c5"; t="خلص: ملف جديد أصغر، والأصلي زي ما هو"}
+            @{f="c5"; t="بيترمّز دلوقتي، والملف الأصلي زي ما هو"},
+            @{f="c5b"; t="خلص: ملف جديد، والأصلي زي ما هو"}
           )
           $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
           foreach ($c in $caps) {
@@ -108,7 +109,8 @@ jobs:
           Get-Process | Where-Object { $_.MainWindowHandle -ne 0 -and $_.Id -ne $p7.Id } | ForEach-Object { [void][VW]::ShowWindow($_.MainWindowHandle, 6) }
           Say ("hidden " + $script:hidden)
           # التسجيل يبدأ بعد ما التطبيق في المقدمة
-          $ff = Start-Process -FilePath "ffmpeg" -ArgumentList @("-y","-f","gdigrab","-framerate","15","-i","desktop","-t","44","-pix_fmt","yuv420p","-an","$rec") -PassThru -WindowStyle Hidden
+          $recStart = Get-Date
+          $ff = Start-Process -FilePath "ffmpeg" -ArgumentList @("-y","-f","gdigrab","-framerate","15","-i","desktop","-t","55","-pix_fmt","yuv420p","-an","$rec") -PassThru -WindowStyle Hidden
           Start-Sleep -Seconds 2
           [void][VW]::SetForegroundWindow($main)
           Start-Sleep -Seconds 5
@@ -127,15 +129,35 @@ jobs:
           Start-Sleep -Seconds 2
           Say ("after ctrl-e fg '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
           if (-not ((TitleOf ([VW]::GetForegroundWindow())) -match "Encoding|Progress")) { Click $main 352 47 }
-          Start-Sleep -Seconds 20
+          Start-Sleep -Seconds 8
           Say ("after start, fg '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
-          Start-Sleep -Seconds 12
+          # استنى لحد ما ملف الناتج يظهر، وسجّل الوقت
+          # الترميز خلص لما حجم ملف الناتج يوقف عن الزيادة
+          $done = $false
+          $doneAt = 0
+          $prev = -1
+          $stable = 0
+          $deadline2 = (Get-Date).AddSeconds(22)
+          while ((Get-Date) -lt $deadline2) {
+            $of = Get-ChildItem "$env:USERPROFILE\Videos" -Filter *.mp4 -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+            $len = 0
+            if ($of) { $len = $of.Length }
+            if ($len -gt 1000 -and $len -eq $prev) { $stable++ } else { $stable = 0 }
+            $prev = $len
+            if ($stable -ge 3) { $done = $true; $doneAt = [int]((Get-Date) - $recStart).TotalSeconds; break }
+            Start-Sleep -Milliseconds 500
+          }
+          Say ("encode done: " + $done + " at " + $doneAt + "s last size " + $prev)
           Wait-Process -Id $ff.Id -Timeout 90 -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 1
           Get-Process | Where-Object { $_.ProcessName -like "HandBrake*" } | Stop-Process -Force -ErrorAction SilentlyContinue
           Say ("rec: " + (Test-Path $rec) + " " + (Get-Item $rec -ErrorAction SilentlyContinue).Length)
-          $args2 = @("-y","-i","rec.mp4","-i","caps\c1.png","-i","caps\c2.png","-i","caps\c3.png","-i","caps\c4.png","-i","caps\c5.png",
-            "-filter_complex","[0:v][1:v]overlay=0:H-h:enable='between(t,0,6)'[v1];[v1][2:v]overlay=0:H-h:enable='between(t,6,14)'[v2];[v2][3:v]overlay=0:H-h:enable='between(t,14,22)'[v3];[v3][4:v]overlay=0:H-h:enable='between(t,22,34)'[v4];[v4][5:v]overlay=0:H-h:enable='between(t,34,44)'[v5]",
+          $c5 = "caps\c5.png"
+          $c5from = 34
+          if ($done -and $doneAt -gt 0) { $c5 = "caps\c5b.png"; $c5from = [Math]::Max(30, $doneAt + 1) }
+          Say ("caption5 " + $c5 + " from " + $c5from)
+          $args2 = @("-y","-i","rec.mp4","-i","caps\c1.png","-i","caps\c2.png","-i","caps\c3.png","-i","caps\c4.png","-i",$c5,
+            "-filter_complex","[0:v][1:v]overlay=0:H-h:enable='between(t,0,6)'[v1];[v1][2:v]overlay=0:H-h:enable='between(t,6,14)'[v2];[v2][3:v]overlay=0:H-h:enable='between(t,14,22)'[v3];[v3][4:v]overlay=0:H-h:enable='between(t,22,$c5from)'[v4];[v4][5:v]overlay=0:H-h:enable='gte(t,$c5from)'[v5]",
             "-map","[v5]","-c:v","libx264","-preset","medium","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart","-an","handbrake.mp4")
           & ffmpeg @args2 2>&1 | Select-Object -Last 3 | ForEach-Object { Say ("ffmpeg: " + $_) }
           New-Item -ItemType Directory -Path assets/video -Force | Out-Null
