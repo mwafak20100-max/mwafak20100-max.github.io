@@ -28,6 +28,10 @@ jobs:
             [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
             [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
             [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref POINT p);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, IntPtr e);
+            public struct POINT { public int X, Y; }
             [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
             public struct RECT { public int Left, Top, Right, Bottom; }
           }
@@ -59,6 +63,18 @@ jobs:
             $bmp.Save((Join-Path $PWD $path), [System.Drawing.Imaging.ImageFormat]::Png)
             $bmp.Dispose()
             Say ("  saved " + $path + " " + (Get-Item $path).Length + " bytes (screen)")
+          }
+          function Click($handle, $dx, $dy) {
+            [void][W]::SetForegroundWindow($handle)
+            Start-Sleep -Milliseconds 600
+            $pt = New-Object W+POINT
+            $pt.X = $dx; $pt.Y = $dy
+            [void][W]::ClientToScreen($handle, [ref]$pt)
+            [void][W]::SetCursorPos($pt.X, $pt.Y)
+            Start-Sleep -Milliseconds 200
+            [W]::mouse_event(0x0002, 0, 0, 0, [IntPtr]::Zero)
+            [W]::mouse_event(0x0004, 0, 0, 0, [IntPtr]::Zero)
+            Start-Sleep -Milliseconds 800
           }
           function TitleOf($h) { $sb = New-Object System.Text.StringBuilder 512; [void][W]::GetWindowText($h, $sb, 512); return $sb.ToString() }
           function UiaDump($root, $label) {
@@ -117,8 +133,9 @@ jobs:
           $cli = "C:\Program Files\7-Zip\7z.exe"
           Say ("fm exists: " + (Test-Path $fm) + " cli: " + (Test-Path $cli))
           # فولدر تجربة فيه ملفات مختلفة
-          $root = "C:\7ztest"
+          $root = "C:\Users\Public\Documents\7ztest"
           New-Item -ItemType Directory -Path $root -Force | Out-Null
+          Set-Location $root
           New-Item -ItemType Directory -Path "$root\photos" -Force | Out-Null
           "notes" | Set-Content "$root\notes.txt"
           "budget" | Set-Content "$root\budget.txt"
@@ -212,28 +229,24 @@ jobs:
               [void][W]::SetForegroundWindow($main2)
               Start-Sleep -Milliseconds 800
               [System.Windows.Forms.SendKeys]::SendWait("%f")
-              Start-Sleep -Milliseconds 600
-              [System.Windows.Forms.SendKeys]::SendWait("{RIGHT}")
               Start-Sleep -Milliseconds 700
-              [System.Windows.Forms.SendKeys]::SendWait("e")
-              Start-Sleep -Seconds 3
+              ShotScreen $main2 "logs/7zip-menu-archive.png"
+              [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
+              Start-Sleep -Milliseconds 600
+              # زرار Extract في الشريط
+              [System.Windows.Forms.SendKeys]::SendWait("^a")
+              Start-Sleep -Milliseconds 400
+              Click $main2 88 39
+              Start-Sleep -Seconds 2
               $fg2 = [W]::GetForegroundWindow()
-              Say ("try e: " + $fg2 + " '" + (TitleOf $fg2) + "'")
+              Say ("toolbar extract: " + $fg2 + " '" + (TitleOf $fg2) + "'")
               if (-not ((TitleOf $fg2) -match "Extract|استخراج|فك")) {
                 [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
                 Start-Sleep -Milliseconds 500
-                [System.Windows.Forms.SendKeys]::SendWait("%f")
-                Start-Sleep -Milliseconds 600
-                [System.Windows.Forms.SendKeys]::SendWait("{RIGHT}")
-                Start-Sleep -Milliseconds 700
-                [System.Windows.Forms.SendKeys]::SendWait("{DOWN}")
-                Start-Sleep -Milliseconds 300
-                [System.Windows.Forms.SendKeys]::SendWait("{DOWN}")
-                Start-Sleep -Milliseconds 300
-                [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
-                Start-Sleep -Seconds 3
+                Click $main2 88 52
+                Start-Sleep -Seconds 2
                 $fg2 = [W]::GetForegroundWindow()
-                Say ("try down-down-enter: " + $fg2 + " '" + (TitleOf $fg2) + "'")
+                Say ("toolbar extract 2: " + $fg2 + " '" + (TitleOf $fg2) + "'")
               }
               if ((TitleOf $fg2) -match "Extract|استخراج|فك") {
                 Start-Sleep -Milliseconds 500
