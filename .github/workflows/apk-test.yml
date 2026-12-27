@@ -1,4 +1,5 @@
 name: apk-test
+# build 4: legacy pdf.js + globalThis/allSettled shims
 on:
   push:
     branches: [apk-test]
