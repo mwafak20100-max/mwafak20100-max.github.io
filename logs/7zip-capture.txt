@@ -1,13 +1,14 @@
 setup downloaded 1659704
 fm exists: True cli: True
 test folder: 7 items
-main handle 66064 title 'C:\7ztest\'
-  saved assets/img/tools/7zip-1.png 17971 bytes (768x519)
+main handle 197132 title 'C:\7ztest\'
+  saved assets/img/tools/7zip-1.png 17937 bytes (768x519)
   uia main: 10 elements
-  saved logs/7zip-menu.png 24079 bytes (screen)
-after add key: fg 66064 title 'C:\7ztest\'
-  saved logs/7zip-context.png 26755 bytes (screen)
-archive window 131602 title 'C:\7ztest\backup.7z\'
+  saved logs/7zip-submenu.png 26351 bytes (screen)
+try a: 197132 'C:\7ztest\'
+try down-enter: 459338 'Add to Archive'
+  saved assets/img/tools/7zip-2.png 27396 bytes (630x575)
+archive window 131626 title 'C:\7ztest\backup.7z\'
   uia archive: 10 elements
-after extract key: fg 131698 title 'budget.txt - Notepad'
-  saved logs/7zip-context2.png 22389 bytes (screen)
+try e: 131626 'C:\7ztest\backup.7z\'
+try down-down-enter: 131626 'C:\7ztest\backup.7z\'
