@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T18:27:52Z",
+ "generated_at": "2026-12-27T20:34:58Z",
  "date": "2026-12-27",
  "timezone": "Africa/Cairo",
  "count": 5,
@@ -36,7 +36,7 @@
    "away": "Nottingham Forest",
    "kickoff_utc": "2026-12-27T16:30:00Z",
    "kickoff_local": "18:30",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "بي إن سبورت",
    "page": "/sport/premier-league/"
@@ -48,7 +48,7 @@
    "away": "Zamalek SC",
    "kickoff_utc": "2026-12-27T18:00:00Z",
    "kickoff_local": "20:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
