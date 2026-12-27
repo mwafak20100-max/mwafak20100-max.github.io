@@ -52,13 +52,12 @@ jobs:
           Expand-Archive -Path $zip -DestinationPath $dir -Force
           $exe = Get-ChildItem -Path $dir -Filter "HandBrake.exe" -Recurse | Select-Object -First 1
           Say ("exe " + $exe.FullName)
-          # فيديو تجريبي صغير لو فيه ffmpeg على الرانر
-          $video = ""
-          if (Get-Command ffmpeg -ErrorAction SilentlyContinue) {
-            $video = Join-Path $PWD "sample.mp4"
-            & ffmpeg -y -f lavfi -i "testsrc=size=640x360:rate=25:duration=8" -f lavfi -i "sine=frequency=440:duration=8" -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest $video 2>$null
-            if (Test-Path $video) { Say ("sample " + (Get-Item $video).Length) } else { Say "sample not created"; $video = "" }
-          } else { Say "no ffmpeg on the runner" }
+          # فيديو تجريبي صغير من مصدر عام، عشان نصوّر البرنامج وهو شايل ملف
+          $video = Join-Path $PWD "sample.mp4"
+          try {
+            Invoke-WebRequest -Uri "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4" -OutFile $video -UseBasicParsing
+            Say ("sample " + (Get-Item $video).Length)
+          } catch { Say ("sample download failed: " + $_.Exception.Message); $video = "" }
           $p = Start-Process -FilePath $exe.FullName -PassThru
           $deadline = (Get-Date).AddSeconds(60)
           $main = 0
