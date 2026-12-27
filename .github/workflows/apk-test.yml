@@ -2,10 +2,51 @@ name: apk-test
 on:
   push:
     branches: [apk-test]
+    paths: ['.github/workflows/apk-test.yml']
 permissions:
   contents: write
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: App assets and icons (same steps as build-converters-apk, without the test pages)
+        run: |
+          set -euo pipefail
+          rm -rf android-converters/assets; A=android-converters/assets
+          mkdir -p "$A/assets/vendor/pdfjs" "$A/assets/img"
+          cp -r pdf-to-word "$A/pdf-to-word"; cp -r word-to-pdf "$A/word-to-pdf"
+          cp assets/vendor/docx.umd.js assets/vendor/mammoth.browser.min.js assets/vendor/jspdf.umd.min.js assets/vendor/html2canvas.min.js "$A/assets/vendor/"
+          cp assets/pdf-to-word.js assets/word-to-pdf.js assets/nav.css "$A/assets/"
+          cp assets/vendor/pdfjs/pdf.min.js assets/vendor/pdfjs/pdf.worker.min.js "$A/assets/vendor/pdfjs/"
+          cp assets/img/icon-64.png "$A/assets/img/icon-64.png"
+          python3 scripts/app_pages.py
+          command -v convert >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick >/dev/null; }
+          R=android-converters/res; SRC=android-converters/icon/icon-512.png
+          mkdir -p $R/mipmap-anydpi-v26 $R/values
+          for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            n="${pair%%:*}"; s="${pair##*:}"; fg=$(( s * 108 / 48 )); mkdir -p $R/mipmap-$n
+            convert "$SRC" -resize "${s}x${s}" "$R/mipmap-$n/ic_launcher_conv.png"
+            convert "$SRC" -resize "$(( fg * 60 / 100 ))x$(( fg * 60 / 100 ))" -background none -gravity center -extent "${fg}x${fg}" "$R/mipmap-$n/ic_launcher_conv_fg.png"
+          done
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">' '  <background android:drawable="@color/icon_bg" />' '  <foreground android:drawable="@mipmap/ic_launcher_conv_fg" />' '</adaptive-icon>' > $R/mipmap-anydpi-v26/ic_launcher_conv.xml
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<resources><color name="icon_bg">#2563eb</color></resources>' > $R/values/colors.xml
+      - name: Build 1.0.6 with the release key
+        env:
+          KS_B64: ${{ secrets.CONVERTERS_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.CONVERTERS_KS_PASS }}
+        run: |
+          set -euo pipefail
+          umask 077; printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/k.jks"
+          cd android-converters; chmod +x build.sh
+          KEYSTORE="$RUNNER_TEMP/k.jks" VERSION_CODE=6 VERSION_NAME=1.0.6 ./build.sh
+          rm -f "$RUNNER_TEMP/k.jks"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: android-converters/converters.apk
   test:
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -14,13 +55,19 @@ jobs:
         api: [28, 30, 34]
     steps:
       - uses: actions/checkout@v4
-      - run: curl -fsSL -o /tmp/converters.apk https://github.com/${{ github.repository }}/releases/download/converters-apk/converters.apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: new
+      - run: curl -fsSL -o /tmp/old.apk https://github.com/${{ github.repository }}/releases/download/converters-apk/converters.apk
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          OLD_APK: /tmp/old.apk
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
@@ -31,7 +78,7 @@ jobs:
           emulator-boot-timeout: 600
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: python3 apktest/run.py /tmp/converters.apk out/api${{ matrix.api }}
+          script: python3 apktest/run.py new/converters.apk out/api${{ matrix.api }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -47,6 +94,10 @@ jobs:
           pattern: out-*
           path: results
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: results/apk
       - name: Push results to the apk-test-results branch
         run: |
           cd results
