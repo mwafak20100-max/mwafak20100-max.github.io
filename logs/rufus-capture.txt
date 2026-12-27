@@ -1,0 +1,7 @@
+download ok: 1985016 bytes
+started pid 1708
+hasExited=False main=328150
+process rufus id 1708 main=328150
+  rect 301,35 488x550
+capturing 488x550
+saved logs/rufus-1.png 20702 bytes
