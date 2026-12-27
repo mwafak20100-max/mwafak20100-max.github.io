@@ -1,0 +1,101 @@
+name: handbrake screenshots
+# يفتح HandBrake على ويندوز ويصوّر شباكه: فاضي، وبعد ما يحمّل فيديو تجريبي.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture HandBrake windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Continue"
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -AssemblyName System.Windows.Forms
+          $log = New-Object System.Collections.Generic.List[string]
+          function Say($m) { $log.Add([string]$m); Write-Host $m }
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          using System.Text;
+          public class W {
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
+            public struct RECT { public int Left, Top, Right, Bottom; }
+          }
+          "@
+          function Shot($handle, $path) {
+            $r = New-Object W+RECT
+            [void][W]::GetWindowRect($handle, [ref]$r)
+            $w = $r.Right - $r.Left; $h = $r.Bottom - $r.Top
+            if ($w -lt 200 -or $h -lt 200) { Say "  too small: $w x $h"; return }
+            $bmp = New-Object System.Drawing.Bitmap $w, $h
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $hdc = $g.GetHdc()
+            [void][W]::PrintWindow($handle, $hdc, 2)
+            $g.ReleaseHdc($hdc); $g.Dispose()
+            $bmp.Save((Join-Path $PWD $path), [System.Drawing.Imaging.ImageFormat]::Png)
+            $bmp.Dispose()
+            Say ("  saved " + $path + " " + (Get-Item $path).Length + " bytes (" + $w + "x" + $h + ")")
+          }
+          $zip = Join-Path $PWD "hb.zip"
+          try {
+            Invoke-WebRequest -Uri "https://handbrake.fr/rotation.php?file=HandBrake-1.12.0-x86_64-Win_GUI.zip" -OutFile $zip -UseBasicParsing
+            Say ("download " + (Get-Item $zip).Length)
+          } catch { Say ("download failed: " + $_.Exception.Message) }
+          $dir = Join-Path $PWD "hb"
+          Expand-Archive -Path $zip -DestinationPath $dir -Force
+          $exe = Get-ChildItem -Path $dir -Filter "HandBrake.exe" -Recurse | Select-Object -First 1
+          Say ("exe " + $exe.FullName)
+          # فيديو تجريبي صغير لو فيه ffmpeg على الرانر
+          $video = ""
+          if (Get-Command ffmpeg -ErrorAction SilentlyContinue) {
+            $video = Join-Path $PWD "sample.mp4"
+            & ffmpeg -y -f lavfi -i "testsrc=size=640x360:rate=25:duration=8" -f lavfi -i "sine=frequency=440:duration=8" -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest $video 2>$null
+            if (Test-Path $video) { Say ("sample " + (Get-Item $video).Length) } else { Say "sample not created"; $video = "" }
+          } else { Say "no ffmpeg on the runner" }
+          $p = Start-Process -FilePath $exe.FullName -PassThru
+          $deadline = (Get-Date).AddSeconds(60)
+          $main = 0
+          while ((Get-Date) -lt $deadline) {
+            Start-Sleep -Milliseconds 500
+            $p.Refresh()
+            if ($p.HasExited) { Say ("exited early: " + $p.ExitCode); break }
+            if ($p.MainWindowHandle -ne 0) { $main = $p.MainWindowHandle; break }
+          }
+          Say ("main handle " + $main)
+          if ($main -eq 0) { $log | Out-File $env:GITHUB_STEP_SUMMARY -Append; exit 0 }
+          Start-Sleep -Seconds 4
+          [void][W]::SetForegroundWindow($main)
+          Start-Sleep -Seconds 1
+          Shot $main "assets/img/tools/handbrake-1.png"
+          if ($video -ne "") {
+            [void][W]::SetForegroundWindow($main)
+            Start-Sleep -Milliseconds 500
+            [System.Windows.Forms.SendKeys]::SendWait("^o")
+            Start-Sleep -Seconds 3
+            [System.Windows.Forms.SendKeys]::SendWait($video)
+            Start-Sleep -Seconds 1
+            [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
+            Start-Sleep -Seconds 8
+            $p.Refresh()
+            Say ("after open, main " + $p.MainWindowHandle)
+            Shot $p.MainWindowHandle "assets/img/tools/handbrake-2.png"
+          }
+          Get-Process | Where-Object { $_.ProcessName -like "HandBrake*" } | Stop-Process -Force
+          $log | Out-File -FilePath logs/handbrake-capture.txt -Encoding utf8
+          $log | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+      - name: Keep the result
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          Get-ChildItem assets/img/tools -Filter "handbrake-*.png" | ForEach-Object { git add -f $_.FullName }
+          if (Test-Path logs/handbrake-capture.txt) { git add -f logs/handbrake-capture.txt }
+          if (-not (git diff --cached --quiet)) { git commit -m "handbrake: صور الشباك الحقيقي"; git pull --rebase; git push }
