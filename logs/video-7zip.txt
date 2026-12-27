@@ -1,6 +1,18 @@
+ffmpeg before: 
+installing ffmpeg with choco
+choco: 
+choco: Chocolatey installed 1/1 packages. 
+choco:  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+ffmpeg after: ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
 cap c1 True 10638
 cap c2 True 8666
 cap c3 True 8223
 cap c4 True 6370
-after encode fg 'Email'
-rec: False 0
+dialog 'Add to Archive'
+after encode fg 'C:\Users\Public\Documents\7ztest\'
+rec: True 642452
+ffmpeg: [libx264 @ 0000021623515d80] ref P L0: 83.5%  2.8% 13.0%  0.7%
+ffmpeg: [libx264 @ 0000021623515d80] ref B L0: 85.5% 13.3%  1.1%
+ffmpeg: [libx264 @ 0000021623515d80] ref B L1: 95.9%  4.1%
+ffmpeg: [libx264 @ 0000021623515d80] kb/s:152.24
+final 654668
