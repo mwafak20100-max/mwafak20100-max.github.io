@@ -1,5 +1,5 @@
 name: apk-test
-# build 5: old-WebView shims for docx.umd.js + picker retry
+# build 6: manifest version 6 / 1.0.6 (aapt2 keeps the manifest value)
 on:
   push:
     branches: [apk-test]
