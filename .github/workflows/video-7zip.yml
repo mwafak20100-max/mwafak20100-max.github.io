@@ -74,8 +74,6 @@ jobs:
           }
           # ابدأ التسجيل
           $rec = Join-Path $PWD "rec.mp4"
-          $ff = Start-Process -FilePath "ffmpeg" -ArgumentList @("-y","-f","gdigrab","-framerate","15","-i","desktop","-t","28","-pix_fmt","yuv420p","-an","$rec") -PassThru -WindowStyle Hidden
-          Start-Sleep -Seconds 2
           # شغّل البرنامج وسجّل الخطوات
           $fm = "C:\Program Files\7-Zip\7zFM.exe"
           $p7 = Start-Process -FilePath $fm -ArgumentList $root -PassThru
@@ -95,7 +93,11 @@ jobs:
             return $true
           }
           [void][VW]::EnumWindows($cb, [IntPtr]::Zero)
+          Get-Process | Where-Object { $_.MainWindowHandle -ne 0 -and $_.Id -ne $p7.Id } | ForEach-Object { [void][VW]::ShowWindow($_.MainWindowHandle, 6) }
           Say ("hidden windows: " + $script:hidden)
+          # التسجيل يبدأ بعد ما التطبيق في المقدمة
+          $ff = Start-Process -FilePath "ffmpeg" -ArgumentList @("-y","-f","gdigrab","-framerate","15","-i","desktop","-t","28","-pix_fmt","yuv420p","-an","$rec") -PassThru -WindowStyle Hidden
+          Start-Sleep -Seconds 2
           [void][VW]::SetForegroundWindow($p7.MainWindowHandle)
           Start-Sleep -Seconds 4
           [System.Windows.Forms.SendKeys]::SendWait("^a")
@@ -115,9 +117,9 @@ jobs:
           Say ("after encode fg '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
           # اقفل أي نافذة تقدم
           Start-Sleep -Seconds 4
+          Wait-Process -Id $ff.Id -Timeout 90 -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 1
           Get-Process -Id $p7.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-          Start-Sleep -Seconds 2
-          Wait-Process -Id $ff.Id -Timeout 40 -ErrorAction SilentlyContinue
           Say ("rec: " + (Test-Path $rec) + " " + (Get-Item $rec -ErrorAction SilentlyContinue).Length)
           # ادمج الكروت
           $args2 = @("-y","-i","rec.mp4","-i","caps\c1.png","-i","caps\c2.png","-i","caps\c3.png","-i","caps\c4.png",
