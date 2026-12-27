@@ -54,11 +54,25 @@
   function pageText(content) {
     var s = '';
     var items = content.items || [];
+    var prev = null;
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (typeof it.str !== 'string') continue;
+      var tr = it.transform || [1, 0, 0, 1, 0, 0];
+      var size = Math.sqrt(tr[2] * tr[2] + tr[3] * tr[3]) || it.height || 10;
+      // The pieces of a line come in visual order, so a gap between two of them
+      // is a space that the PDF drew as space rather than as a character.
+      if (prev && !prev.eol) {
+        // Items come in visual order, so the forward gap is the larger of the two
+        // directions: it is the right one whether the line runs left to right or
+        // right to left.
+        var gap = Math.max(tr[4] - (prev.x + prev.w), prev.x - (tr[4] + (it.width || 0)));
+        var need = Math.max(0.6, Math.min(prev.size, size) * 0.2);
+        if (gap > need && !/^\s/.test(it.str) && !/\s$/.test(s)) s += ' ';
+      }
       s += it.str;
       if (it.hasEOL) s += '\n';
+      prev = { x: tr[4], w: it.width || 0, size: size, eol: !!it.hasEOL };
     }
     return s.replace(/[ \t]+\n/g, '\n').replace(/[ \t]{2,}/g, ' ').trim();
   }
