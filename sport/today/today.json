@@ -1,69 +1,45 @@
 {
- "generated_at": "2026-12-27T20:34:58Z",
- "date": "2026-12-27",
+ "generated_at": "2026-12-27T22:50:42Z",
+ "date": "2026-12-28",
  "timezone": "Africa/Cairo",
- "count": 5,
+ "count": 3,
  "failed_leagues": [],
  "matches": [
   {
-   "league": "epl",
-   "label": "البريميرليج",
-   "home": "Coventry City",
-   "away": "Chelsea",
-   "kickoff_utc": "2026-12-27T14:00:00Z",
-   "kickoff_local": "16:00",
-   "status": "finished",
-   "score": "",
-   "channel": "بي إن سبورت",
-   "page": "/sport/premier-league/"
-  },
-  {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "Al Sharkeyah-ENPPI",
-   "away": "National Bank",
-   "kickoff_utc": "2026-12-27T15:00:00Z",
+   "home": "El Gouna FC",
+   "away": "Ghazl Al Mahalla",
+   "kickoff_utc": "2026-12-28T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "finished",
-   "score": "",
-   "channel": "أون سبورت",
-   "page": "/sport/egyptian-league/"
-  },
-  {
-   "league": "epl",
-   "label": "البريميرليج",
-   "home": "Manchester United",
-   "away": "Nottingham Forest",
-   "kickoff_utc": "2026-12-27T16:30:00Z",
-   "kickoff_local": "18:30",
-   "status": "finished",
-   "score": "",
-   "channel": "بي إن سبورت",
-   "page": "/sport/premier-league/"
-  },
-  {
-   "league": "local",
-   "label": "الدوري المحلي",
-   "home": "Pyramids FC",
-   "away": "Zamalek SC",
-   "kickoff_utc": "2026-12-27T18:00:00Z",
-   "kickoff_local": "20:00",
-   "status": "finished",
-   "score": "",
-   "channel": "أون سبورت",
-   "page": "/sport/egyptian-league/"
-  },
-  {
-   "league": "epl",
-   "label": "البريميرليج",
-   "home": "Crystal Palace",
-   "away": "Arsenal",
-   "kickoff_utc": "2026-12-27T19:00:00Z",
-   "kickoff_local": "21:00",
    "status": "not_started",
    "score": "",
-   "channel": "بي إن سبورت",
-   "page": "/sport/premier-league/"
+   "channel": "أون سبورت",
+   "page": "/sport/egyptian-league/"
+  },
+  {
+   "league": "local",
+   "label": "الدوري المحلي",
+   "home": "Al Mokawloon Al Arab",
+   "away": "Abo Qir Semad",
+   "kickoff_utc": "2026-12-28T15:00:00Z",
+   "kickoff_local": "17:00",
+   "status": "not_started",
+   "score": "",
+   "channel": "أون سبورت",
+   "page": "/sport/egyptian-league/"
+  },
+  {
+   "league": "local",
+   "label": "الدوري المحلي",
+   "home": "Al Ahly SC",
+   "away": "Al Ittihad Alexandria",
+   "kickoff_utc": "2026-12-28T18:00:00Z",
+   "kickoff_local": "20:00",
+   "status": "not_started",
+   "score": "",
+   "channel": "أون سبورت",
+   "page": "/sport/egyptian-league/"
   }
  ]
 }
