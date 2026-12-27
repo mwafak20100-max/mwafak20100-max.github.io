@@ -1,0 +1,10 @@
+setup downloaded 1659704
+fm exists: True cli: True
+test folder: 7 items
+main handle 131550 title 'C:\7ztest\'
+  saved assets/img/tools/7zip-1.png 17755 bytes (768x519)
+  uia main: 10 elements
+  no invokable element matching ^Add
+archive window 196978 title 'C:\7ztest\backup.7z\'
+  uia archive: 10 elements
+  no invokable element matching ^Extract
