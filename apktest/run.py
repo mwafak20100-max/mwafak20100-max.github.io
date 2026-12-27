@@ -127,6 +127,14 @@ def convert(tag, card, choose, make, dl_label, filename, outname, arabic=False):
     if not check(f"{tag}: page loaded", n is not None): return
     tap(n)
     how = pick(filename, tag)
+    for _ in range(2):
+        if how != "file not listed": break
+        say("  picker showed no files; reopening")
+        adb("shell", "input", "keyevent", "4"); time.sleep(2)
+        c = wait_scroll(choose, 20)
+        if c is None: break
+        tap(c); time.sleep(4)
+        how = pick(filename, tag)
     n = wait_scroll(re.escape(filename) + r".*(ready|جاهز)", 30)
     shot(f"{tag}-selected")
     if not check(f"{tag}: file picked", n is not None, how): return
@@ -163,6 +171,7 @@ adb("shell", "mkdir", "-p", "/sdcard/Download")
 for src, f in INPUTS:
     say(adb("push", f"{HERE}/{src}", f"/sdcard/Download/{f}"))
     adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", f"file:///sdcard/Download/{f}")
+    time.sleep(4)
 adb("logcat", "-c")
 OLD = os.environ.get("OLD_APK")
 if OLD and os.path.exists(OLD):
