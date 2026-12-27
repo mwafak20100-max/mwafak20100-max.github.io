@@ -511,7 +511,32 @@
     <priority>0.7</priority>
   </url>
 <url>
+    <loc>https://tools-library.pages.dev/drivers/audio-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/canon-2900/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/canon-3010/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/canon-6030/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://tools-library.pages.dev/drivers/canon-printer-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/dell-laptop/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
   </url>
@@ -521,7 +546,37 @@
     <priority>0.7</priority>
   </url>
 <url>
+    <loc>https://tools-library.pages.dev/drivers/en/audio-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/en/canon-2900/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/en/canon-3010/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/en/canon-6030/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://tools-library.pages.dev/drivers/en/canon-printer-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/en/dell-laptop/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/en/epson-printer/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
   </url>
@@ -531,7 +586,27 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://tools-library.pages.dev/drivers/en/hp-1102/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://tools-library.pages.dev/drivers/en/hp-printer-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/en/lenovo-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/en/xiaomi/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/epson-printer/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
   </url>
@@ -541,7 +616,22 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://tools-library.pages.dev/drivers/hp-1102/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://tools-library.pages.dev/drivers/hp-printer-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/lenovo-driver/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://tools-library.pages.dev/drivers/xiaomi/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
   </url>
@@ -2011,101 +2101,5 @@
     <loc>https://tools-library.pages.dev/word-to-pdf/ar</loc>
     <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/lenovo-driver/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/en/lenovo-driver/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/canon-6030/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/en/canon-6030/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/canon-3010/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/en/canon-3010/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/canon-2900/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/en/canon-2900/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/audio-driver/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/en/audio-driver/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/hp-1102/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/en/hp-1102/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/epson-printer/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/en/epson-printer/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/dell-laptop/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/en/dell-laptop/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/xiaomi/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/drivers/en/xiaomi/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/today/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>
