@@ -14,8 +14,10 @@ jobs:
         run: |
           $ErrorActionPreference = "Continue"
           $log = New-Object System.Collections.Generic.List[string]
-          function Say($m) { $log.Add($m); Write-Host $m }
+          function Say($m) { $log.Add([string]$m); Write-Host $m }
           Add-Type -AssemblyName System.Drawing
+          Add-Type -AssemblyName UIAutomationClient
+          Add-Type -AssemblyName UIAutomationTypes
           Add-Type @"
           using System;
           using System.Runtime.InteropServices;
@@ -23,62 +25,77 @@ jobs:
           public class W {
             [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
             [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
-            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
-            [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
-            [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr h, StringBuilder s, int n);
-            [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+            [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
             public struct RECT { public int Left, Top, Right, Bottom; }
           }
           "@
+          function Shot($handle, $path) {
+            $r = New-Object W+RECT
+            [void][W]::GetWindowRect($handle, [ref]$r)
+            $w = $r.Right - $r.Left; $h = $r.Bottom - $r.Top
+            if ($w -lt 120 -or $h -lt 120) { Say "  too small: $w x $h"; return }
+            $bmp = New-Object System.Drawing.Bitmap $w, $h
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $hdc = $g.GetHdc()
+            [void][W]::PrintWindow($handle, $hdc, 2)
+            $g.ReleaseHdc($hdc)
+            $g.Dispose()
+            $bmp.Save((Join-Path $PWD $path), [System.Drawing.Imaging.ImageFormat]::Png)
+            $bmp.Dispose()
+            Say ("  saved " + $path + " " + (Get-Item $path).Length + " bytes (" + $w + "x" + $h + ")")
+          }
           New-Item -ItemType Directory -Path logs -Force | Out-Null
           $exe = Join-Path $PWD "rufus.exe"
-          try {
-            Invoke-WebRequest -Uri "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe" -OutFile $exe -UseBasicParsing
-            Say ("download ok: " + (Get-Item $exe).Length + " bytes")
-          } catch { Say ("download failed: " + $_.Exception.Message) }
-          @"
-          [rufus]
-          Language=ar
-          CheckUpdate=0
-          "@ | Set-Content -Path (Join-Path $PWD "rufus.ini") -Encoding ASCII
-          try {
-            $p = Start-Process -FilePath $exe -PassThru
-            Say ("started pid " + $p.Id)
-          } catch { Say ("start failed: " + $_.Exception.Message) }
+          try { Invoke-WebRequest -Uri "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe" -OutFile $exe -UseBasicParsing; Say ("download " + (Get-Item $exe).Length) } catch { Say ("download failed " + $_.Exception.Message) }
+          $p = Start-Process -FilePath $exe -PassThru
           Start-Sleep -Seconds 6
           $p.Refresh()
-          Say ("hasExited=" + $p.HasExited + " main=" + $p.MainWindowHandle)
-          if ($p.HasExited) { Say ("exit code " + $p.ExitCode) }
-          # كل الشبابيك الظاهرة بتاعة العملية
-          $wins = New-Object System.Collections.Generic.List[object]
-          $procs = Get-Process | Where-Object { $_.ProcessName -like "rufus*" }
-          foreach ($pr in $procs) {
-            Say ("process " + $pr.ProcessName + " id " + $pr.Id + " main=" + $pr.MainWindowHandle)
-            if ($pr.MainWindowHandle -ne 0) {
-              $r = New-Object W+RECT
-              [void][W]::GetWindowRect($pr.MainWindowHandle, [ref]$r)
-              Say ("  rect " + $r.Left + "," + $r.Top + " " + ($r.Right-$r.Left) + "x" + ($r.Bottom-$r.Top))
-              $wins.Add(@{ handle = $pr.MainWindowHandle; pid = $pr.Id })
-            }
-          }
-          if ($wins.Count -gt 0) {
-            $w = $wins[0]
-            $pr = Get-Process -Id $w.pid
-            [void][W]::SetForegroundWindow($w.handle)
-            Start-Sleep -Seconds 2
-            $r = New-Object W+RECT
-            [void][W]::GetWindowRect($w.handle, [ref]$r)
-            $wd = $r.Right - $r.Left; $ht = $r.Bottom - $r.Top
-            Say ("capturing " + $wd + "x" + $ht)
-            $bmp = New-Object System.Drawing.Bitmap $wd, $ht
-            $g = [System.Drawing.Graphics]::FromImage($bmp)
-            $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
-            $bmp.Save((Join-Path $PWD "logs/rufus-1.png"), [System.Drawing.Imaging.ImageFormat]::Png)
-            $g.Dispose(); $bmp.Dispose()
-            Say ("saved logs/rufus-1.png " + (Get-Item "logs/rufus-1.png").Length + " bytes")
-          } else {
-            Say "no visible Rufus window found"
-          }
+          $main = $p.MainWindowHandle
+          Say ("main handle " + $main)
+          if ($main -eq 0) { $log | Out-File logs/rufus-capture.txt; $log | Out-File $env:GITHUB_STEP_SUMMARY -Append; exit 0 }
+          [void][W]::SetForegroundWindow($main)
+          Start-Sleep -Seconds 1
+          Shot $main "logs/rufus-1.png"
+          # جرّب تختار العربي من قائمة اللغة
+          try {
+            $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
+            $btns = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button))
+            Say ("buttons found: " + $btns.Count)
+            $lang = $null
+            foreach ($b in $btns) { $n = $b.Current.Name; Say ("  button: [" + $n + "]"); if ($n -match "language|Language|لغة") { $lang = $b } }
+            if ($lang) {
+              $lang.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+              Start-Sleep -Seconds 2
+              $desktop = [System.Windows.Automation.AutomationElement]::RootElement
+              $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, "العربية")
+              $item = $desktop.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+              if ($item) { $item.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Say "  picked Arabic"; Start-Sleep -Seconds 3; $p.Refresh(); Shot $p.MainWindowHandle "logs/rufus-1.png" }
+              else { Say "  Arabic item not found" }
+            } else { Say "  no language button" }
+          } catch { Say ("  language failed: " + $_.Exception.Message) }
+          # خيارات متقدمة
+          try {
+            $root = [System.Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
+            $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+            $tog = $null
+            foreach ($el in $all) { $n = $el.Current.Name; if ($n -and $n -match "advanced drive|متقدمة") { $tog = $el; Say ("  toggle: " + $n); break } }
+            if ($tog) { $tp = $tog.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern); if ($tp.Current.ToggleState -eq [System.Windows.Automation.ToggleState]::Off) { $tp.Toggle() }; Start-Sleep -Seconds 2; Shot $p.MainWindowHandle "logs/rufus-2.png" }
+            else { Say "  advanced toggle not found" }
+          } catch { Say ("  advanced failed: " + $_.Exception.Message) }
+          # نافذة المعلومات (About)
+          try {
+            $root = [System.Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
+            $btns = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button))
+            $info = $null
+            foreach ($b in $btns) { if ($b.Current.Name -match "about|About|معلومات") { $info = $b } }
+            if ($info) {
+              $info.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+              Start-Sleep -Seconds 3
+              $dlg = (Get-Process -Id $p.Id).MainWindowHandle
+              Say ("  dialog handle " + $dlg + " (main " + $p.MainWindowHandle + ")")
+              if ($dlg -ne 0) { Shot $dlg "logs/rufus-3.png" }
+            } else { Say "  no about button" }
+          } catch { Say ("  about failed: " + $_.Exception.Message) }
           Get-Process | Where-Object { $_.ProcessName -like "rufus*" } | Stop-Process -Force
           $log | Out-File -FilePath logs/rufus-capture.txt -Encoding utf8
           $log | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
@@ -88,8 +105,8 @@ jobs:
         run: |
           git config user.name "build bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -f logs/rufus-1.png logs/rufus-capture.txt 2>$null
-          if (-not (git diff --cached --quiet)) { git commit -m "rufus: صورة الشباك الحقيقي وسجل الالتقاط"; git pull --rebase; git push }
+          git add -f logs/rufus-1.png logs/rufus-2.png logs/rufus-3.png logs/rufus-capture.txt 2>$null
+          if (-not (git diff --cached --quiet)) { git commit -m "rufus: صور الشباك الحقيقي"; git pull --rebase; git push }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
