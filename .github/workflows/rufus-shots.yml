@@ -26,6 +26,8 @@ jobs:
             [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
             [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
             [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, IntPtr e);
             public struct RECT { public int Left, Top, Right, Bottom; }
           }
           "@
@@ -44,6 +46,17 @@ jobs:
             $bmp.Dispose()
             Say ("  saved " + $path + " " + (Get-Item $path).Length + " bytes (" + $w + "x" + $h + ")")
           }
+          function Click($handle, $dx, $dy) {
+            $r = New-Object W+RECT
+            [void][W]::GetWindowRect($handle, [ref]$r)
+            [void][W]::SetForegroundWindow($handle)
+            Start-Sleep -Milliseconds 400
+            [void][W]::SetCursorPos(($r.Left + $dx), ($r.Top + $dy))
+            Start-Sleep -Milliseconds 200
+            [W]::mouse_event(0x0002, 0, 0, 0, [IntPtr]::Zero)
+            [W]::mouse_event(0x0004, 0, 0, 0, [IntPtr]::Zero)
+            Start-Sleep -Milliseconds 600
+          }
           New-Item -ItemType Directory -Path logs -Force | Out-Null
           $exe = Join-Path $PWD "rufus.exe"
           try { Invoke-WebRequest -Uri "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe" -OutFile $exe -UseBasicParsing; Say ("download " + (Get-Item $exe).Length) } catch { Say ("download failed " + $_.Exception.Message) }
@@ -61,47 +74,31 @@ jobs:
           if ($main -eq 0) { $log | Out-File logs/rufus-capture.txt; $log | Out-File $env:GITHUB_STEP_SUMMARY -Append; exit 0 }
           [void][W]::SetForegroundWindow($main)
           Start-Sleep -Seconds 1
-          Shot $main "logs/rufus-1.png"
-          # جرّب تختار العربي من قائمة اللغة
-          try {
-            $root = [System.Windows.Automation.AutomationElement]::FromHandle($main)
-            $btns = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)))
-            Say ("buttons found: " + $btns.Count)
-            $lang = $null
-            foreach ($b in $btns) { $n = $b.Current.Name; Say ("  button: [" + $n + "]"); if ($n -match "language|Language|لغة") { $lang = $b } }
-            if ($lang) {
-              $lang.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-              Start-Sleep -Seconds 2
-              $desktop = [System.Windows.Automation.AutomationElement]::RootElement
-              $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, "العربية")
-              $item = $desktop.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
-              if ($item) { $item.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); Say "  picked Arabic"; Start-Sleep -Seconds 3; $p.Refresh(); Shot $p.MainWindowHandle "logs/rufus-1.png" }
-              else { Say "  Arabic item not found" }
-            } else { Say "  no language button" }
-          } catch { Say ("  language failed: " + $_.Exception.Message) }
-          # خيارات متقدمة
-          try {
-            $root = [System.Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
-            $all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-            $tog = $null
-            foreach ($el in $all) { $n = $el.Current.Name; if ($n -and $n -match "advanced drive|متقدمة") { $tog = $el; Say ("  toggle: " + $n); break } }
-            if ($tog) { $tp = $tog.GetCurrentPattern([System.Windows.Automation.TogglePattern]::Pattern); if ($tp.Current.ToggleState -eq [System.Windows.Automation.ToggleState]::Off) { $tp.Toggle() }; Start-Sleep -Seconds 2; Shot $p.MainWindowHandle "logs/rufus-2.png" }
-            else { Say "  advanced toggle not found" }
-          } catch { Say ("  advanced failed: " + $_.Exception.Message) }
-          # نافذة المعلومات (About)
-          try {
-            $root = [System.Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
-            $btns = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)))
-            $info = $null
-            foreach ($b in $btns) { if ($b.Current.Name -match "about|About|معلومات") { $info = $b } }
-            if ($info) {
-              $info.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-              Start-Sleep -Seconds 3
-              $dlg = (Get-Process -Id $p.Id).MainWindowHandle
-              Say ("  dialog handle " + $dlg + " (main " + $p.MainWindowHandle + ")")
-              if ($dlg -ne 0) { Shot $dlg "logs/rufus-3.png" }
-            } else { Say "  no about button" }
-          } catch { Say ("  about failed: " + $_.Exception.Message) }
+          Shot $main "assets/img/tools/rufus-1.png"
+          # خيارات متقدمة: اضغط السهم اللي جانب "Show advanced drive properties"
+          Click $p.MainWindowHandle 40 218
+          Start-Sleep -Seconds 2
+          Shot $p.MainWindowHandle "assets/img/tools/rufus-2.png"
+          Click $p.MainWindowHandle 40 218
+          Start-Sleep -Seconds 1
+          # نافذة المعلومات: أيقونة (i) تحت على الشمال
+          Click $p.MainWindowHandle 58 472
+          Start-Sleep -Seconds 3
+          $p.Refresh()
+          $aboutHandle = (Get-Process -Id $p.Id).MainWindowHandle
+          Say ("  about handle " + $aboutHandle + " main " + $p.MainWindowHandle)
+          if ($aboutHandle -ne 0) { Shot $aboutHandle "assets/img/tools/rufus-3.png" }
+          # اقفل النافذة اللي فتحت
+          Click $aboutHandle 240 320
+          Start-Sleep -Seconds 1
+          $p.Refresh()
+          # سجل التشغيل: أيقونة اللوج
+          Click $p.MainWindowHandle 94 472
+          Start-Sleep -Seconds 3
+          $p.Refresh()
+          $logHandle = (Get-Process -Id $p.Id).MainWindowHandle
+          Say ("  log handle " + $logHandle + " main " + $p.MainWindowHandle)
+          if ($logHandle -ne 0 -and $logHandle -ne $p.MainWindowHandle) { Shot $logHandle "assets/img/tools/rufus-4.png" }
           Get-Process | Where-Object { $_.ProcessName -like "rufus*" } | Stop-Process -Force
           $log | Out-File -FilePath logs/rufus-capture.txt -Encoding utf8
           $log | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
@@ -111,10 +108,10 @@ jobs:
         run: |
           git config user.name "build bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -f logs/rufus-1.png logs/rufus-2.png logs/rufus-3.png logs/rufus-capture.txt 2>$null
+          git add -f assets/img/tools/rufus-1.png assets/img/tools/rufus-2.png assets/img/tools/rufus-3.png assets/img/tools/rufus-4.png logs/rufus-capture.txt 2>$null 2>$null
           if (-not (git diff --cached --quiet)) { git commit -m "rufus: صور الشباك الحقيقي"; git pull --rebase; git push }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rufus-shots
-          path: logs/rufus-*.png
+          path: assets/img/tools/rufus-*.png
