@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T15:16:08Z",
+ "generated_at": "2026-12-27T16:56:55Z",
  "date": "2026-12-27",
  "timezone": "Africa/Cairo",
  "count": 5,
@@ -12,7 +12,7 @@
    "away": "Chelsea",
    "kickoff_utc": "2026-12-27T14:00:00Z",
    "kickoff_local": "16:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "بي إن سبورت",
    "page": "/sport/premier-league/"
