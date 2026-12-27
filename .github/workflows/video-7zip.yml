@@ -26,6 +26,10 @@ jobs:
             [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
             [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
             [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+            [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);
+            [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+            public delegate bool EnumProc(IntPtr h, IntPtr l);
           }
           "@
           function TitleOf($h) { $sb = New-Object System.Text.StringBuilder 512; [void][VW]::GetWindowText($h, $sb, 512); return $sb.ToString() }
@@ -61,16 +65,16 @@ jobs:
           )
           $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
           foreach ($c in $caps) {
-            $html = "<html dir='rtl'><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;background:#111827}body{width:1280px;height:110px;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;font-size:44px;font-weight:700}</style></head><body>" + $c.t + "</body></html>"
+            $html = "<html dir='rtl'><head><meta charset='utf-8'><style>html,body{margin:0;padding:0;background:#111827}body{width:1024px;height:96px;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#fff;font-size:38px;font-weight:700}</style></head><body>" + $c.t + "</body></html>"
             $p = Join-Path $PWD ("caps\" + $c.f + ".html")
             Set-Content -Path $p -Value $html -Encoding UTF8
-            & $chrome --headless --disable-gpu --hide-scrollbars --window-size=1280,110 --screenshot="$PWD\caps\$($c.f).png" ("file:///" + ($p -replace '\\','/')) 2>&1 | Out-Null
+            & $chrome --headless --disable-gpu --hide-scrollbars --window-size=1024,96 --screenshot="$PWD\caps\$($c.f).png" ("file:///" + ($p -replace '\\','/')) 2>&1 | Out-Null
             Start-Sleep -Milliseconds 700
             Say ("cap " + $c.f + " " + (Test-Path "$PWD\caps\$($c.f).png") + " " + (Get-Item "$PWD\caps\$($c.f).png" -ErrorAction SilentlyContinue).Length)
           }
           # ابدأ التسجيل
           $rec = Join-Path $PWD "rec.mp4"
-          $ff = Start-Process -FilePath "ffmpeg" -ArgumentList @("-y","-f","gdigrab","-framerate","15","-i","desktop","-t","34","-pix_fmt","yuv420p","-an","$rec") -PassThru -WindowStyle Hidden
+          $ff = Start-Process -FilePath "ffmpeg" -ArgumentList @("-y","-f","gdigrab","-framerate","15","-i","desktop","-t","28","-pix_fmt","yuv420p","-an","$rec") -PassThru -WindowStyle Hidden
           Start-Sleep -Seconds 2
           # شغّل البرنامج وسجّل الخطوات
           $fm = "C:\Program Files\7-Zip\7zFM.exe"
@@ -78,6 +82,20 @@ jobs:
           $deadline = (Get-Date).AddSeconds(20)
           while ((Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 400; $p7.Refresh(); if ($p7.MainWindowHandle -ne 0) { break } }
           [void][VW]::ShowWindow($p7.MainWindowHandle, 3)
+          [void][VW]::SetForegroundWindow($p7.MainWindowHandle)
+          # اخفي أي نافذة تانية (كونسول الرنر مثلًا)
+          $keep = $p7.MainWindowHandle.ToInt64()
+          $script:hidden = 0
+          $cb = [VW+EnumProc]{ param($h,$l)
+            if ([VW]::IsWindowVisible($h) -and $h.ToInt64() -ne $keep) {
+              $sb2 = New-Object System.Text.StringBuilder 256
+              [void][VW]::GetWindowText($h, $sb2, 256)
+              if ($sb2.Length -gt 0) { [void][VW]::ShowWindow($h, 6); $script:hidden++ }
+            }
+            return $true
+          }
+          [void][VW]::EnumWindows($cb, [IntPtr]::Zero)
+          Say ("hidden windows: " + $script:hidden)
           [void][VW]::SetForegroundWindow($p7.MainWindowHandle)
           Start-Sleep -Seconds 4
           [System.Windows.Forms.SendKeys]::SendWait("^a")
@@ -93,18 +111,17 @@ jobs:
           Say ("dialog '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
           Get-Process -Name "outlook","olk","thunderbird" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
-          Start-Sleep -Seconds 6
+          Start-Sleep -Seconds 5
           Say ("after encode fg '" + (TitleOf ([VW]::GetForegroundWindow())) + "'")
           # اقفل أي نافذة تقدم
-          [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
-          Start-Sleep -Seconds 3
+          Start-Sleep -Seconds 4
           Get-Process -Id $p7.Id -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 2
           Wait-Process -Id $ff.Id -Timeout 40 -ErrorAction SilentlyContinue
           Say ("rec: " + (Test-Path $rec) + " " + (Get-Item $rec -ErrorAction SilentlyContinue).Length)
           # ادمج الكروت
           $args2 = @("-y","-i","rec.mp4","-i","caps\c1.png","-i","caps\c2.png","-i","caps\c3.png","-i","caps\c4.png",
-            "-filter_complex","[0:v][1:v]overlay=0:H-h:enable='between(t,0,7)'[v1];[v1][2:v]overlay=0:H-h:enable='between(t,7,15)'[v2];[v2][3:v]overlay=0:H-h:enable='between(t,15,24)'[v3];[v3][4:v]overlay=0:H-h:enable='between(t,24,34)'[v4]",
+            "-filter_complex","[0:v][1:v]overlay=0:H-h:enable='between(t,0,6)'[v1];[v1][2:v]overlay=0:H-h:enable='between(t,6,13)'[v2];[v2][3:v]overlay=0:H-h:enable='between(t,13,19)'[v3];[v3][4:v]overlay=0:H-h:enable='between(t,19,28)'[v4]",
             "-map","[v4]","-c:v","libx264","-preset","medium","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart","-an","7zip.mp4")
           & ffmpeg @args2 2>&1 | Select-Object -Last 4 | ForEach-Object { Say ("ffmpeg: " + $_) }
           New-Item -ItemType Directory -Path assets/video -Force | Out-Null
