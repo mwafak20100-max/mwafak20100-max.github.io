@@ -48,9 +48,15 @@ jobs:
           $exe = Join-Path $PWD "rufus.exe"
           try { Invoke-WebRequest -Uri "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe" -OutFile $exe -UseBasicParsing; Say ("download " + (Get-Item $exe).Length) } catch { Say ("download failed " + $_.Exception.Message) }
           $p = Start-Process -FilePath $exe -PassThru
-          Start-Sleep -Seconds 6
-          $p.Refresh()
-          $main = $p.MainWindowHandle
+          $deadline = (Get-Date).AddSeconds(45)
+          $main = 0
+          while ((Get-Date) -lt $deadline) {
+            Start-Sleep -Milliseconds 500
+            $p.Refresh()
+            if ($p.HasExited) { Say ("exited early: " + $p.ExitCode); break }
+            if ($p.MainWindowHandle -ne 0) { $main = $p.MainWindowHandle; break }
+          }
+          Say ("waited " + [int]((Get-Date) - $deadline.AddSeconds(-45)).TotalSeconds + "s")
           Say ("main handle " + $main)
           if ($main -eq 0) { $log | Out-File logs/rufus-capture.txt; $log | Out-File $env:GITHUB_STEP_SUMMARY -Append; exit 0 }
           [void][W]::SetForegroundWindow($main)
