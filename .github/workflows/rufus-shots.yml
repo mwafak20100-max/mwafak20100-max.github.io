@@ -46,6 +46,19 @@ jobs:
             $bmp.Dispose()
             Say ("  saved " + $path + " " + (Get-Item $path).Length + " bytes (" + $w + "x" + $h + ")")
           }
+          function ShotScreen($handle, $path) {
+            $r = New-Object W+RECT
+            [void][W]::GetWindowRect($handle, [ref]$r)
+            $w = $r.Right - $r.Left; $h = $r.Bottom - $r.Top
+            if ($w -lt 120 -or $h -lt 120) { Say "  too small: $w x $h"; return }
+            $bmp = New-Object System.Drawing.Bitmap $w, $h
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
+            $g.Dispose()
+            $bmp.Save((Join-Path $PWD $path), [System.Drawing.Imaging.ImageFormat]::Png)
+            $bmp.Dispose()
+            Say ("  saved " + $path + " " + (Get-Item $path).Length + " bytes (screen)")
+          }
           function Click($handle, $dx, $dy) {
             $r = New-Object W+RECT
             [void][W]::GetWindowRect($handle, [ref]$r)
@@ -81,13 +94,18 @@ jobs:
           Shot $p.MainWindowHandle "assets/img/tools/rufus-2.png"
           Click $p.MainWindowHandle 40 218
           Start-Sleep -Seconds 1
+          # قائمة اللغة: أيقونة الكورة الأرضية تحت على الشمال
+          Click $p.MainWindowHandle 22 472
+          Start-Sleep -Seconds 2
+          ShotScreen $p.MainWindowHandle "assets/img/tools/rufus-3.png"
+          Start-Sleep -Seconds 1
           # نافذة المعلومات: أيقونة (i) تحت على الشمال
           Click $p.MainWindowHandle 58 472
           Start-Sleep -Seconds 3
           $p.Refresh()
           $aboutHandle = (Get-Process -Id $p.Id).MainWindowHandle
           Say ("  about handle " + $aboutHandle + " main " + $p.MainWindowHandle)
-          if ($aboutHandle -ne 0 -and $aboutHandle -ne $main) { Shot $aboutHandle "assets/img/tools/rufus-3.png" } else { Say "  about did not open a separate window" }
+          if ($aboutHandle -ne 0 -and $aboutHandle -ne $main) { Shot $aboutHandle "assets/img/tools/rufus-4.png" } else { Say "  about did not open a separate window" }
           # اقفل النافذة اللي فتحت
           Click $aboutHandle 240 320
           Start-Sleep -Seconds 1
