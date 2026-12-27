@@ -1,0 +1,157 @@
+[
+ {
+  "check": "install published 1.0.4",
+  "ok": true,
+  "detail": "Performing Streamed Install\nSuccess"
+ },
+ {
+  "check": "install / update over 1.0.4",
+  "ok": true,
+  "detail": "Performing Streamed Install\nSuccess"
+ },
+ {
+  "check": "app opens (home not blank)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "p2w-en: home card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "p2w-en: page loaded",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "p2w-en: file picked",
+  "ok": true,
+  "detail": "tap"
+ },
+ {
+  "check": "p2w-en: convert button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "p2w-en: converted and saved to Downloads",
+  "ok": true,
+  "detail": "['letter-ar.docx', 'letter-en.docx', 'sample-ar.pdf', 'sample-en.docx', 'sample-en.pdf']"
+ },
+ {
+  "check": "p2w-en: output format",
+  "ok": true,
+  "detail": "9756 bytes"
+ },
+ {
+  "check": "p2w-en: download button shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "p2w-en: download button saves a file",
+  "ok": false,
+  "detail": "[]"
+ },
+ {
+  "check": "w2p-en: home card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "w2p-en: page loaded",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "w2p-en: file picked",
+  "ok": true,
+  "detail": "tap"
+ },
+ {
+  "check": "w2p-en: convert button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "w2p-en: converted and saved to Downloads",
+  "ok": true,
+  "detail": "['letter-ar.docx', 'letter-en.docx', 'letter-en.pdf', 'sample-ar.pdf', 'sample-en.docx', 'sample-en.pdf']"
+ },
+ {
+  "check": "w2p-en: output format",
+  "ok": true,
+  "detail": "3322 bytes"
+ },
+ {
+  "check": "w2p-en: download button shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "w2p-en: download button saves a file",
+  "ok": false,
+  "detail": "[]"
+ },
+ {
+  "check": "p2w-ar: home card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "p2w-ar: page loaded",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "p2w-ar: file picked",
+  "ok": false,
+  "detail": "file not listed"
+ },
+ {
+  "check": "w2p-ar: home card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "w2p-ar: page loaded",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "w2p-ar: file picked",
+  "ok": true,
+  "detail": "tap"
+ },
+ {
+  "check": "w2p-ar: convert button",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "w2p-ar: converted and saved to Downloads",
+  "ok": true,
+  "detail": "['letter-ar.docx', 'letter-ar.pdf', 'letter-en.docx', 'letter-en.pdf', 'sample-ar.pdf', 'sample-en.docx', 'sample-en.pdf']"
+ },
+ {
+  "check": "w2p-ar: output format",
+  "ok": true,
+  "detail": "39549 bytes"
+ },
+ {
+  "check": "w2p-ar: download button shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "w2p-ar: download button saves a file",
+  "ok": false,
+  "detail": "[]"
+ },
+ {
+  "check": "no crash",
+  "ok": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,66 @@
+APK 1055276 bytes sha256 e886edde413175b2145893365952532a88d8361160321761f61e2c5859971f42
+Android 9
+Current WebView Update Service state
+  Fallback logic enabled: true
+  Multiprocess enabled: true
+  Current WebView package (name, version): (com.android.chrome, 69.0.3497.100)
+  Minimum WebView version code: 349710067
+  Number of relros started: 2
+  Number of relros finished: 2
+  WebView package dirty: false
+  Any WebView package installed: true
+  Preferred WebView package (name, version): (com.android.chrome, 69.0.3497.100)
+  WebView packages:
+    Valid package com.android.chrome (versionName: 69.0.3497.100, versionCode: 349710067, targetSdkVersion: 28) is  installed/enabled for all users
+   
+/home/runner/work/mwafak20100-max.github.io/mwafak20100-max.github.io/apktest/english-test.pdf: 1 file pushed, 0 skipped. 182.0 MB/s (12090 bytes in 0.000s)
+
+/home/runner/work/mwafak20100-max.github.io/mwafak20100-max.github.io/apktest/arabic-test.pdf: 1 file pushed, 0 skipped. 213.6 MB/s (24282 bytes in 0.000s)
+
+/home/runner/work/mwafak20100-max.github.io/mwafak20100-max.github.io/apktest/english-test.docx: 1 file pushed, 0 skipped. 284.7 MB/s (36730 bytes in 0.000s)
+
+/home/runner/work/mwafak20100-max.github.io/mwafak20100-max.github.io/apktest/arabic-test.docx: 1 file pushed, 0 skipped. 395.4 MB/s (36829 bytes in 0.000s)
+
+PASS install published 1.0.4 Performing Streamed Install
+Success
+PASS install / update over 1.0.4 Performing Streamed Install
+Success
+PASS app opens (home not blank) 
+PASS p2w-en: home card 
+PASS p2w-en: page loaded 
+  tap sample-en.pdf at 822,1597
+PASS p2w-en: file picked tap
+PASS p2w-en: convert button 
+  storage permission dialog: Allow
+PASS p2w-en: converted and saved to Downloads ['letter-ar.docx', 'letter-en.docx', 'sample-ar.pdf', 'sample-en.docx', 'sample-en.pdf']
+PASS p2w-en: output format 9756 bytes
+PASS p2w-en: download button shown 
+FAIL p2w-en: download button saves a file []
+PASS w2p-en: home card 
+PASS w2p-en: page loaded 
+  tap letter-en.docx at 301,1597
+PASS w2p-en: file picked tap
+PASS w2p-en: convert button 
+PASS w2p-en: converted and saved to Downloads ['letter-ar.docx', 'letter-en.docx', 'letter-en.pdf', 'sample-ar.pdf', 'sample-en.docx', 'sample-en.pdf']
+PASS w2p-en: output format 3322 bytes
+PASS w2p-en: download button shown 
+FAIL w2p-en: download button saves a file []
+PASS p2w-ar: home card 
+PASS p2w-ar: page loaded 
+  not found: ^sample\-ar\.pdf$; visible: ['Show roots', 'Downloads', 'Search', 'List view', 'More options', 'Modified', 'Descending', 'letter-en.pdf', '3.32 kB', '3:28 PM', 'sample-en.docx', '9.76 kB', '3:27 PM', 'letter-ar.docx', '36.83 kB', '3:24 PM', 'letter-en.docx', '36.73 kB', '3:24 PM', 'Open from', 'Recent', 'Downloads', 'Drive', 'Photos']
+  picker showed no files; reopening
+  not found: ^sample\-ar\.pdf$; visible: ['Show roots', 'Downloads', 'Search', 'List view', 'More options', 'Modified', 'Descending', 'letter-en.pdf', '3.32 kB', '3:28 PM', 'sample-en.docx', '9.76 kB', '3:27 PM', 'letter-ar.docx', '36.83 kB', '3:24 PM', 'letter-en.docx', '36.73 kB', '3:24 PM', 'Open from', 'Recent', 'Downloads', 'Drive', 'Photos']
+  picker showed no files; reopening
+  not found: ^sample\-ar\.pdf$; visible: ['Show roots', 'Downloads', 'Search', 'List view', 'More options', 'Modified', 'Descending', 'letter-en.pdf', '3.32 kB', '3:28 PM', 'sample-en.docx', '9.76 kB', '3:27 PM', 'letter-ar.docx', '36.83 kB', '3:24 PM', 'letter-en.docx', '36.73 kB', '3:24 PM', 'Open from', 'Recent', 'Downloads', 'Drive', 'Photos']
+  not found after scrolling: sample\-ar\.pdf.*(ready|جاهز); visible: ['Show roots', 'Downloads', 'Search', 'List view', 'More options', 'Modified', 'Descending', 'letter-en.pdf', '3.32 kB', '3:28 PM', 'sample-en.docx', '9.76 kB', '3:27 PM', 'letter-ar.docx', '36.83 kB', '3:24 PM', 'letter-en.docx', '36.73 kB', '3:24 PM', 'Open from', 'Recent', 'Downloads', 'Drive', 'Photos']
+FAIL p2w-ar: file picked file not listed
+PASS w2p-ar: home card 
+PASS w2p-ar: page loaded 
+  tap letter-ar.docx at 296,1597
+PASS w2p-ar: file picked tap
+PASS w2p-ar: convert button 
+PASS w2p-ar: converted and saved to Downloads ['letter-ar.docx', 'letter-ar.pdf', 'letter-en.docx', 'letter-en.pdf', 'sample-ar.pdf', 'sample-en.docx', 'sample-en.pdf']
+PASS w2p-ar: output format 39549 bytes
+PASS w2p-ar: download button shown 
+FAIL w2p-ar: download button saves a file []
+PASS no crash 

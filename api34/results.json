@@ -1,0 +1,52 @@
+[
+ {
+  "check": "install published 1.0.4",
+  "ok": true,
+  "detail": "Performing Streamed Install\nSuccess"
+ },
+ {
+  "check": "install / update over 1.0.4",
+  "ok": true,
+  "detail": "Performing Streamed Install\nSuccess"
+ },
+ {
+  "check": "app opens (home not blank)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "p2w-en: home card",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "p2w-en: page loaded",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "p2w-en: file picked",
+  "ok": false,
+  "detail": "file not listed"
+ },
+ {
+  "check": "w2p-en: home card",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "p2w-ar: home card",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "w2p-ar: home card",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "no crash",
+  "ok": true,
+  "detail": ""
+ }
+]

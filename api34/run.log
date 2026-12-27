@@ -1,0 +1,44 @@
+APK 1055276 bytes sha256 e886edde413175b2145893365952532a88d8361160321761f61e2c5859971f42
+Android 14
+Current WebView Update Service state
+  Multiprocess enabled: true
+  Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+  Minimum targetSdkVersion: 33
+  Minimum WebView version code: 567263637
+  Number of relros started: 1
+  Number of relros finished: 1
+  WebView package dirty: false
+  Any WebView package installed: true
+  Preferred WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+  WebView packages:
+    Valid package com.google.android.webview (versionName: 113.0.5672.136, versionCode: 567263637, targetSdkVersion: 34) is  installe
+/home/runner/work/mwafak20100-max.github.io/mwafak20100-max.github.io/apktest/english-test.pdf: 1 file pushed, 0 skipped. 142.8 MB/s (12090 bytes in 0.000s)
+adb: error: failed to copy '/home/runner/work/mwafak20100-max.github.io/mwafak20100-max.github.io/apktest/english-test.pdf' to '/sdcard/Download/sample-en.pdf': remote couldn't create file: Operation not permitted
+
+/home/runner/work/mwafak20100-max.github.io/mwafak20100-max.github.io/apktest/arabic-test.pdf: 1 file pushed, 0 skipped. 195.5 MB/s (24282 bytes in 0.000s)
+
+/home/runner/work/mwafak20100-max.github.io/mwafak20100-max.github.io/apktest/english-test.docx: 1 file pushed, 0 skipped. 170.0 MB/s (36730 bytes in 0.000s)
+
+/home/runner/work/mwafak20100-max.github.io/mwafak20100-max.github.io/apktest/arabic-test.docx: 1 file pushed, 0 skipped. 229.7 MB/s (36829 bytes in 0.000s)
+
+PASS install published 1.0.4 Performing Streamed Install
+Success
+PASS install / update over 1.0.4 Performing Streamed Install
+Success
+PASS app opens (home not blank) 
+PASS p2w-en: home card 
+PASS p2w-en: page loaded 
+  not found: ^sample\-en\.pdf$; visible: ['Downloads', 'Large files', 'This week', 'Files in Downloads', 'List view', 'Show roots', 'Downloads', 'Search', 'More options', 'Preview the file sample-ar.pdf', 'sample-ar.pdf', '24.28 kB', '3:24\u202fPM', 'letter-en.docx', '36.73 kB', '3:24\u202fPM', 'letter-ar.docx', '36.83 kB', '3:24\u202fPM']
+  picker showed no files; reopening
+  not found: ^sample\-en\.pdf$; visible: ['Downloads', 'Large files', 'This week', 'Files in Downloads', 'List view', 'Show roots', 'Downloads', 'Search', 'More options', 'Preview the file sample-ar.pdf', 'sample-ar.pdf', '24.28 kB', '3:24\u202fPM', 'letter-en.docx', '36.73 kB', '3:24\u202fPM', 'letter-ar.docx', '36.83 kB', '3:24\u202fPM']
+  picker showed no files; reopening
+  not found: ^sample\-en\.pdf$; visible: ['Downloads', 'Large files', 'This week', 'Files in Downloads', 'List view', 'Show roots', 'Downloads', 'Search', 'More options', 'Preview the file sample-ar.pdf', 'sample-ar.pdf', '24.28 kB', '3:24\u202fPM', 'letter-en.docx', '36.73 kB', '3:24\u202fPM', 'letter-ar.docx', '36.83 kB', '3:24\u202fPM']
+  not found after scrolling: sample\-en\.pdf.*(ready|جاهز); visible: ['Files in Downloads', 'List view', 'Show roots', 'Downloads', 'Search', 'More options', 'Preview the file sample-ar.pdf', 'sample-ar.pdf', '24.28 kB', '3:24\u202fPM', 'letter-en.docx', '36.73 kB', '3:24\u202fPM', 'letter-ar.docx', '36.83 kB', '3:24\u202fPM']
+FAIL p2w-en: file picked file not listed
+  not found: ^Word to PDF; visible: ['Files in Downloads', 'List view', 'Show roots', 'Downloads', 'Search', 'More options', 'Preview the file sample-ar.pdf', 'sample-ar.pdf', '24.28 kB', '3:24\u202fPM', 'letter-en.docx', '36.73 kB', '3:24\u202fPM', 'letter-ar.docx', '36.83 kB', '3:24\u202fPM']
+FAIL w2p-en: home card 
+  not found: ^PDF to Word; visible: ['Files in Downloads', 'List view', 'Show roots', 'Downloads', 'Search', 'More options', 'Preview the file sample-ar.pdf', 'sample-ar.pdf', '24.28 kB', '3:24\u202fPM', 'letter-en.docx', '36.73 kB', '3:24\u202fPM', 'letter-ar.docx', '36.83 kB', '3:24\u202fPM']
+FAIL p2w-ar: home card 
+  not found: ^Word to PDF; visible: ['Files in Downloads', 'List view', 'Show roots', 'Downloads', 'Search', 'More options', 'Preview the file sample-ar.pdf', 'sample-ar.pdf', '24.28 kB', '3:24\u202fPM', 'letter-en.docx', '36.73 kB', '3:24\u202fPM', 'letter-ar.docx', '36.83 kB', '3:24\u202fPM']
+FAIL w2p-ar: home card 
+PASS no crash 
