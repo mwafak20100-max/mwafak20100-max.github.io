@@ -38,6 +38,13 @@ public class MainActivity extends Activity {
     private LocalServer server;
     private ValueCallback<Uri[]> pending;
 
+    /* Android 9 and older: writing to Downloads needs the user's yes first.
+       The finished file waits here until they answer. */
+    private static final int ASK_STORAGE = 12;
+    private byte[] waitingBytes;
+    private String waitingName;
+    private String waitingMime;
+
     /* The page makes its file with a blob URL and clicks a link. A WebView will
        not download that, so the blob is read here and handed to Android. */
     private static final String HOOK =
@@ -200,9 +207,24 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void save(String base64, String name, String mime) {
             try {
-                byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
-                String where = write(bytes, name, mime);
-                toast("Saved to " + where + "/" + name);
+                final byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
+                if (Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT < 29
+                        && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                        != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    final String n = name;
+                    final String m = mime;
+                    runOnUiThread(new Runnable() {
+                        public void run() {
+                            waitingBytes = bytes;
+                            waitingName = n;
+                            waitingMime = m;
+                            requestPermissions(new String[]{
+                                    android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, ASK_STORAGE);
+                        }
+                    });
+                    return;
+                }
+                saveNow(bytes, name, mime);
             } catch (Exception e) {
                 toast("Could not save the file: " + e.getMessage());
             }
@@ -212,6 +234,26 @@ public class MainActivity extends Activity {
         public void failed(String message) {
             toast("Conversion failed: " + message);
         }
+    }
+
+    private void saveNow(byte[] bytes, String name, String mime) {
+        try {
+            String where = write(bytes, name, mime);
+            toast("Saved to " + where + "/" + name);
+        } catch (Exception e) {
+            toast("Could not save the file: " + e.getMessage());
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        if (request != ASK_STORAGE || waitingBytes == null) return;
+        if (results.length > 0 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            saveNow(waitingBytes, waitingName, waitingMime);
+        } else {
+            toast("Allow storage access to save the file, then tap Download again.");
+        }
+        waitingBytes = null;
     }
 
     private String write(byte[] bytes, String name, String mime) throws Exception {
