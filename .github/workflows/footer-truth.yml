@@ -1,0 +1,45 @@
+name: footer truth
+# مرة واحدة: بيشيل جملة "الصفحة مش بتحمّل أي حاجة من سيرفرات تانية" من فوتر صفحات
+# البرامج، ويحط مكانها الحقيقة: الملف بيتنزّل من الموقع ده (أو من موقع المطوّر).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace the false footer claim
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF'
+          import glob, re
+          EN_OLD = "This page loads nothing from other servers."
+          AR_OLD = "الصفحة دي مش بتحمّل أي حاجة من سيرفرات تانية."
+          EN_OURS = "The file downloads from this site."
+          AR_OURS = "الملف بيتنزّل من الموقع ده."
+          EN_VENDOR = "The program file comes from the developer's site, not from us."
+          AR_VENDOR = "ملف البرنامج بيتنزّل من موقع المطوّر، إحنا مش بنستضيفه."
+          changed = 0
+          for path in glob.glob("**/*.html", recursive=True):
+              try:
+                  t = open(path, encoding="utf-8").read()
+              except (OSError, UnicodeDecodeError):
+                  continue
+              if EN_OLD not in t and AR_OLD not in t:
+                  continue
+              external = re.search(r'href="https?://[^"]*\.(exe|zip|msi|apk)"', t, re.I)
+              en, ar = (EN_VENDOR, AR_VENDOR) if external else (EN_OURS, AR_OURS)
+              new = t.replace(EN_OLD, en).replace(AR_OLD, ar)
+              if new != t:
+                  open(path, "w", encoding="utf-8").write(new)
+                  changed += 1
+          print("pages fixed:", changed)
+          PYEOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to change"; exit 0; fi
+          git commit -m "footer: الحقيقة بدل جملة السيرفرات اللي مش صح"
+          git push origin HEAD:main
