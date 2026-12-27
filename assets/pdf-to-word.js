@@ -70,6 +70,33 @@
     return out.replace(/\s+/g, ' ').trim();
   }
 
+  // A PDF draws a lam-alef ligature as one glyph, and some writers map that glyph
+  // to the two letters in reading order. Reversing the line then swaps them, which
+  // turns "لا" into "ال". Two alef letters in a row never happen in Arabic, so a
+  // pair like that is always a swapped ligature and can be put back safely.
+  var ALEF_FAMILY = '\u0627\u0623\u0625\u0622';
+  function repairLamAlef(runs) {
+    var parts = [];
+    for (var i = 0; i < runs.length; i++) parts.push(runs[i].text);
+    var s = parts.join('');
+    if (!/[\u0627\u0623\u0625\u0622][\u0627\u0623\u0625\u0622]\u0644/.test(s)) return;
+    var chars = s.split('');
+    for (var k = 1; k + 1 < chars.length; k++) {
+      if (chars[k + 1] !== '\u0644') continue;
+      if (ALEF_FAMILY.indexOf(chars[k - 1]) < 0) continue;
+      if (ALEF_FAMILY.indexOf(chars[k]) < 0) continue;
+      var alef = chars[k];
+      chars[k] = '\u0644';
+      chars[k + 1] = alef;
+    }
+    var fixed = chars.join('');
+    var at = 0;
+    for (var j = 0; j < runs.length; j++) {
+      runs[j].text = fixed.substr(at, runs[j].text.length);
+      at += runs[j].text.length;
+    }
+  }
+
   function finishLine(line) {
     var items = line.items;
     var raw = '';
@@ -89,7 +116,10 @@
       var piece = it.s;
       if (prev) {
         var gap = rtl ? (prev.x - (it.x + it.w)) : (it.x - (prev.x + prev.w));
-        var need = Math.max(0.6, line.size * (rtl ? 0.45 : 0.16));
+        // Right-to-left items are usually whole words, so a smaller gap still means
+        // a space. Too high a threshold glues Arabic words to the numbers and
+        // Latin words that follow them.
+        var need = Math.max(0.6, line.size * (rtl ? 0.22 : 0.16));
         var tail = runs.length ? runs[runs.length - 1].text : '';
         if (gap > need && !/^\s/.test(piece) && !/\s$/.test(tail)) piece = ' ' + piece;
       }
@@ -103,6 +133,7 @@
         try { runs[r].text = runs[r].text.normalize('NFKC'); } catch (e) {}
       }
     }
+    if (rtl) repairLamAlef(runs);
     line.runs = runs;
     line.text = runsText(runs);
     line.rtl = rtl;
@@ -184,9 +215,14 @@
     if (!(lead > 0)) lead = body * 1.2;
 
     var rights = [];
-    for (var rr = 0; rr < clean.length; rr++) rights.push(clean[rr].right);
+    var lefts = [];
+    for (var rr = 0; rr < clean.length; rr++) { rights.push(clean[rr].right); lefts.push(clean[rr].left); }
     rights.sort(function (a, b) { return a - b; });
     var maxRight = rights.length ? rights[Math.floor(rights.length * 0.9)] : 0;
+    // A right-to-left line ends on the left, so the end of a paragraph shows up
+    // there: the line stops short of the left edge that the full lines reach.
+    lefts.sort(function (a, b) { return a - b; });
+    var minLeft = lefts.length ? lefts[Math.floor(lefts.length * 0.1)] : 0;
 
     var out = [];
     var cur = null;
@@ -198,13 +234,14 @@
         if (dy > lead * 1.45) fresh = true;
         else if (L.size > cur.sizeMax * 1.18 || L.size < cur.sizeMax * 0.82) fresh = true;
         else if (cur.right < maxRight - Math.max(8, cur.sizeMax * 1.1)) fresh = true;
+        else if (cur.rtl && cur.lastLeft > minLeft + Math.max(8, cur.sizeMax * 1.1)) fresh = true;
         else if (BULLET_RE.test(L.text)) fresh = true;
       }
       if (fresh) {
         cur = {
           text: L.text, rtl: L.rtl, bold: L.bold, sizeMax: L.size,
           sizeSum: L.size * L.text.length, chars: L.text.length,
-          lastY: L.y, right: L.right, runs: L.runs.map(function (r) { return { text: r.text, bold: r.bold }; })
+          lastY: L.y, right: L.right, lastLeft: L.left, runs: L.runs.map(function (r) { return { text: r.text, bold: r.bold }; })
         };
         out.push(cur);
       } else {
@@ -221,6 +258,7 @@
         cur.chars += L.text.length;
         if (L.size > cur.sizeMax) cur.sizeMax = L.size;
         cur.lastY = L.y;
+        cur.lastLeft = L.left;
         if (L.right > cur.right) cur.right = L.right;
         cur.bold = cur.bold && L.bold;
       }
