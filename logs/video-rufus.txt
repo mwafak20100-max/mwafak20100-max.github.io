@@ -1,0 +1,22 @@
+ffmpeg before: 
+installing ffmpeg with choco
+choco: 
+choco: Chocolatey installed 1/1 packages. 
+choco:  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+ffmpeg after: ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+rufus 1985016
+iso 2428928
+cap c1 True
+cap c2 True
+cap c3 True
+cap c4 True
+main 393556
+hidden 2
+file dialog 'Open'
+after iso fg 'Rufus 4.16.2445 '
+final fg 'Rufus 4.16.2445 '
+rec: True 148661
+ffmpeg: [libx264 @ 000001d2d494ddc0] ref B L0: 66.7% 30.2%  3.1%
+ffmpeg: [libx264 @ 000001d2d494ddc0] ref B L1: 93.5%  6.5%
+ffmpeg: [libx264 @ 000001d2d494ddc0] kb/s:45.18
+final 199641
