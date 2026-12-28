@@ -1,11 +1,17 @@
-/* Turn a text PDF into an editable .docx, inside the browser. Nothing is uploaded. */
+/* Turn a PDF into an editable .docx inside the browser: text pages are rebuilt
+   as paragraphs and tables, scanned pages are read with OCR on the device.
+   Nothing is uploaded. */
 (function () {
   'use strict';
 
   var MAX_BYTES = 20 * 1024 * 1024;
   var MAX_PAGES = 300;
-  var MIN_CHARS = 25;
+  var MAX_OCR_PAGES = 20;
+  var MIN_CHARS = 12;
   var DOCX_SRC = '../assets/vendor/docx.umd.js';
+  var CORE_SRC = '../assets/pdf-to-word-core.js?v=3';
+  var OCR_SRC = '../assets/pdf-to-word-ocr.js?v=3';
+  var WORDS_SRC = '../assets/pdf-to-word-ar-words.js?v=3';
 
   var input = document.getElementById('file');
   var drop = document.getElementById('drop');
@@ -17,6 +23,10 @@
   var file = null;
   var busy = false;
   var docxLib = null;
+  var core = null;
+  var vocabLoaded = false;
+  var ocrLang = null;
+  var ocrAsked = false;
 
   function t(en, ar) {
     return document.documentElement.getAttribute('dir') === 'rtl' ? ar : en;
@@ -31,10 +41,6 @@
     return b && b.length > 4 && b[0] === 0x25 && b[1] === 0x50 && b[2] === 0x44 && b[3] === 0x46;
   }
   function say(msg) { statusEl.textContent = msg; }
-  function notReady() {
-    say(t('The file is still loading. Give it a moment, then press again.',
-          'الملف لسه بيتحمّل. استنى لحظة ودوس تاني.'));
-  }
   function progress(p) {
     if (p === null) { bar.style.display = 'none'; barfill.style.width = '0'; return; }
     bar.style.display = 'block';
@@ -55,270 +61,30 @@
     });
   }
 
-  var RTL_RE = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+  var ARABIC_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
 
-  function pushRun(runs, text, bold) {
-    if (!text) return;
-    var last = runs[runs.length - 1];
-    if (last && last.bold === bold) last.text += text;
-    else runs.push({ text: text, bold: !!bold });
-  }
-
-  function runsText(runs) {
-    var out = '';
-    for (var i = 0; i < runs.length; i++) out += runs[i].text;
-    return out.replace(/\s+/g, ' ').trim();
-  }
-
-  // A PDF draws a lam-alef ligature as one glyph, and some writers map that glyph
-  // to the two letters in reading order. Reversing the line then swaps them, which
-  // turns "لا" into "ال". Two alef letters in a row never happen in Arabic, so a
-  // pair like that is always a swapped ligature and can be put back safely.
-  var ALEF_FAMILY = '\u0627\u0623\u0625\u0622';
-  function repairLamAlef(runs) {
-    var parts = [];
-    for (var i = 0; i < runs.length; i++) parts.push(runs[i].text);
-    var s = parts.join('');
-    if (!/[\u0627\u0623\u0625\u0622][\u0627\u0623\u0625\u0622]\u0644/.test(s)) return;
-    var chars = s.split('');
-    for (var k = 1; k + 1 < chars.length; k++) {
-      if (chars[k + 1] !== '\u0644') continue;
-      if (ALEF_FAMILY.indexOf(chars[k - 1]) < 0) continue;
-      if (ALEF_FAMILY.indexOf(chars[k]) < 0) continue;
-      var alef = chars[k];
-      chars[k] = '\u0644';
-      chars[k + 1] = alef;
-    }
-    var fixed = chars.join('');
-    var at = 0;
-    for (var j = 0; j < runs.length; j++) {
-      runs[j].text = fixed.substr(at, runs[j].text.length);
-      at += runs[j].text.length;
-    }
-  }
-
-  function finishLine(line) {
-    var items = line.items;
-    var raw = '';
-    for (var i = 0; i < items.length; i++) raw += items[i].s;
-    var rtl = RTL_RE.test(raw);
-    // A PDF draws glyphs left to right whatever the language, so a right-to-left
-    // line is stored in the reverse of its reading order.
-    items.sort(function (a, b) {
-      var d = rtl ? (b.x - a.x) : (a.x - b.x);
-      if (d) return d;
-      return rtl ? (b.i - a.i) : (a.i - b.i);
+  function ensureCore() {
+    if (core) return Promise.resolve(core);
+    return loadScript(CORE_SRC).then(function () {
+      core = window.PDF2WordCore;
+      if (!core) throw new Error('The converter did not load.');
+      return core;
     });
-    var runs = [];
-    var prev = null;
-    for (var j = 0; j < items.length; j++) {
-      var it = items[j];
-      var piece = it.s;
-      if (prev) {
-        var gap = rtl ? (prev.x - (it.x + it.w)) : (it.x - (prev.x + prev.w));
-        // Right-to-left items are usually whole words, so a smaller gap still means
-        // a space. Too high a threshold glues Arabic words to the numbers and
-        // Latin words that follow them.
-        var need = Math.max(0.6, line.size * (rtl ? 0.22 : 0.16));
-        var tail = runs.length ? runs[runs.length - 1].text : '';
-        if (gap > need && !/^\s/.test(piece) && !/\s$/.test(tail)) piece = ' ' + piece;
-      }
-      pushRun(runs, piece, it.bold);
-      prev = it;
-    }
-    // Arabic PDFs often store the joined shapes instead of the letters; NFKC turns
-    // them back into letters that can be edited and searched.
-    if (/[\uFB50-\uFDFF\uFE70-\uFEFF]/.test(raw)) {
-      for (var r = 0; r < runs.length; r++) {
-        try { runs[r].text = runs[r].text.normalize('NFKC'); } catch (e) {}
-      }
-    }
-    if (rtl) repairLamAlef(runs);
-    line.runs = runs;
-    line.text = runsText(runs);
-    line.rtl = rtl;
-    line.left = Infinity;
-    line.right = -Infinity;
-    var boldChars = 0;
-    var allChars = 0;
-    for (var k = 0; k < items.length; k++) {
-      line.left = Math.min(line.left, items[k].x);
-      line.right = Math.max(line.right, items[k].x + items[k].w);
-      var len = items[k].s.replace(/\s/g, '').length;
-      allChars += len;
-      if (items[k].bold) boldChars += len;
-    }
-    if (!isFinite(line.left)) { line.left = 0; line.right = 0; }
-    line.bold = allChars > 0 && boldChars / allChars > 0.6;
-    return line;
   }
 
-  function linesOf(items) {
-    var rows = [];
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      if (typeof it.str !== 'string' || !it.str.length) continue;
-      var tr = it.transform || [1, 0, 0, 1, 0, 0];
-      var size = Math.sqrt(tr[2] * tr[2] + tr[3] * tr[3]) || it.height || 10;
-      rows.push({
-        x: tr[4], y: tr[5], w: it.width || 0, size: size, i: rows.length,
-        s: it.str, bold: /bold|black|heavy|semibold/i.test(it.fontName || '')
-      });
-    }
-    rows.sort(function (a, b) {
-      if (Math.abs(a.y - b.y) > 1.2) return b.y - a.y;
-      return a.x - b.x;
-    });
-    var lines = [];
-    var cur = null;
-    for (var j = 0; j < rows.length; j++) {
-      var r = rows[j];
-      var tol = Math.max(1.5, (cur ? Math.min(cur.size, r.size) : r.size) * 0.35);
-      if (!cur || Math.abs(r.y - cur.y) > tol) {
-        cur = { y: r.y, size: r.size, items: [r] };
-        lines.push(cur);
-      } else {
-        cur.items.push(r);
-        if (r.size > cur.size) cur.size = r.size;
+  function ensureVocab() {
+    if (vocabLoaded) return Promise.resolve();
+    return loadScript(WORDS_SRC).then(function () {
+      if (window.PDF2WORD_AR_WORDS && window.PDF2WordCore) {
+        window.PDF2WordCore.setVocabulary(window.PDF2WORD_AR_WORDS);
       }
-    }
-    for (var k = 0; k < lines.length; k++) finishLine(lines[k]);
-    return lines;
+      vocabLoaded = true;
+    }).catch(function () { vocabLoaded = true; });
   }
 
-  var BULLET_RE = /^([\u2022\u25AA\u25E6\u00B7*\u2013\u2014-]|\(?\d{1,2}[.)]|[a-zA-Z][.)])\s+/;
-
-  function paragraphsOf(lines) {
-    var clean = [];
-    for (var i = 0; i < lines.length; i++) if (lines[i].text) clean.push(lines[i]);
-    if (!clean.length) return { paragraphs: [], body: 10 };
-
-    var sizes = {};
-    for (var s = 0; s < clean.length; s++) {
-      var key = Math.round(clean[s].size * 2) / 2;
-      sizes[key] = (sizes[key] || 0) + Math.max(1, clean[s].text.length);
-    }
-    var body = 10;
-    var best = -1;
-    for (var k in sizes) {
-      if (sizes[k] > best) { best = sizes[k]; body = parseFloat(k); }
-    }
-    if (!(body > 0)) body = 10;
-
-    var gaps = [];
-    for (var g = 1; g < clean.length; g++) {
-      var d = clean[g - 1].y - clean[g].y;
-      if (d > 0.5 && d < body * 3) gaps.push(d);
-    }
-    gaps.sort(function (a, b) { return a - b; });
-    var lead = gaps.length ? gaps[Math.floor(gaps.length / 2)] : body * 1.2;
-    if (!(lead > 0)) lead = body * 1.2;
-
-    var rights = [];
-    var lefts = [];
-    for (var rr = 0; rr < clean.length; rr++) { rights.push(clean[rr].right); lefts.push(clean[rr].left); }
-    rights.sort(function (a, b) { return a - b; });
-    var maxRight = rights.length ? rights[Math.floor(rights.length * 0.9)] : 0;
-    // A right-to-left line ends on the left, so the end of a paragraph shows up
-    // there: the line stops short of the left edge that the full lines reach.
-    lefts.sort(function (a, b) { return a - b; });
-    var minLeft = lefts.length ? lefts[Math.floor(lefts.length * 0.1)] : 0;
-
-    var out = [];
-    var cur = null;
-    for (var p = 0; p < clean.length; p++) {
-      var L = clean[p];
-      var fresh = !cur;
-      if (!fresh) {
-        var dy = cur.lastY - L.y;
-        if (dy > lead * 1.45) fresh = true;
-        else if (L.size > cur.sizeMax * 1.18 || L.size < cur.sizeMax * 0.82) fresh = true;
-        else if (cur.right < maxRight - Math.max(8, cur.sizeMax * 1.1)) fresh = true;
-        else if (cur.rtl && cur.lastLeft > minLeft + Math.max(8, cur.sizeMax * 1.1)) fresh = true;
-        else if (BULLET_RE.test(L.text)) fresh = true;
-      }
-      if (fresh) {
-        cur = {
-          text: L.text, rtl: L.rtl, bold: L.bold, sizeMax: L.size,
-          sizeSum: L.size * L.text.length, chars: L.text.length,
-          lastY: L.y, right: L.right, lastLeft: L.left, runs: L.runs.map(function (r) { return { text: r.text, bold: r.bold }; })
-        };
-        out.push(cur);
-      } else {
-        if (/[A-Za-z]-$/.test(cur.text) && /^[a-z]/.test(L.text)) {
-          var lastRun = cur.runs[cur.runs.length - 1];
-          if (lastRun) lastRun.text = lastRun.text.replace(/-$/, '');
-          for (var li = 0; li < L.runs.length; li++) pushRun(cur.runs, L.runs[li].text, L.runs[li].bold);
-        } else {
-          pushRun(cur.runs, ' ', false);
-          for (var lj = 0; lj < L.runs.length; lj++) pushRun(cur.runs, L.runs[lj].text, L.runs[lj].bold);
-        }
-        cur.text = runsText(cur.runs);
-        cur.sizeSum += L.size * L.text.length;
-        cur.chars += L.text.length;
-        if (L.size > cur.sizeMax) cur.sizeMax = L.size;
-        cur.lastY = L.y;
-        cur.lastLeft = L.left;
-        if (L.right > cur.right) cur.right = L.right;
-        cur.bold = cur.bold && L.bold;
-      }
-    }
-    for (var q = 0; q < out.length; q++) {
-      out[q].avgSize = out[q].chars ? out[q].sizeSum / out[q].chars : out[q].sizeMax;
-    }
-    return { paragraphs: out, body: body };
-  }
-
-  function headingLevel(p, body) {
-    if (p.text.length > 140) return 0;
-    if (p.avgSize >= body * 1.55) return 1;
-    if (p.avgSize >= body * 1.28) return 2;
-    if (p.avgSize >= body * 1.12) return 3;
-    return 0;
-  }
-
-  function buildDocx(pages, D) {
-    var children = [];
-    var total = 0;
-    for (var i = 0; i < pages.length; i++) {
-      if (i > 0) children.push(new D.Paragraph({ children: [new D.PageBreak()] }));
-      var page = pages[i];
-      for (var j = 0; j < page.paragraphs.length; j++) {
-        var p = page.paragraphs[j];
-        var level = headingLevel(p, page.body);
-        var size = Math.max(16, Math.round(p.avgSize * 2));
-        var childrenRuns = [];
-        for (var ri = 0; ri < p.runs.length; ri++) {
-          if (!p.runs[ri].text) continue;
-          childrenRuns.push(new D.TextRun({
-            text: p.runs[ri].text,
-            bold: p.runs[ri].bold || level > 0,
-            size: size,
-            rightToLeft: p.rtl,
-            font: p.rtl ? 'Arial' : 'Calibri'
-          }));
-        }
-        if (!childrenRuns.length) continue;
-        var opts = {
-          children: childrenRuns,
-          bidirectional: p.rtl,
-          alignment: p.rtl ? D.AlignmentType.RIGHT : D.AlignmentType.LEFT,
-          spacing: { after: 120, line: 276 }
-        };
-        if (level === 1) opts.heading = D.HeadingLevel.HEADING_1;
-        else if (level === 2) opts.heading = D.HeadingLevel.HEADING_2;
-        else if (level === 3) opts.heading = D.HeadingLevel.HEADING_3;
-        children.push(new D.Paragraph(opts));
-        total += p.text.length;
-      }
-    }
-    if (!children.length || total < MIN_CHARS) return null;
-    var doc = new D.Document({
-      creator: 'Tools Library',
-      title: 'Converted from PDF',
-      sections: [{ properties: {}, children: children }]
-    });
-    return D.Packer.toBlob(doc);
+  function ensureOcr() {
+    if (window.PDF2WordOCR) return Promise.resolve();
+    return loadScript(OCR_SRC);
   }
 
   function download(blob, name) {
@@ -408,6 +174,53 @@
     resultEl.appendChild(p);
   }
 
+  function defaultOcrLang() {
+    return document.documentElement.getAttribute('dir') === 'rtl' ? 'ara+eng' : 'eng';
+  }
+
+  function askOcrLanguage(count) {
+    resultEl.innerHTML = '';
+    var wrap = document.createElement('div');
+    wrap.className = 'ocrpick';
+    var p = document.createElement('p');
+    p.className = 'note';
+    p.textContent = t(
+      count + ' page' + (count === 1 ? ' is' : 's are') + ' a scan, so the letters have to be read from the picture. ' +
+      'That happens here on your device and the reading model (a few MB) downloads once. ' +
+      'Which language is the scan in?',
+      count + ' صفحة صور مش نص، فالحروف لازم تتقري من الصورة. ده بيحصل على جهازك، ' +
+      'وموديل القراءة (كام ميجا) بيتحمّل مرة واحدة. الصفحة بلغة إيه؟');
+    wrap.appendChild(p);
+    var sel = document.createElement('select');
+    sel.id = 'ocrlang';
+    var opts = [
+      ['ara+eng', t('Arabic and English', 'عربي وإنجليزي')],
+      ['ara', t('Arabic only', 'عربي بس')],
+      ['eng', t('English only', 'إنجليزي بس')]
+    ];
+    for (var i = 0; i < opts.length; i++) {
+      var o = document.createElement('option');
+      o.value = opts[i][0];
+      o.textContent = opts[i][1];
+      sel.appendChild(o);
+    }
+    sel.value = defaultOcrLang();
+    wrap.appendChild(sel);
+    var go = document.createElement('button');
+    go.className = 'btn';
+    go.type = 'button';
+    go.textContent = t('Read the scan and make the file', 'اقرا الصفحة واعمل الملف');
+    go.style.marginInlineStart = '10px';
+    go.addEventListener('click', function () {
+      ocrLang = sel.value;
+      ocrAsked = true;
+      convert();
+    });
+    wrap.appendChild(go);
+    resultEl.appendChild(wrap);
+    say(t('Ready. Press the button to read the scan.', 'جاهز. دوس الزرار عشان يقرا الصفحة.'));
+  }
+
   async function convert() {
     if (busy) return;
     if (!file) {
@@ -432,6 +245,7 @@
         return;
       }
 
+      await ensureCore();
       say(t('Opening the PDF…', 'بيفتح الـPDF…'));
       var pdf;
       try {
@@ -458,51 +272,108 @@
         docxLib = window.docx;
         if (!docxLib) {
           fail(t('The Word writer did not load. Check the connection and try again.',
-                 'كاتب الـWord مش اتحمّل. اتأكد من النت وجرب تاني.'));
+                 'كاتب الـWord مش اتحمل. اتأكد من النت وجرب تاني.'));
           return;
         }
       }
 
-      var pages = [];
-      var emptyPages = 0;
+      var models = new Array(pdf.numPages);
+      var scanned = [];
       var totalChars = 0;
       for (var n = 1; n <= pdf.numPages; n++) {
         say(t('Reading page ' + n + ' of ' + pdf.numPages + '…',
                'بيقرا صفحة ' + n + ' من ' + pdf.numPages + '…'));
-        progress((n / pdf.numPages) * 85);
+        progress((n / pdf.numPages) * (scanned.length ? 35 : 85));
         var page = await pdf.getPage(n);
+        var view = page.getViewport({ scale: 1 });
         var content = await page.getTextContent();
-        var paras = paragraphsOf(linesOf(content.items || []));
-        var chars = 0;
-        for (var pi = 0; pi < paras.paragraphs.length; pi++) chars += paras.paragraphs[pi].text.length;
-        if (chars < 3) emptyPages++;
-        totalChars += chars;
-        pages.push(paras);
+        var model = core.buildPage(content, { pageWidth: view.width });
+        models[n - 1] = model;
+        if (model.chars < 3) scanned.push(n); else totalChars += model.chars;
         page.cleanup();
         if (n % 5 === 0) await new Promise(function (r) { setTimeout(r, 0); });
       }
 
-      if (totalChars < MIN_CHARS) {
+      if (scanned.length && !ocrAsked) {
         progress(null);
-        fail(t('This PDF is pictures, not text: it has no letters inside, so there is nothing to put in a Word file. A scanned file needs OCR first.',
-               'الملف صور مش نص: مفيش حروف جواه، فمفيش حاجة تتحط في ملف Word. الملف الممسوح محتاج OCR الأول.'));
+        askOcrLanguage(scanned.length);
         return;
       }
 
+      if (scanned.length) {
+        var toRead = scanned.slice(0, MAX_OCR_PAGES);
+        await ensureOcr();
+        for (var s = 0; s < toRead.length; s++) {
+          var pn = toRead[s];
+          say(t('Reading the scan on page ' + pn + ' of ' + pdf.numPages + '… (this takes a few seconds)',
+                 'بيقرا الصفحة الممسوحة ' + pn + ' من ' + pdf.numPages + '… (بتاخد كام ثانية)'));
+          progress(35 + (s / toRead.length) * 50);
+          try {
+            var sp = await pdf.getPage(pn);
+            var res = await window.PDF2WordOCR.recognize(sp, {
+              langs: ocrLang || defaultOcrLang(),
+              onProgress: function (m) {
+                if (m && m.status === 'recognizing text') {
+                  say(t('Reading the scan on page ' + pn + '…',
+                        'بيقرا الصفحة الممسوحة ' + pn + '…'));
+                }
+              }
+            });
+            sp.cleanup();
+            var textModel = core.buildPageFromText(res.text, {});
+            if (textModel.chars >= 3) {
+              models[pn - 1] = textModel;
+              totalChars += textModel.chars;
+            }
+          } catch (e) {
+            /* one unreadable page should not lose the rest */
+          }
+        }
+        if (window.PDF2WordOCR && window.PDF2WordOCR.dispose) await window.PDF2WordOCR.dispose();
+      }
+
+      if (totalChars < MIN_CHARS) {
+        progress(null);
+        fail(t('Nothing readable came out of this PDF, so there is no text to put in a Word file.',
+               'مفيش نص مقروء طلع من الملف، فمفيش حاجة تتحط في ملف Word.'));
+        return;
+      }
+
+      var allText = '';
+      for (var m = 0; m < models.length; m++) {
+        var mm = models[m];
+        if (!mm) continue;
+        for (var b = 0; b < mm.blocks.length; b++) {
+          var blk = mm.blocks[b];
+          allText += (blk.type === 'table' ? blk.rows.map(function (r) { return r.join(' '); }).join(' ') : blk.text) + '\n';
+        }
+      }
+      if (ARABIC_RE.test(allText)) {
+        say(t('Checking the Arabic letters…', 'بيتأكد من الحروف العربي…'));
+        await ensureVocab();
+      }
+      core.setLigatureMode(core.looksLigatureBroken(allText));
+      core.repairPages(models);
+
       say(t('Writing the Word file…', 'بيكتب ملف الـWord…'));
       progress(92);
-      var blob = await buildDocx(pages, docxLib);
+      var blob = await core.buildDocx(models, docxLib, {});
       if (!blob) {
         progress(null);
         fail(t('No text came out of this PDF.', 'مفيش نص طلع من الملف ده.'));
         return;
       }
       progress(100);
+      var ocrUsed = scanned.length ? Math.min(scanned.length, MAX_OCR_PAGES) : 0;
       var note = t('Converted ' + pdf.numPages + ' page' + (pdf.numPages === 1 ? '' : 's') + ' from ' + file.name + '.',
                    'اتحول ' + pdf.numPages + ' صفحة من ' + file.name + '.');
-      if (emptyPages) {
-        note += ' ' + t(emptyPages + ' page' + (emptyPages === 1 ? '' : 's') + ' had no text and came out empty.',
-                        emptyPages + ' صفحة مفيهاش نص ونزلت فاضية.');
+      if (ocrUsed) {
+        note += ' ' + t(ocrUsed + ' of them were scans read with OCR: check the spelling on those pages.',
+                        ocrUsed + ' صفحة منهم كانت صور واتقرت بـOCR: راجع الإملاء في الصفحات دي.');
+      }
+      if (scanned.length > MAX_OCR_PAGES) {
+        note += ' ' + t((scanned.length - MAX_OCR_PAGES) + ' more scanned pages were left out.',
+                        (scanned.length - MAX_OCR_PAGES) + ' صفحة ممسوحة كمان اتسابت برة.');
       }
       showDownload(blob, baseName(file.name) + '.docx', note);
       say(t('Done. Check the file before you use it.', 'خلص. راجع الملف قبل ما تستخدمه.'));
@@ -527,6 +398,8 @@
       return;
     }
     file = f;
+    ocrAsked = false;
+    ocrLang = null;
     resultEl.innerHTML = '';
     progress(null);
     say(t(f.name + ' · ' + fmt(f.size) + ' · ready', f.name + ' · ' + fmt(f.size) + ' · جاهز'));
