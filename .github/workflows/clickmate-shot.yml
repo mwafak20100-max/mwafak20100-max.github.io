@@ -31,7 +31,7 @@ jobs:
           [void][Win]::SetProcessDPIAware()
 
           $exe = Join-Path $env:RUNNER_TEMP "ClickMate.exe"
-          Invoke-WebRequest -Uri "https://tools-library.pages.dev/clickmate/ClickMate.exe" -OutFile $exe -UseBasicParsing -TimeoutSec 180
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/mwafak20100-max/mwafak20100-max.github.io/main/clickmate/store/ClickMate.exe" -OutFile $exe -UseBasicParsing -TimeoutSec 180
           Unblock-File -Path $exe -ErrorAction SilentlyContinue
           Write-Output ("file bytes=" + (Get-Item $exe).Length)
 
