@@ -31,11 +31,11 @@ jobs:
             curl -sSL -o "/tmp/$lang.traineddata" "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/$lang.traineddata"
             gzip -9 -c "/tmp/$lang.traineddata" > "$OUT/lang/$lang.traineddata.gz"
           done
-          cat > "$OUT/NOTICE.txt" <<'TXT'
-          tesseract.js 5.1.1 and tesseract.js-core 5.1.1: Apache License 2.0.
-          eng/ara traineddata: tessdata_fast, Apache License 2.0 (tesseract-ocr project).
-          Copied here unchanged so the PDF to Word page can read scans inside the browser.
-          TXT
+          {
+            echo "tesseract.js 5.1.1 and tesseract.js-core 5.1.1: Apache License 2.0."
+            echo "eng/ara traineddata: tessdata_fast, Apache License 2.0 (tesseract-ocr project)."
+            echo "Copied here unchanged so the PDF to Word page can read scans inside the browser."
+          } > "$OUT/NOTICE.txt"
           curl -sSL -o /tmp/ar_50k.txt "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/ar/ar_50k.txt"
           python3 scripts/build-ar-words.py /tmp/ar_50k.txt "$GITHUB_WORKSPACE/assets/pdf-to-word-ar-words.js"
           ls -la "$OUT" "$OUT/core" "$OUT/lang" "$GITHUB_WORKSPACE/assets/pdf-to-word-ar-words.js"
