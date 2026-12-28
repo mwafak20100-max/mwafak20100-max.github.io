@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T18:55:28Z",
+ "generated_at": "2026-12-28T20:48:21Z",
  "date": "2026-12-28",
  "timezone": "Africa/Cairo",
  "count": 4,
@@ -36,7 +36,7 @@
    "away": "Suez Petrojet",
    "kickoff_utc": "2026-12-28T18:00:00Z",
    "kickoff_local": "20:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
@@ -48,7 +48,7 @@
    "away": "Al Ittihad Alexandria",
    "kickoff_utc": "2026-12-28T18:00:00Z",
    "kickoff_local": "20:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
