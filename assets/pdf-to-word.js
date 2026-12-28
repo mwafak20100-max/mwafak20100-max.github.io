@@ -10,8 +10,88 @@
   var MIN_CHARS = 12;
   var DOCX_SRC = '../assets/vendor/docx.umd.js';
   var CORE_SRC = '../assets/pdf-to-word-core.js?v=3';
-  var OCR_SRC = '../assets/pdf-to-word-ocr.js?v=3';
   var WORDS_SRC = '../assets/pdf-to-word-ar-words.js?v=3';
+
+  /* ---- on-device OCR (loaded only when a page is a picture) ---- */
+/* OCR for scanned pages, on the visitor's device. The recogniser is only
+   downloaded when a page turns out to be a picture. */
+
+  var BASE = '../assets/vendor/tesseract/';
+  var worker = null;
+  var workerLangs = '';
+  var loading = null;
+
+  function ensureLibrary() {
+    if (window.Tesseract) return Promise.resolve();
+    if (!loading) loading = loadScript(BASE + 'tesseract.min.js');
+    return loading.then(function () {
+      if (!window.Tesseract) throw new Error('The text recogniser did not load.');
+    });
+  }
+
+  function ensureWorker(langs, onProgress) {
+    return ensureLibrary().then(function () {
+      if (worker && workerLangs === langs) return worker;
+      var previous = worker ? worker.terminate() : Promise.resolve();
+      worker = null;
+      workerLangs = '';
+      return previous.then(function () {
+        return window.Tesseract.createWorker(langs, 1, {
+          workerPath: BASE + 'worker.min.js',
+          corePath: BASE + 'core',
+          langPath: BASE + 'lang',
+          gzip: true,
+          logger: function (m) {
+            if (onProgress && m && m.status) onProgress(m);
+          }
+        });
+      }).then(function (w) {
+        worker = w;
+        workerLangs = langs;
+        return w;
+      });
+    });
+  }
+
+  function renderPage(page, targetWidth) {
+    var view = page.getViewport({ scale: 1 });
+    var scale = Math.min(3, Math.max(1, targetWidth / view.width));
+    var viewport = page.getViewport({ scale: scale });
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+      return canvas;
+    });
+  }
+
+  function recognize(page, opts) {
+    opts = opts || {};
+    var langs = opts.langs || 'eng';
+    var onProgress = opts.onProgress;
+    return ensureWorker(langs, onProgress).then(function (w) {
+      if (onProgress) onProgress({ status: 'reading the page' });
+      return renderPage(page, opts.targetWidth || 2000).then(function (canvas) {
+        return w.recognize(canvas).then(function (res) {
+          var text = (res && res.data && res.data.text) || '';
+          return { text: text, confidence: (res && res.data && res.data.confidence) || 0 };
+        });
+      });
+    });
+  }
+
+  function dispose() {
+    if (!worker) return Promise.resolve();
+    var w = worker;
+    worker = null;
+    workerLangs = '';
+    return w.terminate().catch(function () {});
+  }
+
+  var OCR = { recognize: recognize, dispose: dispose };
 
   var input = document.getElementById('file');
   var drop = document.getElementById('drop');
@@ -83,8 +163,7 @@
   }
 
   function ensureOcr() {
-    if (window.PDF2WordOCR) return Promise.resolve();
-    return loadScript(OCR_SRC);
+    return Promise.resolve(OCR);
   }
 
   function download(blob, name) {
@@ -175,7 +254,9 @@
   }
 
   function defaultOcrLang() {
-    return document.documentElement.getAttribute('dir') === 'rtl' ? 'ara+eng' : 'eng';
+    /* one language reads far better than two: the Latin model turns Arabic
+       shapes into stray Latin words when both are loaded together */
+    return document.documentElement.getAttribute('dir') === 'rtl' ? 'ara' : 'eng';
   }
 
   function askOcrLanguage(count) {
@@ -194,9 +275,9 @@
     var sel = document.createElement('select');
     sel.id = 'ocrlang';
     var opts = [
-      ['ara+eng', t('Arabic and English', 'عربي وإنجليزي')],
-      ['ara', t('Arabic only', 'عربي بس')],
-      ['eng', t('English only', 'إنجليزي بس')]
+      ['ara', t('Arabic', 'عربي')],
+      ['eng', t('English', 'إنجليزي')],
+      ['ara+eng', t('Both (a mixed document)', 'الاتنين (ملف مختلط)')]
     ];
     for (var i = 0; i < opts.length; i++) {
       var o = document.createElement('option');
@@ -310,7 +391,7 @@
           progress(35 + (s / toRead.length) * 50);
           try {
             var sp = await pdf.getPage(pn);
-            var res = await window.PDF2WordOCR.recognize(sp, {
+            var res = await OCR.recognize(sp, {
               langs: ocrLang || defaultOcrLang(),
               onProgress: function (m) {
                 if (m && m.status === 'recognizing text') {
@@ -329,7 +410,7 @@
             /* one unreadable page should not lose the rest */
           }
         }
-        if (window.PDF2WordOCR && window.PDF2WordOCR.dispose) await window.PDF2WordOCR.dispose();
+        await OCR.dispose();
       }
 
       if (totalChars < MIN_CHARS) {
