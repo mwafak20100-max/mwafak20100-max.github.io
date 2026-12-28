@@ -626,7 +626,10 @@
 
   function buildPageFromText(text, opts) {
     opts = opts || {};
-    var raw = String(text || '').replace(/\r/g, '');
+    /* OCR engines sprinkle direction marks and stray spaces into the text */
+    var raw = String(text || '').replace(/\r/g, '')
+      .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+      .replace(/[ \t]+([,.;:!?\u060C\u061B\u061F])/g, '$1');
     var blocks = [];
     var lines = raw.split('\n');
     var body = opts.body || 11;
