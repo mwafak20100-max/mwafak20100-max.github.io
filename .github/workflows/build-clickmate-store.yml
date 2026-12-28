@@ -1,0 +1,116 @@
+name: build-clickmate-store
+# Builds the Store variant of ClickMate from clickmate/src/clickmate.c with
+# -DSTORE_BUILD: same program, no in-app purchase button and an ad line that
+# sells nothing. The site's own ClickMate.exe is untouched.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cross compiler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mingw-w64 imagemagick >/dev/null
+          x86_64-w64-mingw32-gcc --version | head -1
+
+      - name: Icon and manifest
+        run: |
+          curl -sSL -o /tmp/cm.apk https://raw.githubusercontent.com/mwafak20100-max/clickmate/main/ClickMate.apk
+          python3 - <<'PY'
+          import zipfile
+          z = zipfile.ZipFile('/tmp/cm.apk')
+          best = max((n for n in z.namelist() if n.startswith('res/') and 'launcher' in n and n.endswith('.png')),
+                     key=lambda n: z.getinfo(n).file_size)
+          open('/tmp/icon.png', 'wb').write(z.read(best))
+          print('icon from', best)
+          PY
+          mkdir -p clickmate/src
+          convert /tmp/icon.png -define icon:auto-resize=256,128,64,48,32,16 clickmate/src/clickmate.ico
+          cat > clickmate/src/app.manifest <<'XML'
+          <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+          <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+            <assemblyIdentity type="win32" name="ClickMate" version="2.0.0.0" processorArchitecture="*"/>
+            <description>ClickMate auto clicker</description>
+            <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+              <security>
+                <requestedPrivileges>
+                  <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
+                </requestedPrivileges>
+              </security>
+            </trustInfo>
+            <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+              <application>
+                <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
+                <supportedOS Id="{1f676c76-80e1-4239-95bb-83d0f6d0da78}"/>
+                <supportedOS Id="{4a2f28e3-53b9-4441-ba9c-d69d4a4a6e38}"/>
+              </application>
+            </compatibility>
+          </assembly>
+          XML
+          cat > clickmate/src/clickmate.rc <<'RC'
+          #include <winver.h>
+          1 ICON "clickmate.ico"
+          1 24 "app.manifest"
+          VS_VERSION_INFO VERSIONINFO
+           FILEVERSION 2,0,0,0
+           PRODUCTVERSION 2,0,0,0
+           FILEFLAGSMASK 0x3fL
+           FILEFLAGS 0x0L
+           FILEOS 0x40004L
+           FILETYPE 0x1L
+           FILESUBTYPE 0x0L
+           BEGIN
+              BLOCK "StringFileInfo"
+              BEGIN
+                 BLOCK "040904b0"
+                 BEGIN
+                    VALUE "CompanyName", "Mwafak Tools"
+                    VALUE "FileDescription", "ClickMate - auto clicker"
+                    VALUE "FileVersion", "2.0.0.0"
+                    VALUE "InternalName", "ClickMate"
+                    VALUE "LegalCopyright", "Copyright (C) 2026 Mwafak Tools"
+                    VALUE "OriginalFilename", "ClickMate.exe"
+                    VALUE "ProductName", "ClickMate Auto Clicker"
+                    VALUE "ProductVersion", "2.0.0.0"
+                 END
+              END
+              BLOCK "VarFileInfo"
+              BEGIN
+                 VALUE "Translation", 0x409, 1200
+              END
+           END
+          RC
+
+      - name: Compile the Store variant
+        run: |
+          cd clickmate/src
+          x86_64-w64-mingw32-windres clickmate.rc -O coff -o clickmate_res.o
+          x86_64-w64-mingw32-gcc -O2 -municode -mwindows -DSTORE_BUILD clickmate.c clickmate_res.o -o ClickMate-store.exe -lcomctl32 -lshell32 -lole32 -luuid -lshlwapi
+          mkdir -p ../store
+          cp ClickMate-store.exe ../store/ClickMate.exe
+          ls -l ../store/ClickMate.exe
+          sha256sum ../store/ClickMate.exe
+          if strings -a ../store/ClickMate.exe | grep -qi "Pro - \$5"; then echo "::error::the purchase button text is still in the binary"; exit 1; fi
+          if strings -a ../store/ClickMate.exe | grep -qi "one-time"; then echo "::error::the old ad line is still in the binary"; exit 1; fi
+          echo "store build clean: no purchase button, no price line"
+
+      - name: Keep the exe
+        shell: bash
+        run: |
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f clickmate/store/ClickMate.exe
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "clickmate: نسخة المتجر من غير زرار الشراء"
+          for i in 1 2 3 4 5; do
+            git pull --rebase >/dev/null 2>&1 || true
+            if git push; then echo pushed; exit 0; fi
+            sleep 8
+          done
+          echo "push failed"; exit 1
