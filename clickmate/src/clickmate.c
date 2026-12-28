@@ -82,7 +82,12 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"Save as...", L"حفظ باسم..."},
   {L"Delete", L"حذف"},
   {L"AD", L"إعلان"},
+#ifdef STORE_BUILD
+  /* Store build: no in-app purchase, so the strip says nothing about one. */
+  {L"Ads keep ClickMate free.", L"الإعلان بيخلّي ClickMate مجاني."},
+#else
   {L"Ads keep ClickMate free. Pro removes them for a one-time $5.", L"الإعلان بيخلّي ClickMate مجاني. نسخة Pro بتشيله مقابل ٥ دولار مرة واحدة."},
+#endif
   {L"%s is already taken by another program. Use the buttons, or close that program and reopen ClickMate.", L"المفتاح %s مستخدم في برنامج تاني. استخدم الأزرار، أو اقفل البرنامج التاني وافتح ClickMate تاني."},
   {L"No saved points yet. Press F8 to add the spot under the cursor.", L"مفيش نقاط محفوظة. اضغط F8 تضيف مكان المؤشر."},
   {L"Profile saved.", L"الإعدادات اتحفظت."},
@@ -491,7 +496,11 @@ static void CreateUI(void) {
 
   HWND adl = Mk(L"Static", SS_LEFT, ID_AD_LBL, T(S_AD), fSmall);
   hAdTxt = Mk(L"Static", SS_LEFT, ID_AD_TXT, T(S_PRO), fSmall);
+#ifdef STORE_BUILD
+  hAdBtn = NULL;   /* no purchase button in the Store build */
+#else
   hAdBtn = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_AD_BTN, L"Pro - $5", fNorm);
+#endif
 
   /* geometry (LTR base; mirrored for Arabic) */
   AddL(hTitle, 24, 16, 240, 30);
@@ -531,7 +540,9 @@ static void CreateUI(void) {
 
   AddL(adl, 24, 712, 30, 18);
   AddL(hAdTxt, 64, 700, 340, 34);
+#ifndef STORE_BUILD
   AddL(hAdBtn, 420, 702, 110, 30);
+#endif
 
   ApplyLayout();
   LoadUI();
@@ -823,9 +834,11 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
       MessageBoxW(h, msg, APP_NAME, MB_ICONINFORMATION);
       return 0;
     }
+#ifndef STORE_BUILD
     case ID_AD_BTN:
       ShellExecuteW(NULL, L"open", L"https://tools-library.pages.dev/clickmate/", NULL, NULL, SW_SHOWNORMAL);
       return 0;
+#endif
     }
     return 0;
   }
