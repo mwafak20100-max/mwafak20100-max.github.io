@@ -1,0 +1,86 @@
+name: build quran uptodown
+# نسخة القرآن للتحديث على إدخال Uptodown المنشور.
+# الإدخال المنشور اسمه com.mwafaktools.quran إصدار 1.0.9 (versionCode 10)، فلازم
+# نفس اسم الـpackage ونفس مفتاح التوقيع وversionCode أعلى (11) وversionName 1.3.
+# الكود نفسه مايتغيرش: الـJava بيفضل في com.mwafak.quran، والمانيفست بس هو اللي
+# بياخد اسم الـpackage القديم، والنشاط مكتوب باسمه الكامل.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the web files into the app
+        run: |
+          rm -rf android/assets
+          mkdir -p android/assets/quran android/assets/assets/img
+          cp -r quran/index.html quran/app.js quran/sw.js quran/flip.css quran/manifest.json quran/data quran/fonts android/assets/quran/
+          cp quran/icon-192.png quran/icon-512.png quran/apple-touch-icon.png android/assets/quran/
+          cp assets/style.css android/assets/assets/style.css
+          cp assets/img/icon-64.png android/assets/assets/img/icon-64.png
+          echo "files: $(find android/assets -type f | wc -l)"
+
+      - name: Make the Uptodown variant
+        run: |
+          rm -rf android-uptodown
+          cp -r android android-uptodown
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('android-uptodown/AndroidManifest.xml')
+          s = p.read_text(encoding='utf-8')
+          s = re.sub(r'package="[^"]*"', 'package="com.mwafaktools.quran"', s, count=1)
+          s = re.sub(r'android:versionCode="[^"]*"', 'android:versionCode="11"', s, count=1)
+          s = re.sub(r'android:versionName="[^"]*"', 'android:versionName="1.3"', s, count=1)
+          s = s.replace('android:name=".MainActivity"', 'android:name="com.mwafak.quran.MainActivity"')
+          p.write_text(s, encoding='utf-8')
+          for line in s.splitlines():
+              if any(k in line for k in ('package=', 'versionCode', 'versionName', 'MainActivity')):
+                  print(line.strip())
+          PY
+
+      - name: Unpack the signing keystore
+        env:
+          KS_B64: ${{ secrets.QURAN_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KS_B64}" ]; then echo "QURAN_KEYSTORE_B64 is missing" >&2; exit 1; fi
+          umask 077
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/quran-key.jks"
+
+      - name: Build and sign
+        env:
+          KS_PASS: ${{ secrets.QURAN_KS_PASS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KS_PASS}" ]; then echo "QURAN_KS_PASS is missing" >&2; exit 1; fi
+          cd android-uptodown
+          chmod +x build.sh
+          KEYSTORE="$RUNNER_TEMP/quran-key.jks" KS_PASS="$KS_PASS" VERSION_CODE=11 VERSION_NAME=1.3 ./build.sh
+          cp quran.apk ../quran-1.3-uptodown.apk
+          sha256sum ../quran-1.3-uptodown.apk
+          ls -l ../quran-1.3-uptodown.apk
+
+      - name: Show the package, version and signer
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/tmp/asdk}}"
+          BT="$(ls -d "$SDK"/build-tools/*/ 2>/dev/null | sort -V | tail -1)"
+          "$BT/aapt2" dump packagename quran-1.3-uptodown.apk || true
+          "$BT/aapt2" dump badging quran-1.3-uptodown.apk | head -3 || true
+          "$BT/apksigner" verify --print-certs quran-1.3-uptodown.apk | head -6
+
+      - name: Upload the APK to the quran release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload quran-apk quran-1.3-uptodown.apk -R "$GITHUB_REPOSITORY" --clobber
+
+      - name: Keep the APK as an artifact too
+        uses: actions/upload-artifact@v4
+        with:
+          name: quran-uptodown
+          path: quran-1.3-uptodown.apk
