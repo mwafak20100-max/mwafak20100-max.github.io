@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/menu.css">
+</head>
+<body data-base="../assets/">
+<main class="page">
+  <header class="shop-head">
+    <h1>لوحة التحكم</h1>
+    <p class="fact">من غير مبرمج</p>
+    <p class="tagline">غيّر الاسم والأسعار والأصناف من موبايلك، والحفظ بيطبق على المنيو على طول.</p>
+  </header>
+  <nav class="nav" aria-label="صفحات المنيو">
+    <a href="../">المنيو</a>
+    <a href="./" aria-current="page">لوحة التحكم</a>
+    <a href="../offer/">العرض والأسعار</a>
+  </nav>
+
+  <h2 class="block">بيانات المكان</h2>
+  <label class="field"><span>اسم الكافيه</span><input id="fName" type="text"></label>
+  <label class="field"><span>جملة تحت الاسم</span><input id="fTagline" type="text"></label>
+  <label class="field"><span>رقم واتساب الكافيه (بكود الدولة)</span><input id="fWhatsapp" type="tel" inputmode="numeric"></label>
+  <label class="field"><span>رمز العملة (اختياري)</span><input id="fCurrency" type="text"></label>
+  <p class="note">رقم الواتساب ده اللي هيوصله كل طلب. اكتبه بالكود الدولي من غير علامة + ولا مسافات. الرقم الحالي 201000000000 رقم تجريبي، بدّله برقم الكافيه وقت التسليم.</p>
+
+  <h2 class="block">الأصناف</h2>
+  <p id="countNote"></p>
+  <div id="items"></div>
+  <div class="save-bar">
+    <button class="btn" id="addBtn" type="button">إضافة صنف</button>
+    <button class="btn btn-primary" id="saveBtn" type="button">حفظ التغييرات</button>
+  </div>
+  <p class="save-note" id="saveNote" role="status"></p>
+
+  <h2 class="block">كود QR</h2>
+  <p>الكود ده بيفتح المنيو على موبايل العميل. اطبعه وحطه على الطاولات أو على الكاشير.</p>
+  <div class="qr-box" id="qr"></div>
+  <p class="url" id="menuUrl"></p>
+  <button class="btn" id="copyUrl" type="button">انسخ رابط المنيو</button>
+
+  <footer class="foot">التعديلات بتتحفظ على الجهاز ده (المتصفح). في النسخة الكاملة بتتحفظ على سيرفر وبتظهر لكل الزوار.</footer>
+</main>
+<script src="../assets/menu-data.js"></script>
+<script src="../assets/menu-qr.js"></script>
+<script src="../assets/menu-admin.js"></script>
+</body>
+</html>
