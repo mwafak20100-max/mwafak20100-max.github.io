@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T16:27:46Z",
+ "generated_at": "2026-12-28T18:55:28Z",
  "date": "2026-12-28",
  "timezone": "Africa/Cairo",
  "count": 4,
@@ -12,7 +12,7 @@
    "away": "Abo Qir Semad",
    "kickoff_utc": "2026-12-28T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
@@ -24,7 +24,7 @@
    "away": "Ghazl Al Mahalla",
    "kickoff_utc": "2026-12-28T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
