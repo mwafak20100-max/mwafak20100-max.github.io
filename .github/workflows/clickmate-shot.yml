@@ -1,0 +1,126 @@
+name: clickmate store shots
+# One-off: capture the real ClickMate window on Windows and compose the two
+# screenshots the Store listing needs at 1920x1080. Manual only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture and compose
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Continue"
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -TypeDefinition @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class Win {
+            [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr dc, uint f);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
+            [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+            public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
+          }
+          "@
+          [void][Win]::SetProcessDPIAware()
+
+          $exe = Join-Path $env:RUNNER_TEMP "ClickMate.exe"
+          Invoke-WebRequest -Uri "https://tools-library.pages.dev/clickmate/ClickMate.exe" -OutFile $exe -UseBasicParsing -TimeoutSec 180
+          Unblock-File -Path $exe -ErrorAction SilentlyContinue
+          Write-Output ("file bytes=" + (Get-Item $exe).Length)
+
+          $p = Start-Process -FilePath $exe -PassThru
+          $h = [IntPtr]::Zero
+          for ($i = 0; $i -lt 40; $i++) {
+            Start-Sleep -Milliseconds 500
+            $p.Refresh()
+            if ($p.MainWindowHandle -ne [IntPtr]::Zero) { $h = $p.MainWindowHandle; break }
+          }
+          if ($h -eq [IntPtr]::Zero) { Write-Output "NO WINDOW"; exit 1 }
+          [void][Win]::ShowWindow($h, 5)
+          [void][Win]::SetForegroundWindow($h)
+          Start-Sleep -Seconds 3
+
+          $r = New-Object Win+RECT
+          [void][Win]::GetWindowRect($h, [ref]$r)
+          $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top
+          Write-Output ("window " + $w + "x" + $hh)
+
+          $bmp = New-Object System.Drawing.Bitmap($w, $hh)
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $dc = $g.GetHdc()
+          [void][Win]::PrintWindow($h, $dc, 2)
+          $g.ReleaseHdc($dc)
+          $g.Dispose()
+          New-Item -ItemType Directory -Force -Path "clickmate/img" | Out-Null
+          $bmp.Save("$PWD\clickmate\img\store-raw.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          $bmp.Dispose()
+          Write-Output ("raw saved " + (Get-Item "$PWD\clickmate\img\store-raw.png").Length)
+
+          # compose 1920x1080: soft background, window centred, caption at the bottom
+          $raw = [System.Drawing.Image]::FromFile("$PWD\clickmate\img\store-raw.png")
+          $canvas = New-Object System.Drawing.Bitmap(1920, 1080)
+          $cg = [System.Drawing.Graphics]::FromImage($canvas)
+          $cg.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+          $cg.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+          $rect = New-Object System.Drawing.Rectangle(0, 0, 1920, 1080)
+          $brush = New-Object System.Drawing.Drawing2D.LinearGradientBrush($rect, [System.Drawing.Color]::FromArgb(255, 241, 245, 249), [System.Drawing.Color]::FromArgb(255, 226, 232, 240), 45)
+          $cg.FillRectangle($brush, $rect)
+
+          $scale = [Math]::Min(1.9, [Math]::Min(1600.0 / $raw.Width, 800.0 / $raw.Height))
+          $dw = [int]($raw.Width * $scale); $dh = [int]($raw.Height * $scale)
+          $dx = [int]((1920 - $dw) / 2); $dy = [int](90 + (800 - $dh) / 2)
+          $cg.DrawImage($raw, $dx, $dy, $dw, $dh)
+
+          $font = New-Object System.Drawing.Font("Segoe UI", 34, [System.Drawing.FontStyle]::Bold)
+          $small = New-Object System.Drawing.Font("Segoe UI", 20, [System.Drawing.FontStyle]::Regular)
+          $white = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 15, 23, 42))
+          $grey = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 71, 85, 105))
+          $fmt = New-Object System.Drawing.StringFormat
+          $fmt.Alignment = [System.Drawing.StringAlignment]::Center
+          $cg.DrawString("ClickMate - auto clicker for Windows", $font, $white, (New-Object System.Drawing.RectangleF(0, 20, 1920, 60)), $fmt)
+          $cg.DrawString("Click points in order, hotkeys from any window, repeat count and randomised timing", $small, $grey, (New-Object System.Drawing.RectangleF(0, 930, 1920, 40)), $fmt)
+          $cg.Dispose()
+          $canvas.Save("$PWD\clickmate\img\store-1.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          $canvas.Dispose()
+
+          # second shot: the lower part of the window, zoomed, so the settings read large
+          $cropH = [int]($raw.Height * 0.55)
+          $crop = New-Object System.Drawing.Rectangle(0, [int]($raw.Height - $cropH), $raw.Width, $cropH)
+          $canvas2 = New-Object System.Drawing.Bitmap(1920, 1080)
+          $cg2 = [System.Drawing.Graphics]::FromImage($canvas2)
+          $cg2.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+          $cg2.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+          $cg2.FillRectangle($brush, $rect)
+          $scale2 = [Math]::Min(1600.0 / $raw.Width, 820.0 / $cropH)
+          $dw2 = [int]($raw.Width * $scale2); $dh2 = [int]($cropH * $scale2)
+          $cg2.DrawImage($raw, (New-Object System.Drawing.Rectangle([int]((1920 - $dw2) / 2), 100, $dw2, $dh2)), $crop, [System.Drawing.GraphicsUnit]::Pixel)
+          $cg2.DrawString("Set the wait, save the points, choose how long it runs", $font, $white, (New-Object System.Drawing.RectangleF(0, 20, 1920, 60)), $fmt)
+          $cg2.Dispose()
+          $canvas2.Save("$PWD\clickmate\img\store-2.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          $canvas2.Dispose()
+          $raw.Dispose()
+
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          Get-ChildItem "$PWD\clickmate\img\store-*.png" | ForEach-Object { Write-Output ($_.Name + " " + $_.Length) }
+      - name: Keep the shots
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f clickmate/img/store-*.png
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "clickmate: صور المتجر من البرنامج الحقيقي"
+          for i in 1 2 3 4 5; do
+            git pull --rebase >/dev/null 2>&1 || true
+            if git push; then echo pushed; exit 0; fi
+            sleep 8
+          done
+          echo "push failed"; exit 1
