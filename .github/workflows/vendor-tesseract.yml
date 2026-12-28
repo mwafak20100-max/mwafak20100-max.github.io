@@ -37,7 +37,7 @@ jobs:
             echo "Copied here unchanged so the PDF to Word page can read scans inside the browser."
           } > "$OUT/NOTICE.txt"
           curl -sSL -o /tmp/ar_50k.txt "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/ar/ar_50k.txt"
-          python3 scripts/build-ar-words.py /tmp/ar_50k.txt "$GITHUB_WORKSPACE/assets/pdf-to-word-ar-words.js"
+          python3 "$GITHUB_WORKSPACE/scripts/build-ar-words.py" /tmp/ar_50k.txt "$GITHUB_WORKSPACE/assets/pdf-to-word-ar-words.js"
           ls -la "$OUT" "$OUT/core" "$OUT/lang" "$GITHUB_WORKSPACE/assets/pdf-to-word-ar-words.js"
       - name: Commit
         run: |
