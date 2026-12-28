@@ -1,0 +1,3 @@
+tesseract.js 5.1.1 and tesseract.js-core 5.1.1: Apache License 2.0.
+eng/ara traineddata: tessdata_fast, Apache License 2.0 (tesseract-ocr project).
+Copied here unchanged so the PDF to Word page can read scans inside the browser.
