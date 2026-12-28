@@ -1,0 +1,54 @@
+name: fix program sizes
+# One-off: eleven program pages print a byte count that does not match the file
+# they serve (mostly 512 bytes off, three copy-pasted from another program).
+# This rewrites those numbers from the real sizes. Idempotent: a second run
+# finds nothing to change and exits.
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-program-sizes.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite the byte counts
+        run: |
+          python3 - <<'PY'
+          import io, json
+          PLAN = json.loads(r"""{"cueshift/ar.html": {"counts": {"189,440": 2}, "replace": {"189,440": "188,928"}}, "cueshift/index.html": {"counts": {"189,440": 4}, "replace": {"189,440": "188,928"}}, "dupshift/ar.html": {"counts": {"183,808": 2}, "replace": {"183,808": "183,296"}}, "dupshift/index.html": {"counts": {"183,808": 4}, "replace": {"183,808": "183,296"}}, "jpg2pdf/ar.html": {"counts": {"184,320": 1}, "replace": {"184,320": "183,808"}}, "jpg2pdf/index.html": {"counts": {"184,320": 2}, "replace": {"184,320": "183,808"}}, "nameshift/ar.html": {"counts": {"188,416": 2}, "replace": {"188,416": "187,904"}}, "nameshift/index.html": {"counts": {"188,416": 4}, "replace": {"188,416": "187,904"}}, "pdfmate/ar.html": {"counts": {"224,768": 1}, "replace": {"224,768": "224,256"}}, "pdfmate/index.html": {"counts": {"224,768": 2}, "replace": {"224,768": "224,256"}}, "pdfpages/ar.html": {"counts": {"230,912": 1}, "replace": {"230,912": "240,640"}}, "pdfpages/index.html": {"counts": {"230,912": 1}, "replace": {"230,912": "240,640"}}, "picstopdf/ar.html": {"counts": {"189,440": 2, "230,912": 1}, "replace": {"189,440": "188,928", "230,912": "188,928"}}, "picstopdf/index.html": {"counts": {"189,440": 4, "230,912": 1}, "replace": {"189,440": "188,928", "230,912": "188,928"}}, "shredmate/ar.html": {"counts": {"181,248": 1}, "replace": {"181,248": "180,736"}}, "shredmate/index.html": {"counts": {"181,248": 2}, "replace": {"181,248": "180,736"}}, "squeezemate/ar.html": {"counts": {"1,843,476": 3}, "replace": {"1,843,476": "1,842,964"}}, "squeezemate/index.html": {"counts": {"1,843,476": 6}, "replace": {"1,843,476": "1,842,964"}}, "toneclip/ar.html": {"counts": {"188,928": 1}, "replace": {"188,928": "188,416"}}, "toneclip/index.html": {"counts": {"188,928": 2}, "replace": {"188,928": "188,416"}}, "videotrim/ar.html": {"counts": {"1,843,988": 1}, "replace": {"1,843,988": "2,387,212"}}, "videotrim/index.html": {"counts": {"1,843,988": 1}, "replace": {"1,843,988": "2,387,212"}}}""")
+          changed = []
+          for path, spec in PLAN.items():
+              s = io.open(path, encoding='utf-8').read()
+              orig = s
+              for old, new in spec['replace'].items():
+                  want = spec['counts'][old]
+                  have = s.count(old)
+                  if have != want:
+                      print('count mismatch', path, old, 'expected', want, 'found', have)
+                  s = s.replace(old, new)
+              if s != orig:
+                  io.open(path, 'w', encoding='utf-8').write(s)
+                  changed.append(path)
+          print('changed', len(changed))
+          for c in changed:
+              print(' ', c)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "programs: الحجم المكتوب في الصفحة = حجم الملف اللي بيتنزّل"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            git push && break
+            sleep 5
+          done
