@@ -1,0 +1,53 @@
+name: vendor tesseract
+# Fetches the on-device OCR engine into assets/vendor/tesseract, and builds the
+# Arabic word list the PDF to Word page uses to repair broken lam-alef ligatures.
+# Both are generated here so the repository does not carry hand-copied binaries.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/vendor-tesseract.yml"
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch engine, language models and word list
+        run: |
+          set -euo pipefail
+          OUT="$GITHUB_WORKSPACE/assets/vendor/tesseract"
+          mkdir -p "$OUT/core" "$OUT/lang" /tmp/pack
+          cd /tmp/pack
+          npm pack tesseract.js@5.1.1 tesseract.js-core@5.1.1
+          for f in *.tgz; do mkdir -p "${f%.tgz}"; tar -xzf "$f" -C "${f%.tgz}"; done
+          cp tesseract.js-5.1.1/package/dist/tesseract.min.js "$OUT/tesseract.min.js"
+          cp tesseract.js-5.1.1/package/dist/worker.min.js "$OUT/worker.min.js"
+          cp tesseract.js-core-5.1.1/package/tesseract-core-simd-lstm.wasm.js "$OUT/core/"
+          cp tesseract.js-core-5.1.1/package/tesseract-core-lstm.wasm.js "$OUT/core/"
+          for lang in eng ara; do
+            curl -sSL -o "/tmp/$lang.traineddata" "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/$lang.traineddata"
+            gzip -9 -c "/tmp/$lang.traineddata" > "$OUT/lang/$lang.traineddata.gz"
+          done
+          cat > "$OUT/NOTICE.txt" <<'TXT'
+          tesseract.js 5.1.1 and tesseract.js-core 5.1.1: Apache License 2.0.
+          eng/ara traineddata: tessdata_fast, Apache License 2.0 (tesseract-ocr project).
+          Copied here unchanged so the PDF to Word page can read scans inside the browser.
+          TXT
+          curl -sSL -o /tmp/ar_50k.txt "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/ar/ar_50k.txt"
+          python3 scripts/build-ar-words.py /tmp/ar_50k.txt "$GITHUB_WORKSPACE/assets/pdf-to-word-ar-words.js"
+          ls -la "$OUT" "$OUT/core" "$OUT/lang" "$GITHUB_WORKSPACE/assets/pdf-to-word-ar-words.js"
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "tools-library-bot"
+          git config user.email "tools-library-bot@users.noreply.github.com"
+          git add assets/vendor/tesseract assets/pdf-to-word-ar-words.js
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Vendor the on-device OCR engine and the Arabic word list"
+            git push
+          fi
