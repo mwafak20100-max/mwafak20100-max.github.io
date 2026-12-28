@@ -97,9 +97,11 @@
     <h2>What the program does on your PC</h2>
     <ul>
       <li>It sends mouse clicks through the Windows <code>SendInput</code> call while you have it running.</li>
-      <li>It keeps your settings in memory for that session only. Nothing is saved to disk.</li>
-      <li>It never writes to the registry, never installs a service, never adds a startup entry,
-          and creates no files.</li>
+      <li>It keeps your current settings in memory while it runs, and when you save a profile it
+          writes it to a file called <code>ClickMate-profiles.ini</code> next to the program, on your
+          own machine. Nothing is sent anywhere: the program makes no network connection.</li>
+      <li>It never writes to the registry, never installs a service and never adds a startup entry.
+          The only file it creates is <code>ClickMate-profiles.ini</code>, next to the program.</li>
       <li>It does not read your documents, your keystrokes, your screen or your clipboard unless you
           press the Copy button on the share screen.</li>
     </ul>
@@ -153,8 +155,11 @@
     <h2>البرنامج بيعمل إيه على جهازك</h2>
     <ul>
       <li>بيبعت نقرات ماوس بأمر ويندوز القياسي <code>SendInput</code> وقت ما يكون شغال.</li>
-      <li>بيحفظ إعداداتك في الذاكرة للجلسة الحالية بس. مفيش أي حفظ على القرص.</li>
-      <li>مش بيكتب في الريجستري، ومش بيثبّت خدمة، ومش بيضيف نفسه لبدء التشغيل، ومش بيعمل ملفات.</li>
+      <li>بيحفظ إعداداتك الحالية في الذاكرة وهو شغال، ولما تحفظ بروفايل بيكتبه في ملف اسمه
+      <code>ClickMate-profiles.ini</code> جنب البرنامج، على جهازك إنت. ومفيش أي حاجة بتتبعت لأي
+      مكان: البرنامج مش بيعمل أي اتصال شبكي.</li>
+      <li>مش بيكتب في الريجستري، ومش بيثبّت خدمة، ومش بيضيف نفسه لبدء التشغيل. الملف الوحيد اللي
+      بيعمله هو <code>ClickMate-profiles.ini</code> جنب البرنامج.</li>
       <li>مش بيقرا ملفاتك ولا ضغطات الكيبورد ولا الشاشة ولا الحافظة، إلا لو أنت دوست زرار النسخ
       في شاشة المشاركة.</li>
     </ul>
