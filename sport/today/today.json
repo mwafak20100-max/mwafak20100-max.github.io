@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-28T20:48:21Z",
- "date": "2026-12-28",
+ "generated_at": "2026-12-28T23:20:29Z",
+ "date": "2026-12-29",
  "timezone": "Africa/Cairo",
- "count": 4,
+ "count": 7,
  "failed_leagues": [],
  "matches": [
   {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "Al Mokawloon Al Arab",
-   "away": "Abo Qir Semad",
-   "kickoff_utc": "2026-12-28T15:00:00Z",
+   "home": "Tala'ea El Gaish",
+   "away": "Ceramica Cleopatra",
+   "kickoff_utc": "2026-12-29T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "finished",
+   "status": "not_started",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
@@ -20,11 +20,11 @@
   {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "El Gouna FC",
-   "away": "Ghazl Al Mahalla",
-   "kickoff_utc": "2026-12-28T15:00:00Z",
+   "home": "Wadi Degla FC",
+   "away": "Asyut Petroleum",
+   "kickoff_utc": "2026-12-29T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "finished",
+   "status": "not_started",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
@@ -32,11 +32,11 @@
   {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "Olympic El Qanah FC",
-   "away": "Suez Petrojet",
-   "kickoff_utc": "2026-12-28T18:00:00Z",
+   "home": "Modern Sport FC",
+   "away": "Al Masry SC",
+   "kickoff_utc": "2026-12-29T18:00:00Z",
    "kickoff_local": "20:00",
-   "status": "finished",
+   "status": "not_started",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
@@ -44,14 +44,50 @@
   {
    "league": "local",
    "label": "الدوري المحلي",
-   "home": "Al Ahly SC",
-   "away": "Al Ittihad Alexandria",
-   "kickoff_utc": "2026-12-28T18:00:00Z",
+   "home": "ZED FC",
+   "away": "Smouha SC",
+   "kickoff_utc": "2026-12-29T18:00:00Z",
    "kickoff_local": "20:00",
-   "status": "finished",
+   "status": "not_started",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
+  },
+  {
+   "league": "epl",
+   "label": "البريميرليج",
+   "home": "Tottenham Hotspur",
+   "away": "Brighton & Hove Albion",
+   "kickoff_utc": "2026-12-29T19:30:00Z",
+   "kickoff_local": "21:30",
+   "status": "not_started",
+   "score": "",
+   "channel": "بي إن سبورت",
+   "page": "/sport/premier-league/"
+  },
+  {
+   "league": "epl",
+   "label": "البريميرليج",
+   "home": "Hull City",
+   "away": "Leeds United",
+   "kickoff_utc": "2026-12-29T19:30:00Z",
+   "kickoff_local": "21:30",
+   "status": "not_started",
+   "score": "",
+   "channel": "بي إن سبورت",
+   "page": "/sport/premier-league/"
+  },
+  {
+   "league": "epl",
+   "label": "البريميرليج",
+   "home": "Everton",
+   "away": "Manchester City",
+   "kickoff_utc": "2026-12-29T20:15:00Z",
+   "kickoff_local": "22:15",
+   "status": "not_started",
+   "score": "",
+   "channel": "بي إن سبورت",
+   "page": "/sport/premier-league/"
   }
  ]
 }
