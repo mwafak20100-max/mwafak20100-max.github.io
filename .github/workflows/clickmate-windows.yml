@@ -6,7 +6,7 @@ on:
       - 'clickmate/src/**'
       - '.github/workflows/clickmate-windows.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   build-test:
     runs-on: windows-latest
@@ -48,6 +48,33 @@ jobs:
           Write-Host "exit code: $($p.ExitCode)"
           if (Test-Path $log) { Get-Content $log } else { Write-Host 'no report written' }
           if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Check the app has no ad placeholder
+        shell: pwsh
+        run: |
+          $text = [System.Text.Encoding]::Unicode.GetString([System.IO.File]::ReadAllBytes('./ClickMate.exe'))
+          if ($text.Contains('Ads keep ClickMate free')) { Write-Error 'ad placeholder found in Windows executable'; exit 1 }
+      - name: Publish tested website executable
+        shell: pwsh
+        run: |
+          Copy-Item './ClickMate.exe' './clickmate/ClickMate.exe' -Force
+          $hash = (Get-FileHash './ClickMate.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
+          $bytes = (Get-Item './ClickMate.exe').Length
+          $kb = [int][Math]::Ceiling($bytes / 1024.0)
+          $oldHash = '772f3642c00a678121ba5be646a2dcff11514245f1746e0d5b2685892595854c'
+          foreach ($path in @('clickmate/index.html', 'clickmate/ar.html', 'clickmate/privacy.html')) {
+            $html = [System.IO.File]::ReadAllText($path)
+            $html = $html.Replace($oldHash, $hash)
+            $html = $html.Replace('70144 bytes', "$bytes bytes")
+            $html = $html.Replace('<b>68 KB</b>', "<b>$kb KB</b>")
+            $html = $html.Replace('<b>68 كيلوبايت</b>', "<b>$kb كيلوبايت</b>")
+            [System.IO.File]::WriteAllText($path, $html, [System.Text.UTF8Encoding]::new($false))
+          }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clickmate/ClickMate.exe clickmate/index.html clickmate/ar.html clickmate/privacy.html
+          if (git diff --cached --quiet) { Write-Host 'website build already current'; exit 0 }
+          git commit -m "clickmate: publish tested ad-free Windows build"
+          git push
       - uses: actions/upload-artifact@v4
         if: always()
         with:
