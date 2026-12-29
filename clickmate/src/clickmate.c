@@ -23,10 +23,10 @@ enum {
   ID_CHK_POINTS, ID_BTN_UPDATE, ID_BTN_DEL, ID_BTN_CLEAR, ID_POINTS_HINT,
   ID_BTN_START, ID_LBL_STATUS, ID_LBL_CLICKS, ID_HOT_HINT,
   ID_COMBO, ID_BTN_SAVE, ID_BTN_SAVEAS, ID_BTN_DELPROF,
-  ID_AD_TXT, ID_AD_BTN, ID_TITLE, ID_SUB, ID_BTN_SHARE,
+  ID_TITLE, ID_SUB, ID_BTN_SHARE,
   ID_WAIT_FROM_LBL, ID_TO_LBL, ID_MS_LBL, ID_MS2_LBL, ID_RAND_LBL, ID_REPEAT_LBL,
   ID_INF_LBL, ID_CLICKS_LBL, ID_CD_LBL, ID_SEC_LBL, ID_X_LBL, ID_Y_LBL, ID_WAIT_LBL,
-  ID_USEPTS_LBL, ID_AD_LBL,
+  ID_USEPTS_LBL,
   ID_HK_TOGGLE = 900, ID_HK_PANIC, ID_HK_CAPTURE
 };
 
@@ -36,7 +36,7 @@ enum {
   S_REPEAT, S_INF, S_CLICKS, S_COUNTDOWN, S_SEC, S_G_POINTS, S_X, S_Y, S_WAIT_AFTER,
   S_ADD_POINT, S_UPDATE, S_DELETE, S_CLEAR, S_USE_POINTS, S_POINTS_HINT, S_G_RUN,
   S_START, S_STOP, S_STATUS, S_STOPPED, S_RUNNING, S_COUNTING, S_CLICKS_N, S_HOT_HINT,
-  S_G_PROFILE, S_SAVE, S_SAVEAS, S_DELPROF, S_AD, S_PRO,
+  S_G_PROFILE, S_SAVE, S_SAVEAS, S_DELPROF,
   S_HK_BUSY, S_NO_POINTS, S_PROFILE_SAVED, S_PROFILE_NEED_NAME, S_PROFILE_LOADED,
   S_DONE_N, S_POINT_FMT, S_ERR_WRITE, S_NAME_PROMPT, S_ASK_DELETE, S_APP_TITLE,
   S_STATUS_READY, S_SHARE, S_SHARE_TITLE, S_COUNT
@@ -81,13 +81,6 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"Save", L"حفظ"},
   {L"Save as...", L"حفظ باسم..."},
   {L"Delete", L"حذف"},
-  {L"AD", L"إعلان"},
-#ifdef STORE_BUILD
-  /* Store build: no in-app purchase, so the strip says nothing about one. */
-  {L"Ads keep ClickMate free.", L"الإعلان بيخلّي ClickMate مجاني."},
-#else
-  {L"Ads keep ClickMate free. Pro removes them for a one-time $5.", L"الإعلان بيخلّي ClickMate مجاني. نسخة Pro بتشيله مقابل ٥ دولار مرة واحدة."},
-#endif
   {L"%s is already taken by another program. Use the buttons, or close that program and reopen ClickMate.", L"المفتاح %s مستخدم في برنامج تاني. استخدم الأزرار، أو اقفل البرنامج التاني وافتح ClickMate تاني."},
   {L"No saved points yet. Press F8 to add the spot under the cursor.", L"مفيش نقاط محفوظة. اضغط F8 تضيف مكان المؤشر."},
   {L"Profile saved.", L"الإعدادات اتحفظت."},
@@ -119,7 +112,7 @@ static struct {
 
 static HWND hMain, hLang, hShare, hMin, hMax, hRate, hRand, hInf, hRepeat, hCount,
     hX, hY, hWait, hAdd, hList, hUsePts, hUpd, hDel, hClear, hPtsHint,
-    hStart, hStatus, hClicks, hHot, hCombo, hSave, hDelProf, hAdTxt, hAdBtn,
+    hStart, hStatus, hClicks, hHot, hCombo, hSave, hDelProf,
     hTitle, hSub;
 
 static HFONT fTitle, fNorm, fSmall, fBig;
@@ -435,8 +428,6 @@ static void ApplyLang(void) {
   SetWindowTextW(hHot, T(S_HOT_HINT));
   SetWindowTextW(hSave, T(S_SAVE));
   SetWindowTextW(hDelProf, T(S_DELPROF));
-  SetWindowTextW(GetDlgItem(hMain, ID_AD_LBL), T(S_AD));
-  SetWindowTextW(hAdTxt, T(S_PRO));
   SetWindowTextW(hStart, (g_running ? T(S_STOP) : T(S_START)));
   wchar_t b[64]; _snwprintf(b, 63, T(S_CLICKS_N), g_clicks);
   SetWindowTextW(hClicks, b);
@@ -494,14 +485,6 @@ static void CreateUI(void) {
   hSave = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_BTN_SAVE, T(S_SAVE), fNorm);
   hDelProf = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_BTN_DELPROF, T(S_DELPROF), fNorm);
 
-  HWND adl = Mk(L"Static", SS_LEFT, ID_AD_LBL, T(S_AD), fSmall);
-  hAdTxt = Mk(L"Static", SS_LEFT, ID_AD_TXT, T(S_PRO), fSmall);
-#ifdef STORE_BUILD
-  hAdBtn = NULL;   /* no purchase button in the Store build */
-#else
-  hAdBtn = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_AD_BTN, L"Pro - $5", fNorm);
-#endif
-
   /* geometry (LTR base; mirrored for Arabic) */
   AddL(hTitle, 24, 16, 240, 30);
   AddL(hLang, 470, 16, 66, 30);
@@ -537,12 +520,6 @@ static void CreateUI(void) {
   AddL(hCombo, 32, 634, 250, 200);
   AddL(hSave, 292, 634, 80, 26);
   AddL(hDelProf, 380, 634, 90, 26);
-
-  AddL(adl, 24, 712, 30, 18);
-  AddL(hAdTxt, 64, 700, 340, 34);
-#ifndef STORE_BUILD
-  AddL(hAdBtn, 420, 702, 110, 30);
-#endif
 
   ApplyLayout();
   LoadUI();
@@ -834,11 +811,6 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
       MessageBoxW(h, msg, APP_NAME, MB_ICONINFORMATION);
       return 0;
     }
-#ifndef STORE_BUILD
-    case ID_AD_BTN:
-      ShellExecuteW(NULL, L"open", L"https://tools-library.pages.dev/clickmate/", NULL, NULL, SW_SHOWNORMAL);
-      return 0;
-#endif
     }
     return 0;
   }
@@ -1130,7 +1102,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE hp, LPWSTR cmdline, int show) {
   wc.hbrBackground = bBg;
   RegisterClassW(&wc);
 
-  RECT rc = {0, 0, 560, 752};
+  RECT rc = {0, 0, 560, 700};
   AdjustWindowRect(&rc, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, FALSE);
   hMain = CreateWindowExW(0, L"ClickMateMain", T(S_APP_TITLE),
                           WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
