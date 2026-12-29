@@ -15,6 +15,7 @@
 // offline (the Store refreshes the cache when the machine is online).
 
 #include <windows.h>
+#include <shobjidl_core.h>
 #include <winrt/base.h>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Services.Store.h>
@@ -29,7 +30,12 @@ namespace {
 constexpr wchar_t kAddOnStoreId[] = L"9XXXXXXXXXXX";
 
 StoreContext ContextFor(HWND owner) {
-  return owner ? StoreContext::GetForWindow(owner) : StoreContext::GetDefault();
+  auto context = StoreContext::GetDefault();
+  if (owner) {
+    auto initializeWithWindow = context.as<::IInitializeWithWindow>();
+    initializeWithWindow->Initialize(owner);
+  }
+  return context;
 }
 
 }  // namespace
