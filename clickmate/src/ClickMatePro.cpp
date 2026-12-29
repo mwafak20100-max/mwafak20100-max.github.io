@@ -55,11 +55,9 @@ extern "C" __declspec(dllexport) int __stdcall cm_pro_state(void) {
     auto licence = context.GetAppLicenseAsync().get();
     auto licenses = licence.AddOnLicenses();
     auto expected = winrt::hstring(kAddOnStoreId);
-    auto iterator = licenses.First();
-    while (iterator.HasCurrent()) {
-      auto entry = iterator.Current();
+    for (uint32_t i = 0; i < licenses.Size(); ++i) {
+      auto entry = licenses.GetAt(i);
       if (entry.Key() == expected && entry.Value().IsActive()) return 1;
-      iterator.MoveNext();
     }
     return 0;
   } catch (...) {
