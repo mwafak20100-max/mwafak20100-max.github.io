@@ -11,9 +11,18 @@
 #include <time.h>
 #include <stdarg.h>
 
+#ifdef STORE_BUILD
+#include "clickmatepro.h"
+#endif
+
 #define APP_NAME L"ClickMate"
 #define APP_VER  L"2.0"
 #define MAX_POINTS 40
+
+#ifdef STORE_BUILD
+static int g_pro = 0;
+static HWND hBuy = NULL;
+#endif
 
 /* ---------- ids ---------- */
 enum {
@@ -24,6 +33,9 @@ enum {
   ID_BTN_START, ID_LBL_STATUS, ID_LBL_CLICKS, ID_HOT_HINT,
   ID_COMBO, ID_BTN_SAVE, ID_BTN_SAVEAS, ID_BTN_DELPROF,
   ID_TITLE, ID_SUB, ID_BTN_SHARE,
+#ifdef STORE_BUILD
+  ID_BTN_BUY,
+#endif
   ID_WAIT_FROM_LBL, ID_TO_LBL, ID_MS_LBL, ID_MS2_LBL, ID_RAND_LBL, ID_REPEAT_LBL,
   ID_INF_LBL, ID_CLICKS_LBL, ID_CD_LBL, ID_SEC_LBL, ID_X_LBL, ID_Y_LBL, ID_WAIT_LBL,
   ID_USEPTS_LBL,
@@ -39,7 +51,11 @@ enum {
   S_G_PROFILE, S_SAVE, S_SAVEAS, S_DELPROF,
   S_HK_BUSY, S_NO_POINTS, S_PROFILE_SAVED, S_PROFILE_NEED_NAME, S_PROFILE_LOADED,
   S_DONE_N, S_POINT_FMT, S_ERR_WRITE, S_NAME_PROMPT, S_ASK_DELETE, S_APP_TITLE,
-  S_STATUS_READY, S_SHARE, S_SHARE_TITLE, S_COUNT
+  S_STATUS_READY, S_SHARE, S_SHARE_TITLE,
+#ifdef STORE_BUILD
+  S_PRO_BUY, S_PRO_OWNED, S_PRO_HINT, S_PRO_ADD, S_HOT_HINT_SINGLE,
+#endif
+  S_COUNT
 };
 
 static const wchar_t *STR[S_COUNT][2] = {
@@ -94,7 +110,14 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"ClickMate 2.0", L"ClickMate 2.0"},
   {L"Ready.", L"جاهز."},
   {L"Share", L"شارك"},
-  {L"Link copied to the clipboard:\n%s\n\nSend it to anyone who needs a portable auto clicker.", L"اللينك اتنسخ:\n%s\n\nابعته لأي حد محتاج أوتو كليكر محمول."}
+  {L"Link copied to the clipboard:\n%s\n\nSend it to anyone who needs a portable auto clicker.", L"اللينك اتنسخ:\n%s\n\nابعته لأي حد محتاج أوتو كليكر محمول."},
+#ifdef STORE_BUILD
+  {L"Get Pro", L"احصل على Pro"},
+  {L"Pro owned", L"Pro مفعّل"},
+  {L"One point is free. Pro unlocks multiple points, per-point delays, and saved profiles.", L"نقطة واحدة مجانية. Pro يفتح نقاطًا متعددة وانتظارًا لكل نقطة وبروفايلات محفوظة."},
+  {L"Add another point (Pro)", L"أضف نقطة أخرى (Pro)"},
+  {L"F6 start / stop   ·   F7 panic stop   ·   F8 set or move the one free point.", L"F6 بدء / إيقاف   ·   F7 إيقاف طارئ   ·   F8 تحديد أو تحريك النقطة المجانية."}
+#endif
 };
 
 static int g_lang = 0;   /* 0 = en, 1 = ar */
@@ -109,6 +132,16 @@ static struct {
   Point pts[MAX_POINTS];
   wchar_t profile[64];
 } S;
+
+#ifdef STORE_BUILD
+static int PointCountForEngine(void) {
+  if (g_pro != 1 && S.npoints > 1) return 1;
+  return S.npoints;
+}
+#define CM_POINT_COUNT() PointCountForEngine()
+#else
+#define CM_POINT_COUNT() S.npoints
+#endif
 
 static HWND hMain, hLang, hShare, hMin, hMax, hRate, hRand, hInf, hRepeat, hCount,
     hX, hY, hWait, hAdd, hList, hUsePts, hUpd, hDel, hClear, hPtsHint,
@@ -198,13 +231,21 @@ static DWORD WINAPI EngineThread(LPVOID arg) {
   }
   PostStatus(sent, 1);
   while (!g_stop) {
-    if (S.use_points && S.npoints > 0) {
-      for (int i = 0; i < S.npoints && !g_stop; i++) {
+    if (S.use_points && CM_POINT_COUNT() > 0) {
+      for (int i = 0; i < CM_POINT_COUNT() && !g_stop; i++) {
         if (ClickAt(S.pts[i].x, S.pts[i].y, 0)) sent++;
         PostStatus(sent, 1);
         if (target && sent >= target) goto done;
-        int w = S.pts[i].wait;
-        if (S.randomise) w = (int)(w * (0.8 + 0.4 * ((RndNext() % 1000) / 1000.0)));
+        int w;
+#ifdef STORE_BUILD
+        if (g_pro != 1) {
+          w = S.randomise ? RndRange(S.interval_min, S.interval_max) : S.interval_min;
+        } else
+#endif
+        {
+          w = S.pts[i].wait;
+          if (S.randomise) w = (int)(w * (0.8 + 0.4 * ((RndNext() % 1000) / 1000.0)));
+        }
         if (w < 1) w = 1;
         if (WaitForStop(w)) goto done;
       }
@@ -391,9 +432,41 @@ static void SaveUI(void) {
   S.countdown = GetInt(hCount, 0); if (S.countdown < 0) S.countdown = 0;
   if (S.countdown > 60) S.countdown = 60;
   S.use_points = IsDlgButtonChecked(hMain, ID_CHK_POINTS) == BST_CHECKED;
+#ifdef STORE_BUILD
+  if (g_pro != 1 && S.npoints == 0) S.use_points = 0;
+#endif
 }
 
 static void SetStatusText(int clicks, int state);
+
+#ifdef STORE_BUILD
+static void ApplyProLock(void) {
+  int pro = (g_pro == 1);
+  EnableWindow(hList, pro);
+  EnableWindow(hX, pro);
+  EnableWindow(hY, pro);
+  EnableWindow(hWait, pro);
+  EnableWindow(hUpd, pro);
+  EnableWindow(hDel, pro);
+  EnableWindow(hClear, pro);
+  EnableWindow(hAdd, TRUE);
+  EnableWindow(hUsePts, pro || S.npoints > 0);
+  EnableWindow(hCombo, pro);
+  EnableWindow(hSave, pro);
+  EnableWindow(hDelProf, pro);
+  if (!pro && S.npoints == 0) {
+    CheckDlgButton(hMain, ID_CHK_POINTS, BST_UNCHECKED);
+    S.use_points = 0;
+  }
+  if (hBuy) {
+    SetWindowTextW(hBuy, T(pro ? S_PRO_OWNED : S_PRO_BUY));
+    EnableWindow(hBuy, pro ? FALSE : TRUE);
+  }
+  if (hAdd) SetWindowTextW(hAdd, T(!pro && S.npoints > 0 ? S_PRO_ADD : S_ADD_POINT));
+  if (hHot) SetWindowTextW(hHot, T(pro ? S_HOT_HINT : S_HOT_HINT_SINGLE));
+  if (hPtsHint) SetWindowTextW(hPtsHint, T(pro ? S_POINTS_HINT : S_PRO_HINT));
+}
+#endif
 
 static void ApplyLang(void) {
   SetWindowTextW(hMain, T(S_APP_TITLE));
@@ -401,6 +474,9 @@ static void ApplyLang(void) {
   SetWindowTextW(hSub, T(S_SUB));
   SetWindowTextW(hLang, T(S_LANG));
   SetWindowTextW(hShare, T(S_SHARE));
+#ifdef STORE_BUILD
+  if (hBuy) SetWindowTextW(hBuy, T(g_pro == 1 ? S_PRO_OWNED : S_PRO_BUY));
+#endif
   /* group boxes carry their captions */
   HWND g1 = GetDlgItem(hMain, 200), g2 = GetDlgItem(hMain, 201), g3 = GetDlgItem(hMain, 202), g4 = GetDlgItem(hMain, 203);
   SetWindowTextW(g1, T(S_G_TIMING)); SetWindowTextW(g2, T(S_G_POINTS));
@@ -432,6 +508,9 @@ static void ApplyLang(void) {
   wchar_t b[64]; _snwprintf(b, 63, T(S_CLICKS_N), g_clicks);
   SetWindowTextW(hClicks, b);
   RefreshRate(); RefreshPoints();
+#ifdef STORE_BUILD
+  ApplyProLock();
+#endif
   ApplyLayout();
 }
 
@@ -441,6 +520,9 @@ static void CreateUI(void) {
   hSub   = Mk(L"Static", SS_LEFT, ID_SUB, T(S_SUB), fSmall);
   hLang  = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_LANG, T(S_LANG), fNorm);
   hShare = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_BTN_SHARE, T(S_SHARE), fNorm);
+#ifdef STORE_BUILD
+  hBuy = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_BTN_BUY, T(S_PRO_BUY), fNorm);
+#endif
 
   HWND g1 = Mk(L"BUTTON", BS_GROUPBOX, 200, T(S_G_TIMING), fNorm);
   HWND l1 = Mk(L"Static", SS_LEFT, ID_WAIT_FROM_LBL, T(S_WAIT_FROM), fNorm);
@@ -489,6 +571,9 @@ static void CreateUI(void) {
   AddL(hTitle, 24, 16, 240, 30);
   AddL(hLang, 470, 16, 66, 30);
   AddL(hShare, 392, 16, 70, 30);
+#ifdef STORE_BUILD
+  AddL(hBuy, 270, 16, 116, 30);
+#endif
   AddL(hSub, 24, 50, 500, 20);
 
   AddL(g1, 16, 84, 528, 140);
@@ -643,7 +728,30 @@ static int SaveHwndBmp(HWND h, const wchar_t *path) {
 /* ---------- window procedure ---------- */
 static int Sel(void) { return (int)SendMessageW(hList, LB_GETCURSEL, 0, 0); }
 
+#ifdef STORE_BUILD
+static void AddPointFromCursor(int move_single) {
+#else
 static void AddPointFromCursor(void) {
+#endif
+#ifdef STORE_BUILD
+  if (g_pro != 1 && S.npoints > 0) {
+    if (!move_single) {
+      MessageBoxW(hMain, T(S_PRO_HINT), T(S_PRO_BUY), MB_ICONINFORMATION);
+      return;
+    }
+    POINT p; GetCursorPos(&p);
+    S.pts[0].x = p.x;
+    S.pts[0].y = p.y;
+    S.use_points = 1;
+    CheckDlgButton(hMain, ID_CHK_POINTS, BST_CHECKED);
+    RefreshPoints();
+    SendMessageW(hList, LB_SETCURSEL, 0, 0);
+    wchar_t b[32]; _snwprintf(b, 31, L"%d", p.x); SetWindowTextW(hX, b);
+    _snwprintf(b, 31, L"%d", p.y); SetWindowTextW(hY, b);
+    ApplyProLock();
+    return;
+  }
+#endif
   if (S.npoints >= MAX_POINTS) return;
   POINT p; GetCursorPos(&p);
   S.pts[S.npoints].x = p.x;
@@ -657,6 +765,10 @@ static void AddPointFromCursor(void) {
   _snwprintf(b, 31, L"%d", p.y); SetWindowTextW(hY, b);
   if (!IsDlgButtonChecked(hMain, ID_CHK_POINTS))
     CheckDlgButton(hMain, ID_CHK_POINTS, BST_CHECKED);
+#ifdef STORE_BUILD
+  S.use_points = 1;
+  ApplyProLock();
+#endif
 }
 
 static void SetStatusText(int clicks, int state) {
@@ -712,7 +824,11 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     } else if (w == ID_HK_PANIC) {
       StopEngine();
     } else if (w == ID_HK_CAPTURE) {
+#ifdef STORE_BUILD
+      AddPointFromCursor(1);
+#else
       AddPointFromCursor();
+#endif
     }
     return 0;
   case WM_APP + 1:
@@ -734,7 +850,11 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
       EnableWindow(hRepeat, IsDlgButtonChecked(hMain, ID_CHK_INF) != BST_CHECKED);
       return 0;
     case ID_BTN_ADD:
+#ifdef STORE_BUILD
+      AddPointFromCursor(0);
+#else
       AddPointFromCursor();
+#endif
       return 0;
     case ID_BTN_UPDATE: {
       int i = Sel();
@@ -795,6 +915,13 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
       }
       return 0;
     }
+#ifdef STORE_BUILD
+    case ID_BTN_BUY: {
+      int r = ProBuy(hMain);
+      if (r == 1) { g_pro = 1; ApplyProLock(); }
+      return 0;
+    }
+#endif
     case ID_BTN_SHARE: {
       const wchar_t *url = L"https://tools-library.pages.dev/clickmate/";
       if (OpenClipboard(h)) {
@@ -816,7 +943,14 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
   }
   case WM_CLOSE:
     SaveUI();
+#ifdef STORE_BUILD
+    if (g_pro == 1) {
+      wchar_t name[64]; GetWindowTextW(hCombo, name, 63);
+      if (name[0]) WriteProfile(name, 0);
+    }
+#else
     { wchar_t name[64]; GetWindowTextW(hCombo, name, 63); if (name[0]) WriteProfile(name, 0); }
+#endif
     StopEngine();
     DestroyWindow(h);
     return 0;
@@ -1048,6 +1182,40 @@ static int RunSelfTest(const wchar_t *logpath) {
   g_logf = _wfopen(logpath, L"wt");
   if (!g_logf) return 2;
   int failures = 0;
+#ifdef STORE_BUILD
+  {
+    int st = ProQuery();
+    Log("PRO STATE: %d (1 owned, 0 not owned, -1 unknown)", st);
+    S.npoints = 1;
+    S.pts[0].x = 0; S.pts[0].y = 0; S.pts[0].wait = 300;
+    S.use_points = 1;
+    LoadUI();
+    g_pro = 0;
+    ApplyProLock();
+    int before = S.npoints;
+    AddPointFromCursor(1);
+    int singlePointFree = S.npoints == 1 && S.use_points;
+    Log("%s free F8 target remains one point (%d points)", singlePointFree ? "PASS" : "FAIL", S.npoints);
+    if (!singlePointFree || before != 1) failures++;
+    int locked = !IsWindowEnabled(hList) && !IsWindowEnabled(hX) &&
+                 !IsWindowEnabled(hY) && !IsWindowEnabled(hWait) &&
+                 !IsWindowEnabled(hUpd) && !IsWindowEnabled(hDel) &&
+                 !IsWindowEnabled(hClear) && IsWindowEnabled(hUsePts) &&
+                 !IsWindowEnabled(hCombo) && !IsWindowEnabled(hSave) &&
+                 !IsWindowEnabled(hDelProf) && IsWindowEnabled(hAdd) && hBuy != NULL;
+    Log("%s locked UI: multi-point editor disabled=%d, single-point action enabled=%d, Pro button present=%d",
+        locked ? "PASS" : "FAIL", (int)!IsWindowEnabled(hList),
+        (int)IsWindowEnabled(hAdd), (int)(hBuy != NULL));
+    if (!locked) failures++;
+    wchar_t lockShot[MAX_PATH];
+    _snwprintf(lockShot, MAX_PATH - 1, L"%s-locked.bmp", logpath);
+    int saved = SaveHwndBmp(hMain, lockShot);
+    Log("%s locked-state screenshot (%d)", saved ? "PASS" : "FAIL", saved);
+    if (!saved) failures++;
+    g_pro = 1;
+    ApplyProLock();
+  }
+#endif
   Log("ClickMate %ls self test on Windows", APP_VER);
   wchar_t padlog[MAX_PATH]; _snwprintf(padlog, MAX_PATH - 1, L"%s.pad", logpath);
   _wremove(padlog);
@@ -1250,6 +1418,10 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE hp, LPWSTR cmdline, int show) {
   if (forceLang >= 0) { g_lang = forceLang; ApplyLang(); }
   SetStatusText(0, 0);
   RegisterHotkeys();
+#ifdef STORE_BUILD
+  g_pro = ProQuery();
+  ApplyProLock();
+#endif
   ShowWindow(hMain, show);
   UpdateWindow(hMain);
 
