@@ -1,6 +1,7 @@
 name: build-clickmate-store
 # Builds the Store variant of ClickMate from clickmate/src/clickmate.c.
-# It contains no ad strip, ad text, purchase button, or ad network.
+# It contains no ad strip or ad text; the Pro button uses Store entitlements,
+# not ads or an external checkout.
 # The website executable is built and tested separately by clickmate-windows.yml.
 on:
   workflow_dispatch:
@@ -96,12 +97,12 @@ jobs:
           cp ClickMate-store.exe ../store/ClickMate.exe
           ls -l ../store/ClickMate.exe
           sha256sum ../store/ClickMate.exe
-          if strings -a ../store/ClickMate.exe | grep -qi "Pro - \$5"; then echo "::error::the purchase button text is still in the binary"; exit 1; fi
+          if strings -a ../store/ClickMate.exe | grep -qi "Pro - \$5"; then echo "::error::the legacy purchase-button text is still in the binary"; exit 1; fi
           if strings -a ../store/ClickMate.exe | grep -qi "one-time"; then echo "::error::the old ad line is still in the binary"; exit 1; fi
           if strings -el ../store/ClickMate.exe | grep -Fqi "Ads keep ClickMate free"; then echo "::error::the ad placeholder is still in the Store binary"; exit 1; fi
           if strings -el ../store/ClickMate.exe | grep -Fxqi "AD"; then echo "::error::the ad label is still in the Store binary"; exit 1; fi
           if strings -el ../store/ClickMate.exe | grep -Fqi "الإعلان بيخلّي ClickMate مجاني"; then echo "::error::the Arabic ad placeholder is still in the Store binary"; exit 1; fi
-          echo "store build clean: no ad strip or purchase UI"
+          echo "store build clean: no ad strip or legacy price text"
 
       - name: Upload Store executable for Windows packaging
         uses: actions/upload-artifact@v4
@@ -123,6 +124,34 @@ jobs:
           name: clickmate-store-exe
           path: dist
 
+      - name: Build Store entitlement helper
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdk = (Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\Include' -Directory |
+                  Sort-Object Name -Descending | Select-Object -First 1).FullName
+          $cppwinrt = Join-Path $sdk 'cppwinrt'
+          if (-not (Test-Path (Join-Path $cppwinrt 'winrt\base.h'))) { throw 'C++/WinRT headers not found in the SDK' }
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          if (-not (Test-Path $vswhere)) { throw 'vswhere.exe not found' }
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'Visual Studio C++ tools not found' }
+          $devcmd = Join-Path $vs 'Common7\Tools\VsDevCmd.bat'
+          if (-not (Test-Path $devcmd)) { throw 'VsDevCmd.bat not found' }
+          New-Item -ItemType Directory -Force -Path 'pro' | Out-Null
+          $build = Join-Path $PWD 'pro\build-helper.cmd'
+          @"
+          @echo off
+          call `"$devcmd`" -arch=x64 -host_arch=x64
+          if errorlevel 1 exit /b 1
+          cl /nologo /std:c++17 /EHsc /O2 /MT /W3 /DUNICODE /D_UNICODE /I`"$cppwinrt`" clickmate\src\ClickMatePro.cpp /Fopro\ /link /DLL /OUT:pro\ClickMatePro.dll windowsapp.lib ole32.lib
+          if errorlevel 1 exit /b 1
+          exit /b 0
+          "@ | Set-Content -Path $build -Encoding ASCII
+          & $env:ComSpec /d /c $build
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path 'pro\ClickMatePro.dll')) { throw 'helper build failed' }
+          Write-Output ("helper bytes=" + (Get-Item 'pro\ClickMatePro.dll').Length)
+
       - name: Build, test, and scan the MSIX on Windows
         shell: pwsh
         run: |
@@ -135,6 +164,7 @@ jobs:
           $ci = Join-Path $PWD 'ci'
           New-Item -ItemType Directory -Force -Path "$stage\Assets", $out, $ci | Out-Null
           Copy-Item $exe "$stage\ClickMate.exe" -Force
+          Copy-Item 'pro\ClickMatePro.dll' "$stage\ClickMatePro.dll" -Force
 
           $icon = [System.Drawing.Image]::FromFile((Resolve-Path 'clickmate/img/icon-128.png').Path)
           foreach ($item in @(@{ name='Square150x150Logo.png'; size=150 }, @{ name='Square44x44Logo.png'; size=44 }, @{ name='StoreLogo.png'; size=50 })) {
@@ -189,6 +219,7 @@ jobs:
           & $makeappx.FullName unpack /p $msix /d $verify
           if ($LASTEXITCODE -ne 0) { throw 'makeappx could not unpack the generated MSIX' }
           if (-not (Test-Path (Join-Path $verify 'AppxBlockMap.xml'))) { throw 'MSIX block map is missing' }
+          if (-not (Test-Path (Join-Path $verify 'ClickMatePro.dll'))) { throw 'ClickMatePro.dll is missing from the MSIX' }
           $needles = @('Ads keep ClickMate free', 'الإعلان بيخلّي ClickMate مجاني')
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           $archive = [System.IO.Compression.ZipFile]::OpenRead($msix)
@@ -210,8 +241,8 @@ jobs:
           if (-not $process.WaitForExit(120000)) { $process.Kill(); throw 'Windows self-test timed out' }
           if ($process.ExitCode -ne 0) { Get-Content $log; throw 'Windows self-test failed' }
           Get-Content $log
-          foreach ($shot in @("${log}-en.bmp", "${log}-ar.bmp")) { if (-not (Test-Path $shot)) { throw "Windows screenshot missing: $shot" } }
-          Write-Output 'Windows self-test and English/Arabic screenshot capture passed.'
+          foreach ($shot in @("${log}-en.bmp", "${log}-ar.bmp", "${log}-locked.bmp")) { if (-not (Test-Path $shot)) { throw "Windows screenshot missing: $shot" } }
+          Write-Output 'Windows self-test and locked, English, and Arabic screenshot capture passed.'
 
       - name: Upload MSIX and Windows screenshots
         uses: actions/upload-artifact@v4
@@ -222,4 +253,5 @@ jobs:
             ci/store-selftest.txt
             ci/store-selftest.txt-en.bmp
             ci/store-selftest.txt-ar.bmp
+            ci/store-selftest.txt-locked.bmp
           if-no-files-found: error
