@@ -123,6 +123,138 @@ jobs:
           name: clickmate-store-exe
           path: dist
 
+      - name: Check profile through real UI save and restart
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type -AssemblyName System.Drawing
+          $ci = Join-Path $PWD 'ci'
+          New-Item -ItemType Directory -Force -Path $ci | Out-Null
+          $exe = (Resolve-Path 'dist\ClickMate.exe').Path
+          $profilePath = Join-Path (Split-Path $exe -Parent) 'ClickMate-profiles.ini'
+          $log = Join-Path $ci 'profile-ui-check.txt'
+          $shot = Join-Path $ci 'profile-ui-reopened.png'
+          Set-Content -Path $log -Value ''
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          using System.Text;
+          public static class ClickMateNative {
+             [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
+             [DllImport("user32.dll", EntryPoint="FindWindowW", CharSet=CharSet.Unicode)] public static extern IntPtr FindWindow(string cls, string title);
+             [DllImport("user32.dll", EntryPoint="GetDlgItem")] public static extern IntPtr GetDlgItem(IntPtr parent, int id);
+             [DllImport("user32.dll", EntryPoint="SetWindowTextW", CharSet=CharSet.Unicode)] public static extern bool SetWindowText(IntPtr h, string text);
+             [DllImport("user32.dll", EntryPoint="GetWindowTextW", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder text, int count);
+             [DllImport("user32.dll", EntryPoint="SendMessageW")] public static extern IntPtr SendMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+             [DllImport("user32.dll", EntryPoint="SetCursorPos")] public static extern bool SetCursorPos(int x, int y);
+             [DllImport("user32.dll", EntryPoint="GetWindowRect")] public static extern bool GetWindowRect(IntPtr h, out RECT rect);
+             public static int[] GetWindowRectValues(IntPtr h) { RECT r; if (!GetWindowRect(h, out r)) return null; return new int[] { r.Left, r.Top, r.Right, r.Bottom }; }
+          }
+          '@
+          function Log-Line([string]$Text) { Write-Output $Text; Add-Content -Path $log -Value $Text }
+          function Wait-MainWindow([int]$TimeoutSeconds = 15) {
+            $until = [DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
+            while ([DateTime]::UtcNow -lt $until) {
+             $h = [ClickMateNative]::FindWindow('ClickMateMain', $null)
+             if ($h -ne [IntPtr]::Zero) { return $h }
+             Start-Sleep -Milliseconds 100
+            }
+            throw 'ClickMate main window did not appear'
+          }
+          function Control([IntPtr]$Window, [int]$Id) {
+            $h = [ClickMateNative]::GetDlgItem($Window, $Id)
+            if ($h -eq [IntPtr]::Zero) { throw "Missing UI control id $Id" }
+            return $h
+          }
+          function Text-Of([IntPtr]$H) {
+            $b = New-Object System.Text.StringBuilder 256
+            [void][ClickMateNative]::GetWindowText($H, $b, $b.Capacity)
+            return $b.ToString()
+          }
+          function Check-Of([IntPtr]$H) {
+            return [ClickMateNative]::SendMessage($H, 0x00F0, [IntPtr]::Zero, [IntPtr]::Zero).ToInt32()
+          }
+          function Close-App([System.Diagnostics.Process]$Process, [IntPtr]$Window) {
+            [void][ClickMateNative]::SendMessage($Window, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero)
+            if (-not $Process.WaitForExit(15000)) { $Process.Kill(); throw 'ClickMate did not close after WM_CLOSE' }
+          }
+          function Read-Points([IntPtr]$Window) {
+            $list = Control $Window 112
+            $count = [ClickMateNative]::SendMessage($list, 0x018B, [IntPtr]::Zero, [IntPtr]::Zero).ToInt32()
+            $items = @()
+            $memory = [Runtime.InteropServices.Marshal]::AllocHGlobal(2048)
+            try {
+             for ($i = 0; $i -lt $count; $i++) {
+              [void][ClickMateNative]::SendMessage($list, 0x0189, [IntPtr]$i, $memory)
+              $items += [Runtime.InteropServices.Marshal]::PtrToStringUni($memory)
+             }
+            } finally { [Runtime.InteropServices.Marshal]::FreeHGlobal($memory) }
+            return ,$items
+          }
+          if (Test-Path $profilePath) { Remove-Item -Force $profilePath }
+          Log-Line "UI writer profile path: $profilePath"
+          Log-Line "Profile probe executable path: $exe"
+          Log-Line "Profile probe profile path (same executable directory): $profilePath"
+          $first = Start-Process -FilePath $exe -PassThru
+          $w1 = Wait-MainWindow
+          $fields = @{ 101='100'; 102='100'; 106='10'; 107='3' }
+          foreach ($id in $fields.Keys) { [void][ClickMateNative]::SetWindowText((Control $w1 ([int]$id)), $fields[$id]) }
+          [void][ClickMateNative]::SendMessage((Control $w1 104), 0x00F1, [IntPtr]0, [IntPtr]::Zero)
+          [void][ClickMateNative]::SendMessage((Control $w1 105), 0x00F1, [IntPtr]0, [IntPtr]::Zero)
+          [void][ClickMateNative]::SendMessage((Control $w1 113), 0x00F1, [IntPtr]1, [IntPtr]::Zero)
+          [void][ClickMateNative]::SetWindowText((Control $w1 122), 'UI-check-profile')
+          [void][ClickMateNative]::SetWindowText((Control $w1 110), '31')
+          [void][ClickMateNative]::SetCursorPos(321, 231)
+          [void][ClickMateNative]::SendMessage((Control $w1 111), 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero)
+          [void][ClickMateNative]::SetWindowText((Control $w1 110), '61')
+          [void][ClickMateNative]::SetCursorPos(341, 251)
+          [void][ClickMateNative]::SendMessage((Control $w1 111), 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero)
+          [void][ClickMateNative]::SendMessage((Control $w1 123), 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero)
+          Start-Sleep -Milliseconds 250
+          $bytes = [IO.File]::ReadAllBytes($profilePath)
+          $n = [Math]::Min(64, $bytes.Length)
+          Log-Line "Profile file bytes (first $n): $([BitConverter]::ToString($bytes, 0, $n))"
+          Log-Line "Profile file ASCII (first $n): $([Text.Encoding]::ASCII.GetString($bytes, 0, $n).Replace("`r", '<CR>').Replace("`n", '<LF>'))"
+          $probeArgs = '--profile-probe "UI-check-profile" "' + $log + '"'
+          $probe = Start-Process -FilePath $exe -ArgumentList $probeArgs -Wait -PassThru
+          Log-Line "Fresh-process profile probe exit=$($probe.ExitCode)"
+          Close-App $first $w1
+          $second = Start-Process -FilePath $exe -PassThru
+          $w2 = Wait-MainWindow
+          Start-Sleep -Milliseconds 250
+          $min = Text-Of (Control $w2 101); $max = Text-Of (Control $w2 102)
+          $repeat = Text-Of (Control $w2 106); $countdown = Text-Of (Control $w2 107)
+          $randomise = Check-Of (Control $w2 104); $infinite = Check-Of (Control $w2 105); $usePoints = Check-Of (Control $w2 113)
+          $profileName = Text-Of (Control $w2 122)
+          $points = Read-Points $w2
+          Log-Line "Restart UI fields: profile=$profileName min=$min max=$max randomise=$randomise infinite=$infinite repeat=$repeat countdown=$countdown use_points=$usePoints"
+          Log-Line "Restart UI point list: count=$($points.Count); $($points -join ' | ')"
+          $rect = [ClickMateNative]::GetWindowRectValues($w2)
+          if ($rect) {
+           $bitmap = New-Object System.Drawing.Bitmap(($rect[2] - $rect[0]), ($rect[3] - $rect[1]))
+           $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+           try { $graphics.CopyFromScreen($rect[0], $rect[1], 0, 0, $bitmap.Size); $bitmap.Save($shot, [System.Drawing.Imaging.ImageFormat]::Png) }
+           finally { $graphics.Dispose(); $bitmap.Dispose() }
+           Log-Line "Restarted UI screenshot: $shot"
+          } else { throw 'Could not read the reopened window bounds for the screenshot' }
+          $expected = @('1) 321, 231 · wait 31 ms', '2) 341, 251 · wait 61 ms')
+          $pointOk = $points.Count -eq 2 -and $points[0].Contains('321') -and $points[0].Contains('231') -and $points[0].Contains('31') -and $points[1].Contains('341') -and $points[1].Contains('251') -and $points[1].Contains('61')
+          $ok = $min -eq '100' -and $max -eq '100' -and $randomise -eq 0 -and $infinite -eq 0 -and $repeat -eq '10' -and $countdown -eq '3' -and $usePoints -eq 1 -and $pointOk
+          if ($ok) { Log-Line 'PASS actual UI save, close, restart, and visible values' } else { Log-Line 'FAIL actual UI save, close, restart, and visible values' }
+          Close-App $second $w2
+          if (-not $ok) { throw 'Profile UI round-trip did not preserve all visible values' }
+
+      - name: Upload profile UI diagnostic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clickmate-profile-ui-diagnostic
+          path: |
+            ci/profile-ui-check.txt
+            ci/profile-ui-reopened.png
+          if-no-files-found: ignore
+
+
       - name: Build, test, and scan the MSIX on Windows
         shell: pwsh
         run: |
@@ -206,6 +338,9 @@ jobs:
 
           $log = Join-Path $ci 'store-selftest.txt'
           $tested = Join-Path $verify 'ClickMate.exe'
+          $selftestProfilePath = Join-Path (Split-Path $tested -Parent) 'ClickMate-profiles.ini'
+          Write-Output "SELFTEST profile writer path: $selftestProfilePath"
+          Write-Output "SELFTEST child probe read path: $selftestProfilePath"
           $process = Start-Process -FilePath $tested -ArgumentList @('--selftest', $log) -PassThru
           if (-not $process.WaitForExit(120000)) { $process.Kill(); throw 'Windows self-test timed out' }
           if ($process.ExitCode -ne 0) { Get-Content $log; throw 'Windows self-test failed' }
