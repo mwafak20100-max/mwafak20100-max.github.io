@@ -152,7 +152,7 @@ mark{background:#f6e6b4; color:inherit; border-radius:3px; padding:0 1px}
     var done = c.items.filter(function (_, i) { return (state[n + ":" + i] || 0) >= c.items[i].r; }).length;
     var html = '<div class="hisn-head"><button class="icon-btn" type="button" data-back>→ كل الأبواب</button>' +
       '<h2>' + esc(c.title) + '</h2></div>' +
-      '<p class="note" style="margin:0 0 8px">باب ' + c.n + ' · ' + c.items.length + ' ' + (c.items.length === 1 ? "ذكر" : "أذكار") + ' · <span data-chap-progress>' + done + ' من ' + c.items.length + '</span></p>' +
+      '<p class="note" style="margin:0 0 8px">' + c.items.length + ' ' + (c.items.length === 1 ? "ذكر" : "أذكار") + ' · <span data-chap-progress>' + done + ' من ' + c.items.length + '</span></p>' +
       '<div class="progress"><i data-chap-bar style="width:' + (c.items.length ? (100 * done / c.items.length) : 0) + '%"></i></div>';
     c.items.forEach(function (it, i) {
       var got = state[n + ":" + i] || 0, need = it.r || 1;
