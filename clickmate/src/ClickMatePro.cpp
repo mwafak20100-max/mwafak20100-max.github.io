@@ -18,6 +18,7 @@
 #include <shobjidl_core.h>
 #include <winrt/base.h>
 #include <winrt/Windows.Foundation.h>
+#include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Services.Store.h>
 
 using namespace winrt;
@@ -55,8 +56,7 @@ extern "C" __declspec(dllexport) int __stdcall cm_pro_state(void) {
     auto licence = context.GetAppLicenseAsync().get();
     auto licenses = licence.AddOnLicenses();
     auto expected = winrt::hstring(kAddOnStoreId);
-    for (uint32_t i = 0; i < licenses.Size(); ++i) {
-      auto entry = licenses.GetAt(i);
+    for (auto const& entry : licenses) {
       if (entry.Key() == expected && entry.Value().IsActive()) return 1;
     }
     return 0;
