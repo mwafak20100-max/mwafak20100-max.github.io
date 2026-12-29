@@ -21,6 +21,10 @@ public class MainActivity extends Activity {
     private WebView web;
     private LocalServer server;
 
+    /* إذن الموقع بيتطلب بس لما الصفحة نفسها تطلبه (تبويب القبلة)، مش أول ما التطبيق يفتح. */
+    private GeolocationPermissions.Callback geoCb;
+    private String geoOrigin;
+
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -55,18 +59,24 @@ public class MainActivity extends Activity {
             }
         });
 
-        /* الموقع محتاج إذن الموقع الجغرافي عشان يحسب القبلة */
+        /* الموقع محتاج إذن الموقع الجغرافي عشان يحسب القبلة.
+           الإذن بيتطلب وقت الحاجة بس: أول ما المستخدم يفتح تبويب القبلة ويضغط «حدد موقعي». */
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
-                cb.invoke(origin, true, false);
+                boolean fineGranted = checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+                boolean coarseGranted = checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+                if (fineGranted || coarseGranted) {
+                    cb.invoke(origin, true, false);
+                    return;
+                }
+                geoCb = cb;
+                geoOrigin = origin;
+                requestPermissions(new String[]{
+                        android.Manifest.permission.ACCESS_FINE_LOCATION,
+                        android.Manifest.permission.ACCESS_COARSE_LOCATION}, 7);
             }
         });
-        if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{
-                    android.Manifest.permission.ACCESS_FINE_LOCATION,
-                    android.Manifest.permission.ACCESS_COARSE_LOCATION}, 7);
-        }
 
         web.setBackgroundColor(0xFFFBF8F0);
         setContentView(web);
@@ -78,6 +88,20 @@ public class MainActivity extends Activity {
             web.loadData("<html dir=rtl><body style='font-family:sans-serif;padding:24px'>"
                     + "مش قادر أفتح أذكاري. اقفل التطبيق وافتحه تاني.</body></html>",
                     "text/html; charset=utf-8", "UTF-8");
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
+        super.onRequestPermissionsResult(code, perms, results);
+        if (code != 7) return;
+        boolean fineGranted = checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        boolean coarseGranted = checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        boolean granted = fineGranted || coarseGranted;
+        if (geoCb != null) {
+            geoCb.invoke(geoOrigin, granted, false);
+            geoCb = null;
+            geoOrigin = null;
         }
     }
 
