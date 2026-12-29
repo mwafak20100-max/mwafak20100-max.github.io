@@ -562,7 +562,7 @@ static int WriteProfile(const wchar_t *name, int dropOnly) {
   _snwprintf(tmp, MAX_PATH, L"%s.tmp", path);
   FILE *out = _wfopen(tmp, L"wt");
   if (!out) { IniFree(); return 0; }
-  if (!dropOnly) fwprintf(out, L"[general]\nlast=%s\n", name);
+  if (!dropOnly) fwprintf(out, L"[general]\nlast=%ls\n", name);
   int skipping = 0;
   for (int i = 0; i < iniCount; i++) {
     wchar_t *l = iniLines[i];
@@ -571,10 +571,10 @@ static int WriteProfile(const wchar_t *name, int dropOnly) {
       if (skipping) continue;
     } else if (skipping) continue;
     if (!_wcsicmp(l, L"[general]")) continue;
-    fwprintf(out, L"%s\n", l);
+    fwprintf(out, L"%ls\n", l);
   }
   if (!dropOnly) {
-    fwprintf(out, L"[profile:%s]\n", name);
+    fwprintf(out, L"[profile:%ls]\n", name);
     fwprintf(out, L"min=%d\nmax=%d\nrandomise=%d\ninfinite=%d\nrepeat=%d\ncountdown=%d\nuse_points=%d\n",
              S.interval_min, S.interval_max, S.randomise, S.infinite, S.repeat, S.countdown, S.use_points);
     for (int i = 0; i < S.npoints; i++)
