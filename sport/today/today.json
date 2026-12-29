@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T16:29:25Z",
+ "generated_at": "2026-12-29T17:57:01Z",
  "date": "2026-12-29",
  "timezone": "Africa/Cairo",
  "count": 7,
@@ -12,7 +12,7 @@
    "away": "Ceramica Cleopatra",
    "kickoff_utc": "2026-12-29T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
@@ -24,7 +24,7 @@
    "away": "Asyut Petroleum",
    "kickoff_utc": "2026-12-29T15:00:00Z",
    "kickoff_local": "17:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
