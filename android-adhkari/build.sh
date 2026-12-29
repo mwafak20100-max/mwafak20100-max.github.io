@@ -29,7 +29,6 @@ mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
   --java "$OUT/gen" \
   --min-sdk-version 21 \
   --target-sdk-version 34 \
-  --version-code 1 --version-name 1.0 \
   "$OUT/res.zip"
 
 javac -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$JAR" -classpath "$JAR" \
