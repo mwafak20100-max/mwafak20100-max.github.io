@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T17:57:01Z",
+ "generated_at": "2026-12-29T20:45:08Z",
  "date": "2026-12-29",
  "timezone": "Africa/Cairo",
  "count": 7,
@@ -36,7 +36,7 @@
    "away": "Al Masry SC",
    "kickoff_utc": "2026-12-29T18:00:00Z",
    "kickoff_local": "20:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
@@ -48,7 +48,7 @@
    "away": "Smouha SC",
    "kickoff_utc": "2026-12-29T18:00:00Z",
    "kickoff_local": "20:00",
-   "status": "not_started",
+   "status": "finished",
    "score": "",
    "channel": "أون سبورت",
    "page": "/sport/egyptian-league/"
