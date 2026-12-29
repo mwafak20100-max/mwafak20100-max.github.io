@@ -25,6 +25,11 @@ jobs:
           rm -rf android-adhkari/assets
           mkdir -p android-adhkari/assets
           cp -r islamic android-adhkari/assets/islamic
+          # مفيش أي إعلان جوه التطبيق: ملف الإعلانات مايدخلش الـassets خالص
+          rm -f android-adhkari/assets/islamic/adslot.js
+          if find android-adhkari/assets/islamic -iname '*ad*slot*' -o -iname '*ads*' | grep -q .; then
+            echo "an ad file is still inside the assets" >&2; exit 1
+          fi
           find android-adhkari/assets/islamic -type f | wc -l
 
       - name: Unpack the signing keystore
