@@ -918,6 +918,132 @@ static int CountPadLines(const wchar_t *path, int *xs, int *ys, int maxn) {
   return n;
 }
 
+static int NextCmdArg(wchar_t **cursor, wchar_t *out, int cap) {
+  wchar_t *p = *cursor;
+  while (*p == L' ' || *p == L'\t') p++;
+  if (!*p || cap <= 0) return 0;
+  wchar_t *start, *end;
+  if (*p == L'"') {
+    start = ++p;
+    end = wcschr(start, L'"');
+    if (!end) return 0;
+    p = end + 1;
+  } else {
+    start = p;
+    while (*p && *p != L' ' && *p != L'\t') p++;
+    end = p;
+  }
+  int len = (int)(end - start);
+  if (len >= cap) len = cap - 1;
+  wmemcpy(out, start, len); out[len] = 0;
+  *cursor = p;
+  return 1;
+}
+
+static int RunProfileProbe(const wchar_t *name, const wchar_t *logpath) {
+  g_logf = _wfopen(logpath, L"at");
+  if (!g_logf) return 2;
+  int failures = 0;
+  wchar_t path[MAX_PATH], line[512], cur[64] = L"";
+  ProfilePath(path, MAX_PATH);
+  Log("PROFILE PROBE: checking disk before loading in a fresh process");
+  Log("PROFILE DISK PATH: %ls", path);
+  int diskMin = -1, diskMax = -1, diskRandom = -1, diskInfinite = -1;
+  int diskRepeat = -1, diskCountdown = -1, diskUsePoints = -1;
+  int diskPointCount = 0, diskPx[2] = {-1, -1}, diskPy[2] = {-1, -1}, diskPw[2] = {-1, -1};
+  int targetSeen = 0, inTarget = 0;
+  FILE *f = _wfopen(path, L"rt");
+  if (!f) {
+    Log("FAIL profile file could not be opened before reload");
+    failures++;
+  } else {
+    while (fgetws(line, 512, f)) {
+      wchar_t *eol = wcspbrk(line, L"\r\n");
+      if (eol) *eol = 0;
+      Log("PROFILE DISK: %ls", line);
+      if (wcsncmp(line, L"[profile:", 9) == 0) {
+        wchar_t *end = wcschr(line, L']');
+        if (end) { *end = 0; wcsncpy(cur, line + 9, 63); cur[63] = 0; }
+        inTarget = !_wcsicmp(cur, name);
+        if (inTarget) targetSeen = 1;
+        continue;
+      }
+      if (line[0] == L'[') { inTarget = 0; continue; }
+      if (!inTarget) continue;
+      wchar_t *eq = wcschr(line, L'=');
+      if (!eq) continue;
+      *eq = 0;
+      wchar_t *key = line, *value = eq + 1;
+      if (!wcscmp(key, L"min")) diskMin = _wtoi(value);
+      else if (!wcscmp(key, L"max")) diskMax = _wtoi(value);
+      else if (!wcscmp(key, L"randomise")) diskRandom = _wtoi(value);
+      else if (!wcscmp(key, L"infinite")) diskInfinite = _wtoi(value);
+      else if (!wcscmp(key, L"repeat")) diskRepeat = _wtoi(value);
+      else if (!wcscmp(key, L"countdown")) diskCountdown = _wtoi(value);
+      else if (!wcscmp(key, L"use_points")) diskUsePoints = _wtoi(value);
+      else if (!wcsncmp(key, L"point", 5)) {
+        int x = -1, y = -1, wait = -1;
+        if (swscanf(value, L"%d,%d,%d", &x, &y, &wait) == 3 && diskPointCount < 2) {
+          diskPx[diskPointCount] = x; diskPy[diskPointCount] = y; diskPw[diskPointCount] = wait;
+          diskPointCount++;
+        }
+      }
+    }
+    fclose(f);
+  }
+  int diskScalars = targetSeen && diskMin == 100 && diskMax == 100 &&
+                    diskRandom == 0 && diskInfinite == 0 && diskRepeat == 10 &&
+                    diskCountdown == 3 && diskUsePoints == 1;
+  int diskPoints = diskPointCount == 2 &&
+                   diskPx[0] == 17 && diskPy[0] == 23 && diskPw[0] == 31 &&
+                   diskPx[1] == 47 && diskPy[1] == 59 && diskPw[1] == 61;
+  Log("%s disk profile values before load: min=%d max=%d randomise=%d infinite=%d repeat=%d countdown=%d use_points=%d",
+      diskScalars ? "PASS" : "FAIL", diskMin, diskMax, diskRandom,
+      diskInfinite, diskRepeat, diskCountdown, diskUsePoints);
+  Log("%s disk points before load: count=%d point0=%d,%d,%d point1=%d,%d,%d (order preserved)",
+      diskPoints ? "PASS" : "FAIL", diskPointCount,
+      diskPx[0], diskPy[0], diskPw[0], diskPx[1], diskPy[1], diskPw[1]);
+  if (!diskScalars || !diskPoints) failures++;
+
+  S.interval_min = S.interval_max = S.randomise = S.infinite = 0;
+  S.repeat = S.countdown = S.use_points = S.npoints = 0;
+  ZeroMemory(S.pts, sizeof(S.pts));
+  S.profile[0] = 0;
+  ReadProfile(name);
+  int scalars = S.interval_min == 100 && S.interval_max == 100 &&
+                S.randomise == 0 && S.infinite == 0 && S.repeat == 10 &&
+                S.countdown == 3 && S.use_points == 1;
+  int points = S.npoints == 2 &&
+               S.pts[0].x == 17 && S.pts[0].y == 23 && S.pts[0].wait == 31 &&
+               S.pts[1].x == 47 && S.pts[1].y == 59 && S.pts[1].wait == 61;
+  Log("%s profile restart reload: min=%d max=%d randomise=%d infinite=%d repeat=%d countdown=%d use_points=%d",
+      scalars ? "PASS" : "FAIL", S.interval_min, S.interval_max, S.randomise,
+      S.infinite, S.repeat, S.countdown, S.use_points);
+  Log("%s profile points: count=%d point0=%d,%d,%d point1=%d,%d,%d (order preserved)",
+      points ? "PASS" : "FAIL", S.npoints,
+      S.pts[0].x, S.pts[0].y, S.pts[0].wait,
+      S.pts[1].x, S.pts[1].y, S.pts[1].wait);
+  if (!scalars || !points) failures++;
+  fclose(g_logf); g_logf = NULL;
+  return failures ? 1 : 0;
+}
+
+static int RunProfileProbeChild(const wchar_t *name, const wchar_t *logpath) {
+  wchar_t exe[MAX_PATH], cmd[MAX_PATH * 3 + 128];
+  GetModuleFileNameW(NULL, exe, MAX_PATH);
+  _snwprintf(cmd, MAX_PATH * 3 + 127, L"\"%ls\" --profile-probe \"%ls\" \"%ls\"", exe, name, logpath);
+  STARTUPINFOW si; PROCESS_INFORMATION pi;
+  ZeroMemory(&si, sizeof(si)); si.cb = sizeof(si);
+  ZeroMemory(&pi, sizeof(pi));
+  if (!CreateProcessW(NULL, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) return -1;
+  DWORD wait = WaitForSingleObject(pi.hProcess, 15000);
+  DWORD code = 1;
+  if (wait == WAIT_OBJECT_0) GetExitCodeProcess(pi.hProcess, &code);
+  else TerminateProcess(pi.hProcess, 1);
+  CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
+  return wait == WAIT_OBJECT_0 ? (int)code : -2;
+}
+
 static int RunSelfTest(const wchar_t *logpath) {
   g_logf = _wfopen(logpath, L"wt");
   if (!g_logf) return 2;
@@ -1019,19 +1145,20 @@ static int RunSelfTest(const wchar_t *logpath) {
       (during == 0 && g_clicks == 3) ? "PASS" : "FAIL", during, g_clicks);
   if (!(during == 0 && g_clicks == 3)) failures++;
 
-  /* --- test 4: save and load a profile --- */
-  S.interval_min = 77; S.interval_max = 133; S.randomise = 1; S.infinite = 0; S.repeat = 9;
-  S.countdown = 4; S.use_points = 1; S.npoints = 2;
-  S.pts[0].x = 11; S.pts[0].y = 22; S.pts[0].wait = 33;
-  S.pts[1].x = 44; S.pts[1].y = 55; S.pts[1].wait = 66;
+  /* --- test 4: profile survives a fresh process and preserves every value --- */
+  S.interval_min = 100; S.interval_max = 100; S.randomise = 0; S.infinite = 0; S.repeat = 10;
+  S.countdown = 3; S.use_points = 1; S.npoints = 2;
+  S.pts[0].x = 17; S.pts[0].y = 23; S.pts[0].wait = 31;
+  S.pts[1].x = 47; S.pts[1].y = 59; S.pts[1].wait = 61;
   int saved = WriteProfile(L"selftest-profile", 0);
-  S.interval_min = 0; S.repeat = 0; S.npoints = 0; S.countdown = 0;
-  ReadProfile(L"selftest-profile");
-  int okp = saved && S.interval_min == 77 && S.interval_max == 133 && S.repeat == 9 &&
-            S.countdown == 4 && S.npoints == 2 && S.pts[1].x == 44 && S.pts[1].wait == 66;
-  Log("%s profile saved and reloaded from disk (min=%d max=%d repeat=%d countdown=%d points=%d)",
-      okp ? "PASS" : "FAIL", S.interval_min, S.interval_max, S.repeat, S.countdown, S.npoints);
-  if (!okp) failures++;
+  Log("%s profile writer result", saved ? "PASS" : "FAIL");
+  if (!saved) failures++;
+  fflush(g_logf); fclose(g_logf); g_logf = NULL;
+  int probe = RunProfileProbeChild(L"selftest-profile", logpath);
+  g_logf = _wfopen(logpath, L"at");
+  if (!g_logf) return 2;
+  Log("%s fresh-process profile probe (exit=%d)", probe == 0 ? "PASS" : "FAIL", probe);
+  if (probe != 0) failures++;
   WriteProfile(L"selftest-profile", 1);
 
   /* --- screenshots of the real window --- */
@@ -1071,9 +1198,14 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE hp, LPWSTR cmdline, int show) {
   S.interval_min = 100; S.interval_max = 100; S.randomise = 0; S.infinite = 1;
   S.repeat = 10; S.countdown = 3; S.use_points = 0; S.npoints = 0;
 
-  int selftest = 0, pad = 0, forceLang = -1;
-  wchar_t logpath[MAX_PATH] = L"";
+  int selftest = 0, pad = 0, profileProbe = 0, forceLang = -1;
+  wchar_t logpath[MAX_PATH] = L"", probeName[64] = L"", probeLog[MAX_PATH] = L"";
   if (cmdline) {
+    wchar_t *probe = wcsstr(cmdline, L"--profile-probe");
+    if (probe) {
+      probe += wcslen(L"--profile-probe");
+      profileProbe = NextCmdArg(&probe, probeName, 64) && NextCmdArg(&probe, probeLog, MAX_PATH);
+    }
     if (wcsstr(cmdline, L"--selftest")) {
       selftest = 1;
       wchar_t *p = wcsstr(cmdline, L"--selftest");
@@ -1092,6 +1224,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE hp, LPWSTR cmdline, int show) {
     }
     if (wcsstr(cmdline, L"--lang ar")) forceLang = 1;
   }
+  if (profileProbe) return RunProfileProbe(probeName, probeLog);
   if (pad) return RunPad(logpath);
 
   WNDCLASSW wc; ZeroMemory(&wc, sizeof(wc));
