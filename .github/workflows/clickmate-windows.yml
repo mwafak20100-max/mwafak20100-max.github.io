@@ -84,7 +84,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path pro-shots | Out-Null
           Add-Type -AssemblyName System.Drawing
           if (Test-Path 'ci/report.txt') { Copy-Item 'ci/report.txt' 'pro-shots/report.txt' -Force }
-          foreach ($n in @('en','ar','pro')) {
+          foreach ($n in @('en','ar','pro','act')) {
             $src = "ci/report.txt-$n.bmp"
             if (Test-Path $src) {
               $img = [System.Drawing.Image]::FromFile((Resolve-Path $src))
@@ -110,3 +110,4 @@ jobs:
             ci/report.txt-en.bmp
             ci/report.txt-ar.bmp
             ci/report.txt-pro.bmp
+            ci/report.txt-act.bmp
