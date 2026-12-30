@@ -1,0 +1,76 @@
+name: clickmate-itch
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'itch-src/**'
+      - '.github/workflows/clickmate-itch.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Toolchain
+        shell: pwsh
+        run: |
+          if (Test-Path 'C:\msys64\mingw64\bin\gcc.exe') { Write-Host 'using the preinstalled msys2 mingw64 gcc' }
+          else { choco install mingw -y --no-progress }
+      - name: Build the unlocked edition
+        shell: pwsh
+        run: |
+          if (Test-Path 'C:\msys64\mingw64\bin\gcc.exe') { $env:PATH = 'C:\msys64\mingw64\bin;' + $env:PATH }
+          else { $env:PATH = 'C:\ProgramData\chocolatey\lib\mingw\tools\install\mingw64\bin;' + $env:PATH }
+          New-Item -ItemType Directory -Force -Path build | Out-Null
+          $base = "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/clickmate/src"
+          foreach ($f in @('clickmate.rc','clickmate.ico')) {
+            Invoke-WebRequest -UseBasicParsing -Uri "$base/$f" -OutFile "build/$f"
+          }
+          Copy-Item 'itch-src/clickmate.c' 'build/clickmate.c' -Force
+          cd build
+          windres clickmate.rc -O coff -o clickmate.res
+          gcc -O2 -s -municode -mwindows -DPRO_FULL -o ..\ClickMate.exe clickmate.c clickmate.res -lshell32 -lbcrypt -static-libgcc
+          cd ..
+          (Get-Item .\ClickMate.exe).VersionInfo | Format-List FileVersion,ProductVersion,FileDescription
+          (Get-FileHash .\ClickMate.exe -Algorithm SHA256).Hash
+      - name: Self test
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path ci | Out-Null
+          $log = Join-Path (Get-Location) 'ci\report.txt'
+          $p = Start-Process -FilePath '.\ClickMate.exe' -ArgumentList '--selftest', $log -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); Write-Host 'selftest timed out'; exit 1 }
+          Write-Host "exit code: $($p.ExitCode)"
+          if (Test-Path $log) { Get-Content $log } else { Write-Host 'no report written' }
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - name: The exe must carry no key or price text
+        shell: pwsh
+        run: |
+          $text = [System.Text.Encoding]::Unicode.GetString([System.IO.File]::ReadAllBytes('./ClickMate.exe'))
+          foreach ($bad in @('I have a key','Paste your key','does not work. Copy the whole key','4.99','3.49','CMP1-','activation')) {
+            if ($text.Contains($bad)) { Write-Error "found '$bad' in the exe"; exit 1 }
+          }
+          Write-Host 'no key or price text in the exe'
+      - name: Publish the build for pickup
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path itch | Out-Null
+          if (Test-Path '.\ClickMate.exe') { Copy-Item '.\ClickMate.exe' 'itch\ClickMate.exe' -Force }
+          if (Test-Path 'ci/report.txt') { Copy-Item 'ci/report.txt' 'itch/report.txt' -Force }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add itch
+          if (git diff --cached --quiet) { Write-Host 'build already current'; exit 0 }
+          git commit -m "clickmate itch: unlocked build and self test report"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clickmate-itch
+          path: |
+            ClickMate.exe
+            ci/report.txt
