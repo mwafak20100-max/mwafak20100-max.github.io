@@ -1,0 +1,36 @@
+name: transcribe-ci
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'transcribe/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build, test, package, report
+        shell: pwsh
+        run: pwsh -NoProfile -File transcribe/scripts/ci.ps1 -Stage pipeline
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: transcribe-windows-test
+          path: |
+            res
+            shots
+            out/Transcribe.exe
+            dist
+          if-no-files-found: warn
