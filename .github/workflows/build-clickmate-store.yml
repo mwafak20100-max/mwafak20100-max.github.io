@@ -213,6 +213,26 @@ jobs:
           foreach ($shot in @("${log}-en.bmp", "${log}-ar.bmp")) { if (-not (Test-Path $shot)) { throw "Windows screenshot missing: $shot" } }
           Write-Output 'Windows self-test and English/Arabic screenshot capture passed.'
 
+      - name: Scan the packaged exe for any Pro or price text
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Join-Path (Resolve-Path 'verify-msix').Path 'ClickMate.exe'
+          if (-not (Test-Path $exe)) { throw 'the packaged exe was not found' }
+          $bytes = [System.IO.File]::ReadAllBytes($exe)
+          $utf16 = [System.Text.Encoding]::Unicode.GetString($bytes)
+          $utf8 = [System.Text.Encoding]::UTF8.GetString($bytes)
+          $needles = @('Pro tools', 'ClickMate Pro', 'I have a key', 'عندي مفتاح', '4.99', '3.49', 'activation', 'تفعيل', 'license')
+          $hits = @()
+          foreach ($n in $needles) {
+            if ($utf16.Contains($n) -or $utf8.Contains($n)) { $hits += $n }
+          }
+          if ($hits.Count -gt 0) { throw ("Pro or price text found in the packaged exe: " + ($hits -join ', ')) }
+          Write-Output 'scan clean: no Pro, price, key or activation text in the packaged exe'
+          $out = Join-Path (Join-Path (Get-Location) 'store-shots') 'scan.txt'
+          New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null
+          'scan clean: no Pro, price, key or activation text in the packaged exe' | Set-Content $out
+
       - name: Publish the store screenshots and the package hash
         if: always()
         shell: pwsh
