@@ -1,10 +1,10 @@
 Transcribe build report
-run: https://github.com/mwafak20100-max/mwafak20100-max.github.io/actions/runs/52780637229
-commit: 1a8ee31ad9571045fe440407ad8266ebd2b73650
-date_utc: 2026-12-30T15:28:59Z
+run: https://github.com/mwafak20100-max/mwafak20100-max.github.io/actions/runs/52781419999
+commit: c02da04b4995779839779b176e64ef83d10bd1f1
+date_utc: 2026-12-30T15:33:20Z
 engine_total_bytes: 
 installer: MISSING
-exe_sha256: ab2c9c520fa9f92d0880b5a50206ca9a0b508e03818bd0854eff7b4372d35b97
+exe_sha256: d92bb0db538a3c8f0246235f4d249cd4b30b7e4dc3d1a13a41176d18524ba539
 iscc_tail:
    Messages in script file
 Reading [Code] section
@@ -51,14 +51,14 @@ zoompan_filter_deps=swscale
 zscale_filter_deps='libzimg const_nan'
 WARNING: pkg-config not found, library detection may fail.
 mktemp -u XXXXXX
-Zsg7C1
+EFytF2
 WARNING: Unknown C compiler gcc, unable to select optimal CFLAGS
 test_ld cc
 test_cc
-BEGIN /tmp/ffconf.2eiEGjdK/test.c
+BEGIN /tmp/ffconf.W7sKy4dJ/test.c
     1	int main(void){ return 0; }
-END /tmp/ffconf.2eiEGjdK/test.c
-gcc -Os -c -o /tmp/ffconf.2eiEGjdK/test.o /tmp/ffconf.2eiEGjdK/test.c
+END /tmp/ffconf.W7sKy4dJ/test.c
+gcc -Os -c -o /tmp/ffconf.W7sKy4dJ/test.o /tmp/ffconf.W7sKy4dJ/test.c
 ./configure: line 1010: gcc: command not found
 C compiler test failed.
 stage_error_file: error-ffmpeg.txt
@@ -94,14 +94,14 @@ zoompan_filter_deps=swscale
 zscale_filter_deps='libzimg const_nan'
 WARNING: pkg-config not found, library detection may fail.
 mktemp -u XXXXXX
-Zsg7C1
+EFytF2
 WARNING: Unknown C compiler gcc, unable to select optimal CFLAGS
 test_ld cc
 test_cc
-BEGIN /tmp/ffconf.2eiEGjdK/test.c
+BEGIN /tmp/ffconf.W7sKy4dJ/test.c
     1	int main(void){ return 0; }
-END /tmp/ffconf.2eiEGjdK/test.c
-gcc -Os -c -o /tmp/ffconf.2eiEGjdK/test.o /tmp/ffconf.2eiEGjdK/test.c
+END /tmp/ffconf.W7sKy4dJ/test.c
+gcc -Os -c -o /tmp/ffconf.W7sKy4dJ/test.o /tmp/ffconf.W7sKy4dJ/test.c
 ./configure: line 1010: gcc: command not found
 C compiler test failed.
 stage_error_file: error-installer.txt
@@ -137,15 +137,15 @@ zoompan_filter_deps=swscale
 zscale_filter_deps='libzimg const_nan'
 WARNING: pkg-config not found, library detection may fail.
 mktemp -u XXXXXX
-Zsg7C1
+EFytF2
 WARNING: Unknown C compiler gcc, unable to select optimal CFLAGS
 test_ld cc
 test_cc
-BEGIN /tmp/ffconf.2eiEGjdK/test.c
+BEGIN /tmp/ffconf.W7sKy4dJ/test.c
     1	int main(void){ return 0; }
-END /tmp/ffconf.2eiEGjdK/test.c
-gcc -Os -c -o /tmp/ffconf.2eiEGjdK/test.o /tmp/ffconf.2eiEGjdK/test.c
+END /tmp/ffconf.W7sKy4dJ/test.c
+gcc -Os -c -o /tmp/ffconf.W7sKy4dJ/test.o /tmp/ffconf.W7sKy4dJ/test.c
 ./configure: line 1010: gcc: command not found
 C compiler test failed.
-selftest_en: selftest | input=media\en.wav | lang=en model=base | audio_seconds=0.00 | probe_ms=0 | transcribe_ms=1469 | exit=1 | out.txt MISSING | out.srt MISSING | out.vtt MISSING
+selftest_en: selftest | input=media\en.wav | lang=en model=base | audio_seconds=0.00 | probe_ms=0 | transcribe_ms=1141 | exit=1 | out.txt MISSING | out.srt MISSING | out.vtt MISSING
 selftest_ar: selftest | input=media\ar.wav | lang=ar model=base | audio_seconds=0.00 | probe_ms=0 | transcribe_ms=0 | exit=1 | out.txt MISSING | out.srt MISSING | out.vtt MISSING
