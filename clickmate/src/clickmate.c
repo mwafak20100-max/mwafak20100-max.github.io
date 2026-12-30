@@ -46,6 +46,7 @@ enum {
   S_G_PRO_TOOLS, S_PRO_OPEN, S_PICK_IMG, S_FIND_CLICK, S_TOL, S_NO_IMAGE, S_IMAGE_FOUND,
   S_IMAGE_MISS, S_TYPE_LABEL, S_TYPE_SPEED, S_TYPE_BTN, S_TYPED_N, S_REC, S_REC_ON, S_PLAY,
   S_MACRO_CLEAR, S_EVENTS_N, S_MACRO_HINT, S_PRO_TITLE, S_IMG_LBL,
+  S_G_IMG, S_G_MACRO,
   S_COUNT
 };
 
@@ -122,7 +123,9 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"%d events recorded", L"%d حدث متسجل"},
   {L"Record mouse and keys, then play them back with the same timing. The recording is not saved to disk.", L"سجّل الماوس والكيبورد، وبعدين شغّلهم تاني بنفس التوقيت. التسجيل مش بيتحفظ على القرص."},
   {L"ClickMate Pro tools", L"أدوات ClickMate الاحترافية"},
-  {L"image:", L"الصورة:"}
+  {L"image:", L"الصورة:"},
+  {L"Click on an image", L"كليك على صورة"},
+  {L"Macro", L"تسجيل وإعادة"}
 };
 
 static int g_lang = 0;   /* 0 = en, 1 = ar */
@@ -777,7 +780,7 @@ static void CreateUI(void) {
 
   AddL(g3, 16, 490, 528, 112);
   AddL(hStart, 32, 512, 220, 48);
-  AddL(hProBtn, 32, 566, 220, 26);
+  AddL(hProBtn, 268, 16, 120, 30);
   AddL(hStatus, 268, 516, 150, 20);
   AddL(hClicks, 268, 544, 240, 20);
   AddL(hHot, 32, 572, 500, 20);
@@ -814,9 +817,9 @@ static void ProRefresh(void) {
 static void ProLang(void) {
   if (!hPro) return;
   SetWindowTextW(hPro, T(S_PRO_TITLE));
-  SetWindowTextW(GetDlgItem(hPro, 300), T(S_G_PRO_TOOLS));
+  SetWindowTextW(GetDlgItem(hPro, 300), T(S_G_IMG));
   SetWindowTextW(GetDlgItem(hPro, 301), T(S_TYPE_LABEL));
-  SetWindowTextW(GetDlgItem(hPro, 302), T(S_G_PRO_TOOLS));
+  SetWindowTextW(GetDlgItem(hPro, 302), T(S_G_MACRO));
   SetWindowTextW(GetDlgItem(hPro, ID_PRO_TOL_LBL), T(S_TOL));
   SetWindowTextW(GetDlgItem(hPro, ID_PRO_SPEED_LBL), T(S_TYPE_SPEED));
   SetWindowTextW(hProPick, T(S_PICK_IMG));
@@ -972,7 +975,7 @@ static void CreateProWindow(void) {
                          NULL, NULL, wc.hInstance, NULL);
   if (!hPro) return;
 
-  MkP(hPro, L"BUTTON", BS_GROUPBOX, 300, T(S_G_PRO_TOOLS), fNorm);
+  MkP(hPro, L"BUTTON", BS_GROUPBOX, 300, T(S_G_IMG), fNorm);
   MkP(hPro, L"Static", SS_LEFT, ID_PRO_TOL_LBL, T(S_TOL), fNorm);
   hProPick = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_PICK, T(S_PICK_IMG), fNorm);
   hProFind = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_FIND, T(S_FIND_CLICK), fNorm);
@@ -986,7 +989,7 @@ static void CreateProWindow(void) {
   hProType = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_TYPE, T(S_TYPE_BTN), fNorm);
   hProTyped = MkP(hPro, L"Static", SS_LEFT, ID_PRO_TYPED, L"", fSmall);
 
-  MkP(hPro, L"BUTTON", BS_GROUPBOX, 302, T(S_G_PRO_TOOLS), fNorm);
+  MkP(hPro, L"BUTTON", BS_GROUPBOX, 302, T(S_G_MACRO), fNorm);
   hProRec = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_REC, T(S_REC), fNorm);
   hProPlay = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_PLAY, T(S_PLAY), fNorm);
   hProClr = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_CLR, T(S_MACRO_CLEAR), fNorm);
@@ -1572,6 +1575,18 @@ static int RunProfileProbeChild(const wchar_t *name, const wchar_t *logpath) {
   return wait == WAIT_OBJECT_0 ? (int)code : -2;
 }
 
+static HWND g_btnSelf = NULL;
+static int g_btnOverlap = 0;
+static BOOL CALLBACK OverlapProc(HWND h, LPARAM l) {
+  (void)l;
+  if (h == g_btnSelf || !IsWindowVisible(h)) return TRUE;
+  RECT a, b;
+  if (!GetWindowRect(g_btnSelf, &a) || !GetWindowRect(h, &b)) return TRUE;
+  if (b.right <= a.left || b.left >= a.right || b.bottom <= a.top || b.top >= a.bottom) return TRUE;
+  g_btnOverlap++;
+  return TRUE;
+}
+
 static int RunSelfTest(const wchar_t *logpath) {
   g_logf = _wfopen(logpath, L"wt");
   if (!g_logf) return 2;
@@ -1799,6 +1814,19 @@ static int RunSelfTest(const wchar_t *logpath) {
     g_macN = 0;
   }
 
+  /* --- test 8: the Pro button sits on the window, clear of the other controls, and opens the Pro tools window --- */
+  {
+    int vis = IsWindowVisible(hProBtn) && IsWindowEnabled(hProBtn);
+    g_btnSelf = hProBtn; g_btnOverlap = 0;
+    EnumChildWindows(hMain, OverlapProc, 0);
+    SendMessageW(hProBtn, BM_CLICK, 0, 0);
+    Pump(400);
+    int opened = hPro != NULL;
+    Log("%s pro button: on the window=%d covered by %d controls, opens the pro window=%d",
+        (vis && g_btnOverlap == 0 && opened) ? "PASS" : "FAIL", vis, g_btnOverlap, opened);
+    if (!(vis && g_btnOverlap == 0 && opened)) failures++;
+  }
+
   /* --- screenshots of the real window --- */
   S.interval_min = 100; S.interval_max = 140; S.randomise = 1; S.infinite = 0; S.repeat = 50;
   S.countdown = 3; S.use_points = 1; S.npoints = 3;
@@ -1815,7 +1843,6 @@ static int RunSelfTest(const wchar_t *logpath) {
   Log("%s screenshots written (en=%d ar=%d)", (s1 && s2) ? "PASS" : "WARN", s1, s2);
 
   /* pro tools window, for the listing screenshots */
-  CreateProWindow();
   if (hPro) {
     SetWindowTextW(hProText, L"ClickMate Pro: image clicker, auto typer, macro recorder.");
     ProLang();
