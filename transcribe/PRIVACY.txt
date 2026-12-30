@@ -1,0 +1,63 @@
+TRANSCRIBE - PRIVACY POLICY
+Version 1.0, December 2026
+
+Short version: Transcribe works on your computer. It does not upload your recordings,
+it has no accounts, and it does not collect analytics or usage data.
+
+1. YOUR FILES
+   Audio and video files you add are decoded and transcribed on your own computer.
+   Nothing is uploaded. The program writes a temporary WAV file in the Windows temp
+   folder while it works and deletes it when that file is finished. The text and
+   subtitle files are written where you choose.
+
+2. NETWORK USE
+   The program uses the network in one situation only: the first time you run it, it
+   downloads the speech model from huggingface.co. That server sees your IP address and
+   the file requested, as any download does. After the model is on disk, the program
+   works with no network connection.
+   Activation is offline: the licence key is checked inside the program with a public
+   key. No activation server is contacted.
+
+3. WHAT IS STORED ON YOUR COMPUTER
+   - The licence text you entered and the number of seconds used in the trial, in the
+     Windows registry under the current user.
+   - The downloaded model and the program files, in the program folder.
+   - The output files you asked for.
+   No other data is kept.
+
+4. WHAT WE DO NOT DO
+   - No telemetry, analytics, crash reporting or advertising identifiers.
+   - No account, login or email collection inside the program.
+   - No access to your documents, contacts, calendar or other files.
+   - No sharing of any data with third parties, because none is collected.
+
+5. PURCHASE DATA
+   When you buy a licence, the payment provider and we hold the details needed to
+   process the order and issue the key: your email address, the order reference and the
+   licence key. The payment provider handles card data; we never see it.
+
+6. DELETING YOUR DATA
+   Uninstalling the program removes its files. To remove the stored licence and trial
+   counter, delete the registry key the program created under the current Windows user,
+   or ask us and we will tell you exactly which key it is.
+
+7. CHANGES
+   If a future version changes any of the above, this document will be updated and the
+   new version will ship with the program.
+
+8. CONTACT
+   Questions about this policy or about the data stored by the program: mwafak20100@gmail.com
+
+------------------------------------------------------------
+
+سياسة الخصوصية — ملخص عربي
+ترانسكرايب بيشتغل على جهازك. مفيش رفع لتسجيلاتك، مفيش حساب، ومفيش جمع لبيانات
+استخدام أو تحليلات.
+- ملفاتك بتتفك وبتتفّرغ على جهازك، وملف مؤقت بيتحذف بعد كل ملف.
+- الشبكة بتتستخدم في حالة واحدة: أول تشغيل لتحميل موديل التعرف من huggingface.co.
+  بعد كده البرنامج بيشتغل بدون إنترنت. التفعيل أوفلاين ومفيش سيرفر بيتكلم معاه.
+- المخزّن على جهازك: نص الترخيص وعدد ثواني التجربة في الريجستري، وملفات البرنامج
+  والموديل، والملفات اللي انت طلبتها.
+- مفيش تتبع ولا إعلانات ولا مشاركة بيانات مع أي طرف، لأن مفيش بيانات بتتجمع.
+- بيانات الشراء عند مزوّد الدفع وعندنا: الإيميل ورقم الطلب ومفتاح الترخيص. بيانات
+  الكارت عند مزوّد الدفع ومش بنشوفها.

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcribe - offline audio and video to text for Windows</title>
+<meta name="description" content="Turn audio and video files into text, SRT and VTT on your own Windows PC. Works offline, supports Arabic and English, one-time price, no subscription.">
+<style>
+  :root { --ink:#12161c; --muted:#5b6672; --line:#e3e7ec; --accent:#1f6feb; --bg:#ffffff; --soft:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 34px; line-height:1.25; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 44px 0 12px; }
+  p.lead { font-size: 18px; color: var(--muted); margin: 0 0 24px; }
+  .badges { display:flex; gap:10px; flex-wrap:wrap; margin: 0 0 28px; }
+  .badge { background: var(--soft); border:1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); }
+  .shots { display:grid; gap:16px; grid-template-columns: 1fr; }
+  .shots figure { margin:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--soft); }
+  .shots img { display:block; width:100%; height:auto; }
+  .shots figcaption { font-size:13px; color:var(--muted); padding:8px 12px; }
+  ul.features { padding-left: 20px; }
+  ul.features li { margin: 6px 0; }
+  .price { border:1px solid var(--line); border-radius:14px; padding:24px; background:var(--soft); margin-top:12px; }
+  .price .amount { font-size: 40px; font-weight: 700; }
+  .price .note { color: var(--muted); font-size: 14px; }
+  .buy { display:inline-block; margin-top:16px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:14px 26px; border-radius:10px; }
+  .buy:hover { filter: brightness(0.95); }
+  table { border-collapse: collapse; width:100%; font-size:15px; }
+  td, th { border-bottom:1px solid var(--line); padding:10px 8px; text-align:left; vertical-align:top; }
+  footer { margin-top:56px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:16px; }
+  code { background:var(--soft); padding:1px 5px; border-radius:5px; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Turn audio and video into text, on your own PC</h1>
+  <p class="lead">Transcribe converts recordings, interviews, lectures and video files into plain text and subtitles. Everything runs on your Windows machine: no upload, no account, no internet after the model is downloaded.</p>
+  <div class="badges">
+    <span class="badge">Windows 10 and 11, 64-bit</span>
+    <span class="badge">Works offline</span>
+    <span class="badge">Arabic and English</span>
+    <span class="badge">One-time price</span>
+  </div>
+
+  <div class="shots">
+    <figure>
+      <img src="ui-english.png" alt="Transcribe main window in English">
+      <figcaption>The main window: add files, pick a language, press Start.</figcaption>
+    </figure>
+    <figure>
+      <img src="ui-arabic.png" alt="Transcribe main window in Arabic">
+      <figcaption>The same window in Arabic, laid out right to left.</figcaption>
+    </figure>
+  </div>
+
+  <h2>What it does</h2>
+  <ul class="features">
+    <li>Transcribes audio and video files: mp3, wav, m4a, aac, flac, ogg, opus, wma, mp4, mkv, mov, avi, webm.</li>
+    <li>Writes plain text and subtitle files, with the timings kept.</li>
+    <li>Takes a whole folder of files in one run.</li>
+    <li>Arabic and English, or automatic language detection.</li>
+    <li>A faster mode and a more accurate mode, so it runs on a normal laptop as well as a fast desktop.</li>
+    <li>No upload, no account, no subscription. Your recordings never leave the computer.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <table>
+    <tr><td><strong>1</strong></td><td>Install and open Transcribe. The first run downloads the speech model once (about 140 MB); after that it works offline.</td></tr>
+    <tr><td><strong>2</strong></td><td>Drag your files in, choose the language, press Start.</td></tr>
+    <tr><td><strong>3</strong></td><td>Text and subtitle files appear next to your recordings, or in a folder you pick.</td></tr>
+  </table>
+
+  <h2>Price</h2>
+  <div class="price">
+    <div class="amount">$19</div>
+    <div class="note">One-time payment for one computer. No subscription, no per-minute charges, free updates for a year.</div>
+    <a class="buy" href="#checkout-not-configured" id="buy">Buy Transcribe - $19</a>
+    <p class="note">Not sure yet? Install it and use the first 10 minutes of audio free. No card needed for the trial.</p>
+  </div>
+
+  <h2>Requirements</h2>
+  <table>
+    <tr><th>System</th><td>Windows 10 or 11, 64-bit</td></tr>
+    <tr><th>Memory</th><td>4 GB minimum, 8 GB recommended</td></tr>
+    <tr><th>Disk</th><td>About 500 MB for the program and one model</td></tr>
+    <tr><th>Internet</th><td>Only for the first model download and for activation</td></tr>
+  </table>
+
+  <h2>Questions</h2>
+  <table>
+    <tr><th>Does it send my files anywhere?</th><td>No. The audio is decoded and transcribed on your machine. Nothing is uploaded.</td></tr>
+    <tr><th>How accurate is it?</th><td>Good on clear speech, in both Arabic and English. Heavy dialects and very noisy recordings are harder for any speech engine.</td></tr>
+    <tr><th>Can I use it for work?</th><td>Yes. The licence is per computer and covers commercial use.</td></tr>
+    <tr><th>What happens after the trial?</th><td>The first 10 minutes of audio are free. After that the program asks for a licence key, which is sent by email after purchase.</td></tr>
+  </table>
+
+  <footer>
+    Transcribe is part of the Tools Library collection of small Windows programs.
+  </footer>
+</div>
+<script>
+  /* Set this to the checkout link from the payment provider before publishing. */
+  var CHECKOUT_URL = "";
+  document.getElementById('buy').addEventListener('click', function (e) {
+    if (!CHECKOUT_URL) {
+      e.preventDefault();
+      alert('Checkout is not connected yet.');
+      return;
+    }
+    this.href = CHECKOUT_URL;
+  });
+</script>
+</body>
+</html>

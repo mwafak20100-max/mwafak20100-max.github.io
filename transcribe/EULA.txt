@@ -1,0 +1,75 @@
+TRANSCRIBE - END USER LICENCE AGREEMENT
+Version 1.0, December 2026
+
+This agreement is between you (the person who installs or uses the program) and the
+publisher of Transcribe ("we", "us"). By installing or using Transcribe you accept it.
+If you do not accept it, do not install the program.
+
+1. WHAT YOU ARE LICENSED TO DO
+   We grant you a non-exclusive, non-transferable licence to install and use Transcribe
+   on one computer that you own or control, for personal or business purposes,
+   including commercial work.
+
+2. TRIAL
+   The program works without a licence for the first ten minutes of processed audio.
+   After that it asks for a licence key. The trial is meant for evaluation, not for
+   continued use.
+
+3. LICENCE KEY
+   A licence key is issued to you by email after purchase. Keep it private. One key
+   activates one computer. If you replace the computer, contact us and we will move
+   the licence.
+
+4. WHAT YOU MAY NOT DO
+   - Copy, sell, rent, sublicense or redistribute the program or a licence key.
+   - Remove or alter any copyright or licence notice in the program or its files.
+   - Reverse engineer, decompile or disassemble the program, except where the law
+     expressly allows it despite this restriction.
+   - Use the program to break the law, including processing recordings you have no
+     right to process.
+
+5. UPDATES
+   Updates released within one year of your purchase are free. After that year you may
+   keep using the version you have; newer versions may require a new purchase.
+
+6. REFUNDS
+   You can ask for a refund within 14 days of the purchase date, for any reason. Email us
+   from the address you used for the order, or reply to the invoice email, and we will
+   refund the amount you paid.
+
+7. THIRD-PARTY COMPONENTS
+   Transcribe uses the following components, each under its own licence. Their notices
+   are included in the program folder:
+   - whisper.cpp, MIT licence.
+   - OpenAI Whisper model weights, MIT licence.
+   - ffmpeg, GNU Lesser General Public License, built without GPL components. The
+     ffmpeg source and licence text are available from the ffmpeg project; we provide
+     the build information on request.
+   - Tesseract is not included in this version.
+   The program itself, including its interface and licensing code, remains ours.
+
+8. NO WARRANTY
+   The program is provided "as is". We do not promise that it will be error free or that
+   its output will be accurate. Speech recognition makes mistakes, and you are
+   responsible for checking any text before you rely on it.
+
+9. LIMIT OF LIABILITY
+   To the extent the law allows, our total liability for any claim about the program is
+   limited to the amount you paid for it. We are not liable for indirect or
+   consequential losses, including lost recordings, lost work or lost income.
+
+10. TERMINATION
+   This licence ends if you break these terms. On termination you must stop using the
+   program and remove it from your computer.
+
+11. CONTACT
+   Questions about this licence, refunds or licence transfers: mwafak20100@gmail.com
+
+------------------------------------------------------------
+
+ملخص عربي (النص الإنجليزي هو المرجع):
+الترخيص لجهاز واحد، للاستخدام الشخصي أو التجاري. التجربة عشرة دقايق صوت، وبعدها
+مفتاح ترخيص. ممنوع إعادة البيع أو التوزيع أو فك البرنامج. التحديثات مجانية لمدة سنة
+من الشراء. ولو مش عاجبك، تقدر تطلب استرجاع خلال ١٤ يوم من تاريخ الشراء من غير أسئلة،
+بالإيميل اللي اشتريت بيه أو بالرد على إيميل الفاتورة.
+البرنامج بيقدم "زي ما هو" ومفيش ضمان على دقة النص، والمسؤولية محدودة بالمبلغ المدفوع.
