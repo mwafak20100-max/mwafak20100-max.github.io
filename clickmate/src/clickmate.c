@@ -14,7 +14,7 @@
 #include <stdint.h>
 
 #define APP_NAME L"ClickMate"
-#define APP_VER  L"2.0"
+#define APP_VER  L"2.1"
 #define MAX_POINTS 40
 
 /* ---------- ids ---------- */
@@ -104,7 +104,7 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"Could not write the profile file next to the program. Put ClickMate in a folder you can write to.", L"مش قادر أكتب ملف الإعدادات جنب البرنامج. حط ClickMate في فولدر تقدر تكتب فيه."},
   {L"Profile name", L"اسم ملف الإعدادات"},
   {L"Delete this profile?", L"تحذف ملف الإعدادات ده؟"},
-  {L"ClickMate 2.0", L"ClickMate 2.0"},
+  {L"ClickMate 2.1", L"ClickMate 2.1"},
   {L"Ready.", L"جاهز."},
   {L"Share", L"شارك"},
   {L"Link copied to the clipboard:\n%s\n\nSend it to anyone who needs a portable auto clicker.", L"اللينك اتنسخ:\n%s\n\nابعته لأي حد محتاج أوتو كليكر محمول."},
@@ -529,6 +529,7 @@ static void ApplyLang(void) {
   SetWindowTextW(hHot, T(S_HOT_HINT));
   SetWindowTextW(hProBtn, T(S_PRO_OPEN));
   ActLang();
+  if (hPro) ProLang();
   SetWindowTextW(hSave, T(S_SAVE));
   SetWindowTextW(hDelProf, T(S_DELPROF));
   SetWindowTextW(hStart, (g_running ? T(S_STOP) : T(S_START)));
@@ -1292,6 +1293,7 @@ static void CreateProWindow(void) {
   };
   for (int i = 0; i < (int)(sizeof(P) / sizeof(P[0])); i++)
     if (P[i].h) SetWindowPos(P[i].h, NULL, P[i].x, P[i].y, P[i].w, P[i].hh, SWP_NOZORDER | SWP_NOACTIVATE);
+  ProLang();
   ProRefresh();
 }
 
