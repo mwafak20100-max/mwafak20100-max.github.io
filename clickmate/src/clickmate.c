@@ -10,6 +10,7 @@
 #include <wchar.h>
 #include <time.h>
 #include <stdarg.h>
+#include <string.h>
 
 #define APP_NAME L"ClickMate"
 #define APP_VER  L"2.0"
@@ -28,6 +29,7 @@ enum {
   ID_INF_LBL, ID_CLICKS_LBL, ID_CD_LBL, ID_SEC_LBL, ID_X_LBL, ID_Y_LBL, ID_WAIT_LBL,
   ID_USEPTS_LBL,
   ID_BTN_PRO, ID_PRO_PICK, ID_PRO_FIND, ID_PRO_TOL, ID_PRO_TOL_LBL, ID_PRO_STATUS,
+  ID_ACT_KEY = 410, ID_ACT_GO, ID_ACT_STATUS,
   ID_PRO_TEXT, ID_PRO_SPEED, ID_PRO_SPEED_LBL, ID_PRO_TYPE, ID_PRO_TYPED,
   ID_PRO_REC, ID_PRO_PLAY, ID_PRO_CLR, ID_PRO_EVENTS, ID_PRO_HINT,
   ID_HK_TOGGLE = 900, ID_HK_PANIC, ID_HK_CAPTURE
@@ -47,6 +49,7 @@ enum {
   S_IMAGE_MISS, S_TYPE_LABEL, S_TYPE_SPEED, S_TYPE_BTN, S_TYPED_N, S_REC, S_REC_ON, S_PLAY,
   S_MACRO_CLEAR, S_EVENTS_N, S_MACRO_HINT, S_PRO_TITLE, S_IMG_LBL,
   S_G_IMG, S_G_MACRO,
+  S_ACT_TITLE, S_ACT_BODY, S_ACT_BTN, S_ACT_HINT, S_ACT_BAD, S_ACT_ON, S_ACT_ON2, S_ACT_SAVEFAIL,
   S_COUNT
 };
 
@@ -125,7 +128,16 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"ClickMate Pro tools", L"أدوات ClickMate الاحترافية"},
   {L"image:", L"الصورة:"},
   {L"Click on an image", L"كليك على صورة"},
-  {L"Macro", L"تسجيل وإعادة"}
+  {L"Macro", L"تسجيل وإعادة"},
+  {L"ClickMate Pro", L"ClickMate Pro"},
+  {L"Three extras, all inside this same app:\n\n• Click on a picture: pick it once, then ClickMate finds it on the screen and clicks it.\n• Type text: writes whatever you paste into any program.\n• Macro: records your mouse and keys, then plays them back with the same timing.\n\n$4.99 once, yours for life. Launch price $3.49.",
+   L"تلات إضافات، كلها جوه نفس البرنامج:\n\n• كليك على صورة: اختارها مرة، وClickMate يدوّر عليها على الشاشة ويضغطها.\n• كتابة نص: بيكتب أي نص تلزقه في أي برنامج.\n• ماكرو: بيسجل الماوس والكيبورد وبيشغلهم تاني بنفس التوقيت.\n\n٤.٩٩ دولار مرة واحدة، ليك على طول. سعر الإطلاق ٣.٤٩."},
+  {L"I have a key", L"عندي مفتاح"},
+  {L"Paste your key in the box above, then press the button.", L"الزق المفتاح في الخانة اللي فوق، وبعدين دوس الزرار."},
+  {L"That key does not work. Copy the whole key and try again.", L"المفتاح ده مش شغال. انسخ المفتاح كله وجرب تاني."},
+  {L"Pro is on. Thank you, %ls.", L"نسخة Pro مفعّلة. شكرًا %ls."},
+  {L"Pro is on.", L"نسخة Pro مفعّلة."},
+  {L"Could not save the key. Run ClickMate from a folder you can write to.", L"مقدرتش أحفظ المفتاح. شغّل ClickMate من فولدر تقدر تكتب فيه."}
 };
 
 static int g_lang = 0;   /* 0 = en, 1 = ar */
@@ -352,6 +364,12 @@ static void AddL(HWND h, int x, int y, int w, int hh) {
   nLI++;
 }
 
+/* place a control with one box for English and another for Arabic */
+static void AddLR(HWND h, int xL, int y, int wL, int hh, int xR, int wR) {
+  if (RTL()) AddL(h, CARDW - xR - wR, y, wR, hh);
+  else AddL(h, xL, y, wL, hh);
+}
+
 static void ApplyLayout(void) {
   for (int i = 0; i < nLI; i++) {
     int x = RTL() ? (CARDW - LI[i].x - LI[i].w) : LI[i].x;
@@ -431,6 +449,8 @@ static void SaveUI(void) {
 
 static void SetStatusText(int clicks, int state);
 
+static void ActLang(void);   /* the activation window is built further down */
+
 static void ApplyLang(void) {
   SetWindowTextW(hMain, T(S_APP_TITLE));
   SetWindowTextW(hTitle, T(S_TITLE));
@@ -463,6 +483,7 @@ static void ApplyLang(void) {
   SetStatusText(g_clicks, g_running ? 1 : 0);
   SetWindowTextW(hHot, T(S_HOT_HINT));
   SetWindowTextW(hProBtn, T(S_PRO_OPEN));
+  ActLang();
   SetWindowTextW(hSave, T(S_SAVE));
   SetWindowTextW(hDelProf, T(S_DELPROF));
   SetWindowTextW(hStart, (g_running ? T(S_STOP) : T(S_START)));
@@ -476,6 +497,212 @@ static void ApplyLang(void) {
 
 #define MAX_TMPL 96
 #define MAX_MACRO 4000
+
+/* ================= offline activation ================= */
+/* A key is an RSA-2048 signature (PKCS#1 v1.5 type 1, no digest) over
+   "ClickMatePro1|<buyer>". Only the public modulus lives here, so the app
+   checks a key with no server and no internet. */
+#define AK_BYTES 256
+#define AK_LIMBS (AK_BYTES / 4)
+
+static const unsigned char AK_N[256] = {
+  0x8C, 0xA0, 0x3A, 0xB9, 0xEB, 0x95, 0x6C, 0xE3, 0xE1, 0x2F, 0xB8, 0x42,
+  0xE4, 0x61, 0x88, 0x86, 0x4E, 0x39, 0x64, 0x0C, 0x99, 0x47, 0x77, 0x18,
+  0xA6, 0x22, 0xF7, 0x9C, 0xF3, 0x73, 0x59, 0x7A, 0xF0, 0x4A, 0xDD, 0x08,
+  0x27, 0xD2, 0x27, 0xED, 0x7E, 0xD2, 0x04, 0x40, 0x2E, 0x17, 0x21, 0x46,
+  0xFA, 0x34, 0x1F, 0xC5, 0x8D, 0xB1, 0x49, 0x67, 0x9C, 0x7F, 0x1E, 0xEC,
+  0x6E, 0x02, 0x87, 0xA0, 0x6F, 0x35, 0x04, 0x98, 0x52, 0x88, 0x7C, 0xC4,
+  0x38, 0xD5, 0xC5, 0x08, 0xD4, 0xC0, 0x3B, 0xA9, 0xEC, 0x71, 0x85, 0x0B,
+  0x65, 0x80, 0xA3, 0xD8, 0x54, 0x68, 0x14, 0x5E, 0x2C, 0x7C, 0xC8, 0x87,
+  0xC0, 0x5B, 0xB1, 0xF7, 0x57, 0xF9, 0x5B, 0x41, 0xB7, 0x18, 0xE1, 0xF5,
+  0xF5, 0x48, 0xD0, 0x12, 0x41, 0x5F, 0x8C, 0xBB, 0x47, 0x92, 0x46, 0xB6,
+  0xA5, 0x76, 0xF8, 0x2D, 0x04, 0xDC, 0xEE, 0x91, 0xE8, 0xEF, 0xE9, 0x07,
+  0xEB, 0x08, 0xE2, 0x2C, 0x78, 0xE1, 0x42, 0xFE, 0xF2, 0x09, 0xBF, 0x95,
+  0x07, 0x58, 0xB8, 0xB9, 0x54, 0x15, 0xC0, 0xAE, 0x9A, 0xD1, 0x6D, 0xCD,
+  0x47, 0x22, 0xD8, 0x89, 0xAE, 0xD1, 0x80, 0x54, 0x7A, 0xF1, 0x84, 0xE9,
+  0xA8, 0x27, 0x99, 0xFD, 0x5C, 0xF2, 0x36, 0xE7, 0xB7, 0xC4, 0xFA, 0x48,
+  0xF2, 0xC5, 0xC2, 0x64, 0x50, 0xF3, 0x91, 0x30, 0x5E, 0x8B, 0x61, 0x15,
+  0x8D, 0x23, 0xA9, 0xB8, 0xB0, 0x1D, 0xF8, 0xD4, 0x87, 0x5B, 0x86, 0x31,
+  0x32, 0x6F, 0xEA, 0x00, 0xBF, 0xE3, 0xD1, 0xE6, 0x7F, 0xAC, 0x41, 0xF0,
+  0xD2, 0x1E, 0x5E, 0xE5, 0x2D, 0x48, 0x7F, 0xC0, 0x7B, 0xE7, 0x2C, 0xCA,
+  0x9D, 0x88, 0x5B, 0x83, 0xC6, 0xCC, 0x97, 0x37, 0x5D, 0x12, 0x16, 0xEC,
+  0x94, 0x90, 0xBE, 0x2C, 0xB6, 0xB4, 0x46, 0x6C, 0x7A, 0x1F, 0x49, 0x81,
+  0xB2, 0xE2, 0x80, 0x19,
+};
+
+static const unsigned char AK_TEST_N[256] = {
+  0xA9, 0xEE, 0xC3, 0x35, 0x46, 0xDB, 0x55, 0x8E, 0xEB, 0x2A, 0x3C, 0x8A,
+  0x57, 0x00, 0x68, 0x5B, 0x2B, 0x1A, 0xFA, 0x39, 0x59, 0x49, 0xCA, 0x46,
+  0x4C, 0x11, 0xC4, 0x01, 0x13, 0xC5, 0x5B, 0x33, 0xF5, 0x6F, 0xF1, 0xB0,
+  0x49, 0x0A, 0x58, 0x5A, 0xE5, 0x9F, 0xC1, 0xB0, 0xD5, 0xDA, 0x93, 0xDC,
+  0x59, 0x5D, 0x17, 0xD3, 0xBE, 0xB2, 0x95, 0x19, 0xA9, 0x1E, 0x2A, 0xE9,
+  0x6A, 0x4C, 0xDE, 0xB4, 0xA7, 0xE2, 0x2B, 0x24, 0xF2, 0xF0, 0xBD, 0x2E,
+  0x01, 0x59, 0x84, 0xBB, 0x5F, 0x7B, 0x47, 0xF2, 0xDD, 0xD9, 0x44, 0x25,
+  0x6D, 0x27, 0xFF, 0x12, 0xEF, 0xB1, 0x57, 0xDA, 0x85, 0xB3, 0xB5, 0x0B,
+  0x2C, 0x20, 0xFD, 0x77, 0x7F, 0x72, 0x1B, 0x0C, 0x08, 0x56, 0xAB, 0xC7,
+  0x25, 0xFE, 0xDC, 0x15, 0x0E, 0x88, 0x55, 0x1C, 0xD9, 0xEC, 0x25, 0x4F,
+  0x0B, 0x99, 0xFB, 0xC6, 0x39, 0x37, 0xE4, 0xB0, 0x43, 0x9D, 0xA9, 0xE6,
+  0x79, 0x93, 0x6D, 0x3F, 0x3C, 0xE7, 0xC5, 0x9F, 0xDB, 0x71, 0x05, 0x14,
+  0x57, 0x7F, 0x1C, 0x04, 0xCE, 0xEB, 0x63, 0x40, 0xA5, 0x95, 0x08, 0xEE,
+  0x69, 0x7E, 0x2D, 0xA2, 0x46, 0x3E, 0x6D, 0x93, 0xFF, 0x2C, 0xCD, 0xDF,
+  0x84, 0x23, 0x76, 0x0C, 0x0B, 0x2A, 0x50, 0xC3, 0x42, 0xAE, 0x24, 0xCE,
+  0x58, 0x54, 0xFB, 0xCE, 0xC0, 0xA6, 0x72, 0xA4, 0x3C, 0xA9, 0x08, 0x83,
+  0xC3, 0x1C, 0xBE, 0xFA, 0x80, 0xB3, 0x04, 0xB9, 0x06, 0x5B, 0x96, 0xBB,
+  0xD9, 0xDB, 0x04, 0x8C, 0xE1, 0x44, 0xC1, 0x35, 0xB4, 0xDB, 0x25, 0xB6,
+  0x6D, 0xB2, 0x8A, 0x01, 0x92, 0xF4, 0x11, 0x09, 0x5A, 0x36, 0x88, 0x2F,
+  0x26, 0x98, 0xE4, 0xBB, 0x22, 0xFA, 0xC7, 0xD2, 0xC5, 0xFC, 0xB1, 0x8C,
+  0xD9, 0x5C, 0x45, 0x4E, 0xC8, 0x09, 0x2B, 0xD6, 0x3E, 0x21, 0x9B, 0x50,
+  0xBD, 0x8B, 0xEB, 0x73,
+};
+
+static const unsigned char AK_TEST_SIG[256] = {
+  0x44, 0x2F, 0x41, 0xFA, 0x39, 0x2F, 0x15, 0xDA, 0x3E, 0x41, 0x4F, 0x84,
+  0xF9, 0x23, 0x64, 0x7F, 0x73, 0x3C, 0x32, 0xA7, 0xC1, 0x41, 0xE6, 0xC7,
+  0x82, 0x43, 0x58, 0xDB, 0x9D, 0x4D, 0x12, 0xEA, 0x7E, 0xD0, 0x11, 0xED,
+  0xE8, 0x5C, 0x4F, 0x1C, 0x83, 0xB2, 0xCF, 0x71, 0x84, 0x8A, 0x85, 0x3C,
+  0x5C, 0xFB, 0xDE, 0x9D, 0xF5, 0x8F, 0x79, 0x9C, 0x15, 0x53, 0xE4, 0xA8,
+  0x1E, 0x80, 0x61, 0xB1, 0xC5, 0xB3, 0xC6, 0xDB, 0x7B, 0xFE, 0xB5, 0x01,
+  0x86, 0xA6, 0x91, 0xB6, 0x1C, 0xBB, 0xD0, 0xD9, 0xB7, 0x8F, 0xCC, 0x3D,
+  0x35, 0x9C, 0x81, 0x26, 0x6C, 0x4E, 0x10, 0x43, 0xC4, 0x94, 0x8B, 0x87,
+  0xDC, 0xE3, 0x84, 0xE1, 0xC3, 0xCF, 0xD4, 0xBC, 0xBF, 0x7C, 0x1F, 0x30,
+  0x03, 0x71, 0x2F, 0xC3, 0x73, 0x79, 0x0A, 0x13, 0xDD, 0xEE, 0xF6, 0xBF,
+  0xBF, 0xA3, 0xF7, 0x74, 0x67, 0x80, 0x8D, 0x48, 0x49, 0xC9, 0xC1, 0x2B,
+  0x13, 0x64, 0xCB, 0x07, 0xC6, 0xC5, 0x78, 0xC3, 0xFE, 0x46, 0xBC, 0x77,
+  0x35, 0xC3, 0x63, 0x4D, 0x61, 0x32, 0x27, 0xF3, 0xB2, 0xAA, 0x1E, 0x42,
+  0x3A, 0xB1, 0x14, 0xDA, 0x9E, 0x33, 0x2D, 0xA3, 0x21, 0x2B, 0x23, 0x3F,
+  0xB3, 0xA2, 0x37, 0x60, 0xF7, 0xC3, 0x1F, 0x54, 0xA3, 0x98, 0x0D, 0x05,
+  0x7D, 0x37, 0xF6, 0x93, 0x2B, 0xCE, 0x3C, 0x26, 0x60, 0x3A, 0x96, 0x6E,
+  0x78, 0x20, 0xB5, 0x2C, 0xB9, 0x08, 0x5B, 0xF2, 0xA9, 0x55, 0x8A, 0x87,
+  0x96, 0x0B, 0x37, 0x50, 0x15, 0xB4, 0xC4, 0xA2, 0x2C, 0x93, 0x9F, 0x61,
+  0xD8, 0x94, 0x6D, 0xE6, 0x3B, 0xE9, 0x3B, 0x65, 0x37, 0xD2, 0xAB, 0x5F,
+  0x63, 0x36, 0xCB, 0xA0, 0xA5, 0x73, 0x8C, 0x3E, 0x97, 0x60, 0x07, 0xB6,
+  0x2E, 0x9D, 0xC3, 0x53, 0xD3, 0x13, 0x1D, 0x3E, 0xA2, 0x64, 0x79, 0xB3,
+  0xB0, 0x9F, 0x41, 0x09,
+};
+
+static const wchar_t AK_TEST_KEY[] = L"8GQM3YHS5WAXMFJ19Y2FJ8V4FXSKRCN7R50YDHW28DCDQ7AD2BN7XM0HXQM5RKRWGESCYWC4HA2KRQ7VVTEZB3VSKGAN7S583T063CE5PF3DPYZYPM0RD9MHPREBQM6SPY7WRF9NKJ0JCV2E211W954BGZEE7171RF7X9F5ZFGFK00VH5Z1Q6Y8A2FEYXXNZQYHZEX37G26MGJE9R4NH6S6B0Z3CAY63ZS3BRXSNRDHMTR9J4ZSV5AGY88XB256TKRSJV8S15CHKZCX26XGFFGRZAJHSG385FMVZD4SBSRY2CR1TJSQ7G85N5JWGGPZJN5ARN1WP1CVN05DMRJH2S4WZC7C98VF67FMKPS9QTANNYRSPSEGAAWWC7TBP01XP5TEW6MYK2CEKX8K4F6SV17T114";
+
+static const unsigned char *g_akN = AK_N;   /* the self test swaps in a throwaway key */
+
+static void AkFromBytes(uint32_t *a, const unsigned char *b) {
+  for (int i = 0; i < AK_LIMBS; i++) {
+    const unsigned char *p = b + AK_BYTES - 4 * (i + 1);
+    a[i] = ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | (uint32_t)p[3];
+  }
+}
+
+static void AkToBytes(unsigned char *b, const uint32_t *a) {
+  for (int i = 0; i < AK_LIMBS; i++) {
+    unsigned char *p = b + AK_BYTES - 4 * (i + 1);
+    p[0] = (unsigned char)(a[i] >> 24); p[1] = (unsigned char)(a[i] >> 16);
+    p[2] = (unsigned char)(a[i] >> 8);  p[3] = (unsigned char)a[i];
+  }
+}
+
+static int AkCmp(const uint32_t *a, const uint32_t *b) {
+  for (int i = AK_LIMBS - 1; i >= 0; i--) if (a[i] != b[i]) return a[i] < b[i] ? -1 : 1;
+  return 0;
+}
+
+static void AkMul(uint32_t *p, const uint32_t *a, const uint32_t *b) {
+  memset(p, 0, sizeof(uint32_t) * AK_LIMBS * 2);
+  for (int i = 0; i < AK_LIMBS; i++) {
+    uint64_t carry = 0;
+    for (int j = 0; j < AK_LIMBS; j++) {
+      uint64_t cur = (uint64_t)a[i] * b[j] + p[i + j] + carry;
+      p[i + j] = (uint32_t)cur;
+      carry = cur >> 32;
+    }
+    p[i + AK_LIMBS] = (uint32_t)carry;
+  }
+}
+
+/* z (2*AK_LIMBS limbs) mod n, by long division one bit at a time */
+static void AkMod(const uint32_t *z, const uint32_t *n, uint32_t *out) {
+  uint32_t r[AK_LIMBS + 1];
+  memset(r, 0, sizeof(r));
+  for (int bit = AK_LIMBS * 64 - 1; bit >= 0; bit--) {
+    uint32_t carry = (z[bit >> 5] >> (bit & 31)) & 1u;
+    for (int i = 0; i < AK_LIMBS + 1; i++) {
+      uint32_t nc = r[i] >> 31;
+      r[i] = (r[i] << 1) | carry;
+      carry = nc;
+    }
+    if (r[AK_LIMBS] || AkCmp(r, n) >= 0) {
+      uint64_t borrow = 0;
+      for (int i = 0; i < AK_LIMBS; i++) {
+        uint64_t cur = (uint64_t)r[i] - n[i] - borrow;
+        r[i] = (uint32_t)cur;
+        borrow = (cur >> 63) & 1;
+      }
+      r[AK_LIMBS] = (uint32_t)((uint64_t)r[AK_LIMBS] - borrow);
+    }
+  }
+  memcpy(out, r, sizeof(uint32_t) * AK_LIMBS);
+}
+
+/* out = base^65537 mod n */
+static void AkModexp(uint32_t *out, const uint32_t *base, const uint32_t *n) {
+  uint32_t r[AK_LIMBS], b[AK_LIMBS], p[AK_LIMBS * 2];
+  memset(r, 0, sizeof(r)); r[0] = 1;
+  memcpy(b, base, sizeof(b));
+  for (int i = 16; i >= 0; i--) {
+    AkMul(p, r, r); AkMod(p, n, r);
+    if (i == 16 || i == 0) { AkMul(p, r, b); AkMod(p, n, r); }
+  }
+  memcpy(out, r, sizeof(r));
+}
+
+static int AkVerifySig(const unsigned char *sig, wchar_t *buyer, int bn) {
+  uint32_t n[AK_LIMBS], s[AK_LIMBS], m[AK_LIMBS];
+  unsigned char block[AK_BYTES];
+  AkFromBytes(n, g_akN);
+  AkFromBytes(s, sig);
+  if (AkCmp(s, n) >= 0) return 0;
+  AkModexp(m, s, n);
+  AkToBytes(block, m);
+  if (block[0] != 0x00 || block[1] != 0x01) return 0;
+  int i = 2;
+  while (i < AK_BYTES && block[i] == 0xFF) i++;
+  if (i - 2 < 8 || i >= AK_BYTES || block[i] != 0x00) return 0;
+  i++;
+  static const char prefix[] = "ClickMatePro1|";
+  int plen = (int)sizeof(prefix) - 1;
+  if (i + plen > AK_BYTES) return 0;
+  if (memcmp(block + i, prefix, (size_t)plen) != 0) return 0;
+  int j = 0;
+  for (int k = i + plen; k < AK_BYTES && block[k] && j < bn - 1; k++) buyer[j++] = (wchar_t)block[k];
+  buyer[j] = 0;
+  return 1;
+}
+
+static int AkB32Val(wchar_t c) {
+  static const wchar_t *A = L"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  if (c >= L'a' && c <= L'z') c -= 32;
+  if (c == L'O') c = L'0';
+  if (c == L'I' || c == L'L') c = L'1';
+  const wchar_t *q = wcschr(A, c);
+  return q ? (int)(q - A) : -1;
+}
+
+static int AkDecode(const wchar_t *s, unsigned char *out, int max) {
+  int bits = 0, n = 0;
+  uint32_t acc = 0;
+  for (const wchar_t *p = s; *p; p++) {
+    if (*p == L'-' || *p == L' ' || *p == L'\t' || *p == L'\r' || *p == L'\n') continue;
+    int v = AkB32Val(*p);
+    if (v < 0) return -1;
+    acc = (acc << 5) | (uint32_t)v;
+    bits += 5;
+    if (bits >= 8) {
+      bits -= 8;
+      if (n >= max) return -1;
+      out[n++] = (unsigned char)((acc >> bits) & 0xFF);
+    }
+  }
+  return n;
+}
+
 
 typedef struct { int w, h; DWORD px[MAX_TMPL * MAX_TMPL]; } Tmpl;
 static Tmpl g_tmpl;
@@ -769,10 +996,15 @@ static void CreateUI(void) {
   AddL(l6, 32, 200, 190, 20);   AddL(hCount, 230, 196, 52, 24); AddL(l7, 290, 200, 34, 20);
 
   AddL(g2, 16, 232, 528, 250);
-  AddL(lx, 32, 258, 14, 20);    AddL(hX, 48, 254, 52, 24);
-  AddL(ly, 108, 258, 14, 20);   AddL(hY, 124, 254, 52, 24);
-  AddL(lw, 184, 258, 82, 20);   AddL(hWait, 268, 254, 56, 24);
-  AddL(l8, 330, 258, 26, 20);   AddL(hAdd, 360, 253, 170, 26);
+  /* Arabic labels are wider, so the Arabic row is laid out on its own coordinates */
+  AddLR(lx, 32, 258, 14, 20, 502, 16);
+  AddLR(hX, 48, 254, 52, 24, 446, 52);
+  AddLR(ly, 108, 258, 14, 20, 426, 16);
+  AddLR(hY, 124, 254, 52, 24, 370, 52);
+  AddLR(lw, 184, 258, 82, 20, 280, 86);
+  AddLR(hWait, 268, 254, 56, 24, 220, 56);
+  AddLR(l8, 330, 258, 26, 20, 180, 36);
+  AddLR(hAdd, 360, 253, 170, 26, 16, 160);
   AddL(hList, 32, 288, 498, 112);
   AddL(hUsePts, 32, 404, 460, 22);
   AddL(hUpd, 32, 428, 124, 26); AddL(hDel, 164, 428, 90, 26); AddL(hClear, 262, 428, 100, 26);
@@ -1045,6 +1277,154 @@ static void IniLoad(void) {
   fclose(f);
 }
 
+static wchar_t g_proKey[512];
+static wchar_t g_proBuyer[64];
+static int g_proOn = 0;
+
+static int ProCheckKey(const wchar_t *key, wchar_t *buyer, int bn) {
+  unsigned char sig[AK_BYTES];
+  buyer[0] = 0;
+  if (AkDecode(key, sig, AK_BYTES) != AK_BYTES) return 0;
+  return AkVerifySig(sig, buyer, bn);
+}
+
+static void ProLoad(void) {
+  g_proOn = 0; g_proKey[0] = 0; g_proBuyer[0] = 0;
+  IniLoad();
+  int in = 0;
+  for (int i = 0; i < iniCount; i++) {
+    wchar_t *l = iniLines[i];
+    if (l[0] == L'[') { in = !_wcsicmp(l, L"[pro]"); continue; }
+    if (in && !wcsncmp(l, L"key=", 4)) {
+      wcsncpy(g_proKey, l + 4, 511);
+      g_proKey[511] = 0;
+    }
+  }
+  IniFree();
+  if (g_proKey[0] && ProCheckKey(g_proKey, g_proBuyer, 64)) g_proOn = 1;
+}
+
+/* store the key in the same ini the profiles live in, keeping everything else */
+static int ProKeySave(const wchar_t *key) {
+  IniLoad();
+  wchar_t path[MAX_PATH], tmp[MAX_PATH];
+  ProfilePath(path, MAX_PATH);
+  _snwprintf(tmp, MAX_PATH, L"%s.tmp", path);
+  FILE *out = _wfopen(tmp, L"wt");
+  if (!out) { IniFree(); return 0; }
+  int skipping = 0;
+  for (int i = 0; i < iniCount; i++) {
+    wchar_t *l = iniLines[i];
+    if (l[0] == L'[') {
+      skipping = !_wcsicmp(l, L"[pro]");
+      if (skipping) continue;
+    } else if (skipping) continue;
+    fwprintf(out, L"%ls\n", l);
+  }
+  fwprintf(out, L"[pro]\nkey=%ls\n", key);
+  fclose(out);
+  IniFree();
+  _wremove(path);
+  return _wrename(tmp, path) == 0;
+}
+
+/* ---------- activation window ---------- */
+static HWND hAct, hActBody, hActKey, hActGo, hActStatus;
+#define ACTW 520
+
+static void ActLang(void) {
+  if (!hAct) return;
+  SetWindowTextW(hAct, T(S_ACT_TITLE));
+  SetWindowTextW(hActBody, T(S_ACT_BODY));
+  SetWindowTextW(hActGo, T(S_ACT_BTN));
+  if (g_proOn) {
+    wchar_t b[160];
+    if (g_proBuyer[0]) _snwprintf(b, 159, T(S_ACT_ON), g_proBuyer);
+    else _snwprintf(b, 159, L"%ls", T(S_ACT_ON2));
+    SetWindowTextW(hActStatus, b);
+  } else if (!GetWindowTextLengthW(hActStatus)) {
+    SetWindowTextW(hActStatus, T(S_ACT_HINT));
+  }
+}
+
+static void OpenProTools(void) {
+  CreateProWindow();
+  if (hPro) { ProLang(); ShowWindow(hPro, SW_SHOW); SetForegroundWindow(hPro); }
+}
+
+static LRESULT CALLBACK ActProc(HWND h, UINT m, WPARAM w, LPARAM l) {
+  switch (m) {
+  case WM_COMMAND:
+    if (LOWORD(w) == ID_ACT_GO) {
+      wchar_t key[600] = L"";
+      GetWindowTextW(hActKey, key, 599);
+      wchar_t buyer[64] = L"";
+      if (ProCheckKey(key, buyer, 64)) {
+        if (!ProKeySave(key)) { SetWindowTextW(hActStatus, T(S_ACT_SAVEFAIL)); return 0; }
+        ProLoad();
+        wchar_t b[160];
+        if (g_proBuyer[0]) _snwprintf(b, 159, T(S_ACT_ON), g_proBuyer);
+        else _snwprintf(b, 159, L"%ls", T(S_ACT_ON2));
+        SetWindowTextW(hActStatus, b);
+        DestroyWindow(h);
+        OpenProTools();
+      } else {
+        SetWindowTextW(hActStatus, T(S_ACT_BAD));
+      }
+      return 0;
+    }
+    return 0;
+  case WM_CLOSE:
+    DestroyWindow(h);
+    return 0;
+  case WM_DESTROY:
+    hAct = NULL;
+    return 0;
+  }
+  return DefWindowProcW(h, m, w, l);
+}
+
+static void CreateActWindow(void) {
+  if (hAct) { ShowWindow(hAct, SW_SHOW); SetForegroundWindow(hAct); return; }
+  WNDCLASSW wc; ZeroMemory(&wc, sizeof(wc));
+  wc.lpfnWndProc = ActProc; wc.hInstance = GetModuleHandleW(NULL);
+  wc.lpszClassName = L"ClickMateAct";
+  wc.hCursor = LoadCursorW(NULL, IDC_ARROW);
+  wc.hIcon = LoadIconW(GetModuleHandleW(NULL), MAKEINTRESOURCEW(1));
+  wc.hbrBackground = bBg;
+  RegisterClassW(&wc);
+  RECT rc = {0, 0, ACTW, 320};
+  AdjustWindowRect(&rc, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU, FALSE);
+  hAct = CreateWindowExW(0, L"ClickMateAct", T(S_ACT_TITLE),
+                         WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU,
+                         CW_USEDEFAULT, CW_USEDEFAULT, rc.right - rc.left, rc.bottom - rc.top,
+                         NULL, NULL, wc.hInstance, NULL);
+  if (!hAct) return;
+  hActBody = MkP(hAct, L"Static", SS_LEFT, 0, T(S_ACT_BODY), fNorm);
+  hActKey = MkP(hAct, L"EDIT", ES_LEFT | ES_AUTOHSCROLL | WS_BORDER | WS_TABSTOP, ID_ACT_KEY, L"", fNorm);
+  hActGo = MkP(hAct, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_ACT_GO, T(S_ACT_BTN), fNorm);
+  hActStatus = MkP(hAct, L"Static", SS_LEFT, ID_ACT_STATUS, L"", fSmall);
+  struct { HWND h; int x, y, w, hh; } A[] = {
+    {hActBody, 20, 12, 480, 150},
+    {hActKey, 20, 172, 480, 26},
+    {hActGo, 20, 210, 170, 32},
+    {hActStatus, 20, 254, 480, 52}
+  };
+  for (int i = 0; i < (int)(sizeof(A) / sizeof(A[0])); i++) {
+    int x = RTL() ? (ACTW - A[i].x - A[i].w) : A[i].x;
+    SetWindowPos(A[i].h, NULL, x, A[i].y, A[i].w, A[i].hh, SWP_NOZORDER | SWP_NOACTIVATE);
+    wchar_t cls[16]; GetClassNameW(A[i].h, cls, 16);
+    if (!_wcsicmp(cls, L"Static")) {
+      LONG st = GetWindowLongW(A[i].h, GWL_STYLE);
+      st &= ~(SS_LEFT | SS_RIGHT); st |= RTL() ? SS_RIGHT : SS_LEFT;
+      SetWindowLongW(A[i].h, GWL_STYLE, st);
+    }
+  }
+  ActLang();
+  ShowWindow(hAct, SW_SHOW);
+  SetForegroundWindow(hAct);
+}
+
 static int IsProfileHeader(const wchar_t *l, const wchar_t *name) {
   wchar_t tag[80]; _snwprintf(tag, 79, L"[profile:%s]", name);
   return _wcsicmp(l, tag) == 0;
@@ -1268,8 +1648,7 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
       if (g_running) StopEngine(); else { SaveUI(); StartEngine(); }
       return 0;
     case ID_BTN_PRO:
-      CreateProWindow();
-      if (hPro) { ProLang(); ShowWindow(hPro, SW_SHOW); SetForegroundWindow(hPro); }
+      if (g_proOn) OpenProTools(); else CreateActWindow();
       return 0;
     case ID_COMBO:
       if (code == CBN_SELCHANGE) {
@@ -1814,17 +2193,82 @@ static int RunSelfTest(const wchar_t *logpath) {
     g_macN = 0;
   }
 
-  /* --- test 8: the Pro button sits on the window, clear of the other controls, and opens the Pro tools window --- */
+  /* --- test 8: the Pro button sits on the window and nothing covers it --- */
   {
     int vis = IsWindowVisible(hProBtn) && IsWindowEnabled(hProBtn);
     g_btnSelf = hProBtn; g_btnOverlap = 0;
     EnumChildWindows(hMain, OverlapProc, 0);
+    Log("%s pro button: on the window=%d covered by %d controls",
+        (vis && g_btnOverlap == 0) ? "PASS" : "FAIL", vis, g_btnOverlap);
+    if (!(vis && g_btnOverlap == 0)) failures++;
+  }
+
+  /* --- test 9: a key is checked offline, refused when wrong, and remembered --- */
+  {
+    wchar_t buyer[64] = L"";
+    int junk = ProCheckKey(L"NOT-A-KEY", buyer, 64);
+    int half = ProCheckKey(L"ABCD-EFGH-JKMN", buyer, 64);
+    const unsigned char *keepN = g_akN;
+    g_akN = AK_TEST_N;
+    wchar_t buyer2[64] = L"";
+    int good = ProCheckKey(AK_TEST_KEY, buyer2, 64);
+    wchar_t broken[512];
+    wcsncpy(broken, AK_TEST_KEY, 511); broken[511] = 0;
+    broken[100] = (broken[100] == L'0') ? L'1' : L'0';
+    wchar_t buyer3[64] = L"";
+    int tampered = ProCheckKey(broken, buyer3, 64);
+    int saved = ProKeySave(AK_TEST_KEY);
+    ProLoad();
+    int on = g_proOn;
+    wchar_t b2[64]; wcsncpy(b2, g_proBuyer, 63); b2[63] = 0;
+    ProKeySave(L"");
+    ProLoad();
+    int off = !g_proOn;
+    g_akN = keepN;
+    int ok9 = !junk && !half && good && !tampered && saved && on && off && !wcscmp(b2, L"selftest");
+    Log("%s activation: junk key refused=%d, half key refused=%d, good key accepted=%d (buyer %ls), changed key refused=%d, saved and read back=%d, off again=%d",
+        ok9 ? "PASS" : "FAIL", !junk, !half, good, b2, !tampered, saved && on, off);
+    if (!ok9) failures++;
+  }
+
+  /* --- test 10: with no key the Pro button opens the activation window and a wrong key changes nothing --- */
+  {
+    if (hPro) { DestroyWindow(hPro); hPro = NULL; }
+    if (hAct) { DestroyWindow(hAct); hAct = NULL; }
     SendMessageW(hProBtn, BM_CLICK, 0, 0);
     Pump(400);
+    int opened = hAct != NULL;
+    int proShut = hPro == NULL;
+    int refused = 0;
+    if (opened) {
+      SetWindowTextW(hActKey, L"WRONG-KEY-123");
+      SendMessageW(hActGo, BM_CLICK, 0, 0);
+      Pump(300);
+      refused = !g_proOn && hPro == NULL;
+    }
+    wchar_t path[MAX_PATH];
+    _snwprintf(path, MAX_PATH - 1, L"%s-act.bmp", logpath);
+    int shot = opened ? SaveHwndBmp(hAct, path) : 0;
+    Log("%s activation window: opens from the button=%d, pro tools stays shut=%d, wrong key changes nothing=%d, screenshot=%d",
+        (opened && proShut && refused) ? "PASS" : "FAIL", opened, proShut, refused, shot);
+    if (!(opened && proShut && refused)) failures++;
+  }
+
+  /* --- test 11: a real key turns Pro on and opens the Pro tools window --- */
+  {
+    const unsigned char *keepN = g_akN;
+    g_akN = AK_TEST_N;
+    if (hAct) {
+      SetWindowTextW(hActKey, AK_TEST_KEY);
+      SendMessageW(hActGo, BM_CLICK, 0, 0);
+      Pump(500);
+    }
+    int on = g_proOn;
     int opened = hPro != NULL;
-    Log("%s pro button: on the window=%d covered by %d controls, opens the pro window=%d",
-        (vis && g_btnOverlap == 0 && opened) ? "PASS" : "FAIL", vis, g_btnOverlap, opened);
-    if (!(vis && g_btnOverlap == 0 && opened)) failures++;
+    Log("%s activation with a key: pro on=%d, pro tools opened=%d, buyer read as %ls",
+        (on && opened) ? "PASS" : "FAIL", on, opened, g_proBuyer);
+    if (!(on && opened)) failures++;
+    g_akN = keepN;   /* the shipped key is the real one; the test key only proved the path */
   }
 
   /* --- screenshots of the real window --- */
@@ -1853,6 +2297,10 @@ static int RunSelfTest(const wchar_t *logpath) {
     Log("%s pro tools window screenshot (%d)", s3 ? "PASS" : "WARN", s3);
     ShowWindow(hPro, SW_HIDE);
   }
+
+  /* leave the machine unactivated: the test key is not the shipped one */
+  ProKeySave(L"");
+  ProLoad();
 
   Log("RESULT: %s (%d failures)", failures == 0 ? "ALL PASS" : "FAILURES", failures);
   if (pi.hProcess) { TerminateProcess(pi.hProcess, 0); CloseHandle(pi.hProcess); }
@@ -1922,6 +2370,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE hp, LPWSTR cmdline, int show) {
   if (!hMain) return 1;
 
   CreateUI();
+  ProLoad();
   wchar_t last[64]; ReadLastProfile(last, 64);
   ListProfiles();
   if (last[0]) { ReadProfile(last); LoadUI(); SetWindowTextW(hCombo, last); }
