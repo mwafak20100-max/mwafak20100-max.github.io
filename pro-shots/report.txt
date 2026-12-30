@@ -5,8 +5,8 @@ PASS repeat count: engine reports 12 clicks of 12
 PASS target window received 12 real clicks
 point hit counts: 4 / 4 / 4 (expected 32,29 152,119 272,209 in the target window)
 PASS the three points were clicked in the saved order
-sequence of 12 clicks took 953 ms
-PASS F7 panic stop: 11 clicks before, 11 after 400 ms, 11 after 900 ms (running=0)
+sequence of 12 clicks took 906 ms
+PASS F7 panic stop: 10 clicks before, 11 after 400 ms, 11 after 900 ms (running=0)
 PASS countdown: 0 clicks in the first 1.5 s of a 2 s countdown, 3 in total
 PASS profile writer result
 PROFILE PROBE: checking disk before loading in a fresh process
@@ -32,7 +32,10 @@ INFO screen grab on this desktop: captured=1 found=1 at 388,311
 PASS image clicker: captured=1 found=1 at 320,220 off target=0 clicked=1 block hit=1 (want 320,220)
 PASS auto typer: sent 16 of 16 characters, pad edit holds "ClickMate OK 1.2"
 PASS macro: recorded 4 events, played 4, pad got 2 clicks (first=1 second=1)
-PASS pro button: on the window=1 covered by 0 controls, opens the pro window=1
+PASS pro button: on the window=1 covered by 0 controls
+PASS activation: junk key refused=1, half key refused=1, good key accepted=1 (buyer selftest), changed key refused=1, saved and read back=1, off again=1
+PASS activation window: opens from the button=1, pro tools stays shut=1, wrong key changes nothing=1, screenshot=1
+PASS activation with a key: pro on=1, pro tools opened=1, buyer read as selftest
 PASS screenshots written (en=1 ar=1)
 PASS pro tools window screenshot (1)
 RESULT: ALL PASS (0 failures)
