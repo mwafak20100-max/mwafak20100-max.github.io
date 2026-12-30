@@ -1261,6 +1261,7 @@ static wchar_t g_proKey[512];
 static wchar_t g_proBuyer[64];
 static int g_proOn = 0;
 
+#ifndef PRO_FULL
 static int ProCheckKey(const wchar_t *key, wchar_t *buyer, int bn) {
   unsigned char sig[AK_SIG_BYTES];
   wchar_t serial[AK_SERIAL_LEN + 1];
@@ -1271,6 +1272,7 @@ static int ProCheckKey(const wchar_t *key, wchar_t *buyer, int bn) {
   buyer[bn - 1] = 0;
   return 1;
 }
+#endif
 
 static void ProLoad(void) {
   g_proOn = 0; g_proKey[0] = 0; g_proBuyer[0] = 0;
