@@ -54,6 +54,7 @@ static const WCHAR *STR[S_COUNT][2] = {
  /*S_ENTERKEY*/   { L"License key", L"مفتاح الترخيص" },
  /*S_NOMODEL*/    { L"Model file missing in the models folder.", L"ملف الموديل غير موجود في مجلد models." },
  /*S_NOENGINE*/   { L"The engine folder is missing (ffmpeg / whisper-cli).", L"مجلد engine ناقص (ffmpeg / whisper-cli)." },
+ /*S_TITLE_SHORT*/{ L"Transcribe", L"ترانسكرايب" },
 };
 
 const WCHAR *T(int id){ return STR[id][g_uiLang]; }
@@ -77,10 +78,7 @@ void UpdateTrialLabel(void)
 
 void ApplyLanguage(void)
 {
-    LONG_PTR ex = GetWindowLongPtrW(g_hwnd, GWL_EXSTYLE);
-    if (g_uiLang) ex |= WS_EX_LAYOUTRTL; else ex &= ~WS_EX_LAYOUTRTL;
-    SetWindowLongPtrW(g_hwnd, GWL_EXSTYLE, ex);
-    SetWindowTextW(g_hwnd, T(S_TITLE));
+    SetWindowTextW(g_hwnd, T(S_TITLE_SHORT));
     SetWindowTextW(g_btnAdd, T(S_ADD));
     SetWindowTextW(g_btnRem, T(S_REMOVE));
     SetWindowTextW(g_btnClear, T(S_CLEAR));
@@ -96,7 +94,23 @@ void ApplyLanguage(void)
     SetWindowTextW(g_chkTxt, L"TXT");
     SetWindowTextW(g_chkSrt, L"SRT");
     SetWindowTextW(g_chkVtt, L"VTT");
-    /* combos */
+    /* text direction and alignment follow the UI language, without mirroring the
+       whole window (that was what produced the stray scrollbar and clipped text) */
+    HWND labels[] = { g_lblHint, g_lblLang, g_lblModel, g_lblFmt, g_lblOut, g_status, g_lblTrial,
+                      g_chkTxt, g_chkSrt, g_chkVtt, g_btnAdd, g_btnRem, g_btnClear, g_btnStart,
+                      g_btnAct, g_btnBrowse, g_cbLang, g_cbModel, g_edOut };
+    for (int i = 0; i < (int)(sizeof(labels)/sizeof(labels[0])); i++){
+        LONG_PTR ex = GetWindowLongPtrW(labels[i], GWL_EXSTYLE);
+        if (g_uiLang) ex |= WS_EX_RTLREADING; else ex &= ~WS_EX_RTLREADING;
+        SetWindowLongPtrW(labels[i], GWL_EXSTYLE, ex);
+        WCHAR cls[64]; GetClassNameW(labels[i], cls, 64);
+        if (lstrcmpiW(cls, L"Static") == 0){
+            LONG_PTR st = GetWindowLongPtrW(labels[i], GWL_STYLE);
+            if (g_uiLang) st |= SS_RIGHT; else st &= ~SS_RIGHT;
+            SetWindowLongPtrW(labels[i], GWL_STYLE, st);
+        }
+        InvalidateRect(labels[i], NULL, TRUE);
+    }
     SendMessageW(g_cbLang, CB_RESETCONTENT, 0, 0);
     SendMessageW(g_cbLang, CB_ADDSTRING, 0, (LPARAM)T(S_LANGAUTO));
     SendMessageW(g_cbLang, CB_ADDSTRING, 0, (LPARAM)T(S_LANGEN));
@@ -107,13 +121,13 @@ void ApplyLanguage(void)
     SendMessageW(g_cbModel, CB_ADDSTRING, 0, (LPARAM)T(S_MODEL_BASE));
     SendMessageW(g_cbModel, CB_ADDSTRING, 0, (LPARAM)T(S_MODEL_SMALL));
     SendMessageW(g_cbModel, CB_SETCURSEL, g.model, 0);
-    /* list columns */
-    LVCOLUMNW c; memset(&c, 0, sizeof(c)); c.mask = LVCF_TEXT | LVCF_WIDTH | LVCF_SUBITEM;
-    c.iSubItem = 0; c.cx = 420; c.pszText = (LPWSTR)T(S_COLFILE);   SendMessageW(g_list, LVM_SETCOLUMNW, 0, (LPARAM)&c);
-    c.iSubItem = 1; c.cx = 90;  c.pszText = (LPWSTR)T(S_COLDUR);   SendMessageW(g_list, LVM_SETCOLUMNW, 1, (LPARAM)&c);
-    c.iSubItem = 2; c.cx = 130; c.pszText = (LPWSTR)T(S_COLSTAT);  SendMessageW(g_list, LVM_SETCOLUMNW, 2, (LPARAM)&c);
-    c.iSubItem = 3; c.cx = 90;  c.pszText = (LPWSTR)T(S_COLPROG);  SendMessageW(g_list, LVM_SETCOLUMNW, 3, (LPARAM)&c);
+    LVCOLUMNW c; memset(&c, 0, sizeof(c)); c.mask = LVCF_TEXT | LVCF_SUBITEM;
+    c.iSubItem = 0; c.pszText = (LPWSTR)T(S_COLFILE);   SendMessageW(g_list, LVM_SETCOLUMNW, 0, (LPARAM)&c);
+    c.iSubItem = 1; c.pszText = (LPWSTR)T(S_COLDUR);    SendMessageW(g_list, LVM_SETCOLUMNW, 1, (LPARAM)&c);
+    c.iSubItem = 2; c.pszText = (LPWSTR)T(S_COLSTAT);   SendMessageW(g_list, LVM_SETCOLUMNW, 2, (LPARAM)&c);
+    c.iSubItem = 3; c.pszText = (LPWSTR)T(S_COLPROG);   SendMessageW(g_list, LVM_SETCOLUMNW, 3, (LPARAM)&c);
     if (!g.running && g.status[0] == 0) lstrcpynW(g.status, T(S_READY), 512);
+    Layout();
     UpdateTrialLabel();
     InvalidateRect(g_hwnd, NULL, TRUE);
 }
@@ -121,31 +135,46 @@ void ApplyLanguage(void)
 void Layout(void)
 {
     RECT r; GetClientRect(g_hwnd, &r);
-    int w = r.right - r.left, y;
-    if (w < 700) w = 700;
-    MoveWindow(g_btnAdd, 14, 12, 140, 30, TRUE);
-    MoveWindow(g_btnRem, 160, 12, 100, 30, TRUE);
-    MoveWindow(g_btnClear, 266, 12, 120, 30, TRUE);
-    MoveWindow(g_lblHint, 400, 20, w - 414, 20, TRUE);
-    MoveWindow(g_list, 14, 50, w - 28, 290, TRUE);
-    y = 352;
-    MoveWindow(g_lblLang, 14, y, 160, 18, TRUE);
-    MoveWindow(g_cbLang, 14, y + 20, 160, 220, TRUE);
-    MoveWindow(g_lblModel, 190, y, 180, 18, TRUE);
-    MoveWindow(g_cbModel, 190, y + 20, 180, 220, TRUE);
-    MoveWindow(g_lblFmt, 386, y, 200, 18, TRUE);
-    MoveWindow(g_chkTxt, 386, y + 22, 60, 22, TRUE);
-    MoveWindow(g_chkSrt, 448, y + 22, 60, 22, TRUE);
-    MoveWindow(g_chkVtt, 510, y + 22, 60, 22, TRUE);
-    MoveWindow(g_lblOut, 586, y, 300, 18, TRUE);
-    MoveWindow(g_edOut, 586, y + 20, w - 586 - 96, 24, TRUE);
-    MoveWindow(g_btnBrowse, w - 90, y + 19, 76, 26, TRUE);
-    MoveWindow(g_prog, 14, 408, w - 28, 18, TRUE);
-    MoveWindow(g_status, 14, 430, w - 28, 20, TRUE);
-    MoveWindow(g_btnStart, 14, 456, 150, 36, TRUE);
-    MoveWindow(g_lblTrial, 180, 466, 300, 20, TRUE);
-    MoveWindow(g_btnAct, 486, 458, 110, 32, TRUE);
-    MoveWindow(g_btnLang, w - 74, 458, 60, 32, TRUE);
+    int W = r.right - r.left;
+    if (W < 860) W = 860;
+    int mirror = g_uiLang;
+    #define LX(x,w) (mirror ? (W - (x) - (w)) : (x))
+    MoveWindow(g_btnAdd, LX(14,140), 12, 140, 30, TRUE);
+    MoveWindow(g_btnRem, LX(160,100), 12, 100, 30, TRUE);
+    MoveWindow(g_btnClear, LX(266,120), 12, 120, 30, TRUE);
+    MoveWindow(g_lblHint, LX(400, W-414), 20, W-414, 20, TRUE);
+    MoveWindow(g_list, LX(14, W-28), 50, W-28, 290, TRUE);
+    int y = 352;
+    MoveWindow(g_lblLang, LX(14,160), y, 160, 18, TRUE);
+    MoveWindow(g_cbLang, LX(14,160), y + 20, 160, 220, TRUE);
+    MoveWindow(g_lblModel, LX(190,180), y, 180, 18, TRUE);
+    MoveWindow(g_cbModel, LX(190,180), y + 20, 180, 220, TRUE);
+    MoveWindow(g_lblFmt, LX(386,200), y, 200, 18, TRUE);
+    MoveWindow(g_chkTxt, LX(386,60), y + 22, 60, 22, TRUE);
+    MoveWindow(g_chkSrt, LX(448,60), y + 22, 60, 22, TRUE);
+    MoveWindow(g_chkVtt, LX(510,60), y + 22, 60, 22, TRUE);
+    MoveWindow(g_lblOut, LX(586, W-600), y, W-600, 18, TRUE);
+    MoveWindow(g_edOut, LX(586, W-586-96), y + 20, W-586-96, 24, TRUE);
+    MoveWindow(g_btnBrowse, LX(W-90,76), y + 19, 76, 26, TRUE);
+    MoveWindow(g_prog, LX(14, W-28), 408, W-28, 18, TRUE);
+    MoveWindow(g_status, LX(14, W-28), 430, W-28, 20, TRUE);
+    MoveWindow(g_btnStart, LX(14,150), 456, 150, 36, TRUE);
+    MoveWindow(g_lblTrial, LX(180,300), 466, 300, 20, TRUE);
+    MoveWindow(g_btnAct, LX(486,110), 458, 110, 32, TRUE);
+    MoveWindow(g_btnLang, LX(W-74,60), 458, 60, 32, TRUE);
+    /* keep the columns inside the list so no horizontal scrollbar appears */
+    {
+        int total = W - 28 - 6;
+        int c1 = total - 90 - 120 - 84;
+        if (c1 < 200) c1 = 200;
+        LVCOLUMNW c; memset(&c, 0, sizeof(c));
+        c.mask = LVCF_WIDTH;
+        c.cx = c1; SendMessageW(g_list, LVM_SETCOLUMNW, 0, (LPARAM)&c);
+        c.cx = 90; SendMessageW(g_list, LVM_SETCOLUMNW, 1, (LPARAM)&c);
+        c.cx = 120; SendMessageW(g_list, LVM_SETCOLUMNW, 2, (LPARAM)&c);
+        c.cx = 84; SendMessageW(g_list, LVM_SETCOLUMNW, 3, (LPARAM)&c);
+    }
+    #undef LX
 }
 
 void RefreshList(void)

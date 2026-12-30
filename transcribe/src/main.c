@@ -165,6 +165,12 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l)
     case WM_SIZE:
         Layout();
         return 0;
+    case WM_GETMINMAXINFO: {
+        MINMAXINFO *mm = (MINMAXINFO*)l;
+        mm->ptMinTrackSize.x = 880;
+        mm->ptMinTrackSize.y = 560;
+        return 0;
+    }
     case WM_TIMER:
         RefreshUI();
         return 0;
@@ -267,7 +273,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE prev, PWSTR cmd, int show)
     wc.lpszClassName = L"TsMain";
     wc.hIcon = LoadIconW(NULL, IDI_APPLICATION);
     RegisterClassExW(&wc);
-    HWND h = CreateWindowExW(0, L"TsMain", APP_TITLE, WS_OVERLAPPEDWINDOW,
+    HWND h = CreateWindowExW(0, L"TsMain", T(S_TITLE_SHORT), WS_OVERLAPPEDWINDOW,
                              CW_USEDEFAULT, CW_USEDEFAULT, 960, 560, NULL, NULL, hi, NULL);
     if (!h) return 1;
     ShowWindow(h, show);
