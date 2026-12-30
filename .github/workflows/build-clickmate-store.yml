@@ -213,6 +213,34 @@ jobs:
           foreach ($shot in @("${log}-en.bmp", "${log}-ar.bmp")) { if (-not (Test-Path $shot)) { throw "Windows screenshot missing: $shot" } }
           Write-Output 'Windows self-test and English/Arabic screenshot capture passed.'
 
+      - name: Publish the store screenshots and the package hash
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path store-shots | Out-Null
+          Add-Type -AssemblyName System.Drawing
+          if (Test-Path 'ci/store-selftest.txt') { Copy-Item 'ci/store-selftest.txt' 'store-shots/selftest.txt' -Force }
+          foreach ($n in @('en','ar')) {
+            $src = "ci/store-selftest.txt-$n.bmp"
+            if (Test-Path $src) {
+              $img = [System.Drawing.Image]::FromFile((Resolve-Path $src))
+              $img.Save((Join-Path (Get-Location) "store-shots/window-$n.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+              $img.Dispose()
+            }
+          }
+          $msix = Get-ChildItem 'out' -Filter '*.msix' | Select-Object -First 1
+          if ($msix) {
+            $hash = (Get-FileHash $msix.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "file=$($msix.Name)`nbytes=$($msix.Length)`nsha256=$hash" | Set-Content 'store-shots/msix.txt'
+          }
+          Get-ChildItem store-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store-shots
+          if (git diff --cached --quiet) { Write-Host 'store shots already current'; exit 0 }
+          git commit -m "store: screenshots and package hash for 2.1.0.0"
+          git push
+
       - name: Upload MSIX and Windows screenshots
         uses: actions/upload-artifact@v4
         with:
