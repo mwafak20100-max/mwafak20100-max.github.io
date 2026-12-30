@@ -1,17 +1,41 @@
 Transcribe build report
-run: https://github.com/mwafak20100-max/mwafak20100-max.github.io/actions/runs/52773224657
-commit: 4c47f34ff990a3dde5b66b625689b34dfb4b46ee
-date_utc: 2026-12-30T14:47:18Z
-installer: MISSING
-exe_sha256: 97dc0fdc1190719b6b6b9f1771dd2b83ba0b5eae0aea3c1e96f162e32bf2d70c
+run: https://github.com/mwafak20100-max/mwafak20100-max.github.io/actions/runs/52774820699
+commit: 4f40b19e7644a793a322ff32992d362897e87987
+date_utc: 2026-12-30T14:57:11Z
+installer: TranscribeSetup.exe
+installer_bytes: 48355505
+installer_sha256: 66c5b0d7c4695ffa7a5e54f0847cadc5f8f270e0c7eadd31a32abc5d6073170a
+exe_sha256: 550ad5f328a47868a187cbe2c5744ca2d308e8675443721110be6a9185de43ed
 iscc_tail:
-ISCC version: 0.0.0.0
-Inno Setup 6 Command-Line Compiler
-Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
-Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
-Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
-https://www.innosetup.com
+   Updating icons (Setup.exe)
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\Transcribe.exe
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ffmpeg.exe
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-base.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-alderlake.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-cannonlake.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-cascadelake.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-haswell.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-icelake.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-sandybridge.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-skylakex.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-sse42.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-x64.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\llama.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\parakeet.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\SDL2.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\whisper-cli.exe
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\whisper.dll
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\README.txt
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\EULA.txt
+   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\PRIVACY.txt
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
 
-The system cannot find the path specified.
-selftest_en: selftest | input=media\en.wav | lang=en model=base | audio_seconds=11.00 | probe_ms=31 | transcribe_ms=2891 | realtime_factor=3.80x | exit=0 | out.txt bytes=111 | out.srt bytes=185 | out.vtt bytes=189 | text_head=And so, my fellow Americans, ask not what your country can do for you, | ask what you can do for your country. | 
-selftest_ar: selftest | input=media\ar.wav | lang=ar model=base | audio_seconds=4.25 | probe_ms=15 | transcribe_ms=922 | realtime_factor=4.61x | exit=0 | out.txt bytes=54 | out.srt bytes=91 | out.vtt bytes=98 | text_head=كأس العرب الفين وواحد وعشرون | 
+Warning: Architecture identifier "x64" is deprecated. Substituting "x64os", but note that "x64compatible" is preferred in most cases. See the "Architecture Identifiers" topic in help file for more information.
+
+Successful compile (33.250 sec). Resulting Setup program filename is:
+D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\dist\TranscribeSetup.exe
+selftest_en: selftest | input=media\en.wav | lang=en model=base | audio_seconds=11.00 | probe_ms=31 | transcribe_ms=2610 | realtime_factor=4.21x | exit=0 | out.txt bytes=111 | out.srt bytes=185 | out.vtt bytes=189 | text_head=And so, my fellow Americans, ask not what your country can do for you, | ask what you can do for your country. | 
+selftest_ar: selftest | input=media\ar.wav | lang=ar model=base | audio_seconds=4.25 | probe_ms=47 | transcribe_ms=1437 | realtime_factor=2.96x | exit=0 | out.txt bytes=54 | out.srt bytes=91 | out.vtt bytes=98 | text_head=كأس العرب الفين وواحد وعشرون | 
