@@ -1,42 +1,7 @@
 Transcribe build report
-run: https://github.com/mwafak20100-max/mwafak20100-max.github.io/actions/runs/52776788020
-commit: e119eaa38c8740c1942358d73ff32d946ac59d48
-date_utc: 2026-12-30T15:08:51Z
-installer: TranscribeSetup.exe
-installer_bytes: 48357713
-installer_sha256: dd7a2455493c8e1df19c2ffdba24ac3b8f4ed8a682a67bf7a1719f9cbf2ffa55
-exe_sha256: 9fa3d01414345b44d81223d0ea86df139fcde1909f0fcd8286af25bb9b6bfada
-iscc_tail:
-   Updating icons (Setup.exe)
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\Transcribe.exe
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ffmpeg.exe
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-base.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-alderlake.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-cannonlake.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-cascadelake.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-haswell.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-icelake.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-sandybridge.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-skylakex.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-sse42.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml-cpu-x64.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\ggml.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\llama.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\parakeet.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\SDL2.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\whisper-cli.exe
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\whisper.dll
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\README.txt
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\EULA.txt
-   Compressing: D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\PRIVACY.txt
-   Compressing Setup program executable
-   Updating version info (Setup.exe)
-   Updating manifest (Setup.exe)
-
-Warning: Architecture identifier "x64" is deprecated. Substituting "x64os", but note that "x64compatible" is preferred in most cases. See the "Architecture Identifiers" topic in help file for more information.
-
-Successful compile (36.828 sec). Resulting Setup program filename is:
-D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\dist\TranscribeSetup.exe
-install_check: installer exit=0 | exe=True  C:\Users\runneradmin\AppData\Local\Programs\Transcribe\Transcribe.exe | ffmpeg=True  C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ffmpeg.exe | whisper-cli=True  C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\whisper-cli.exe | uninstaller=True  C:\Users\runneradmin\AppData\Local\Programs\Transcribe\unins000.exe | start-menu-shortcut=False  C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Transcribe.lnk | start-menu-shortcut-group=True  C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Transcribe\Transcribe.lnk | programs-dir listing: |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Administrative Tools.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\File Explorer.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Accessibility\LiveCaptions.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Accessibility\Magnify.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Accessibility\Narrator.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Accessibility\On-Screen Keyboard.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Accessibility\VoiceAccess.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\System Tools\Command Prompt.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\System Tools\Control Panel.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\System Tools\Run.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Transcribe\Transcribe.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Transcribe\Uninstall Transcribe.lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Windows PowerShell\Windows PowerShell 5.1 (x86).lnk |   C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Windows PowerShell\Windows PowerShell 5.1.lnk | app-dir listing: |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine 1 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\models 1 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\EULA.txt 3973 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\PRIVACY.txt 3647 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\README.txt 2925 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\Transcribe.exe 119375 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\unins000.dat 6883 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\unins000.exe 4451074 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ffmpeg.exe 140609536 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ggml-base.dll 730112 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ggml-cpu-alderlake.dll 1020928 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ggml-cpu-cannonlake.dll 1064448 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ggml-cpu-cascadelake.dll 1069056 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ggml-cpu-haswell.dll 1021952 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ggml-cpu-icelake.dll 1069056 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ggml-cpu-sandybridge.dll 1051136 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ggml-cpu-skylakex.dll 1064448 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ggml-cpu-sse42.dll 854016 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ggml-cpu-x64.dll 859136 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\ggml.dll 62464 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\llama.dll 3212288 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\parakeet.dll 579072 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\SDL2.dll 2500096 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\whisper-cli.exe 500736 |   C:\Users\runneradmin\AppData\Local\Programs\Transcribe\engine\whisper.dll 1315840 | installed selftest exit=0 | installed window 960 x 560 saved shots\installed-app.png
-selftest_en: selftest | input=media\en.wav | lang=en model=base | audio_seconds=11.00 | probe_ms=47 | transcribe_ms=3797 | realtime_factor=2.90x | exit=0 | out.txt bytes=111 | out.srt bytes=185 | out.vtt bytes=189 | text_head=And so, my fellow Americans, ask not what your country can do for you, | ask what you can do for your country. | 
-selftest_ar: selftest | input=media\ar.wav | lang=ar model=base | audio_seconds=4.25 | probe_ms=47 | transcribe_ms=1828 | realtime_factor=2.32x | exit=0 | out.txt bytes=54 | out.srt bytes=91 | out.vtt bytes=98 | text_head=كأس العرب الفين وواحد وعشرون | 
+run: https://github.com/mwafak20100-max/mwafak20100-max.github.io/actions/runs/52779402095
+commit: 2a2d608a2ba59ee91224c7c34c19a444e1e791a0
+date_utc: 2026-12-30T15:21:53Z
+engine_total_bytes: 
+installer: MISSING
+exe_sha256: 472b54acde4def1939b6fe0f3e992ad78f2378977c06814cf902071346edb43b
