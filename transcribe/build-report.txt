@@ -1,7 +1,151 @@
 Transcribe build report
-run: https://github.com/mwafak20100-max/mwafak20100-max.github.io/actions/runs/52779402095
-commit: 2a2d608a2ba59ee91224c7c34c19a444e1e791a0
-date_utc: 2026-12-30T15:21:53Z
+run: https://github.com/mwafak20100-max/mwafak20100-max.github.io/actions/runs/52780637229
+commit: 1a8ee31ad9571045fe440407ad8266ebd2b73650
+date_utc: 2026-12-30T15:28:59Z
 engine_total_bytes: 
 installer: MISSING
-exe_sha256: 472b54acde4def1939b6fe0f3e992ad78f2378977c06814cf902071346edb43b
+exe_sha256: ab2c9c520fa9f92d0880b5a50206ca9a0b508e03818bd0854eff7b4372d35b97
+iscc_tail:
+   Messages in script file
+Reading [Code] section
+Parsing [Tasks] section, line 39
+Parsing [Dirs] section, line 49
+Parsing [Icons] section, line 52
+Parsing [Icons] section, line 53
+Parsing [Icons] section, line 54
+Parsing [Run] section, line 57
+Parsing [Files] section, line 42
+Parsing [Files] section, line 43
+Error on line 43 in D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\transcribe.iss: No files found matching "D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\..\out\engine\*"
+Compile aborted.
+stage_error_file: error-engine.txt
+STAGE engine FAILED: ffmpeg stage failed
+config.log tail:
+xfade_vulkan_filter_deps='vulkan spirv_compiler'
+xlib=no
+xma1_decoder_select=wmapro_decoder
+xma2_decoder_select=wmapro_decoder
+xmv_demuxer_select=riffdec
+xop=yes
+xop_deps=avx
+xop_external_deps=avx_external
+xop_inline_deps=avx_inline
+xop_suggest='xop_external xop_inline'
+xstack_qsv_filter_deps=libmfx
+xstack_qsv_filter_select=qsvvpp
+xstack_vaapi_filter_deps=vaapi_1
+xv_outdev_deps='xlib_xv xlib_x11 xlib_xext'
+xwma_demuxer_select=riffdec
+yadif_cuda_filter_deps=ffnvcodec
+yadif_cuda_filter_deps_any='cuda_nvcc cuda_llvm'
+yadif_videotoolbox_filter_deps='metal corevideo videotoolbox'
+ylc_decoder_select=bswapdsp
+zerocodec_decoder_select=inflate_wrapper
+zlib=no
+zlib_decoder_select=inflate_wrapper
+zlib_encoder_select=deflate_wrapper
+zmbv_decoder_select=inflate_wrapper
+zmbv_encoder_select=deflate_wrapper
+zmq_filter_deps=libzmq
+zoompan_filter_deps=swscale
+zscale_filter_deps='libzimg const_nan'
+WARNING: pkg-config not found, library detection may fail.
+mktemp -u XXXXXX
+Zsg7C1
+WARNING: Unknown C compiler gcc, unable to select optimal CFLAGS
+test_ld cc
+test_cc
+BEGIN /tmp/ffconf.2eiEGjdK/test.c
+    1	int main(void){ return 0; }
+END /tmp/ffconf.2eiEGjdK/test.c
+gcc -Os -c -o /tmp/ffconf.2eiEGjdK/test.o /tmp/ffconf.2eiEGjdK/test.c
+./configure: line 1010: gcc: command not found
+C compiler test failed.
+stage_error_file: error-ffmpeg.txt
+STAGE ffmpeg FAILED: ffmpeg build failed with exit 1
+config.log tail:
+xfade_vulkan_filter_deps='vulkan spirv_compiler'
+xlib=no
+xma1_decoder_select=wmapro_decoder
+xma2_decoder_select=wmapro_decoder
+xmv_demuxer_select=riffdec
+xop=yes
+xop_deps=avx
+xop_external_deps=avx_external
+xop_inline_deps=avx_inline
+xop_suggest='xop_external xop_inline'
+xstack_qsv_filter_deps=libmfx
+xstack_qsv_filter_select=qsvvpp
+xstack_vaapi_filter_deps=vaapi_1
+xv_outdev_deps='xlib_xv xlib_x11 xlib_xext'
+xwma_demuxer_select=riffdec
+yadif_cuda_filter_deps=ffnvcodec
+yadif_cuda_filter_deps_any='cuda_nvcc cuda_llvm'
+yadif_videotoolbox_filter_deps='metal corevideo videotoolbox'
+ylc_decoder_select=bswapdsp
+zerocodec_decoder_select=inflate_wrapper
+zlib=no
+zlib_decoder_select=inflate_wrapper
+zlib_encoder_select=deflate_wrapper
+zmbv_decoder_select=inflate_wrapper
+zmbv_encoder_select=deflate_wrapper
+zmq_filter_deps=libzmq
+zoompan_filter_deps=swscale
+zscale_filter_deps='libzimg const_nan'
+WARNING: pkg-config not found, library detection may fail.
+mktemp -u XXXXXX
+Zsg7C1
+WARNING: Unknown C compiler gcc, unable to select optimal CFLAGS
+test_ld cc
+test_cc
+BEGIN /tmp/ffconf.2eiEGjdK/test.c
+    1	int main(void){ return 0; }
+END /tmp/ffconf.2eiEGjdK/test.c
+gcc -Os -c -o /tmp/ffconf.2eiEGjdK/test.o /tmp/ffconf.2eiEGjdK/test.c
+./configure: line 1010: gcc: command not found
+C compiler test failed.
+stage_error_file: error-installer.txt
+STAGE installer FAILED: ISCC failed with exit 2
+config.log tail:
+xfade_vulkan_filter_deps='vulkan spirv_compiler'
+xlib=no
+xma1_decoder_select=wmapro_decoder
+xma2_decoder_select=wmapro_decoder
+xmv_demuxer_select=riffdec
+xop=yes
+xop_deps=avx
+xop_external_deps=avx_external
+xop_inline_deps=avx_inline
+xop_suggest='xop_external xop_inline'
+xstack_qsv_filter_deps=libmfx
+xstack_qsv_filter_select=qsvvpp
+xstack_vaapi_filter_deps=vaapi_1
+xv_outdev_deps='xlib_xv xlib_x11 xlib_xext'
+xwma_demuxer_select=riffdec
+yadif_cuda_filter_deps=ffnvcodec
+yadif_cuda_filter_deps_any='cuda_nvcc cuda_llvm'
+yadif_videotoolbox_filter_deps='metal corevideo videotoolbox'
+ylc_decoder_select=bswapdsp
+zerocodec_decoder_select=inflate_wrapper
+zlib=no
+zlib_decoder_select=inflate_wrapper
+zlib_encoder_select=deflate_wrapper
+zmbv_decoder_select=inflate_wrapper
+zmbv_encoder_select=deflate_wrapper
+zmq_filter_deps=libzmq
+zoompan_filter_deps=swscale
+zscale_filter_deps='libzimg const_nan'
+WARNING: pkg-config not found, library detection may fail.
+mktemp -u XXXXXX
+Zsg7C1
+WARNING: Unknown C compiler gcc, unable to select optimal CFLAGS
+test_ld cc
+test_cc
+BEGIN /tmp/ffconf.2eiEGjdK/test.c
+    1	int main(void){ return 0; }
+END /tmp/ffconf.2eiEGjdK/test.c
+gcc -Os -c -o /tmp/ffconf.2eiEGjdK/test.o /tmp/ffconf.2eiEGjdK/test.c
+./configure: line 1010: gcc: command not found
+C compiler test failed.
+selftest_en: selftest | input=media\en.wav | lang=en model=base | audio_seconds=0.00 | probe_ms=0 | transcribe_ms=1469 | exit=1 | out.txt MISSING | out.srt MISSING | out.vtt MISSING
+selftest_ar: selftest | input=media\ar.wav | lang=ar model=base | audio_seconds=0.00 | probe_ms=0 | transcribe_ms=0 | exit=1 | out.txt MISSING | out.srt MISSING | out.vtt MISSING
