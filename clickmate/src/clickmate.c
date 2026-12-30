@@ -355,26 +355,31 @@ static void ReadProfile(const wchar_t *name) {
 }
 
 /* ---------- layout ---------- */
-typedef struct { HWND h; int x, y, w, hh; } LItem;
+typedef struct { HWND h; int x, y, w, hh; int xr, wr; } LItem;   /* xr < 0: no Arabic box */
 static LItem LI[80];
 static int nLI = 0;
 
 static void AddL(HWND h, int x, int y, int w, int hh) {
   if (!h || nLI >= 80) return;
   LI[nLI].h = h; LI[nLI].x = x; LI[nLI].y = y; LI[nLI].w = w; LI[nLI].hh = hh;
+  LI[nLI].xr = -1; LI[nLI].wr = 0;
   nLI++;
 }
 
-/* place a control with one box for English and another for Arabic */
+/* one box for English and a separate one for Arabic, applied on every layout pass */
 static void AddLR(HWND h, int xL, int y, int wL, int hh, int xR, int wR) {
-  if (RTL()) AddL(h, CARDW - xR - wR, y, wR, hh);
-  else AddL(h, xL, y, wL, hh);
+  AddL(h, xL, y, wL, hh);
+  if (h && nLI > 0) { LI[nLI - 1].xr = xR; LI[nLI - 1].wr = wR; }
 }
 
 static void ApplyLayout(void) {
   for (int i = 0; i < nLI; i++) {
-    int x = RTL() ? (CARDW - LI[i].x - LI[i].w) : LI[i].x;
-    SetWindowPos(LI[i].h, NULL, x, LI[i].y, LI[i].w, LI[i].hh,
+    int x = LI[i].x, w = LI[i].w;
+    if (RTL()) {
+      if (LI[i].xr >= 0) { x = LI[i].xr; w = LI[i].wr; }
+      else x = CARDW - LI[i].x - LI[i].w;
+    }
+    SetWindowPos(LI[i].h, NULL, x, LI[i].y, w, LI[i].hh,
                  SWP_NOZORDER | SWP_NOACTIVATE);
   }
   /* right-align text of statics and edits in Arabic */
