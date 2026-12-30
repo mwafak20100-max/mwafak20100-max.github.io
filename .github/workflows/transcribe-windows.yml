@@ -27,7 +27,7 @@ jobs:
             $env:PATH = 'C:\ProgramData\chocolatey\lib\mingw\tools\install\mingw64\bin;' + $env:PATH
           }
           gcc --version
-          "PATH_OK" | Out-File -Encoding utf8 $env:GITHUB_ENV -Append
+          Add-Content -Path $env:GITHUB_PATH -Value (Split-Path (Get-Command gcc).Source)
 
       - name: Test license key (throwaway, generated in this run only)
         shell: pwsh
