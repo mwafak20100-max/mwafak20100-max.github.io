@@ -4,6 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 #define _WIN32_WINNT 0x0601
 #include <windows.h>
+#include <bcrypt.h>
 #include <shellapi.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -136,7 +137,7 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"I have a key", L"عندي مفتاح"},
   {L"Paste your key in the box above, then press the button.", L"الزق المفتاح في الخانة اللي فوق، وبعدين دوس الزرار."},
   {L"That key does not work. Copy the whole key and try again.", L"المفتاح ده مش شغال. انسخ المفتاح كله وجرب تاني."},
-  {L"Pro is on. Thank you, %ls.", L"نسخة Pro مفعّلة. شكرًا %ls."},
+  {L"Pro is on. Key %ls.", L"نسخة Pro مفعّلة. المفتاح %ls."},
   {L"Pro is on.", L"نسخة Pro مفعّلة."},
   {L"Could not save the key. Run ClickMate from a folder you can write to.", L"مقدرتش أحفظ المفتاح. شغّل ClickMate من فولدر تقدر تكتب فيه."}
 };
@@ -546,210 +547,124 @@ static void ApplyLang(void) {
 #define MAX_MACRO 4000
 
 /* ================= offline activation ================= */
-/* A key is an RSA-2048 signature (PKCS#1 v1.5 type 1, no digest) over
-   "ClickMatePro1|<buyer>". Only the public modulus lives here, so the app
-   checks a key with no server and no internet. */
-#define AK_BYTES 256
-#define AK_LIMBS (AK_BYTES / 4)
+/* A key is CMP1-<serial>-<sig>: an ECDSA P-256 signature (SHA-256) over
+   "CMP1|<serial>", written as base64url without padding. Only the public
+   point lives here, so the app checks a key with no server and no internet,
+   using the CNG/bcrypt that ships with Windows. */
+#define AK_SERIAL_LEN 6
+#define AK_SIG_BYTES 64
+#define AK_SIG_CHARS 86
+#define AK_KEY_LEN (5 + AK_SERIAL_LEN + 1 + AK_SIG_CHARS)   /* 98 characters */
+#define AK_PAYLOAD_MAX 32
 
-static const unsigned char AK_N[256] = {
-  0x8C, 0xA0, 0x3A, 0xB9, 0xEB, 0x95, 0x6C, 0xE3, 0xE1, 0x2F, 0xB8, 0x42,
-  0xE4, 0x61, 0x88, 0x86, 0x4E, 0x39, 0x64, 0x0C, 0x99, 0x47, 0x77, 0x18,
-  0xA6, 0x22, 0xF7, 0x9C, 0xF3, 0x73, 0x59, 0x7A, 0xF0, 0x4A, 0xDD, 0x08,
-  0x27, 0xD2, 0x27, 0xED, 0x7E, 0xD2, 0x04, 0x40, 0x2E, 0x17, 0x21, 0x46,
-  0xFA, 0x34, 0x1F, 0xC5, 0x8D, 0xB1, 0x49, 0x67, 0x9C, 0x7F, 0x1E, 0xEC,
-  0x6E, 0x02, 0x87, 0xA0, 0x6F, 0x35, 0x04, 0x98, 0x52, 0x88, 0x7C, 0xC4,
-  0x38, 0xD5, 0xC5, 0x08, 0xD4, 0xC0, 0x3B, 0xA9, 0xEC, 0x71, 0x85, 0x0B,
-  0x65, 0x80, 0xA3, 0xD8, 0x54, 0x68, 0x14, 0x5E, 0x2C, 0x7C, 0xC8, 0x87,
-  0xC0, 0x5B, 0xB1, 0xF7, 0x57, 0xF9, 0x5B, 0x41, 0xB7, 0x18, 0xE1, 0xF5,
-  0xF5, 0x48, 0xD0, 0x12, 0x41, 0x5F, 0x8C, 0xBB, 0x47, 0x92, 0x46, 0xB6,
-  0xA5, 0x76, 0xF8, 0x2D, 0x04, 0xDC, 0xEE, 0x91, 0xE8, 0xEF, 0xE9, 0x07,
-  0xEB, 0x08, 0xE2, 0x2C, 0x78, 0xE1, 0x42, 0xFE, 0xF2, 0x09, 0xBF, 0x95,
-  0x07, 0x58, 0xB8, 0xB9, 0x54, 0x15, 0xC0, 0xAE, 0x9A, 0xD1, 0x6D, 0xCD,
-  0x47, 0x22, 0xD8, 0x89, 0xAE, 0xD1, 0x80, 0x54, 0x7A, 0xF1, 0x84, 0xE9,
-  0xA8, 0x27, 0x99, 0xFD, 0x5C, 0xF2, 0x36, 0xE7, 0xB7, 0xC4, 0xFA, 0x48,
-  0xF2, 0xC5, 0xC2, 0x64, 0x50, 0xF3, 0x91, 0x30, 0x5E, 0x8B, 0x61, 0x15,
-  0x8D, 0x23, 0xA9, 0xB8, 0xB0, 0x1D, 0xF8, 0xD4, 0x87, 0x5B, 0x86, 0x31,
-  0x32, 0x6F, 0xEA, 0x00, 0xBF, 0xE3, 0xD1, 0xE6, 0x7F, 0xAC, 0x41, 0xF0,
-  0xD2, 0x1E, 0x5E, 0xE5, 0x2D, 0x48, 0x7F, 0xC0, 0x7B, 0xE7, 0x2C, 0xCA,
-  0x9D, 0x88, 0x5B, 0x83, 0xC6, 0xCC, 0x97, 0x37, 0x5D, 0x12, 0x16, 0xEC,
-  0x94, 0x90, 0xBE, 0x2C, 0xB6, 0xB4, 0x46, 0x6C, 0x7A, 0x1F, 0x49, 0x81,
-  0xB2, 0xE2, 0x80, 0x19,
+static const unsigned char AK_X[32] = {
+  0xD0, 0x2E, 0x66, 0x09, 0x94, 0xF2, 0xAF, 0x65, 0x85, 0x33, 0xC5, 0x39,
+  0x91, 0x5A, 0xD5, 0x45, 0x74, 0xE5, 0xDD, 0x99, 0x49, 0xB6, 0x1D, 0x7B,
+  0xEE, 0x07, 0x8C, 0xC7, 0x49, 0xC0, 0x48, 0x99,
 };
-
-static const unsigned char AK_TEST_N[256] = {
-  0xA9, 0xEE, 0xC3, 0x35, 0x46, 0xDB, 0x55, 0x8E, 0xEB, 0x2A, 0x3C, 0x8A,
-  0x57, 0x00, 0x68, 0x5B, 0x2B, 0x1A, 0xFA, 0x39, 0x59, 0x49, 0xCA, 0x46,
-  0x4C, 0x11, 0xC4, 0x01, 0x13, 0xC5, 0x5B, 0x33, 0xF5, 0x6F, 0xF1, 0xB0,
-  0x49, 0x0A, 0x58, 0x5A, 0xE5, 0x9F, 0xC1, 0xB0, 0xD5, 0xDA, 0x93, 0xDC,
-  0x59, 0x5D, 0x17, 0xD3, 0xBE, 0xB2, 0x95, 0x19, 0xA9, 0x1E, 0x2A, 0xE9,
-  0x6A, 0x4C, 0xDE, 0xB4, 0xA7, 0xE2, 0x2B, 0x24, 0xF2, 0xF0, 0xBD, 0x2E,
-  0x01, 0x59, 0x84, 0xBB, 0x5F, 0x7B, 0x47, 0xF2, 0xDD, 0xD9, 0x44, 0x25,
-  0x6D, 0x27, 0xFF, 0x12, 0xEF, 0xB1, 0x57, 0xDA, 0x85, 0xB3, 0xB5, 0x0B,
-  0x2C, 0x20, 0xFD, 0x77, 0x7F, 0x72, 0x1B, 0x0C, 0x08, 0x56, 0xAB, 0xC7,
-  0x25, 0xFE, 0xDC, 0x15, 0x0E, 0x88, 0x55, 0x1C, 0xD9, 0xEC, 0x25, 0x4F,
-  0x0B, 0x99, 0xFB, 0xC6, 0x39, 0x37, 0xE4, 0xB0, 0x43, 0x9D, 0xA9, 0xE6,
-  0x79, 0x93, 0x6D, 0x3F, 0x3C, 0xE7, 0xC5, 0x9F, 0xDB, 0x71, 0x05, 0x14,
-  0x57, 0x7F, 0x1C, 0x04, 0xCE, 0xEB, 0x63, 0x40, 0xA5, 0x95, 0x08, 0xEE,
-  0x69, 0x7E, 0x2D, 0xA2, 0x46, 0x3E, 0x6D, 0x93, 0xFF, 0x2C, 0xCD, 0xDF,
-  0x84, 0x23, 0x76, 0x0C, 0x0B, 0x2A, 0x50, 0xC3, 0x42, 0xAE, 0x24, 0xCE,
-  0x58, 0x54, 0xFB, 0xCE, 0xC0, 0xA6, 0x72, 0xA4, 0x3C, 0xA9, 0x08, 0x83,
-  0xC3, 0x1C, 0xBE, 0xFA, 0x80, 0xB3, 0x04, 0xB9, 0x06, 0x5B, 0x96, 0xBB,
-  0xD9, 0xDB, 0x04, 0x8C, 0xE1, 0x44, 0xC1, 0x35, 0xB4, 0xDB, 0x25, 0xB6,
-  0x6D, 0xB2, 0x8A, 0x01, 0x92, 0xF4, 0x11, 0x09, 0x5A, 0x36, 0x88, 0x2F,
-  0x26, 0x98, 0xE4, 0xBB, 0x22, 0xFA, 0xC7, 0xD2, 0xC5, 0xFC, 0xB1, 0x8C,
-  0xD9, 0x5C, 0x45, 0x4E, 0xC8, 0x09, 0x2B, 0xD6, 0x3E, 0x21, 0x9B, 0x50,
-  0xBD, 0x8B, 0xEB, 0x73,
+static const unsigned char AK_Y[32] = {
+  0x2E, 0x40, 0x63, 0x63, 0xC4, 0xFF, 0x86, 0x5A, 0x1C, 0x7B, 0x59, 0x7C,
+  0x13, 0x17, 0xCD, 0xED, 0x35, 0xFC, 0xCE, 0x95, 0xD3, 0xC6, 0xB0, 0xA1,
+  0x54, 0x8A, 0x91, 0xBA, 0xCF, 0xD1, 0x13, 0x91,
 };
-
-static const unsigned char AK_TEST_SIG[256] = {
-  0x44, 0x2F, 0x41, 0xFA, 0x39, 0x2F, 0x15, 0xDA, 0x3E, 0x41, 0x4F, 0x84,
-  0xF9, 0x23, 0x64, 0x7F, 0x73, 0x3C, 0x32, 0xA7, 0xC1, 0x41, 0xE6, 0xC7,
-  0x82, 0x43, 0x58, 0xDB, 0x9D, 0x4D, 0x12, 0xEA, 0x7E, 0xD0, 0x11, 0xED,
-  0xE8, 0x5C, 0x4F, 0x1C, 0x83, 0xB2, 0xCF, 0x71, 0x84, 0x8A, 0x85, 0x3C,
-  0x5C, 0xFB, 0xDE, 0x9D, 0xF5, 0x8F, 0x79, 0x9C, 0x15, 0x53, 0xE4, 0xA8,
-  0x1E, 0x80, 0x61, 0xB1, 0xC5, 0xB3, 0xC6, 0xDB, 0x7B, 0xFE, 0xB5, 0x01,
-  0x86, 0xA6, 0x91, 0xB6, 0x1C, 0xBB, 0xD0, 0xD9, 0xB7, 0x8F, 0xCC, 0x3D,
-  0x35, 0x9C, 0x81, 0x26, 0x6C, 0x4E, 0x10, 0x43, 0xC4, 0x94, 0x8B, 0x87,
-  0xDC, 0xE3, 0x84, 0xE1, 0xC3, 0xCF, 0xD4, 0xBC, 0xBF, 0x7C, 0x1F, 0x30,
-  0x03, 0x71, 0x2F, 0xC3, 0x73, 0x79, 0x0A, 0x13, 0xDD, 0xEE, 0xF6, 0xBF,
-  0xBF, 0xA3, 0xF7, 0x74, 0x67, 0x80, 0x8D, 0x48, 0x49, 0xC9, 0xC1, 0x2B,
-  0x13, 0x64, 0xCB, 0x07, 0xC6, 0xC5, 0x78, 0xC3, 0xFE, 0x46, 0xBC, 0x77,
-  0x35, 0xC3, 0x63, 0x4D, 0x61, 0x32, 0x27, 0xF3, 0xB2, 0xAA, 0x1E, 0x42,
-  0x3A, 0xB1, 0x14, 0xDA, 0x9E, 0x33, 0x2D, 0xA3, 0x21, 0x2B, 0x23, 0x3F,
-  0xB3, 0xA2, 0x37, 0x60, 0xF7, 0xC3, 0x1F, 0x54, 0xA3, 0x98, 0x0D, 0x05,
-  0x7D, 0x37, 0xF6, 0x93, 0x2B, 0xCE, 0x3C, 0x26, 0x60, 0x3A, 0x96, 0x6E,
-  0x78, 0x20, 0xB5, 0x2C, 0xB9, 0x08, 0x5B, 0xF2, 0xA9, 0x55, 0x8A, 0x87,
-  0x96, 0x0B, 0x37, 0x50, 0x15, 0xB4, 0xC4, 0xA2, 0x2C, 0x93, 0x9F, 0x61,
-  0xD8, 0x94, 0x6D, 0xE6, 0x3B, 0xE9, 0x3B, 0x65, 0x37, 0xD2, 0xAB, 0x5F,
-  0x63, 0x36, 0xCB, 0xA0, 0xA5, 0x73, 0x8C, 0x3E, 0x97, 0x60, 0x07, 0xB6,
-  0x2E, 0x9D, 0xC3, 0x53, 0xD3, 0x13, 0x1D, 0x3E, 0xA2, 0x64, 0x79, 0xB3,
-  0xB0, 0x9F, 0x41, 0x09,
+static const unsigned char AK_TEST_X[32] = {
+  0x05, 0x5D, 0xAE, 0x95, 0x7E, 0xF8, 0x1E, 0x73, 0x6C, 0x52, 0x08, 0x0D,
+  0x63, 0xF2, 0x8D, 0x63, 0x7E, 0xA8, 0x25, 0xD0, 0xC8, 0x4D, 0xF9, 0x5D,
+  0x55, 0x78, 0x93, 0x30, 0xFD, 0xEF, 0xE4, 0x4C,
 };
+static const unsigned char AK_TEST_Y[32] = {
+  0x8D, 0x49, 0xD2, 0x7D, 0xD0, 0xA6, 0x46, 0x03, 0x0D, 0xC6, 0x09, 0xC5,
+  0x6A, 0x7B, 0x3D, 0x14, 0xA0, 0xF6, 0x11, 0xB5, 0xD0, 0x85, 0x1D, 0xEF,
+  0xD1, 0x7E, 0x2F, 0x2B, 0x6E, 0xDF, 0x7B, 0xEB,
+};
+static const wchar_t AK_TEST_KEY[] = L"CMP1-TST001-cU50RDDziQl1BeBh9iQwuIv7L35S-k85w5-2lvKrUlpW22x9r4iYaBWbTV2zrMjuTE1nMxTkTZut13FTUbOldw";
 
-static const wchar_t AK_TEST_KEY[] = L"8GQM3YHS5WAXMFJ19Y2FJ8V4FXSKRCN7R50YDHW28DCDQ7AD2BN7XM0HXQM5RKRWGESCYWC4HA2KRQ7VVTEZB3VSKGAN7S583T063CE5PF3DPYZYPM0RD9MHPREBQM6SPY7WRF9NKJ0JCV2E211W954BGZEE7171RF7X9F5ZFGFK00VH5Z1Q6Y8A2FEYXXNZQYHZEX37G26MGJE9R4NH6S6B0Z3CAY63ZS3BRXSNRDHMTR9J4ZSV5AGY88XB256TKRSJV8S15CHKZCX26XGFFGRZAJHSG385FMVZD4SBSRY2CR1TJSQ7G85N5JWGGPZJN5ARN1WP1CVN05DMRJH2S4WZC7C98VF67FMKPS9QTANNYRSPSEGAAWWC7TBP01XP5TEW6MYK2CEKX8K4F6SV17T114";
+static const unsigned char *g_akX = AK_X, *g_akY = AK_Y;   /* the self test swaps in a throwaway point */
 
-static const unsigned char *g_akN = AK_N;   /* the self test swaps in a throwaway key */
-
-static void AkFromBytes(uint32_t *a, const unsigned char *b) {
-  for (int i = 0; i < AK_LIMBS; i++) {
-    const unsigned char *p = b + AK_BYTES - 4 * (i + 1);
-    a[i] = ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | (uint32_t)p[3];
-  }
+static int AkB64Val(wchar_t c) {
+  if (c >= L'A' && c <= L'Z') return (int)(c - L'A');
+  if (c >= L'a' && c <= L'z') return (int)(c - L'a') + 26;
+  if (c >= L'0' && c <= L'9') return (int)(c - L'0') + 52;
+  if (c == L'-') return 62;
+  if (c == L'_') return 63;
+  return -1;
 }
 
-static void AkToBytes(unsigned char *b, const uint32_t *a) {
-  for (int i = 0; i < AK_LIMBS; i++) {
-    unsigned char *p = b + AK_BYTES - 4 * (i + 1);
-    p[0] = (unsigned char)(a[i] >> 24); p[1] = (unsigned char)(a[i] >> 16);
-    p[2] = (unsigned char)(a[i] >> 8);  p[3] = (unsigned char)a[i];
-  }
-}
-
-static int AkCmp(const uint32_t *a, const uint32_t *b) {
-  for (int i = AK_LIMBS - 1; i >= 0; i--) if (a[i] != b[i]) return a[i] < b[i] ? -1 : 1;
-  return 0;
-}
-
-static void AkMul(uint32_t *p, const uint32_t *a, const uint32_t *b) {
-  memset(p, 0, sizeof(uint32_t) * AK_LIMBS * 2);
-  for (int i = 0; i < AK_LIMBS; i++) {
-    uint64_t carry = 0;
-    for (int j = 0; j < AK_LIMBS; j++) {
-      uint64_t cur = (uint64_t)a[i] * b[j] + p[i + j] + carry;
-      p[i + j] = (uint32_t)cur;
-      carry = cur >> 32;
-    }
-    p[i + AK_LIMBS] = (uint32_t)carry;
-  }
-}
-
-/* z (2*AK_LIMBS limbs) mod n, by long division one bit at a time */
-static void AkMod(const uint32_t *z, const uint32_t *n, uint32_t *out) {
-  uint32_t r[AK_LIMBS + 1];
-  memset(r, 0, sizeof(r));
-  for (int bit = AK_LIMBS * 64 - 1; bit >= 0; bit--) {
-    uint32_t carry = (z[bit >> 5] >> (bit & 31)) & 1u;
-    for (int i = 0; i < AK_LIMBS + 1; i++) {
-      uint32_t nc = r[i] >> 31;
-      r[i] = (r[i] << 1) | carry;
-      carry = nc;
-    }
-    if (r[AK_LIMBS] || AkCmp(r, n) >= 0) {
-      uint64_t borrow = 0;
-      for (int i = 0; i < AK_LIMBS; i++) {
-        uint64_t cur = (uint64_t)r[i] - n[i] - borrow;
-        r[i] = (uint32_t)cur;
-        borrow = (cur >> 63) & 1;
-      }
-      r[AK_LIMBS] = (uint32_t)((uint64_t)r[AK_LIMBS] - borrow);
+/* base64url without padding -> bytes; returns the byte count or -1 */
+static int AkB64Decode(const wchar_t *s, int n, unsigned char *out, int max) {
+  int bits = 0, w = 0;
+  uint32_t acc = 0;
+  for (int i = 0; i < n; i++) {
+    int v = AkB64Val(s[i]);
+    if (v < 0) return -1;
+    acc = (acc << 6) | (uint32_t)v;
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      if (w >= max) return -1;
+      out[w++] = (unsigned char)((acc >> bits) & 0xFF);
     }
   }
-  memcpy(out, r, sizeof(uint32_t) * AK_LIMBS);
+  return w;
 }
 
-/* out = base^65537 mod n */
-static void AkModexp(uint32_t *out, const uint32_t *base, const uint32_t *n) {
-  uint32_t r[AK_LIMBS], b[AK_LIMBS], p[AK_LIMBS * 2];
-  memset(r, 0, sizeof(r)); r[0] = 1;
-  memcpy(b, base, sizeof(b));
-  for (int i = 16; i >= 0; i--) {
-    AkMul(p, r, r); AkMod(p, n, r);
-    if (i == 16 || i == 0) { AkMul(p, r, b); AkMod(p, n, r); }
+/* CMP1-<serial>-<sig> -> serial + 64 raw signature bytes; 0 when the shape is wrong */
+static int AkSplitKey(const wchar_t *key, wchar_t *serial, unsigned char *sig) {
+  wchar_t buf[AK_KEY_LEN + 1];
+  int n = 0;
+  for (const wchar_t *p = key; *p; p++) {
+    if (*p == L' ' || *p == L'\t' || *p == L'\r' || *p == L'\n') continue;
+    if (n >= AK_KEY_LEN) return 0;
+    buf[n++] = *p;
   }
-  memcpy(out, r, sizeof(r));
-}
-
-static int AkVerifySig(const unsigned char *sig, wchar_t *buyer, int bn) {
-  uint32_t n[AK_LIMBS], s[AK_LIMBS], m[AK_LIMBS];
-  unsigned char block[AK_BYTES];
-  AkFromBytes(n, g_akN);
-  AkFromBytes(s, sig);
-  if (AkCmp(s, n) >= 0) return 0;
-  AkModexp(m, s, n);
-  AkToBytes(block, m);
-  if (block[0] != 0x00 || block[1] != 0x01) return 0;
-  int i = 2;
-  while (i < AK_BYTES && block[i] == 0xFF) i++;
-  if (i - 2 < 8 || i >= AK_BYTES || block[i] != 0x00) return 0;
-  i++;
-  static const char prefix[] = "ClickMatePro1|";
-  int plen = (int)sizeof(prefix) - 1;
-  if (i + plen > AK_BYTES) return 0;
-  if (memcmp(block + i, prefix, (size_t)plen) != 0) return 0;
-  int j = 0;
-  for (int k = i + plen; k < AK_BYTES && block[k] && j < bn - 1; k++) buyer[j++] = (wchar_t)block[k];
-  buyer[j] = 0;
+  buf[n] = 0;
+  if (n != AK_KEY_LEN) return 0;
+  if (wcsncmp(buf, L"CMP1-", 5) != 0) return 0;
+  for (int i = 5; i < 5 + AK_SERIAL_LEN; i++) {
+    wchar_t c = buf[i];
+    if (c >= L'a' && c <= L'z') c -= 32;
+    if (!((c >= L'0' && c <= L'9') || (c >= L'A' && c <= L'Z'))) return 0;
+    serial[i - 5] = c;
+  }
+  serial[AK_SERIAL_LEN] = 0;
+  if (buf[5 + AK_SERIAL_LEN] != L'-') return 0;
+  if (AkB64Decode(buf + 6 + AK_SERIAL_LEN, AK_SIG_CHARS, sig, AK_SIG_BYTES) != AK_SIG_BYTES) return 0;
   return 1;
 }
 
-static int AkB32Val(wchar_t c) {
-  static const wchar_t *A = L"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-  if (c >= L'a' && c <= L'z') c -= 32;
-  if (c == L'O') c = L'0';
-  if (c == L'I' || c == L'L') c = L'1';
-  const wchar_t *q = wcschr(A, c);
-  return q ? (int)(q - A) : -1;
+/* ECDSA P-256 over SHA-256, checked through CNG (bcrypt), part of Windows */
+static int AkVerifySig(const unsigned char *sig, const wchar_t *serial) {
+  char payload[AK_PAYLOAD_MAX];
+  int n = 0;
+  BCRYPT_ALG_HANDLE hEcdsa = NULL, hSha = NULL;
+  BCRYPT_HASH_HANDLE hHash = NULL;
+  BCRYPT_KEY_HANDLE hKey = NULL;
+  BCRYPT_ECCKEY_BLOB blob;
+  unsigned char keyblob[sizeof(BCRYPT_ECCKEY_BLOB) + 64];
+  unsigned char hash[32];
+  int ok = 0;
+  const char *pre = "CMP1|";
+  for (int i = 0; pre[i] && n < AK_PAYLOAD_MAX - 1; i++) payload[n++] = pre[i];
+  for (int i = 0; serial[i] && n < AK_PAYLOAD_MAX - 1; i++) payload[n++] = (char)serial[i];
+  blob.dwMagic = BCRYPT_ECDSA_PUBLIC_P256_MAGIC;
+  blob.cbKey = 32;
+  memcpy(keyblob, &blob, sizeof(blob));
+  memcpy(keyblob + sizeof(blob), g_akX, 32);
+  memcpy(keyblob + sizeof(blob) + 32, g_akY, 32);
+  if (BCryptOpenAlgorithmProvider(&hEcdsa, BCRYPT_ECDSA_P256_ALGORITHM, NULL, 0) < 0) goto done;
+  if (BCryptOpenAlgorithmProvider(&hSha, BCRYPT_SHA256_ALGORITHM, NULL, 0) < 0) goto done;
+  if (BCryptImportKeyPair(hEcdsa, NULL, BCRYPT_ECCPUBLIC_BLOB, &hKey, keyblob, (ULONG)sizeof(keyblob), 0) < 0) goto done;
+  if (BCryptCreateHash(hSha, &hHash, NULL, 0, NULL, 0, 0) < 0) goto done;
+  if (BCryptHashData(hHash, (PUCHAR)payload, (ULONG)n, 0) < 0) goto done;
+  if (BCryptFinishHash(hHash, hash, 32, 0) < 0) goto done;
+  ok = (BCryptVerifySignature(hKey, NULL, hash, 32, (PUCHAR)sig, AK_SIG_BYTES, 0) == 0);
+done:
+  if (hHash) BCryptDestroyHash(hHash);
+  if (hKey) BCryptDestroyKey(hKey);
+  if (hSha) BCryptCloseAlgorithmProvider(hSha, 0);
+  if (hEcdsa) BCryptCloseAlgorithmProvider(hEcdsa, 0);
+  return ok;
 }
-
-static int AkDecode(const wchar_t *s, unsigned char *out, int max) {
-  int bits = 0, n = 0;
-  uint32_t acc = 0;
-  for (const wchar_t *p = s; *p; p++) {
-    if (*p == L'-' || *p == L' ' || *p == L'\t' || *p == L'\r' || *p == L'\n') continue;
-    int v = AkB32Val(*p);
-    if (v < 0) return -1;
-    acc = (acc << 5) | (uint32_t)v;
-    bits += 5;
-    if (bits >= 8) {
-      bits -= 8;
-      if (n >= max) return -1;
-      out[n++] = (unsigned char)((acc >> bits) & 0xFF);
-    }
-  }
-  return n;
-}
-
 
 typedef struct { int w, h; DWORD px[MAX_TMPL * MAX_TMPL]; } Tmpl;
 static Tmpl g_tmpl;
@@ -1327,10 +1242,14 @@ static wchar_t g_proBuyer[64];
 static int g_proOn = 0;
 
 static int ProCheckKey(const wchar_t *key, wchar_t *buyer, int bn) {
-  unsigned char sig[AK_BYTES];
+  unsigned char sig[AK_SIG_BYTES];
+  wchar_t serial[AK_SERIAL_LEN + 1];
   buyer[0] = 0;
-  if (AkDecode(key, sig, AK_BYTES) != AK_BYTES) return 0;
-  return AkVerifySig(sig, buyer, bn);
+  if (!AkSplitKey(key, serial, sig)) return 0;
+  if (!AkVerifySig(sig, serial)) return 0;
+  wcsncpy(buyer, serial, (size_t)bn - 1);
+  buyer[bn - 1] = 0;
+  return 1;
 }
 
 static void ProLoad(void) {
@@ -2253,15 +2172,30 @@ static int RunSelfTest(const wchar_t *logpath) {
     wchar_t buyer[64] = L"";
     int junk = ProCheckKey(L"NOT-A-KEY", buyer, 64);
     int half = ProCheckKey(L"ABCD-EFGH-JKMN", buyer, 64);
-    const unsigned char *keepN = g_akN;
-    g_akN = AK_TEST_N;
+    const unsigned char *keepX = g_akX, *keepY = g_akY;
+    g_akX = AK_TEST_X; g_akY = AK_TEST_Y;
     wchar_t buyer2[64] = L"";
     int good = ProCheckKey(AK_TEST_KEY, buyer2, 64);
+    int keylen = (int)wcslen(AK_TEST_KEY);
+    /* flip one character of the signature: the key must be refused */
     wchar_t broken[512];
     wcsncpy(broken, AK_TEST_KEY, 511); broken[511] = 0;
-    broken[100] = (broken[100] == L'0') ? L'1' : L'0';
+    int flip = 40;
+    broken[flip] = (broken[flip] == L'A') ? L'B' : L'A';
     wchar_t buyer3[64] = L"";
     int tampered = ProCheckKey(broken, buyer3, 64);
+    /* change the serial: the signature no longer covers it */
+    wchar_t moved[512];
+    wcsncpy(moved, AK_TEST_KEY, 511); moved[511] = 0;
+    moved[5] = (moved[5] == L'A') ? L'B' : L'A';
+    wchar_t buyer4[64] = L"";
+    int reserialled = ProCheckKey(moved, buyer4, 64);
+    /* cut one character off the end: the shape is wrong */
+    wchar_t shortkey[512];
+    wcsncpy(shortkey, AK_TEST_KEY, 511); shortkey[511] = 0;
+    shortkey[keylen - 1] = 0;
+    wchar_t buyer5[64] = L"";
+    int truncated = ProCheckKey(shortkey, buyer5, 64);
     int saved = ProKeySave(AK_TEST_KEY);
     ProLoad();
     int on = g_proOn;
@@ -2269,10 +2203,11 @@ static int RunSelfTest(const wchar_t *logpath) {
     ProKeySave(L"");
     ProLoad();
     int off = !g_proOn;
-    g_akN = keepN;
-    int ok9 = !junk && !half && good && !tampered && saved && on && off && !wcscmp(b2, L"selftest");
-    Log("%s activation: junk key refused=%d, half key refused=%d, good key accepted=%d (buyer %ls), changed key refused=%d, saved and read back=%d, off again=%d",
-        ok9 ? "PASS" : "FAIL", !junk, !half, good, b2, !tampered, saved && on, off);
+    g_akX = keepX; g_akY = keepY;
+    int ok9 = !junk && !half && good && !tampered && !reserialled && !truncated &&
+              keylen == AK_KEY_LEN && saved && on && off && !wcscmp(b2, L"TST001");
+    Log("%s activation: junk refused=%d, half refused=%d, good accepted=%d (serial %ls, %d chars), flipped sig refused=%d, changed serial refused=%d, truncated refused=%d, saved and read back=%d, off again=%d",
+        ok9 ? "PASS" : "FAIL", !junk, !half, good, b2, keylen, !tampered, !reserialled, !truncated, saved && on, off);
     if (!ok9) failures++;
   }
 
@@ -2301,8 +2236,8 @@ static int RunSelfTest(const wchar_t *logpath) {
 
   /* --- test 11: a real key turns Pro on and opens the Pro tools window --- */
   {
-    const unsigned char *keepN = g_akN;
-    g_akN = AK_TEST_N;
+    const unsigned char *keepX = g_akX, *keepY = g_akY;
+    g_akX = AK_TEST_X; g_akY = AK_TEST_Y;
     if (hAct) {
       SetWindowTextW(hActKey, AK_TEST_KEY);
       SendMessageW(hActGo, BM_CLICK, 0, 0);
@@ -2313,7 +2248,7 @@ static int RunSelfTest(const wchar_t *logpath) {
     Log("%s activation with a key: pro on=%d, pro tools opened=%d, buyer read as %ls",
         (on && opened) ? "PASS" : "FAIL", on, opened, g_proBuyer);
     if (!(on && opened)) failures++;
-    g_akN = keepN;   /* the shipped key is the real one; the test key only proved the path */
+    g_akX = keepX; g_akY = keepY;   /* the shipped key is the real one; the test key only proved the path */
   }
 
   /* --- screenshots of the real window --- */
