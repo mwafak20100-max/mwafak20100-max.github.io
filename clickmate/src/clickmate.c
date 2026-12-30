@@ -11,6 +11,7 @@
 #include <time.h>
 #include <stdarg.h>
 #include <string.h>
+#include <stdint.h>
 
 #define APP_NAME L"ClickMate"
 #define APP_VER  L"2.0"
