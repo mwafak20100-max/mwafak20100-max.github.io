@@ -111,3 +111,8 @@
 /books/book-7  /books/book-42/  301
 /books/book-43/  /books/book-6/  301
 /books/book-43  /books/book-6/  301
+
+# PassportSnap pages are gone but the root URL is still in Google's index,
+# so keep it alive and point it at the closest live tool.
+/passportsnap   /image-crop/   301
+/passportsnap/  /image-crop/   301
