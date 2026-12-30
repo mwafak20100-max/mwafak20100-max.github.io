@@ -1,39 +1,17 @@
 Transcribe build report
-run: https://github.com/mwafak20100-max/mwafak20100-max.github.io/actions/runs/52772404320
-commit: e88b6fcb1510733fed8a865e53500029850f649e
-date_utc: 2026-12-30T14:43:10Z
+run: https://github.com/mwafak20100-max/mwafak20100-max.github.io/actions/runs/52773224657
+commit: 4c47f34ff990a3dde5b66b625689b34dfb4b46ee
+date_utc: 2026-12-30T14:47:18Z
 installer: MISSING
-exe_sha256: 8ba0d8a0c814e01e473b0345d5cd4bf47600bdbaf5fdd0d511b876bf076f13fe
+exe_sha256: 97dc0fdc1190719b6b6b9f1771dd2b83ba0b5eae0aea3c1e96f162e32bf2d70c
 iscc_tail:
-Parsing [Setup] section, line 31
-Parsing [Setup] section, line 32
-Parsing [Setup] section, line 33
-Reading file (LicenseFile)
-Reading file (InfoBeforeFile)
-Reading file (WizardImageFile)
-Reading file (WizardSmallImageFile)
-Preparing Setup program executable
-   Verification successful
-   Updating icons (Setup.e32)
-   Updating version info (Setup.e32)
-Determining language code pages
-Parsing [Languages] section, line 36
-   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
-   Messages in script file
-Reading default messages from Default.isl
-Parsing [Languages] section, line 36
-   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
-Parsing [LangOptions], [Messages], and [CustomMessages] sections
-   Messages in script file
-Reading [Code] section
-Parsing [Tasks] section, line 39
-Parsing [Dirs] section, line 49
-Parsing [Icons] section, line 52
-Parsing [Icons] section, line 53
-Parsing [Icons] section, line 54
-Parsing [Run] section, line 57
-Parsing [Files] section, line 42
-Error on line 42 in D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\transcribe.iss: Source file "D:\a\mwafak20100-max.github.io\mwafak20100-max.github.io\transcribe\installer\..\out\Transcribe.exe" does not exist.
-Compile aborted.
-selftest_en: selftest | input=media\en.wav | lang=en model=base | audio_seconds=11.00 | probe_ms=31 | transcribe_ms=3656 | realtime_factor=3.01x | exit=0 | out.txt bytes=111 | out.srt bytes=185 | out.vtt bytes=189 | text_head=And so, my fellow Americans, ask not what your country can do for you, | ask what you can do for your country. | 
-selftest_ar: selftest | input=media\ar.wav | lang=ar model=base | audio_seconds=4.25 | probe_ms=47 | transcribe_ms=2016 | realtime_factor=2.11x | exit=0 | out.txt bytes=54 | out.srt bytes=91 | out.vtt bytes=98 | text_head=كأس العرب الفين وواحد وعشرون | 
+ISCC version: 0.0.0.0
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+The system cannot find the path specified.
+selftest_en: selftest | input=media\en.wav | lang=en model=base | audio_seconds=11.00 | probe_ms=31 | transcribe_ms=2891 | realtime_factor=3.80x | exit=0 | out.txt bytes=111 | out.srt bytes=185 | out.vtt bytes=189 | text_head=And so, my fellow Americans, ask not what your country can do for you, | ask what you can do for your country. | 
+selftest_ar: selftest | input=media\ar.wav | lang=ar model=base | audio_seconds=4.25 | probe_ms=15 | transcribe_ms=922 | realtime_factor=4.61x | exit=0 | out.txt bytes=54 | out.srt bytes=91 | out.vtt bytes=98 | text_head=كأس العرب الفين وواحد وعشرون | 
