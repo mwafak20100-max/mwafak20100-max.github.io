@@ -1435,7 +1435,7 @@ static void CreateActWindow(void) {
   wc.hIcon = LoadIconW(GetModuleHandleW(NULL), MAKEINTRESOURCEW(1));
   wc.hbrBackground = bBg;
   RegisterClassW(&wc);
-  RECT rc = {0, 0, ACTW, 320};
+  RECT rc = {0, 0, ACTW, 366};
   AdjustWindowRect(&rc, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU, FALSE);
   hAct = CreateWindowExW(0, L"ClickMateAct", T(S_ACT_TITLE),
                          WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU,
@@ -1447,10 +1447,10 @@ static void CreateActWindow(void) {
   hActGo = MkP(hAct, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_ACT_GO, T(S_ACT_BTN), fNorm);
   hActStatus = MkP(hAct, L"Static", SS_LEFT, ID_ACT_STATUS, L"", fSmall);
   struct { HWND h; int x, y, w, hh; } A[] = {
-    {hActBody, 20, 12, 480, 150},
-    {hActKey, 20, 172, 480, 26},
-    {hActGo, 20, 210, 170, 32},
-    {hActStatus, 20, 254, 480, 52}
+    {hActBody, 20, 12, 480, 190},
+    {hActKey, 20, 210, 480, 26},
+    {hActGo, 20, 248, 170, 32},
+    {hActStatus, 20, 292, 480, 60}
   };
   for (int i = 0; i < (int)(sizeof(A) / sizeof(A[0])); i++) {
     int x = RTL() ? (ACTW - A[i].x - A[i].w) : A[i].x;
