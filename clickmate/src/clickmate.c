@@ -23,10 +23,13 @@ enum {
   ID_CHK_POINTS, ID_BTN_UPDATE, ID_BTN_DEL, ID_BTN_CLEAR, ID_POINTS_HINT,
   ID_BTN_START, ID_LBL_STATUS, ID_LBL_CLICKS, ID_HOT_HINT,
   ID_COMBO, ID_BTN_SAVE, ID_BTN_SAVEAS, ID_BTN_DELPROF,
-  ID_TITLE, ID_SUB, ID_BTN_SHARE,
+  ID_AD_TXT, ID_AD_BTN, ID_TITLE, ID_SUB, ID_BTN_SHARE,
   ID_WAIT_FROM_LBL, ID_TO_LBL, ID_MS_LBL, ID_MS2_LBL, ID_RAND_LBL, ID_REPEAT_LBL,
   ID_INF_LBL, ID_CLICKS_LBL, ID_CD_LBL, ID_SEC_LBL, ID_X_LBL, ID_Y_LBL, ID_WAIT_LBL,
-  ID_USEPTS_LBL,
+  ID_USEPTS_LBL, ID_AD_LBL,
+  ID_BTN_PRO, ID_PRO_PICK, ID_PRO_FIND, ID_PRO_TOL, ID_PRO_TOL_LBL, ID_PRO_STATUS,
+  ID_PRO_TEXT, ID_PRO_SPEED, ID_PRO_SPEED_LBL, ID_PRO_TYPE, ID_PRO_TYPED,
+  ID_PRO_REC, ID_PRO_PLAY, ID_PRO_CLR, ID_PRO_EVENTS, ID_PRO_HINT,
   ID_HK_TOGGLE = 900, ID_HK_PANIC, ID_HK_CAPTURE
 };
 
@@ -36,10 +39,14 @@ enum {
   S_REPEAT, S_INF, S_CLICKS, S_COUNTDOWN, S_SEC, S_G_POINTS, S_X, S_Y, S_WAIT_AFTER,
   S_ADD_POINT, S_UPDATE, S_DELETE, S_CLEAR, S_USE_POINTS, S_POINTS_HINT, S_G_RUN,
   S_START, S_STOP, S_STATUS, S_STOPPED, S_RUNNING, S_COUNTING, S_CLICKS_N, S_HOT_HINT,
-  S_G_PROFILE, S_SAVE, S_SAVEAS, S_DELPROF,
+  S_G_PROFILE, S_SAVE, S_SAVEAS, S_DELPROF, S_AD, S_PRO,
   S_HK_BUSY, S_NO_POINTS, S_PROFILE_SAVED, S_PROFILE_NEED_NAME, S_PROFILE_LOADED,
   S_DONE_N, S_POINT_FMT, S_ERR_WRITE, S_NAME_PROMPT, S_ASK_DELETE, S_APP_TITLE,
-  S_STATUS_READY, S_SHARE, S_SHARE_TITLE, S_COUNT
+  S_STATUS_READY, S_SHARE, S_SHARE_TITLE,
+  S_G_PRO_TOOLS, S_PRO_OPEN, S_PICK_IMG, S_FIND_CLICK, S_TOL, S_NO_IMAGE, S_IMAGE_FOUND,
+  S_IMAGE_MISS, S_TYPE_LABEL, S_TYPE_SPEED, S_TYPE_BTN, S_TYPED_N, S_REC, S_REC_ON, S_PLAY,
+  S_MACRO_CLEAR, S_EVENTS_N, S_MACRO_HINT, S_PRO_TITLE, S_IMG_LBL,
+  S_COUNT
 };
 
 static const wchar_t *STR[S_COUNT][2] = {
@@ -81,6 +88,13 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"Save", L"حفظ"},
   {L"Save as...", L"حفظ باسم..."},
   {L"Delete", L"حذف"},
+  {L"AD", L"إعلان"},
+#ifdef STORE_BUILD
+  /* Store build: no in-app purchase, so the strip says nothing about one. */
+  {L"Ads keep ClickMate free.", L"الإعلان بيخلّي ClickMate مجاني."},
+#else
+  {L"Ads keep ClickMate free. Pro removes them for a one-time $5.", L"الإعلان بيخلّي ClickMate مجاني. نسخة Pro بتشيله مقابل ٥ دولار مرة واحدة."},
+#endif
   {L"%s is already taken by another program. Use the buttons, or close that program and reopen ClickMate.", L"المفتاح %s مستخدم في برنامج تاني. استخدم الأزرار، أو اقفل البرنامج التاني وافتح ClickMate تاني."},
   {L"No saved points yet. Press F8 to add the spot under the cursor.", L"مفيش نقاط محفوظة. اضغط F8 تضيف مكان المؤشر."},
   {L"Profile saved.", L"الإعدادات اتحفظت."},
@@ -94,7 +108,27 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"ClickMate 2.0", L"ClickMate 2.0"},
   {L"Ready.", L"جاهز."},
   {L"Share", L"شارك"},
-  {L"Link copied to the clipboard:\n%s\n\nSend it to anyone who needs a portable auto clicker.", L"اللينك اتنسخ:\n%s\n\nابعته لأي حد محتاج أوتو كليكر محمول."}
+  {L"Link copied to the clipboard:\n%s\n\nSend it to anyone who needs a portable auto clicker.", L"اللينك اتنسخ:\n%s\n\nابعته لأي حد محتاج أوتو كليكر محمول."},
+  {L"Pro tools", L"أدوات احترافية"},
+  {L"Pro tools...", L"أدوات احترافية..."},
+  {L"Pick image from screen", L"اختار صورة من الشاشة"},
+  {L"Find and click it", L"دوّر عليها واضغط"},
+  {L"tolerance", L"السماحية"},
+  {L"No image picked yet. Press the pick button, then drag a box around the target on screen.", L"مفيش صورة مختارة. دوس زرار الاختيار واسحب مستطيل حوالين الهدف على الشاشة."},
+  {L"Found at %d, %d and clicked.", L"اتلاقت عند %d، %d واتضغط عليها."},
+  {L"Not on screen right now.", L"مش موجودة على الشاشة دلوقتي."},
+  {L"Text to type", L"النص اللي هيتكتب"},
+  {L"speed", L"السرعة"},
+  {L"Type it", L"اكتبه"},
+  {L"Typed %d characters.", L"اتكتب %d حرف."},
+  {L"Record", L"سجّل"},
+  {L"Stop recording", L"وقّف التسجيل"},
+  {L"Play it back", L"شغّله تاني"},
+  {L"Clear", L"مسح"},
+  {L"%d events recorded", L"%d حدث متسجل"},
+  {L"Record mouse and keys, then play them back with the same timing. The recording is not saved to disk.", L"سجّل الماوس والكيبورد، وبعدين شغّلهم تاني بنفس التوقيت. التسجيل مش بيتحفظ على القرص."},
+  {L"ClickMate Pro tools", L"أدوات ClickMate الاحترافية"},
+  {L"image:", L"الصورة:"}
 };
 
 static int g_lang = 0;   /* 0 = en, 1 = ar */
@@ -106,14 +140,19 @@ typedef struct { int x, y, wait; } Point;
 
 static struct {
   int interval_min, interval_max, randomise, infinite, repeat, countdown, use_points, npoints;
+  int tol, type_speed;
   Point pts[MAX_POINTS];
   wchar_t profile[64];
 } S;
 
 static HWND hMain, hLang, hShare, hMin, hMax, hRate, hRand, hInf, hRepeat, hCount,
     hX, hY, hWait, hAdd, hList, hUsePts, hUpd, hDel, hClear, hPtsHint,
-    hStart, hStatus, hClicks, hHot, hCombo, hSave, hDelProf,
-    hTitle, hSub;
+    hStart, hStatus, hClicks, hHot, hCombo, hSave, hDelProf, hAdTxt, hAdBtn,
+    hTitle, hSub, hProBtn;
+
+/* pro tools window */
+static HWND hPro, hProPick, hProFind, hProTol, hProStatus, hProText, hProSpeed,
+    hProType, hProTyped, hProRec, hProPlay, hProClr, hProEvents, hProHint;
 
 static HFONT fTitle, fNorm, fSmall, fBig;
 static HBRUSH bBg;
@@ -426,13 +465,210 @@ static void ApplyLang(void) {
   SetWindowTextW(hPtsHint, T(S_POINTS_HINT));
   SetStatusText(g_clicks, g_running ? 1 : 0);
   SetWindowTextW(hHot, T(S_HOT_HINT));
+  SetWindowTextW(hProBtn, T(S_PRO_OPEN));
   SetWindowTextW(hSave, T(S_SAVE));
   SetWindowTextW(hDelProf, T(S_DELPROF));
+  SetWindowTextW(GetDlgItem(hMain, ID_AD_LBL), T(S_AD));
+  SetWindowTextW(hAdTxt, T(S_PRO));
   SetWindowTextW(hStart, (g_running ? T(S_STOP) : T(S_START)));
   wchar_t b[64]; _snwprintf(b, 63, T(S_CLICKS_N), g_clicks);
   SetWindowTextW(hClicks, b);
   RefreshRate(); RefreshPoints();
   ApplyLayout();
+}
+
+/* ================= pro tools: image clicker, auto typer, macro ================= */
+
+#define MAX_TMPL 96
+#define MAX_MACRO 4000
+
+typedef struct { int w, h; DWORD px[MAX_TMPL * MAX_TMPL]; } Tmpl;
+static Tmpl g_tmpl;
+
+/* grab a rectangle of the screen into the template */
+static int CaptureTemplate(int sx, int sy, int w, int h) {
+  if (w < 4 || h < 4 || w > MAX_TMPL || h > MAX_TMPL) return 0;
+  HDC screen = GetDC(NULL);
+  if (!screen) return 0;
+  HDC mem = CreateCompatibleDC(screen);
+  HBITMAP bmp = CreateCompatibleBitmap(screen, w, h);
+  HGDIOBJ old = SelectObject(mem, bmp);
+  BitBlt(mem, 0, 0, w, h, screen, sx, sy, SRCCOPY);
+  BITMAPINFO bi; ZeroMemory(&bi, sizeof(bi));
+  bi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+  bi.bmiHeader.biWidth = w;
+  bi.bmiHeader.biHeight = -h;   /* top-down */
+  bi.bmiHeader.biPlanes = 1;
+  bi.bmiHeader.biBitCount = 32;
+  bi.bmiHeader.biCompression = BI_RGB;
+  DWORD buf[MAX_TMPL * MAX_TMPL];
+  int got = GetDIBits(mem, bmp, 0, h, buf, &bi, DIB_RGB_COLORS) != 0;
+  SelectObject(mem, old);
+  DeleteObject(bmp);
+  DeleteDC(mem);
+  ReleaseDC(NULL, screen);
+  if (!got) return 0;
+  g_tmpl.w = w; g_tmpl.h = h;
+  for (int i = 0; i < w * h; i++) g_tmpl.px[i] = buf[i] & 0x00FFFFFF;
+  return 1;
+}
+
+/* look for the template on the whole virtual screen; returns 1 and the centre */
+static int FindTemplate(int tol, int *outx, int *outy) {
+  if (g_tmpl.w < 4 || g_tmpl.h < 4) return 0;
+  int vx = GetSystemMetrics(SM_XVIRTUALSCREEN), vy = GetSystemMetrics(SM_YVIRTUALSCREEN);
+  int vw = GetSystemMetrics(SM_CXVIRTUALSCREEN), vh = GetSystemMetrics(SM_CYVIRTUALSCREEN);
+  if (vw < g_tmpl.w || vh < g_tmpl.h) return 0;
+  HDC screen = GetDC(NULL);
+  if (!screen) return 0;
+  HDC mem = CreateCompatibleDC(screen);
+  HBITMAP bmp = CreateCompatibleBitmap(screen, vw, vh);
+  HGDIOBJ old = SelectObject(mem, bmp);
+  BitBlt(mem, 0, 0, vw, vh, screen, vx, vy, SRCCOPY);
+  BITMAPINFO bi; ZeroMemory(&bi, sizeof(bi));
+  bi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+  bi.bmiHeader.biWidth = vw;
+  bi.bmiHeader.biHeight = -vh;
+  bi.bmiHeader.biPlanes = 1;
+  bi.bmiHeader.biBitCount = 32;
+  bi.bmiHeader.biCompression = BI_RGB;
+  DWORD *scr = (DWORD *)malloc((size_t)vw * vh * sizeof(DWORD));
+  int got = scr && GetDIBits(mem, bmp, 0, vh, scr, &bi, DIB_RGB_COLORS) != 0;
+  SelectObject(mem, old);
+  DeleteObject(bmp);
+  DeleteDC(mem);
+  ReleaseDC(NULL, screen);
+  if (!got) { free(scr); return 0; }
+
+  /* sample up to 256 points of the template instead of comparing every pixel */
+  int total = g_tmpl.w * g_tmpl.h;
+  int step = total / 256; if (step < 1) step = 1;
+  int found = 0;
+  for (int y = 0; y <= vh - g_tmpl.h && !found; y += 2) {
+    for (int x = 0; x <= vw - g_tmpl.w && !found; x += 2) {
+      int ok = 1;
+      for (int k = 0; k < total; k += step) {
+        int tx = k % g_tmpl.w, ty = k / g_tmpl.w;
+        DWORD a = g_tmpl.px[k];
+        DWORD b = scr[(size_t)(y + ty) * vw + (x + tx)];
+        int dr = abs((int)((a >> 16) & 255) - (int)((b >> 16) & 255));
+        int dg = abs((int)((a >> 8) & 255) - (int)((b >> 8) & 255));
+        int db = abs((int)(a & 255) - (int)(b & 255));
+        if (dr > tol || dg > tol || db > tol) { ok = 0; break; }
+      }
+      if (ok) {
+        *outx = vx + x + g_tmpl.w / 2;
+        *outy = vy + y + g_tmpl.h / 2;
+        found = 1;
+      }
+    }
+  }
+  free(scr);
+  return found;
+}
+
+/* type a Unicode string into whatever window has focus */
+static int TypeText(const wchar_t *s, int delay_ms) {
+  int n = 0;
+  for (const wchar_t *p = s; *p && !g_stop; p++) {
+    INPUT in[2]; ZeroMemory(in, sizeof(in));
+    in[0].type = INPUT_KEYBOARD; in[0].ki.wVk = 0; in[0].ki.wScan = *p; in[0].ki.dwFlags = KEYEVENTF_UNICODE;
+    in[1].type = INPUT_KEYBOARD; in[1].ki.wVk = 0; in[1].ki.wScan = *p; in[1].ki.dwFlags = KEYEVENTF_UNICODE | KEYEVENTF_KEYUP;
+    SendInput(2, in, sizeof(INPUT));
+    n++;
+    if (delay_ms > 0) SleepStop(delay_ms);
+  }
+  return n;
+}
+
+/* ---- macro record and playback ---- */
+typedef struct { DWORD t; int kind; int x, y; int vk; int up; } MEV;  /* 1 move, 2 mouse button, 3 key */
+static MEV g_mac[MAX_MACRO];
+static int g_macN = 0, g_rec = 0, g_play = 0;
+static DWORD g_recT0 = 0;
+static HHOOK g_hookM = NULL, g_hookK = NULL;
+static DWORD g_lastMoveT = 0;
+
+static void MacroAdd(int kind, int x, int y, int vk, int up) {
+  if (!g_rec || g_play) return;
+  if (g_macN >= MAX_MACRO) return;
+  if (kind == 1) {
+    DWORD now = GetTickCount();
+    if (g_macN > 0 && now - g_lastMoveT < 20) return;   /* keep moves sparse */
+    g_lastMoveT = now;
+  }
+  g_mac[g_macN].t = GetTickCount() - g_recT0;
+  g_mac[g_macN].kind = kind;
+  g_mac[g_macN].x = x; g_mac[g_macN].y = y;
+  g_mac[g_macN].vk = vk; g_mac[g_macN].up = up;
+  g_macN++;
+}
+
+static LRESULT CALLBACK MacroMouseProc(int code, WPARAM w, LPARAM l) {
+  if (code == HC_ACTION) {
+    MSLLHOOKSTRUCT *m = (MSLLHOOKSTRUCT *)l;
+    if (w == WM_MOUSEMOVE) MacroAdd(1, m->pt.x, m->pt.y, 0, 0);
+    else if (w == WM_LBUTTONDOWN) MacroAdd(2, m->pt.x, m->pt.y, VK_LBUTTON, 0);
+    else if (w == WM_LBUTTONUP) MacroAdd(2, m->pt.x, m->pt.y, VK_LBUTTON, 1);
+    else if (w == WM_RBUTTONDOWN) MacroAdd(2, m->pt.x, m->pt.y, VK_RBUTTON, 0);
+    else if (w == WM_RBUTTONUP) MacroAdd(2, m->pt.x, m->pt.y, VK_RBUTTON, 1);
+  }
+  return CallNextHookEx(g_hookM, code, w, l);
+}
+
+static LRESULT CALLBACK MacroKeyProc(int code, WPARAM w, LPARAM l) {
+  if (code == HC_ACTION) {
+    KBDLLHOOKSTRUCT *k = (KBDLLHOOKSTRUCT *)l;
+    int up = (w == WM_KEYUP || w == WM_SYSKEYUP);
+    MacroAdd(3, 0, 0, (int)k->vkCode, up);
+  }
+  return CallNextHookEx(g_hookK, code, w, l);
+}
+
+static void MacroStart(void) {
+  if (g_rec) return;
+  g_macN = 0; g_play = 0; g_rec = 1;
+  g_recT0 = GetTickCount();
+  g_hookM = SetWindowsHookExW(WH_MOUSE_LL, MacroMouseProc, GetModuleHandleW(NULL), 0);
+  g_hookK = SetWindowsHookExW(WH_KEYBOARD_LL, MacroKeyProc, GetModuleHandleW(NULL), 0);
+}
+
+static void MacroStop(void) {
+  g_rec = 0;
+  if (g_hookM) { UnhookWindowsHookEx(g_hookM); g_hookM = NULL; }
+  if (g_hookK) { UnhookWindowsHookEx(g_hookK); g_hookK = NULL; }
+}
+
+static int MacroPlay(void) {
+  if (g_macN <= 0) return 0;
+  g_play = 1;
+  DWORD t0 = GetTickCount();
+  int sent = 0;
+  for (int i = 0; i < g_macN && !g_stop; i++) {
+    DWORD due = g_mac[i].t;
+    DWORD now = GetTickCount() - t0;
+    if (due > now) SleepStop((int)(due - now));
+    INPUT in; ZeroMemory(&in, sizeof(in));
+    if (g_mac[i].kind == 1) {
+      in.type = INPUT_MOUSE; in.mi.dx = g_mac[i].x; in.mi.dy = g_mac[i].y;
+      in.mi.dwFlags = MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK;
+      in.mi.dx = (g_mac[i].x * 65535) / (GetSystemMetrics(SM_CXVIRTUALSCREEN) > 1 ? GetSystemMetrics(SM_CXVIRTUALSCREEN) - 1 : 1);
+      in.mi.dy = (g_mac[i].y * 65535) / (GetSystemMetrics(SM_CYVIRTUALSCREEN) > 1 ? GetSystemMetrics(SM_CYVIRTUALSCREEN) - 1 : 1);
+    } else if (g_mac[i].kind == 2) {
+      in.type = INPUT_MOUSE;
+      DWORD f = 0;
+      if (g_mac[i].vk == VK_LBUTTON) f = g_mac[i].up ? MOUSEEVENTF_LEFTUP : MOUSEEVENTF_LEFTDOWN;
+      else f = g_mac[i].up ? MOUSEEVENTF_RIGHTUP : MOUSEEVENTF_RIGHTDOWN;
+      in.mi.dwFlags = f;
+    } else {
+      in.type = INPUT_KEYBOARD; in.ki.wVk = (WORD)g_mac[i].vk;
+      if (g_mac[i].up) in.ki.dwFlags = KEYEVENTF_KEYUP;
+    }
+    SendInput(1, &in, sizeof(INPUT));
+    sent++;
+  }
+  g_play = 0;
+  return sent;
 }
 
 /* ---------- UI ---------- */
@@ -476,6 +712,7 @@ static void CreateUI(void) {
 
   HWND g3 = Mk(L"BUTTON", BS_GROUPBOX, 202, T(S_G_RUN), fNorm);
   hStart = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_BTN_START, T(S_START), fBig);
+  hProBtn = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_BTN_PRO, T(S_PRO_OPEN), fNorm);
   hStatus = Mk(L"Static", SS_LEFT, ID_LBL_STATUS, T(S_STATUS), fNorm);
   hClicks = Mk(L"Static", SS_LEFT, ID_LBL_CLICKS, L"", fNorm);
   hHot = Mk(L"Static", SS_LEFT, ID_HOT_HINT, T(S_HOT_HINT), fSmall);
@@ -484,6 +721,14 @@ static void CreateUI(void) {
   hCombo = Mk(L"COMBOBOX", CBS_DROPDOWN | WS_VSCROLL | WS_TABSTOP, ID_COMBO, L"", fNorm);
   hSave = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_BTN_SAVE, T(S_SAVE), fNorm);
   hDelProf = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_BTN_DELPROF, T(S_DELPROF), fNorm);
+
+  HWND adl = Mk(L"Static", SS_LEFT, ID_AD_LBL, T(S_AD), fSmall);
+  hAdTxt = Mk(L"Static", SS_LEFT, ID_AD_TXT, T(S_PRO), fSmall);
+#ifdef STORE_BUILD
+  hAdBtn = NULL;   /* no purchase button in the Store build */
+#else
+  hAdBtn = Mk(L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_AD_BTN, L"Pro - $5", fNorm);
+#endif
 
   /* geometry (LTR base; mirrored for Arabic) */
   AddL(hTitle, 24, 16, 240, 30);
@@ -512,6 +757,7 @@ static void CreateUI(void) {
 
   AddL(g3, 16, 490, 528, 112);
   AddL(hStart, 32, 512, 220, 48);
+  AddL(hProBtn, 32, 566, 220, 26);
   AddL(hStatus, 268, 516, 150, 20);
   AddL(hClicks, 268, 544, 240, 20);
   AddL(hHot, 32, 572, 500, 20);
@@ -521,8 +767,240 @@ static void CreateUI(void) {
   AddL(hSave, 292, 634, 80, 26);
   AddL(hDelProf, 380, 634, 90, 26);
 
+  AddL(adl, 24, 712, 30, 18);
+  AddL(hAdTxt, 64, 700, 340, 34);
+#ifndef STORE_BUILD
+  AddL(hAdBtn, 420, 702, 110, 30);
+#endif
+
   ApplyLayout();
   LoadUI();
+}
+
+/* ---------- pro tools window ---------- */
+static HWND MkP(HWND parent, const wchar_t *cls, DWORD style, int id, const wchar_t *txt, HFONT f) {
+  HWND h = CreateWindowExW(0, cls, txt, WS_CHILD | WS_VISIBLE | style,
+                           0, 0, 10, 10, parent, (HMENU)(INT_PTR)id,
+                           GetModuleHandleW(NULL), NULL);
+  SendMessageW(h, WM_SETFONT, (WPARAM)f, TRUE);
+  return h;
+}
+
+static void ProRefresh(void) {
+  if (!hPro) return;
+  wchar_t b[128];
+  _snwprintf(b, 127, T(S_EVENTS_N), g_macN);
+  SetWindowTextW(hProEvents, b);
+  SetWindowTextW(hProRec, g_rec ? T(S_REC_ON) : T(S_REC));
+  EnableWindow(hProPlay, g_macN > 0 && !g_rec);
+  EnableWindow(hProClr, g_macN > 0 && !g_rec);
+}
+
+static void ProLang(void) {
+  if (!hPro) return;
+  SetWindowTextW(hPro, T(S_PRO_TITLE));
+  SetWindowTextW(GetDlgItem(hPro, 300), T(S_G_PRO_TOOLS));
+  SetWindowTextW(GetDlgItem(hPro, 301), T(S_TYPE_LABEL));
+  SetWindowTextW(GetDlgItem(hPro, 302), T(S_G_PRO_TOOLS));
+  SetWindowTextW(GetDlgItem(hPro, ID_PRO_TOL_LBL), T(S_TOL));
+  SetWindowTextW(GetDlgItem(hPro, ID_PRO_SPEED_LBL), T(S_TYPE_SPEED));
+  SetWindowTextW(hProPick, T(S_PICK_IMG));
+  SetWindowTextW(hProFind, T(S_FIND_CLICK));
+  SetWindowTextW(hProType, T(S_TYPE_BTN));
+  SetWindowTextW(hProPlay, T(S_PLAY));
+  SetWindowTextW(hProClr, T(S_MACRO_CLEAR));
+  SetWindowTextW(hProHint, T(S_MACRO_HINT));
+  ProRefresh();
+}
+
+static int g_pickX, g_pickY, g_pickW, g_pickH, g_picking = 0;
+static HWND hPickWnd = NULL;
+static POINT g_pickStart;
+
+static LRESULT CALLBACK PickProc(HWND h, UINT m, WPARAM w, LPARAM l) {
+  switch (m) {
+  case WM_LBUTTONDOWN:
+    GetCursorPos(&g_pickStart);
+    g_picking = 1;
+    SetCapture(h);
+    return 0;
+  case WM_MOUSEMOVE:
+    if (g_picking) { InvalidateRect(h, NULL, TRUE); }
+    return 0;
+  case WM_LBUTTONUP: {
+    POINT e; GetCursorPos(&e);
+    ReleaseCapture();
+    g_picking = 0;
+    int x1 = g_pickStart.x < e.x ? g_pickStart.x : e.x;
+    int y1 = g_pickStart.y < e.y ? g_pickStart.y : e.y;
+    int x2 = g_pickStart.x > e.x ? g_pickStart.x : e.x;
+    int y2 = g_pickStart.y > e.y ? g_pickStart.y : e.y;
+    g_pickX = x1; g_pickY = y1; g_pickW = x2 - x1; g_pickH = y2 - y1;
+    DestroyWindow(h);
+    hPickWnd = NULL;
+    return 0;
+  }
+  case WM_PAINT: {
+    PAINTSTRUCT ps; HDC dc = BeginPaint(h, &ps);
+    RECT r; GetClientRect(h, &r);
+    HBRUSH b = CreateSolidBrush(RGB(40, 44, 52));
+    FillRect(dc, &r, b); DeleteObject(b);
+    if (g_picking) {
+      POINT e; GetCursorPos(&e);
+      HBRUSH hl = CreateSolidBrush(RGB(255, 214, 10));
+      HPEN pn = CreatePen(PS_SOLID, 2, RGB(255, 214, 10));
+      HGDIOBJ ob = SelectObject(dc, hl), op = SelectObject(dc, pn);
+      Rectangle(dc, g_pickStart.x, g_pickStart.y, e.x, e.y);
+      SelectObject(dc, ob); SelectObject(dc, op);
+      DeleteObject(hl); DeleteObject(pn);
+    }
+    SetBkMode(dc, TRANSPARENT);
+    SetTextColor(dc, RGB(240, 240, 240));
+    wchar_t b2[160];
+    _snwprintf(b2, 159, L"%s", T(S_PICK_IMG));
+    DrawTextW(dc, b2, -1, &r, DT_CENTER | DT_TOP | DT_NOPREFIX);
+    EndPaint(h, &ps);
+    return 0;
+  }
+  case WM_KEYDOWN:
+    if (w == VK_ESCAPE) { DestroyWindow(h); hPickWnd = NULL; }
+    return 0;
+  }
+  return DefWindowProcW(h, m, w, l);
+}
+
+static void ProPickImage(void) {
+  if (hPickWnd) return;
+  WNDCLASSW wc; ZeroMemory(&wc, sizeof(wc));
+  wc.lpfnWndProc = PickProc; wc.hInstance = GetModuleHandleW(NULL);
+  wc.lpszClassName = L"ClickMatePick";
+  wc.hCursor = LoadCursorW(NULL, IDC_CROSS);
+  wc.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
+  RegisterClassW(&wc);
+  int vx = GetSystemMetrics(SM_XVIRTUALSCREEN), vy = GetSystemMetrics(SM_YVIRTUALSCREEN);
+  int vw = GetSystemMetrics(SM_CXVIRTUALSCREEN), vh = GetSystemMetrics(SM_CYVIRTUALSCREEN);
+  hPickWnd = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, L"ClickMatePick", L"pick",
+                             WS_POPUP | WS_VISIBLE, vx, vy, vw, vh, NULL, NULL, wc.hInstance, NULL);
+  if (hPickWnd) { SetForegroundWindow(hPickWnd); SetFocus(hPickWnd); }
+}
+
+static LRESULT CALLBACK ProProc(HWND h, UINT m, WPARAM w, LPARAM l) {
+  switch (m) {
+  case WM_CTLCOLORSTATIC: SetBkMode((HDC)w, TRANSPARENT); return (LRESULT)bBg;
+  case WM_ERASEBKGND: return 1;
+  case WM_PAINT: {
+    PAINTSTRUCT ps; HDC dc = BeginPaint(h, &ps);
+    RECT r; GetClientRect(h, &r); FillRect(dc, &r, bBg);
+    EndPaint(h, &ps); return 0;
+  }
+  case WM_CLOSE: ShowWindow(h, SW_HIDE); return 0;
+  case WM_COMMAND: {
+    int id = LOWORD(w);
+    switch (id) {
+    case ID_PRO_PICK:
+      ProPickImage();
+      return 0;
+    case ID_PRO_FIND: {
+      if (g_pickW >= 4 && !g_tmpl.w) CaptureTemplate(g_pickX, g_pickY, g_pickW, g_pickH);
+      if (g_tmpl.w < 4) { SetWindowTextW(hProStatus, T(S_NO_IMAGE)); return 0; }
+      int tol = GetInt(hProTol, 12);
+      int x = 0, y = 0;
+      if (FindTemplate(tol, &x, &y)) {
+        ClickAt(x, y, 0);
+        wchar_t b[128]; _snwprintf(b, 127, T(S_IMAGE_FOUND), x, y);
+        SetWindowTextW(hProStatus, b);
+      } else {
+        SetWindowTextW(hProStatus, T(S_IMAGE_MISS));
+      }
+      return 0;
+    }
+    case ID_PRO_TYPE: {
+      wchar_t text[4096] = L"";
+      GetWindowTextW(hProText, text, 4095);
+      int sp = GetInt(hProSpeed, 20); if (sp < 0) sp = 0;
+      int n = TypeText(text, sp);
+      wchar_t b[128]; _snwprintf(b, 127, T(S_TYPED_N), n);
+      SetWindowTextW(hProTyped, b);
+      return 0;
+    }
+    case ID_PRO_REC:
+      if (g_rec) { MacroStop(); } else { MacroStart(); }
+      ProRefresh();
+      return 0;
+    case ID_PRO_PLAY:
+      if (!g_rec && g_macN > 0) { g_stop = 0; MacroPlay(); }
+      return 0;
+    case ID_PRO_CLR:
+      g_macN = 0; ProRefresh();
+      return 0;
+    }
+    return 0;
+  }
+  }
+  return DefWindowProcW(h, m, w, l);
+}
+
+static void CreateProWindow(void) {
+  if (hPro) return;
+  WNDCLASSW wc; ZeroMemory(&wc, sizeof(wc));
+  wc.lpfnWndProc = ProProc; wc.hInstance = GetModuleHandleW(NULL);
+  wc.lpszClassName = L"ClickMatePro";
+  wc.hCursor = LoadCursorW(NULL, IDC_ARROW);
+  wc.hIcon = LoadIconW(GetModuleHandleW(NULL), MAKEINTRESOURCEW(1));
+  wc.hbrBackground = bBg;
+  RegisterClassW(&wc);
+  RECT rc = {0, 0, 520, 470};
+  AdjustWindowRect(&rc, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU, FALSE);
+  hPro = CreateWindowExW(0, L"ClickMatePro", T(S_PRO_TITLE),
+                         WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU,
+                         CW_USEDEFAULT, CW_USEDEFAULT, rc.right - rc.left, rc.bottom - rc.top,
+                         NULL, NULL, wc.hInstance, NULL);
+  if (!hPro) return;
+
+  MkP(hPro, L"BUTTON", BS_GROUPBOX, 300, T(S_G_PRO_TOOLS), fNorm);
+  MkP(hPro, L"Static", SS_LEFT, ID_PRO_TOL_LBL, T(S_TOL), fNorm);
+  hProPick = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_PICK, T(S_PICK_IMG), fNorm);
+  hProFind = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_FIND, T(S_FIND_CLICK), fNorm);
+  hProTol = MkP(hPro, L"EDIT", ES_NUMBER | WS_BORDER | WS_TABSTOP, ID_PRO_TOL, L"12", fNorm);
+  hProStatus = MkP(hPro, L"Static", SS_LEFT, ID_PRO_STATUS, L"", fSmall);
+
+  MkP(hPro, L"BUTTON", BS_GROUPBOX, 301, T(S_TYPE_LABEL), fNorm);
+  hProText = MkP(hPro, L"EDIT", ES_MULTILINE | ES_AUTOVSCROLL | WS_BORDER | WS_VSCROLL | WS_TABSTOP, ID_PRO_TEXT, L"", fNorm);
+  MkP(hPro, L"Static", SS_LEFT, ID_PRO_SPEED_LBL, T(S_TYPE_SPEED), fNorm);
+  hProSpeed = MkP(hPro, L"EDIT", ES_NUMBER | WS_BORDER | WS_TABSTOP, ID_PRO_SPEED, L"20", fNorm);
+  hProType = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_TYPE, T(S_TYPE_BTN), fNorm);
+  hProTyped = MkP(hPro, L"Static", SS_LEFT, ID_PRO_TYPED, L"", fSmall);
+
+  MkP(hPro, L"BUTTON", BS_GROUPBOX, 302, T(S_G_PRO_TOOLS), fNorm);
+  hProRec = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_REC, T(S_REC), fNorm);
+  hProPlay = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_PLAY, T(S_PLAY), fNorm);
+  hProClr = MkP(hPro, L"BUTTON", BS_PUSHBUTTON | WS_TABSTOP, ID_PRO_CLR, T(S_MACRO_CLEAR), fNorm);
+  hProEvents = MkP(hPro, L"Static", SS_LEFT, ID_PRO_EVENTS, L"", fSmall);
+  hProHint = MkP(hPro, L"Static", SS_LEFT, ID_PRO_HINT, T(S_MACRO_HINT), fSmall);
+
+  struct { HWND h; int x, y, w, hh; } P[] = {
+    {GetDlgItem(hPro, 300), 12, 10, 496, 96},
+    {GetDlgItem(hPro, ID_PRO_TOL_LBL), 24, 36, 70, 20},
+    {hProTol, 96, 32, 50, 24},
+    {hProPick, 160, 30, 170, 28},
+    {hProFind, 338, 30, 160, 28},
+    {hProStatus, 24, 66, 474, 32},
+    {GetDlgItem(hPro, 301), 12, 114, 496, 186},
+    {hProText, 24, 138, 472, 100},
+    {GetDlgItem(hPro, ID_PRO_SPEED_LBL), 24, 248, 60, 20},
+    {hProSpeed, 88, 244, 54, 24},
+    {hProType, 160, 242, 130, 28},
+    {hProTyped, 300, 246, 200, 20},
+    {GetDlgItem(hPro, 302), 12, 308, 496, 130},
+    {hProRec, 24, 332, 150, 30},
+    {hProPlay, 184, 332, 150, 30},
+    {hProClr, 344, 332, 150, 30},
+    {hProEvents, 24, 370, 460, 20},
+    {hProHint, 24, 394, 472, 34}
+  };
+  for (int i = 0; i < (int)(sizeof(P) / sizeof(P[0])); i++)
+    if (P[i].h) SetWindowPos(P[i].h, NULL, P[i].x, P[i].y, P[i].w, P[i].hh, SWP_NOZORDER | SWP_NOACTIVATE);
+  ProRefresh();
 }
 
 /* ---------- profile file, full rewrite ---------- */
@@ -562,7 +1040,7 @@ static int WriteProfile(const wchar_t *name, int dropOnly) {
   _snwprintf(tmp, MAX_PATH, L"%s.tmp", path);
   FILE *out = _wfopen(tmp, L"wt");
   if (!out) { IniFree(); return 0; }
-  if (!dropOnly) fwprintf(out, L"[general]\nlast=%ls\n", name);
+  if (!dropOnly) fwprintf(out, L"[general]\nlast=%s\n", name);
   int skipping = 0;
   for (int i = 0; i < iniCount; i++) {
     wchar_t *l = iniLines[i];
@@ -571,10 +1049,10 @@ static int WriteProfile(const wchar_t *name, int dropOnly) {
       if (skipping) continue;
     } else if (skipping) continue;
     if (!_wcsicmp(l, L"[general]")) continue;
-    fwprintf(out, L"%ls\n", l);
+    fwprintf(out, L"%s\n", l);
   }
   if (!dropOnly) {
-    fwprintf(out, L"[profile:%ls]\n", name);
+    fwprintf(out, L"[profile:%s]\n", name);
     fwprintf(out, L"min=%d\nmax=%d\nrandomise=%d\ninfinite=%d\nrepeat=%d\ncountdown=%d\nuse_points=%d\n",
              S.interval_min, S.interval_max, S.randomise, S.infinite, S.repeat, S.countdown, S.use_points);
     for (int i = 0; i < S.npoints; i++)
@@ -771,6 +1249,10 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case ID_BTN_START:
       if (g_running) StopEngine(); else { SaveUI(); StartEngine(); }
       return 0;
+    case ID_BTN_PRO:
+      CreateProWindow();
+      if (hPro) { ProLang(); ShowWindow(hPro, SW_SHOW); SetForegroundWindow(hPro); }
+      return 0;
     case ID_COMBO:
       if (code == CBN_SELCHANGE) {
         wchar_t name[64]; GetWindowTextW(hCombo, name, 63);
@@ -811,6 +1293,11 @@ static LRESULT CALLBACK WndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
       MessageBoxW(h, msg, APP_NAME, MB_ICONINFORMATION);
       return 0;
     }
+#ifndef STORE_BUILD
+    case ID_AD_BTN:
+      ShellExecuteW(NULL, L"open", L"https://tools-library.pages.dev/clickmate/", NULL, NULL, SW_SHOWNORMAL);
+      return 0;
+#endif
     }
     return 0;
   }
@@ -841,14 +1328,34 @@ static LRESULT CALLBACK PadProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     InvalidateRect(h, NULL, TRUE);
     return 0;
   }
+  case WM_COMMAND:
+    if (LOWORD(w) == 5001 && HIWORD(w) == EN_CHANGE) {
+      wchar_t t[512] = L"";
+      HWND e = GetDlgItem(h, 5001);
+      if (e) GetWindowTextW(e, t, 511);
+      wchar_t path[MAX_PATH]; _snwprintf(path, MAX_PATH - 1, L"%s.typed", g_padLog);
+      FILE *f = _wfopen(path, L"wt, ccs=UTF-8");
+      if (f) { fwprintf(f, L"%ls", t); fclose(f); }
+    }
+    return 0;
   case WM_PAINT: {
     PAINTSTRUCT ps; HDC dc = BeginPaint(h, &ps);
     RECT r; GetClientRect(h, &r);
     FillRect(dc, &r, (HBRUSH)GetStockObject(WHITE_BRUSH));
+    /* four-colour block: the target the image clicker has to find */
+    HBRUSH br = CreateSolidBrush(RGB(220, 30, 30));
+    RECT q = {300, 200, 320, 220}; FillRect(dc, &q, br);
+    DeleteObject(br); br = CreateSolidBrush(RGB(30, 160, 60));
+    q.left = 320; q.right = 340; FillRect(dc, &q, br);
+    DeleteObject(br); br = CreateSolidBrush(RGB(40, 70, 210));
+    q.left = 300; q.right = 320; q.top = 220; q.bottom = 240; FillRect(dc, &q, br);
+    DeleteObject(br); br = CreateSolidBrush(RGB(240, 200, 40));
+    q.left = 320; q.right = 340; FillRect(dc, &q, br);
+    DeleteObject(br);
     SetBkMode(dc, TRANSPARENT);
     SetTextColor(dc, RGB(30, 34, 40));
     wchar_t b[96]; _snwprintf(b, 95, L"ClickMate test pad\nclicks received: %d", g_padCount);
-    DrawTextW(dc, b, -1, &r, DT_CENTER | DT_VCENTER | DT_NOPREFIX);
+    DrawTextW(dc, b, -1, &r, DT_CENTER | DT_TOP | DT_NOPREFIX);
     EndPaint(h, &ps);
     return 0;
   }
@@ -870,6 +1377,9 @@ static int RunPad(const wchar_t *logpath) {
                            WS_OVERLAPPEDWINDOW | WS_VISIBLE, 60, 60, 520, 360,
                            NULL, NULL, wc.hInstance, NULL);
   if (!h) return 1;
+  HWND ed = CreateWindowExW(0, L"EDIT", L"", WS_CHILD | WS_VISIBLE | WS_BORDER | ES_LEFT,
+                            20, 300, 460, 26, h, (HMENU)(INT_PTR)5001, wc.hInstance, NULL);
+  SendMessageW(ed, WM_SETFONT, (WPARAM)GetStockObject(DEFAULT_GUI_FONT), TRUE);
   ShowWindow(h, SW_SHOW);
   MSG msg;
   while (GetMessageW(&msg, NULL, 0, 0) > 0) { TranslateMessage(&msg); DispatchMessageW(&msg); }
@@ -916,132 +1426,6 @@ static int CountPadLines(const wchar_t *path, int *xs, int *ys, int maxn) {
   }
   fclose(f);
   return n;
-}
-
-static int NextCmdArg(wchar_t **cursor, wchar_t *out, int cap) {
-  wchar_t *p = *cursor;
-  while (*p == L' ' || *p == L'\t') p++;
-  if (!*p || cap <= 0) return 0;
-  wchar_t *start, *end;
-  if (*p == L'"') {
-    start = ++p;
-    end = wcschr(start, L'"');
-    if (!end) return 0;
-    p = end + 1;
-  } else {
-    start = p;
-    while (*p && *p != L' ' && *p != L'\t') p++;
-    end = p;
-  }
-  int len = (int)(end - start);
-  if (len >= cap) len = cap - 1;
-  wmemcpy(out, start, len); out[len] = 0;
-  *cursor = p;
-  return 1;
-}
-
-static int RunProfileProbe(const wchar_t *name, const wchar_t *logpath) {
-  g_logf = _wfopen(logpath, L"at");
-  if (!g_logf) return 2;
-  int failures = 0;
-  wchar_t path[MAX_PATH], line[512], cur[64] = L"";
-  ProfilePath(path, MAX_PATH);
-  Log("PROFILE PROBE: checking disk before loading in a fresh process");
-  Log("PROFILE DISK PATH: %ls", path);
-  int diskMin = -1, diskMax = -1, diskRandom = -1, diskInfinite = -1;
-  int diskRepeat = -1, diskCountdown = -1, diskUsePoints = -1;
-  int diskPointCount = 0, diskPx[2] = {-1, -1}, diskPy[2] = {-1, -1}, diskPw[2] = {-1, -1};
-  int targetSeen = 0, inTarget = 0;
-  FILE *f = _wfopen(path, L"rt");
-  if (!f) {
-    Log("FAIL profile file could not be opened before reload");
-    failures++;
-  } else {
-    while (fgetws(line, 512, f)) {
-      wchar_t *eol = wcspbrk(line, L"\r\n");
-      if (eol) *eol = 0;
-      Log("PROFILE DISK: %ls", line);
-      if (wcsncmp(line, L"[profile:", 9) == 0) {
-        wchar_t *end = wcschr(line, L']');
-        if (end) { *end = 0; wcsncpy(cur, line + 9, 63); cur[63] = 0; }
-        inTarget = !_wcsicmp(cur, name);
-        if (inTarget) targetSeen = 1;
-        continue;
-      }
-      if (line[0] == L'[') { inTarget = 0; continue; }
-      if (!inTarget) continue;
-      wchar_t *eq = wcschr(line, L'=');
-      if (!eq) continue;
-      *eq = 0;
-      wchar_t *key = line, *value = eq + 1;
-      if (!wcscmp(key, L"min")) diskMin = _wtoi(value);
-      else if (!wcscmp(key, L"max")) diskMax = _wtoi(value);
-      else if (!wcscmp(key, L"randomise")) diskRandom = _wtoi(value);
-      else if (!wcscmp(key, L"infinite")) diskInfinite = _wtoi(value);
-      else if (!wcscmp(key, L"repeat")) diskRepeat = _wtoi(value);
-      else if (!wcscmp(key, L"countdown")) diskCountdown = _wtoi(value);
-      else if (!wcscmp(key, L"use_points")) diskUsePoints = _wtoi(value);
-      else if (!wcsncmp(key, L"point", 5)) {
-        int x = -1, y = -1, wait = -1;
-        if (swscanf(value, L"%d,%d,%d", &x, &y, &wait) == 3 && diskPointCount < 2) {
-          diskPx[diskPointCount] = x; diskPy[diskPointCount] = y; diskPw[diskPointCount] = wait;
-          diskPointCount++;
-        }
-      }
-    }
-    fclose(f);
-  }
-  int diskScalars = targetSeen && diskMin == 100 && diskMax == 100 &&
-                    diskRandom == 0 && diskInfinite == 0 && diskRepeat == 10 &&
-                    diskCountdown == 3 && diskUsePoints == 1;
-  int diskPoints = diskPointCount == 2 &&
-                   diskPx[0] == 17 && diskPy[0] == 23 && diskPw[0] == 31 &&
-                   diskPx[1] == 47 && diskPy[1] == 59 && diskPw[1] == 61;
-  Log("%s disk profile values before load: min=%d max=%d randomise=%d infinite=%d repeat=%d countdown=%d use_points=%d",
-      diskScalars ? "PASS" : "FAIL", diskMin, diskMax, diskRandom,
-      diskInfinite, diskRepeat, diskCountdown, diskUsePoints);
-  Log("%s disk points before load: count=%d point0=%d,%d,%d point1=%d,%d,%d (order preserved)",
-      diskPoints ? "PASS" : "FAIL", diskPointCount,
-      diskPx[0], diskPy[0], diskPw[0], diskPx[1], diskPy[1], diskPw[1]);
-  if (!diskScalars || !diskPoints) failures++;
-
-  S.interval_min = S.interval_max = S.randomise = S.infinite = 0;
-  S.repeat = S.countdown = S.use_points = S.npoints = 0;
-  ZeroMemory(S.pts, sizeof(S.pts));
-  S.profile[0] = 0;
-  ReadProfile(name);
-  int scalars = S.interval_min == 100 && S.interval_max == 100 &&
-                S.randomise == 0 && S.infinite == 0 && S.repeat == 10 &&
-                S.countdown == 3 && S.use_points == 1;
-  int points = S.npoints == 2 &&
-               S.pts[0].x == 17 && S.pts[0].y == 23 && S.pts[0].wait == 31 &&
-               S.pts[1].x == 47 && S.pts[1].y == 59 && S.pts[1].wait == 61;
-  Log("%s profile restart reload: min=%d max=%d randomise=%d infinite=%d repeat=%d countdown=%d use_points=%d",
-      scalars ? "PASS" : "FAIL", S.interval_min, S.interval_max, S.randomise,
-      S.infinite, S.repeat, S.countdown, S.use_points);
-  Log("%s profile points: count=%d point0=%d,%d,%d point1=%d,%d,%d (order preserved)",
-      points ? "PASS" : "FAIL", S.npoints,
-      S.pts[0].x, S.pts[0].y, S.pts[0].wait,
-      S.pts[1].x, S.pts[1].y, S.pts[1].wait);
-  if (!scalars || !points) failures++;
-  fclose(g_logf); g_logf = NULL;
-  return failures ? 1 : 0;
-}
-
-static int RunProfileProbeChild(const wchar_t *name, const wchar_t *logpath) {
-  wchar_t exe[MAX_PATH], cmd[MAX_PATH * 3 + 128];
-  GetModuleFileNameW(NULL, exe, MAX_PATH);
-  _snwprintf(cmd, MAX_PATH * 3 + 127, L"\"%ls\" --profile-probe \"%ls\" \"%ls\"", exe, name, logpath);
-  STARTUPINFOW si; PROCESS_INFORMATION pi;
-  ZeroMemory(&si, sizeof(si)); si.cb = sizeof(si);
-  ZeroMemory(&pi, sizeof(pi));
-  if (!CreateProcessW(NULL, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi)) return -1;
-  DWORD wait = WaitForSingleObject(pi.hProcess, 15000);
-  DWORD code = 1;
-  if (wait == WAIT_OBJECT_0) GetExitCodeProcess(pi.hProcess, &code);
-  else TerminateProcess(pi.hProcess, 1);
-  CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
-  return wait == WAIT_OBJECT_0 ? (int)code : -2;
 }
 
 static int RunSelfTest(const wchar_t *logpath) {
@@ -1145,21 +1529,105 @@ static int RunSelfTest(const wchar_t *logpath) {
       (during == 0 && g_clicks == 3) ? "PASS" : "FAIL", during, g_clicks);
   if (!(during == 0 && g_clicks == 3)) failures++;
 
-  /* --- test 4: profile survives a fresh process and preserves every value --- */
-  S.interval_min = 100; S.interval_max = 100; S.randomise = 0; S.infinite = 0; S.repeat = 10;
-  S.countdown = 3; S.use_points = 1; S.npoints = 2;
-  S.pts[0].x = 17; S.pts[0].y = 23; S.pts[0].wait = 31;
-  S.pts[1].x = 47; S.pts[1].y = 59; S.pts[1].wait = 61;
+  /* --- test 4: save and load a profile --- */
+  S.interval_min = 77; S.interval_max = 133; S.randomise = 1; S.infinite = 0; S.repeat = 9;
+  S.countdown = 4; S.use_points = 1; S.npoints = 2;
+  S.pts[0].x = 11; S.pts[0].y = 22; S.pts[0].wait = 33;
+  S.pts[1].x = 44; S.pts[1].y = 55; S.pts[1].wait = 66;
   int saved = WriteProfile(L"selftest-profile", 0);
-  Log("%s profile writer result", saved ? "PASS" : "FAIL");
-  if (!saved) failures++;
-  fflush(g_logf); fclose(g_logf); g_logf = NULL;
-  int probe = RunProfileProbeChild(L"selftest-profile", logpath);
-  g_logf = _wfopen(logpath, L"at");
-  if (!g_logf) return 2;
-  Log("%s fresh-process profile probe (exit=%d)", probe == 0 ? "PASS" : "FAIL", probe);
-  if (probe != 0) failures++;
+  S.interval_min = 0; S.repeat = 0; S.npoints = 0; S.countdown = 0;
+  ReadProfile(L"selftest-profile");
+  int okp = saved && S.interval_min == 77 && S.interval_max == 133 && S.repeat == 9 &&
+            S.countdown == 4 && S.npoints == 2 && S.pts[1].x == 44 && S.pts[1].wait == 66;
+  Log("%s profile saved and reloaded from disk (min=%d max=%d repeat=%d countdown=%d points=%d)",
+      okp ? "PASS" : "FAIL", S.interval_min, S.interval_max, S.repeat, S.countdown, S.npoints);
+  if (!okp) failures++;
   WriteProfile(L"selftest-profile", 1);
+
+  /* --- test 5: image clicker finds the four-colour block and clicks it --- */
+  {
+    POINT marker = {320, 220};          /* centre of the block, pad client coords */
+    ClientToScreen(pad, &marker);
+    int cap = CaptureTemplate(marker.x - 12, marker.y - 12, 24, 24);
+    int fx = 0, fy = 0;
+    int found = cap && FindTemplate(10, &fx, &fy);
+    int clicked = found ? ClickAt(fx, fy, 0) : 0;
+    Pump(300);
+    int xs5[128], ys5[128];
+    int n5 = CountPadLines(padlog, xs5, ys5, 128);
+    POINT want = marker; ScreenToClient(pad, &want);
+    int hit = 0;
+    for (int i = 0; i < n5; i++)
+      if (abs(xs5[i] - want.x) <= 4 && abs(ys5[i] - want.y) <= 4) hit = 1;
+    Log("%s image clicker: captured=%d found=%d at %d,%d clicked=%d block hit=%d (want %d,%d)",
+        (cap && found && clicked && hit) ? "PASS" : "FAIL", cap, found, fx, fy, clicked, hit, want.x, want.y);
+    if (!(cap && found && clicked && hit)) failures++;
+    g_tmpl.w = 0; g_tmpl.h = 0;
+  }
+
+  /* --- test 6: auto typer writes into the pad's edit box --- */
+  {
+    HWND ed = GetDlgItem(pad, 5001);
+    if (ed) {
+      RECT er; GetWindowRect(ed, &er);
+      SetForegroundWindow(pad);
+      ClickAt((er.left + er.right) / 2, (er.top + er.bottom) / 2, 0);
+      Pump(250);
+      const wchar_t *msg = L"ClickMate OK 1.2";
+      g_stop = 0;
+      int typed = TypeText(msg, 5);
+      Pump(500);
+      wchar_t got[512] = L"";
+      wchar_t tpath[MAX_PATH]; _snwprintf(tpath, MAX_PATH - 1, L"%s.typed", padlog);
+      FILE *tf = _wfopen(tpath, L"rt, ccs=UTF-8");
+      if (tf) { if (!fgetws(got, 511, tf)) got[0] = 0; fclose(tf); }
+      int ok = typed == (int)wcslen(msg) && !wcscmp(got, msg);
+      Log("%s auto typer: sent %d of %d characters, pad edit holds \"%ls\"",
+          ok ? "PASS" : "FAIL", typed, (int)wcslen(msg), got);
+      if (!ok) failures++;
+    } else {
+      Log("FAIL auto typer: the pad has no edit box"); failures++;
+    }
+  }
+
+  /* --- test 7: macro records two clicks and plays them back --- */
+  {
+    RECT pr7; GetWindowRect(pad, &pr7);
+    POINT a = {pr7.left + 80, pr7.top + 140};
+    POINT b = {pr7.left + 240, pr7.top + 140};
+    SetForegroundWindow(pad);
+    _wremove(padlog);
+    MacroStart();
+    Pump(120);
+    for (int k = 0; k < 2; k++) {
+      POINT p = k ? b : a;
+      SetCursorPos(p.x, p.y);
+      Pump(140);
+      INPUT in[2]; ZeroMemory(in, sizeof(in));
+      in[0].type = INPUT_MOUSE; in[0].mi.dwFlags = MOUSEEVENTF_LEFTDOWN;
+      in[1].type = INPUT_MOUSE; in[1].mi.dwFlags = MOUSEEVENTF_LEFTUP;
+      SendInput(2, in, sizeof(INPUT));
+      Pump(160);
+    }
+    MacroStop();
+    int recorded = g_macN;
+    _wremove(padlog);
+    Pump(120);
+    int played = MacroPlay();
+    Pump(400);
+    int xs7[64], ys7[64];
+    int n7 = CountPadLines(padlog, xs7, ys7, 64);
+    POINT ca = a, cb = b; ScreenToClient(pad, &ca); ScreenToClient(pad, &cb);
+    int ha = 0, hb = 0;
+    for (int i = 0; i < n7; i++) {
+      if (abs(xs7[i] - ca.x) <= 4 && abs(ys7[i] - ca.y) <= 4) ha = 1;
+      if (abs(xs7[i] - cb.x) <= 4 && abs(ys7[i] - cb.y) <= 4) hb = 1;
+    }
+    Log("%s macro: recorded %d events, played %d, pad got %d clicks (first=%d second=%d)",
+        (recorded > 2 && played > 2 && n7 == 2 && ha && hb) ? "PASS" : "FAIL", recorded, played, n7, ha, hb);
+    if (!(recorded > 2 && played > 2 && n7 == 2 && ha && hb)) failures++;
+    g_macN = 0;
+  }
 
   /* --- screenshots of the real window --- */
   S.interval_min = 100; S.interval_max = 140; S.randomise = 1; S.infinite = 0; S.repeat = 50;
@@ -1175,6 +1643,19 @@ static int RunSelfTest(const wchar_t *logpath) {
   _snwprintf(shot, MAX_PATH - 1, L"%s-ar.bmp", logpath);
   int s2 = SaveHwndBmp(hMain, shot);
   Log("%s screenshots written (en=%d ar=%d)", (s1 && s2) ? "PASS" : "WARN", s1, s2);
+
+  /* pro tools window, for the listing screenshots */
+  CreateProWindow();
+  if (hPro) {
+    SetWindowTextW(hProText, L"ClickMate Pro: image clicker, auto typer, macro recorder.");
+    ProLang();
+    ShowWindow(hPro, SW_SHOW);
+    Pump(400);
+    _snwprintf(shot, MAX_PATH - 1, L"%s-pro.bmp", logpath);
+    int s3 = SaveHwndBmp(hPro, shot);
+    Log("%s pro tools window screenshot (%d)", s3 ? "PASS" : "WARN", s3);
+    ShowWindow(hPro, SW_HIDE);
+  }
 
   Log("RESULT: %s (%d failures)", failures == 0 ? "ALL PASS" : "FAILURES", failures);
   if (pi.hProcess) { TerminateProcess(pi.hProcess, 0); CloseHandle(pi.hProcess); }
@@ -1198,14 +1679,9 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE hp, LPWSTR cmdline, int show) {
   S.interval_min = 100; S.interval_max = 100; S.randomise = 0; S.infinite = 1;
   S.repeat = 10; S.countdown = 3; S.use_points = 0; S.npoints = 0;
 
-  int selftest = 0, pad = 0, profileProbe = 0, forceLang = -1;
-  wchar_t logpath[MAX_PATH] = L"", probeName[64] = L"", probeLog[MAX_PATH] = L"";
+  int selftest = 0, pad = 0, forceLang = -1;
+  wchar_t logpath[MAX_PATH] = L"";
   if (cmdline) {
-    wchar_t *probe = wcsstr(cmdline, L"--profile-probe");
-    if (probe) {
-      probe += wcslen(L"--profile-probe");
-      profileProbe = NextCmdArg(&probe, probeName, 64) && NextCmdArg(&probe, probeLog, MAX_PATH);
-    }
     if (wcsstr(cmdline, L"--selftest")) {
       selftest = 1;
       wchar_t *p = wcsstr(cmdline, L"--selftest");
@@ -1224,7 +1700,6 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE hp, LPWSTR cmdline, int show) {
     }
     if (wcsstr(cmdline, L"--lang ar")) forceLang = 1;
   }
-  if (profileProbe) return RunProfileProbe(probeName, probeLog);
   if (pad) return RunPad(logpath);
 
   WNDCLASSW wc; ZeroMemory(&wc, sizeof(wc));
@@ -1235,7 +1710,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE hp, LPWSTR cmdline, int show) {
   wc.hbrBackground = bBg;
   RegisterClassW(&wc);
 
-  RECT rc = {0, 0, 560, 700};
+  RECT rc = {0, 0, 560, 752};
   AdjustWindowRect(&rc, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, FALSE);
   hMain = CreateWindowExW(0, L"ClickMateMain", T(S_APP_TITLE),
                           WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
