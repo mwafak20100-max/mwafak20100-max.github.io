@@ -253,10 +253,13 @@ jobs:
             $hash = (Get-FileHash $msix.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
             "file=$($msix.Name)`nbytes=$($msix.Length)`nsha256=$hash" | Set-Content 'store-shots/msix.txt'
           }
+          New-Item -ItemType Directory -Force -Path store-msix | Out-Null
+          if ($msix) { Copy-Item $msix.FullName (Join-Path 'store-msix' $msix.Name) -Force }
           Get-ChildItem store-shots
+          Get-ChildItem store-msix
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add store-shots
+          git add store-shots store-msix
           if (git diff --cached --quiet) { Write-Host 'store shots already current'; exit 0 }
           git commit -m "store: screenshots and package hash for 2.1.0.0"
           git push
