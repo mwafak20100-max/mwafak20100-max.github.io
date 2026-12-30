@@ -112,7 +112,7 @@ html[dir="rtl"] .artop{display:none}
 </script>
 
 <link rel="stylesheet" href="/assets/nav.css?v=3">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://tools-library.pages.dev/clickmate/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tools-library.pages.dev/"},{"@type":"ListItem","position":2,"name":"Programs / A small, portable auto clicker for Windows."}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://tools-library.pages.dev/clickmate/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tools-library.pages.dev/"},{"@type":"ListItem","position":2,"name":"Programs","item":"https://tools-library.pages.dev/en/#programs"},{"@type":"ListItem","position":3,"name":"ClickMate","item":"https://tools-library.pages.dev/clickmate/"}]}]}</script>
 </head>
 <body>
 <div class="wrap">
@@ -138,7 +138,7 @@ html[dir="rtl"] .artop{display:none}
 <a href="/en/#programs">Programs</a>
 <a href="/drivers/en/">Drivers</a>
 </nav></div>
-<p class="crumbs"><a href="/">Home</a> / <span>Programs</span> / <span>A small, portable auto clicker for Windows.</span></p>
+<p class="crumbs"><a href="/">Home</a> / <span>Programs</span> / <span>ClickMate</span></p>
 
 
   <div class="artop" dir="rtl" lang="ar">
@@ -180,8 +180,7 @@ html[dir="rtl"] .artop{display:none}
         <li><b>Type text.</b> Pick any text and ClickMate types it into whatever program is in front.</li>
         <li><b>Macro.</b> Record your mouse and keys, then play them back with the same timing.</li>
       </ul>
-      <p><b>$4.99 once, yours for life. Launch price $3.49.</b></p>
-      <p>The key works offline: press <i>Pro tools</i> in the window, paste the key, press <i>I have a key</i>, and the three tools open. No account, no internet, no subscription.</p>
+      <p>The key works offline: press <i>Pro tools</i> in the window, paste the key, press <i>I have a key</i>, and the Pro tools open. No account, no internet, no subscription.</p>
     </div>
 
     <h2>How to use it</h2>
@@ -196,10 +195,11 @@ html[dir="rtl"] .artop{display:none}
       <ul>
         <li><b>No network.</b> The .exe does not import a single networking library. It cannot send anything anywhere.</li>
         <li><b>No installation.</b> Nothing is written to Program Files, the registry, or your startup folder. Delete the file and it is gone; the profiles file sits next to it and goes with it.</li>
-        <li><b>No accounts, no telemetry.</b></li>
+        <li><b>No accounts, no telemetry.</b> Nothing is counted, and there is nothing to sign into.</li>
         <li><b>No hooks and no DLL injection.</b> Clicks are sent with the standard Windows <code>SendInput</code> call, the same one a real mouse uses.</li>
-        <li><b>No scripting and no game bots.</b> The free version has no image search; Pro adds it, along with the auto typer and the macro recorder.</li>
+        <li><b>No scripting and no game bots.</b> There is no script engine inside the program, and no automation built for games.</li>
       </ul>
+      <p>The free version has no image search. Pro adds it, along with the auto typer and the macro recorder.</p>
       <p class="meta">Read the full <a href="privacy">privacy policy</a>.</p>
     </div>
 
@@ -207,9 +207,9 @@ html[dir="rtl"] .artop{display:none}
 
     <h2>Questions people actually ask</h2>
 
-    <h3>Windows says "Windows protected your PC"</h3>
-    <p>That is SmartScreen: the .exe on this page is not code-signed, so Windows warns about any new .exe from the internet. Take it in this order. <b>1.</b> Check that you downloaded the file from tools-library.pages.dev itself, this page and not a mirror or a repost. <b>2.</b> Compute the file's SHA-256 and match it against the fingerprint printed below. <b>3.</b> Only when the two match, click <b>More info</b>, then <b>Run anyway</b>. If the fingerprint does not match, the file is not the one published here, so do not run it.</p>
-    <p>The .exe downloads on this site are unsigned. The Microsoft Store signature belongs to the MSIX package installed from the Store, and covers that package only, not the .exe downloaded from this page.</p>
+    <h3>Windows shows "Windows protected your PC"</h3>
+    <p>That is SmartScreen: the .exe on this page is not code-signed, so Windows warns about any new .exe from the internet. Do it in this order: <b>1.</b> Check that the file came from tools-library.pages.dev itself: this page, not a mirror or a repost. <b>2.</b> Compute the file's SHA-256 and match it against the fingerprint printed below. <b>3.</b> Only when the two match, click <b>More info</b>, then <b>Run anyway</b>. If the fingerprint does not match, the file is not the one published here, so do not run it.</p>
+    <p>Every .exe download on this site is unsigned.</p>
 
     <h3>F6 is already used by another program</h3>
     <p>ClickMate tells you when that happens. Close the other program and reopen ClickMate, or use the Start button instead of the hotkey.</p>
@@ -218,7 +218,7 @@ html[dir="rtl"] .artop{display:none}
     <p>Either at the points you saved, in the order you saved them, or at the current cursor position if you leave the point list off. ClickMate never clicks on its own window, so pressing Start with the pointer still on the button will not stop it by accident.</p>
 
     <h3>Will my antivirus complain?</h3>
-    <p>Auto clickers are sometimes flagged by reputation systems because they are new and unsigned. ClickMate uses no hooks, no injection and no network access. If your antivirus flags it, send me the report through the download page issue link and I will look at it.</p>
+    <p>Auto clickers are sometimes flagged by reputation systems because they are new and unsigned. ClickMate uses no hooks, no injection and no network access. If your antivirus flags it, send the report through the issue link on the download page and I will look at it.</p>
 
     <h3>How do I remove it?</h3>
     <p>Delete <code>ClickMate.exe</code> and the <code>ClickMate-profiles.ini</code> next to it. That is the whole uninstall.</p>
@@ -228,7 +228,7 @@ html[dir="rtl"] .artop{display:none}
 
     <h2>File details</h2>
     <div class="card">
-      <p style="margin:0 0 8px"><b>ClickMate.exe</b> &middot; version 2.1 &middot; 103424 bytes &middot; 64-bit Windows</p>
+      <p style="margin:0 0 8px"><b>ClickMate.exe</b> &middot; version 2.1 &middot; 103,424 bytes &middot; 64-bit Windows</p>
       <p style="margin:0" class="meta">SHA-256<br><code>c3d2bd7a1b7d4b6247e30f9e808c4961f76ea4796a6391b3d86359dcfa680431</code></p>
     </div>
   </main>
@@ -242,7 +242,7 @@ html[dir="rtl"] .artop{display:none}
       <a class="btn" href="ClickMate.exe" download>نزّل ClickMate ٢٫١</a>
       <span class="meta"><b>101 كيلوبايت</b> &middot; ويندوز ١٠ و ١١ &middot; نسخة ٦٤ بت</span>
     </div>
-    <p class="meta">النسخة المجانية فيها كل اللي في الصفحة دي. من غير حساب ولا إيميل ولا تسجيل.</p>
+    <p class="meta">النسخة المجانية فيها كل اللي في الصفحة دي. من غير حساب ولا إيميل ولا تسجيل، ومن غير أي اتصال بالنت.</p>
 
     <img class="shot" src="img/final-ar-idle-card.png" alt="واجهة ClickMate ٢٫١: مدى الفاصل الزمني، عدد التكرار، العدّ التنازلي، قائمة بنقاط ضغط لكل واحدة وقت انتظار، سطر الاختصارات، ومربع ملف الإعدادات">
 
@@ -267,12 +267,11 @@ html[dir="rtl"] .artop{display:none}
         <li><b>كتابة نص تلقائي.</b> الزق أي نص والبرنامج يكتبه في أي برنامج قدامك.</li>
         <li><b>ماكرو.</b> سجّل الماوس والكيبورد، وشغّلهم تاني بنفس التوقيت.</li>
       </ul>
-      <p><b>٤٫٩٩ دولار مرة واحدة، ليك على طول. سعر الإطلاق ٣٫٤٩.</b></p>
       <p>المفتاح بيشتغل أوفلاين: دوس <i>أدوات احترافية</i> في النافذة، الزق المفتاح، ودوس <i>عندي مفتاح</i>، والأدوات بتتفتح. من غير حساب، من غير إنترنت، ومن غير اشتراك شهري.</p>
     </div>
 
     <h2>طريقة الاستخدام</h2>
-    <div class="step"><div class="num">1</div><div><b>حدّد الفاصل.</b> «الفاصل بين النقرات» مدى بالمللي ثانية. ١٠٠ مللي يعني حوالي ١٠ نقرات في الثانية، والرقم اللي على الشمال بيتحدّث وأنت بتكتب. علّم على <i>فاصل عشوائي</i> عشان كل انتظار يتختار جوّه المدى.</div></div>
+    <div class="step"><div class="num">1</div><div><b>حدّد الفاصل.</b> «الفاصل بين النقرات» مدى بالمللي ثانية. ١٠٠ مللي يعني حوالي ١٠ نقرات في الثانية، والرقم اللي جنبه بيتحدّث وأنت بتكتب. علّم على <i>فاصل عشوائي</i> عشان كل انتظار يتختار جوّه المدى.</div></div>
     <div class="step"><div class="num">2</div><div><b>احفظ نقاطك.</b> حرّك الماوس على المكان واضغط F8، أو استخدم <i>أضف من المؤشر</i>. حدّد لكل نقطة وقت الانتظار بتاعها وكرّر لكل نقطة. علّم على <i>ينقر النقاط المحفوظة بالترتيب</i>؛ ولو سيبتها من غير تعليم بينقر مكان المؤشر الحالي.</div></div>
     <div class="step"><div class="num">3</div><div><b>اختار مدة التشغيل.</b> يفضل شغّال لحد ما توقفه، أو عدد نقرات معيّن. ولو محتاج لحظة تحوّل فيها النافذة، حط عدّ تنازلي.</div></div>
     <div class="step"><div class="num">4</div><div><b>اضغط F6.</b> يبدأ ويوقف من أي نافذة، حتى الشاشة الكاملة. وF7 هو الإيقاف الطارئ. العدّاد بيوريك عدد النقرات اللي اتبعتت.</div></div>
@@ -281,12 +280,13 @@ html[dir="rtl"] .artop{display:none}
     <h2>اللي البرنامج مش بيعمله</h2>
     <div class="card">
       <ul>
-        <li><b>مفيش شبكة.</b> الملف مش بيستورد أي مكتبة شبكة، يعني مستحيل يبعت حاجة في أي مكان.</li>
+        <li><b>مفيش شبكة.</b> الملف مش بيستورد أي مكتبة اتصال بالشبكة، يعني مستحيل يبعت حاجة لأي مكان.</li>
         <li><b>مفيش تثبيت.</b> مفيش كتابة في مجلد البرامج ولا الريجستري ولا مجلد بدء التشغيل. امسح الملف وخلاص، وملف الإعدادات جنبه بيمشي معاه.</li>
-        <li><b>مفيش حسابات ولا تتبّع.</b></li>
+        <li><b>مفيش حسابات ولا تتبّع.</b> مفيش أي حاجة بتتعدّ، ومفيش حاجة بتتبعت لأي مكان.</li>
         <li><b>مفيش هوكس ولا حقن مكتبات.</b> النقر بيتبعت بأمر ويندوز القياسي <code>SendInput</code>، نفس اللي بيستخدمه الماوس الحقيقي.</li>
-        <li><b>مفيش سكربتات ولا بوتات ألعاب.</b> النسخة المجانية مفيهاش بحث بالصور؛ الـPro بيضيفه هو والكتابة التلقائية وتسجيل الماكرو.</li>
+        <li><b>مفيش سكربتات ولا بوتات ألعاب.</b> مفيش محرّك سكربتات جوّه البرنامج، ومفيش أتمتة معمولة مخصوص للألعاب.</li>
       </ul>
+      <p>النسخة المجانية مفيهاش بحث بالصور. الـPro بيضيفه هو والكتابة التلقائية وتسجيل الماكرو.</p>
       <p class="meta">اقرأ <a href="privacy">سياسة الخصوصية</a> كاملة.</p>
     </div>
 
@@ -294,13 +294,12 @@ html[dir="rtl"] .artop{display:none}
 
     <h2>أسئلة بتتكرر</h2>
 
-    <h3>ويندوز بيقول رسالة حماية</h3>
-    <p>الرسالة اللي بتظهر: <span class="ltr">Windows protected your PC</span></p>
-    <p>ده SmartScreen: ملف الـexe اللي على الصفحة دي مش موقّع رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من tools-library.pages.dev نفسه، الصفحة دي مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة تحت. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
-    <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً. توقيع متجر مايكروسوفت بيخص حزمة MSIX اللي بتتثبت من المتجر، وبيغطي الحزمة دي بس، مش الـexe اللي بيتنزّل من الصفحة دي.</p>
+    <h3>ويندوز بيعرض «Windows protected your PC»</h3>
+        <p>ده SmartScreen: ملف الـexe اللي على الصفحة دي مش موقّع رقمياً، فالويندوز بيحذّر من أي exe جديد جاي من النت. اعملها بالترتيب ده. <b>١.</b> اتأكد إن الملف نزل من tools-library.pages.dev نفسه: الصفحة دي بالذات، مش مرآة ولا نسخة من موقع تاني. <b>٢.</b> احسب بصمة SHA-256 للملف وطابقها بالبصمة المكتوبة تحت. <b>٣.</b> لما يتطابقوا بس، دوس <b class="ltr">More info</b> وبعدها <b class="ltr">Run anyway</b>. لو البصمة مش مطابقة يبقى الملف مش اللي اتنشر هنا، فمتشغّلوش.</p>
+    <p>نسخ الـexe اللي على الموقع مش موقّعة رقمياً.</p>
 
     <h3>مفتاح F6 مستخدم في برنامج تاني</h3>
-    <p>البرنامج بيقولك لو ده حصل. اقفل البرنامج التاني وافتح ClickMate تاني، أو استخدم زرار البدء بدل الهوت كي.</p>
+    <p>البرنامج بيقولك لو ده حصل. اقفل البرنامج التاني وافتح ClickMate تاني، أو استخدم زرار البدء بدل الاختصار.</p>
 
     <h3>بينقر فين؟</h3>
     <p>يا إما على النقاط اللي حفظتها وبالترتيب اللي حفظتها بيه، يا إما مكان المؤشر الحالي لو قافل قائمة النقاط. والبرنامج مش بينقر على نافذته هو، فلو دست زرار البدء والماوس لسه على الزر مش هيوقف نفسه بالغلط.</p>
@@ -316,7 +315,7 @@ html[dir="rtl"] .artop{display:none}
 
     <h2>بيانات الملف</h2>
     <div class="card">
-      <p style="margin:0 0 8px"><code>ClickMate.exe</code> &middot; إصدار ٢٫١ &middot; ١٠٣٤٢٤ بايت &middot; ويندوز ٦٤ بت</p>
+      <p style="margin:0 0 8px"><code>ClickMate.exe</code> &middot; إصدار ٢٫١ &middot; 103,424 بايت &middot; ويندوز ٦٤ بت</p>
       <p style="margin:0" class="meta">SHA-256<br><code>c3d2bd7a1b7d4b6247e30f9e808c4961f76ea4796a6391b3d86359dcfa680431</code></p>
     </div>
   </main>
