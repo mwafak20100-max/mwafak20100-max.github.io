@@ -116,3 +116,7 @@
 # so keep it alive and point it at the closest live tool.
 /passportsnap   /image-crop/   301
 /passportsnap/  /image-crop/   301
+
+# The names pages are merged: /islamic/asma/ now lives on /islamic/names/.
+/islamic/asma   /islamic/names/   301
+/islamic/asma/  /islamic/names/   301
