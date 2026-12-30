@@ -8,7 +8,7 @@ on:
       - '.github/workflows/transcribe-windows.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-test:
@@ -90,6 +90,47 @@ jobs:
           pwsh -NoProfile -File transcribe\scripts\run-tests.ps1
           if ($LASTEXITCODE -ne 0) { Write-Error 'tests failed'; exit 1 }
 
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          Copy-Item transcribe\README.txt out\README.txt -Force
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          if (-not (Test-Path $iscc)) {
+            $found = Get-ChildItem 'C:\Program Files*' -Recurse -Filter ISCC.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($found) { $iscc = $found.FullName }
+          }
+          if (-not (Test-Path $iscc)) { Write-Error 'ISCC.exe not found'; exit 1 }
+          & $iscc transcribe\installer\transcribe.iss
+          if ($LASTEXITCODE -ne 0) { Write-Error 'installer build failed'; exit 1 }
+          Get-ChildItem dist | Select-Object Name, Length
+
+      - name: Install silently and verify the installed copy
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File transcribe\scripts\verify-install.ps1
+          if ($LASTEXITCODE -ne 0) { Write-Error 'install verification failed'; exit 1 }
+
+      - name: Copy screenshots for the sales page
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path shots\ui-english.png) { Copy-Item shots\ui-english.png transcribe\ui-english.png -Force }
+          if (Test-Path shots\ui-arabic.png) { Copy-Item shots\ui-arabic.png transcribe\ui-arabic.png -Force }
+          Get-ChildItem transcribe\*.png | Select-Object Name, Length
+
+      - name: Commit screenshots to this branch
+        if: always() && github.ref_name != 'main'
+        shell: pwsh
+        run: |
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f transcribe/ui-english.png transcribe/ui-arabic.png
+          if (-not (git diff --cached --quiet)) {
+            git commit -m "Add Transcribe screenshots for the sales page"
+            git push
+          } else { Write-Host 'no screenshot changes' }
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
@@ -99,4 +140,6 @@ jobs:
             res
             shots
             out/Transcribe.exe
+            dist/TranscribeSetup.exe
+            transcribe/index.html
           if-no-files-found: warn
