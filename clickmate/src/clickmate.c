@@ -366,6 +366,44 @@ static void AddL(HWND h, int x, int y, int w, int hh) {
   nLI++;
 }
 
+static HWND g_row[8];   /* x label, x box, y label, y box, wait label, wait box, ms label, button */
+
+/* how wide a control's own text is, in its own font */
+static int TextW(HWND h, int fallback) {
+  wchar_t t[128] = L"";
+  if (!h) return fallback;
+  GetWindowTextW(h, t, 127);
+  if (!t[0]) return fallback;
+  HDC dc = GetDC(h);
+  if (!dc) return fallback;
+  HGDIOBJ old = SelectObject(dc, (HGDIOBJ)SendMessageW(h, WM_GETFONT, 0, 0));
+  SIZE sz; sz.cx = 0; sz.cy = 0;
+  GetTextExtentPoint32W(dc, t, (int)wcslen(t), &sz);
+  SelectObject(dc, old);
+  ReleaseDC(h, dc);
+  return sz.cx > 0 ? sz.cx + 8 : fallback;
+}
+
+/* Arabic labels are wider than their English boxes, so the Arabic row is built
+   from the right edge with the real text widths */
+static void LayoutPointsRow(void) {
+  if (!g_row[0]) return;
+  int right = CARDW - 30;
+  for (int i = 0; i < 8; i++) {
+    HWND h = g_row[i];
+    if (!h) continue;
+    int w, y = 258, hh = 20;
+    if (i == 1 || i == 3) { w = 52; y = 254; hh = 24; }
+    else if (i == 5) { w = 56; y = 254; hh = 24; }
+    else if (i == 7) { w = 160; y = 253; hh = 26; }
+    else w = TextW(h, 40);
+    int x = right - w;
+    if (x < 16) x = 16;
+    SetWindowPos(h, NULL, x, y, w, hh, SWP_NOZORDER | SWP_NOACTIVATE);
+    right = x - 6;
+  }
+}
+
 /* one box for English and a separate one for Arabic, applied on every layout pass */
 static void AddLR(HWND h, int xL, int y, int wL, int hh, int xR, int wR) {
   AddL(h, xL, y, wL, hh);
@@ -382,6 +420,7 @@ static void ApplyLayout(void) {
     SetWindowPos(LI[i].h, NULL, x, LI[i].y, w, LI[i].hh,
                  SWP_NOZORDER | SWP_NOACTIVATE);
   }
+  if (RTL()) LayoutPointsRow();
   /* right-align text of statics and edits in Arabic */
   for (int i = 0; i < nLI; i++) {
     wchar_t cls[16]; GetClassNameW(LI[i].h, cls, 16);
@@ -1002,15 +1041,12 @@ static void CreateUI(void) {
   AddL(l6, 32, 200, 190, 20);   AddL(hCount, 230, 196, 52, 24); AddL(l7, 290, 200, 34, 20);
 
   AddL(g2, 16, 232, 528, 250);
-  /* Arabic labels are wider, so the Arabic row is laid out on its own coordinates */
-  AddLR(lx, 32, 258, 14, 20, 502, 16);
-  AddLR(hX, 48, 254, 52, 24, 446, 52);
-  AddLR(ly, 108, 258, 14, 20, 426, 16);
-  AddLR(hY, 124, 254, 52, 24, 370, 52);
-  AddLR(lw, 184, 258, 82, 20, 280, 86);
-  AddLR(hWait, 268, 254, 56, 24, 220, 56);
-  AddLR(l8, 330, 258, 26, 20, 180, 36);
-  AddLR(hAdd, 360, 253, 170, 26, 16, 160);
+  g_row[0] = lx; g_row[1] = hX; g_row[2] = ly; g_row[3] = hY;
+  g_row[4] = lw; g_row[5] = hWait; g_row[6] = l8; g_row[7] = hAdd;
+  AddL(lx, 32, 258, 14, 20);    AddL(hX, 48, 254, 52, 24);
+  AddL(ly, 108, 258, 14, 20);   AddL(hY, 124, 254, 52, 24);
+  AddL(lw, 184, 258, 82, 20);   AddL(hWait, 268, 254, 56, 24);
+  AddL(l8, 330, 258, 26, 20);   AddL(hAdd, 360, 253, 170, 26);
   AddL(hList, 32, 288, 498, 112);
   AddL(hUsePts, 32, 404, 460, 22);
   AddL(hUpd, 32, 428, 124, 26); AddL(hDel, 164, 428, 90, 26); AddL(hClear, 262, 428, 100, 26);
