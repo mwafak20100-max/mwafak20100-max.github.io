@@ -1,0 +1,63 @@
+name: transcribe-windows
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'transcribe/**'
+      - '.github/workflows/transcribe-windows.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        shell: pwsh
+        run: pwsh -NoProfile -File transcribe/scripts/pipeline.ps1 -Stage toolchain
+
+      - name: Test license key
+        shell: pwsh
+        run: pwsh -NoProfile -File transcribe/scripts/pipeline.ps1 -Stage key
+
+      - name: Build exe
+        shell: pwsh
+        run: pwsh -NoProfile -File transcribe/scripts/pipeline.ps1 -Stage exe
+
+      - name: Engine and audio
+        shell: pwsh
+        run: pwsh -NoProfile -File transcribe/scripts/pipeline.ps1 -Stage engine
+
+      - name: Tests on real Windows
+        shell: pwsh
+        run: pwsh -NoProfile -File transcribe/scripts/run-tests.ps1
+
+      - name: Build installer
+        shell: pwsh
+        run: pwsh -NoProfile -File transcribe/scripts/pipeline.ps1 -Stage installer
+
+      - name: Install and verify
+        shell: pwsh
+        run: pwsh -NoProfile -File transcribe/scripts/verify-install.ps1
+
+      - name: Build report
+        if: always()
+        shell: pwsh
+        run: pwsh -NoProfile -File transcribe/scripts/pipeline.ps1 -Stage report
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: transcribe-windows-test
+          path: |
+            res
+            shots
+            out/Transcribe.exe
+            dist
+          if-no-files-found: warn
