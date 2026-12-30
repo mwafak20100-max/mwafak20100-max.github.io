@@ -101,8 +101,11 @@ jobs:
             if ($found) { $iscc = $found.FullName }
           }
           if (-not (Test-Path $iscc)) { Write-Error 'ISCC.exe not found'; exit 1 }
-          & $iscc transcribe\installer\transcribe.iss
-          if ($LASTEXITCODE -ne 0) { Write-Error 'installer build failed'; exit 1 }
+          "ISCC version: " + (Get-Item $iscc).VersionInfo.FileVersion | Tee-Object -FilePath dist\iscc.log
+          & $iscc transcribe\installer\transcribe.iss 2>&1 | Tee-Object -FilePath dist\iscc.log -Append
+          $code = $LASTEXITCODE
+          Get-Content dist\iscc.log -Tail 40
+          if ($code -ne 0) { Write-Error "installer build failed (exit $code)"; exit 1 }
           Get-ChildItem dist | Select-Object Name, Length
 
       - name: Install silently and verify the installed copy
@@ -128,8 +131,48 @@ jobs:
           git add -f transcribe/ui-english.png transcribe/ui-arabic.png
           if (-not (git diff --cached --quiet)) {
             git commit -m "Add Transcribe screenshots for the sales page"
-            git push
+            git pull --rebase --autostash
+            git push || (Start-Sleep -Seconds 3; git pull --rebase --autostash; git push)
           } else { Write-Host 'no screenshot changes' }
+
+      - name: Write build report to the branch
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path transcribe | Out-Null
+          $lines = @()
+          $lines += "Transcribe build report"
+          $lines += "run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          $lines += "commit: $env:GITHUB_SHA"
+          $lines += "date_utc: $((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))"
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (Test-Path $iscc) { $lines += "iscc_version: $((Get-Item $iscc).VersionInfo.FileVersion)" }
+          $setup = Get-ChildItem dist -Filter 'TranscribeSetup.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($setup) {
+            $lines += "installer: $($setup.Name)"
+            $lines += "installer_bytes: $($setup.Length)"
+            $lines += "installer_sha256: $((Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLower())"
+          } else { $lines += "installer: MISSING" }
+          if (Test-Path out\Transcribe.exe) {
+            $lines += "exe_sha256: $((Get-FileHash out\Transcribe.exe -Algorithm SHA256).Hash.ToLower())"
+          }
+          if (Test-Path res\install.txt) { $lines += "install_check: " + ((Get-Content res\install.txt) -join ' | ') }
+          if (Test-Path dist\iscc.log) {
+            $lines += "iscc_tail:"
+            $lines += (Get-Content dist\iscc.log -Tail 25)
+          }
+          if (Test-Path res\report-en.txt) { $lines += "selftest_en: " + ((Get-Content res\report-en.txt) -join ' | ') }
+          if (Test-Path res\report-ar.txt) { $lines += "selftest_ar: " + ((Get-Content res\report-ar.txt) -join ' | ') }
+          Set-Content -Path transcribe\build-report.txt -Value $lines -Encoding utf8
+          Get-Content transcribe\build-report.txt
+          git config user.name "build bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f transcribe/build-report.txt
+          if (-not (git diff --cached --quiet)) {
+            git commit -m "Transcribe build report"
+            git pull --rebase --autostash
+            git push || (Start-Sleep -Seconds 3; git pull --rebase --autostash; git push)
+          }
 
       - name: Upload results
         if: always()
@@ -141,5 +184,7 @@ jobs:
             shots
             out/Transcribe.exe
             dist/TranscribeSetup.exe
+            dist/iscc.log
+            transcribe/build-report.txt
             transcribe/index.html
           if-no-files-found: warn
