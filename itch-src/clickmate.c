@@ -1294,7 +1294,9 @@ static void ProLoad(void) {
 #endif
 }
 
-#ifndef PRO_FULL
+#ifdef PRO_FULL
+static int ProKeySave(const wchar_t *key) { (void)key; return 1; }   /* nothing to save: no key */
+#else
 /* store the key in the same ini the profiles live in, keeping everything else */
 static int ProKeySave(const wchar_t *key) {
   IniLoad();
