@@ -35,7 +35,7 @@ jobs:
           cat > clickmate/src/app.manifest <<'XML'
           <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
           <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-            <assemblyIdentity type="win32" name="ClickMate" version="2.0.0.0" processorArchitecture="*"/>
+            <assemblyIdentity type="win32" name="ClickMate" version="2.1.0.0" processorArchitecture="*"/>
             <description>ClickMate auto clicker</description>
             <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
               <security>
@@ -58,8 +58,8 @@ jobs:
           1 ICON "clickmate.ico"
           1 24 "app.manifest"
           VS_VERSION_INFO VERSIONINFO
-           FILEVERSION 2,0,0,0
-           PRODUCTVERSION 2,0,0,0
+           FILEVERSION 2,1,0,0
+           PRODUCTVERSION 2,1,0,0
            FILEFLAGSMASK 0x3fL
            FILEFLAGS 0x0L
            FILEOS 0x40004L
@@ -72,12 +72,12 @@ jobs:
                  BEGIN
                     VALUE "CompanyName", "Mwafak Tools"
                     VALUE "FileDescription", "ClickMate - auto clicker"
-                    VALUE "FileVersion", "2.0.0.0"
+                    VALUE "FileVersion", "2.1.0.0"
                     VALUE "InternalName", "ClickMate"
                     VALUE "LegalCopyright", "Copyright (C) 2026 Mwafak Tools"
                     VALUE "OriginalFilename", "ClickMate.exe"
                     VALUE "ProductName", "ClickMate Auto Clicker"
-                    VALUE "ProductVersion", "2.0.0.0"
+                    VALUE "ProductVersion", "2.1.0.0"
                  END
               END
               BLOCK "VarFileInfo"
@@ -153,7 +153,7 @@ jobs:
                    xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
                    xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
                    IgnorableNamespaces="uap rescap">
-            <Identity Name="Mwafak.AutoClickerClickMate" Publisher="CN=11022334-E351-4164-8468-02BD71440DB2" Version="2.0.0.0" ProcessorArchitecture="x64" />
+            <Identity Name="Mwafak.AutoClickerClickMate" Publisher="CN=11022334-E351-4164-8468-02BD71440DB2" Version="2.1.0.0" ProcessorArchitecture="x64" />
             <Properties>
               <DisplayName>Auto Clicker – ClickMate</DisplayName>
               <PublisherDisplayName>Mwafak</PublisherDisplayName>
@@ -179,7 +179,7 @@ jobs:
 
           $makeappx = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Filter 'makeappx.exe' -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '\\x64\\makeappx\.exe$' } | Sort-Object FullName -Descending | Select-Object -First 1
           if (-not $makeappx) { throw 'makeappx.exe is not installed on this Windows runner' }
-          $msix = Join-Path $out 'ClickMate-2.0.0.0-AutoClickerClickMate.msix'
+          $msix = Join-Path $out 'ClickMate-2.1.0.0-AutoClickerClickMate.msix'
           & $makeappx.FullName pack /d $stage /p $msix /o
           if ($LASTEXITCODE -ne 0 -or -not (Test-Path $msix)) { throw 'makeappx failed to create the MSIX' }
           Write-Output ("MSIX bytes=" + (Get-Item $msix).Length)
@@ -218,7 +218,7 @@ jobs:
         with:
           name: clickmate-store-msix
           path: |
-            out/ClickMate-2.0.0.0-AutoClickerClickMate.msix
+            out/ClickMate-2.1.0.0-AutoClickerClickMate.msix
             ci/store-selftest.txt
             ci/store-selftest.txt-en.bmp
             ci/store-selftest.txt-ar.bmp
