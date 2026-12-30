@@ -184,9 +184,14 @@ int ProcessOne(int i)
         _snwprintf(src, MAX_PATH, L"%s%s", base, outs[k].ext);
         _snwprintf(dst, MAX_PATH, L"%s\\%s%s", outdir, stem, outs[k].ext);
         if (outs[k].want){
-            if (!MoveFileExW(src, dst, MOVEFILE_REPLACE_EXISTING)){
+            DWORD moveFlags = MOVEFILE_REPLACE_EXISTING | MOVEFILE_COPY_ALLOWED;
+            if (!MoveFileExW(src, dst, moveFlags)){
                 _snwprintf(dst, MAX_PATH, L"%s\\%s_out%s", outdir, stem, outs[k].ext);
-                MoveFileExW(src, dst, MOVEFILE_REPLACE_EXISTING);
+                if (!MoveFileExW(src, dst, moveFlags)){
+                    g.jobs[i].state = 3;
+                    if (g_hwnd) PostMessage(g_hwnd, WM_APP_STATE, 0, 0);
+                    return 3;
+                }
             }
         } else DeleteFileW(src);
     }
@@ -255,6 +260,34 @@ int Selftest(const WCHAR *file, const WCHAR *lang, const WCHAR *outdir, const WC
     if (EnsureModel()){
         int r = ProcessOne(0);
         ok = (r == 0);
+    }
+    WCHAR checkStem[MAX_PATH], checkTxt[MAX_PATH];
+    MakeStem(file, checkStem);
+    _snwprintf(checkTxt, MAX_PATH, L"%s\\%s.txt", outdir, checkStem);
+    char checkHead[1200] = {0};
+    FILE *checkFile = NULL;
+    if (ok && _wfopen_s(&checkFile, checkTxt, L"rb") == 0 && checkFile){
+        size_t n = fread(checkHead, 1, sizeof(checkHead)-1, checkFile);
+        checkHead[n] = 0;
+        fclose(checkFile);
+        if (n == 0) ok = 0;
+    } else ok = 0;
+    if (ok && lstrcmpiW(lang, L"en") == 0){
+        char lower[1200]; size_t k = 0;
+        for (; checkHead[k] && k < sizeof(lower)-1; k++){
+            char c = checkHead[k];
+            lower[k] = (c >= 'A' && c <= 'Z') ? (char)(c + ('a' - 'A')) : c;
+        }
+        lower[k] = 0;
+        if (!strstr(lower, "ask not what your country")) ok = 0;
+    } else if (ok && lstrcmpiW(lang, L"ar") == 0){
+        int hasArabic = 0;
+        for (size_t k = 0; checkHead[k] && checkHead[k+1]; k++){
+            unsigned char a = (unsigned char)checkHead[k];
+            unsigned char b = (unsigned char)checkHead[k+1];
+            if (a >= 0xD8 && a <= 0xDB && (b & 0xC0) == 0x80){ hasArabic = 1; break; }
+        }
+        if (!hasArabic) ok = 0;
     }
     ULONGLONG t2 = GetTickCount64();
 
