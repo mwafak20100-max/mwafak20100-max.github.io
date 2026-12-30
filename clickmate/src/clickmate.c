@@ -540,12 +540,12 @@ static int FindTemplate(int tol, int *outx, int *outy) {
   ReleaseDC(NULL, screen);
   if (!got) { free(scr); return 0; }
 
-  /* sample up to 256 points of the template instead of comparing every pixel */
+  /* sample up to 64 points of the template instead of comparing every pixel */
   int total = g_tmpl.w * g_tmpl.h;
-  int step = total / 256; if (step < 1) step = 1;
+  int step = total / 64; if (step < 1) step = 1;
   int found = 0;
-  for (int y = 0; y <= vh - g_tmpl.h && !found; y += 2) {
-    for (int x = 0; x <= vw - g_tmpl.w && !found; x += 2) {
+  for (int y = 0; y <= vh - g_tmpl.h && !found; y += 1) {
+    for (int x = 0; x <= vw - g_tmpl.w && !found; x += 1) {
       int ok = 1;
       for (int k = 0; k < total; k += step) {
         int tx = k % g_tmpl.w, ty = k / g_tmpl.w;
@@ -594,7 +594,7 @@ static void MacroAdd(int kind, int x, int y, int vk, int up) {
   if (g_macN >= MAX_MACRO) return;
   if (kind == 1) {
     DWORD now = GetTickCount();
-    if (g_macN > 0 && now - g_lastMoveT < 20) return;   /* keep moves sparse */
+    if (g_macN > 0 && now - g_lastMoveT < 8) return;   /* keep moves sparse */
     g_lastMoveT = now;
   }
   g_mac[g_macN].t = GetTickCount() - g_recT0;
@@ -660,6 +660,7 @@ static int MacroPlay(void) {
       if (g_mac[i].vk == VK_LBUTTON) f = g_mac[i].up ? MOUSEEVENTF_LEFTUP : MOUSEEVENTF_LEFTDOWN;
       else f = g_mac[i].up ? MOUSEEVENTF_RIGHTUP : MOUSEEVENTF_RIGHTDOWN;
       in.mi.dwFlags = f;
+      SetCursorPos(g_mac[i].x, g_mac[i].y);   /* the click lands where it was recorded */
     } else {
       in.type = INPUT_KEYBOARD; in.ki.wVk = (WORD)g_mac[i].vk;
       if (g_mac[i].up) in.ki.dwFlags = KEYEVENTF_KEYUP;
