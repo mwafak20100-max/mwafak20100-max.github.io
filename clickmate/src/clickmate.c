@@ -495,6 +495,7 @@ static void SaveUI(void) {
 static void SetStatusText(int clicks, int state);
 
 static void ActLang(void);   /* the activation window is built further down */
+static void ProLang(void);   /* the pro tools window is built further down */
 
 static void ApplyLang(void) {
   SetWindowTextW(hMain, T(S_APP_TITLE));
