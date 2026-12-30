@@ -1,0 +1,3 @@
+file=ClickMate-2.1.0.0-AutoClickerClickMate.msix
+bytes=282547
+sha256=640c2a6cc17cad0116618e21041d2faaa0eba2ce3de1203fe29294a76432e831

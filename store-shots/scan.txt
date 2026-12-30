@@ -1,0 +1,1 @@
+scan clean: no Pro, price, key or activation text in the packaged exe
