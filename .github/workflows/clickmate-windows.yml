@@ -36,7 +36,7 @@ jobs:
           gcc --version
           cd src
           windres clickmate.rc -O coff -o clickmate.res
-          gcc -O2 -s -municode -mwindows -o ..\ClickMate.exe clickmate.c clickmate.res -lshell32 -static-libgcc
+          gcc -O2 -s -municode -mwindows -o ..\ClickMate.exe clickmate.c clickmate.res -lshell32 -lbcrypt -static-libgcc
           cd ..
           (Get-Item .\ClickMate.exe).VersionInfo | Format-List FileVersion,ProductVersion,FileDescription
           (Get-FileHash .\ClickMate.exe -Algorithm SHA256).Hash
