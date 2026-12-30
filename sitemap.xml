@@ -970,7 +970,7 @@
     <lastmod>2026-12-20</lastmod>
     <priority>0.6</priority>
   </url>
-  <url>
+<url>
     <loc>https://tools-library.pages.dev/islamic/after-prayer/</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.6</priority>
@@ -980,7 +980,7 @@
     <lastmod>2026-12-20</lastmod>
     <priority>0.6</priority>
   </url>
-  <url>
+<url>
     <loc>https://tools-library.pages.dev/islamic/asma/</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.6</priority>
@@ -1045,6 +1045,11 @@
     <lastmod>2026-12-20</lastmod>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/islamic/ruqyah/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/sleep/</loc>
     <lastmod>2026-12-30</lastmod>
@@ -1055,7 +1060,7 @@
     <lastmod>2026-12-20</lastmod>
     <priority>0.6</priority>
   </url>
-  <url>
+<url>
     <loc>https://tools-library.pages.dev/islamic/wake/</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.6</priority>
