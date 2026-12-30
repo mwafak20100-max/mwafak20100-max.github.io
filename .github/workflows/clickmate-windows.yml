@@ -77,6 +77,28 @@ jobs:
           if (git diff --cached --quiet) { Write-Host 'website build already current'; exit 0 }
           git commit -m "clickmate: publish tested ad-free Windows build"
           git push
+      - name: Publish the self test screenshots for review
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path pro-shots | Out-Null
+          Add-Type -AssemblyName System.Drawing
+          if (Test-Path 'ci/report.txt') { Copy-Item 'ci/report.txt' 'pro-shots/report.txt' -Force }
+          foreach ($n in @('en','ar','pro')) {
+            $src = "ci/report.txt-$n.bmp"
+            if (Test-Path $src) {
+              $img = [System.Drawing.Image]::FromFile((Resolve-Path $src))
+              $img.Save((Join-Path (Get-Location) "pro-shots/report-$n.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+              $img.Dispose()
+            }
+          }
+          Get-ChildItem pro-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pro-shots
+          if (git diff --cached --quiet) { Write-Host 'screenshots already current'; exit 0 }
+          git commit -m "clickmate pro: self test screenshots for review"
+          git push
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -87,3 +109,4 @@ jobs:
             ci/report.txt.pad
             ci/report.txt-en.bmp
             ci/report.txt-ar.bmp
+            ci/report.txt-pro.bmp
