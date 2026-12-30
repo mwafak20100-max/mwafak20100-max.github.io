@@ -5,8 +5,8 @@ PASS repeat count: engine reports 12 clicks of 12
 PASS target window received 12 real clicks
 point hit counts: 4 / 4 / 4 (expected 32,29 152,119 272,209 in the target window)
 PASS the three points were clicked in the saved order
-sequence of 12 clicks took 1000 ms
-PASS F7 panic stop: 10 clicks before, 10 after 400 ms, 10 after 900 ms (running=0)
+sequence of 12 clicks took 953 ms
+PASS F7 panic stop: 10 clicks before, 11 after 400 ms, 11 after 900 ms (running=0)
 PASS countdown: 0 clicks in the first 1.5 s of a 2 s countdown, 3 in total
 PASS profile writer result
 PROFILE PROBE: checking disk before loading in a fresh process
