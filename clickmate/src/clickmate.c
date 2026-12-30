@@ -74,7 +74,7 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"X", L"س"},
   {L"Y", L"ص"},
   {L"wait after", L"انتظار"},
-  {L"Add from cursor (F8)", L"أضف من المؤشر (F8)"},
+  {L"Add from cursor (F8)", L"أضف من المؤشر"},
   {L"Update selected", L"تعديل المحدد"},
   {L"Delete", L"حذف"},
   {L"Clear all", L"مسح الكل"},
@@ -395,12 +395,12 @@ static void LayoutPointsRow(void) {
     int w, y = 258, hh = 20;
     if (i == 1 || i == 3) { w = 48; y = 254; hh = 24; }
     else if (i == 5) { w = 48; y = 254; hh = 24; }
-    else if (i == 7) { w = 144; y = 253; hh = 26; }
+    else if (i == 7) { w = TextW(h, 120) + 26; y = 253; hh = 26; }
     else w = TextW(h, 40);
     int x = right - w;
     if (x < 16) x = 16;
     SetWindowPos(h, NULL, x, y, w, hh, SWP_NOZORDER | SWP_NOACTIVATE);
-    right = x - 5;
+    right = x - 8;   /* never closer than 8 px to the next control */
   }
 }
 
