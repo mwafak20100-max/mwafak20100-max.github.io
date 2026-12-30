@@ -61,8 +61,8 @@ static const wchar_t *STR[S_COUNT][2] = {
   {L"Click points", L"نقاط الضغط"},
   {L"X", L"س"},
   {L"Y", L"ص"},
-  {L"wait after", L"انتظار بعدها"},
-  {L"Add from cursor (F8)", L"أضف من المؤشر (F8)"},
+  {L"wait after", L"انتظار"},
+  {L"Add from cursor (F8)", L"أضف من المؤشر"},
   {L"Update selected", L"تعديل المحدد"},
   {L"Delete", L"حذف"},
   {L"Clear all", L"مسح الكل"},
@@ -310,6 +310,44 @@ typedef struct { HWND h; int x, y, w, hh; } LItem;
 static LItem LI[80];
 static int nLI = 0;
 
+static HWND g_row[8];   /* x label, x box, y label, y box, wait label, wait box, ms label, button */
+
+/* how wide a control's own text is, in its own font */
+static int TextW(HWND h, int fallback) {
+  wchar_t t[128] = L"";
+  if (!h) return fallback;
+  GetWindowTextW(h, t, 127);
+  if (!t[0]) return fallback;
+  HDC dc = GetDC(h);
+  if (!dc) return fallback;
+  HGDIOBJ old = SelectObject(dc, (HGDIOBJ)SendMessageW(h, WM_GETFONT, 0, 0));
+  SIZE sz; sz.cx = 0; sz.cy = 0;
+  GetTextExtentPoint32W(dc, t, (int)wcslen(t), &sz);
+  SelectObject(dc, old);
+  ReleaseDC(h, dc);
+  return sz.cx > 0 ? sz.cx + 8 : fallback;
+}
+
+/* Arabic labels are wider than their English boxes, so the Arabic row is built
+   from the right edge with the real text widths */
+static void LayoutPointsRow(void) {
+  if (!g_row[0]) return;
+  int right = CARDW - 30;
+  for (int i = 0; i < 8; i++) {
+    HWND h = g_row[i];
+    if (!h) continue;
+    int w, y = 258, hh = 20;
+    if (i == 1 || i == 3) { w = 48; y = 254; hh = 24; }
+    else if (i == 5) { w = 48; y = 254; hh = 24; }
+    else if (i == 7) { w = TextW(h, 120) + 26; y = 253; hh = 26; }
+    else w = TextW(h, 40);
+    int x = right - w;
+    if (x < 16) x = 16;
+    SetWindowPos(h, NULL, x, y, w, hh, SWP_NOZORDER | SWP_NOACTIVATE);
+    right = x - 8;   /* never closer than 8 px to the next control */
+  }
+}
+
 static void AddL(HWND h, int x, int y, int w, int hh) {
   if (!h || nLI >= 80) return;
   LI[nLI].h = h; LI[nLI].x = x; LI[nLI].y = y; LI[nLI].w = w; LI[nLI].hh = hh;
@@ -322,6 +360,7 @@ static void ApplyLayout(void) {
     SetWindowPos(LI[i].h, NULL, x, LI[i].y, LI[i].w, LI[i].hh,
                  SWP_NOZORDER | SWP_NOACTIVATE);
   }
+  if (RTL()) LayoutPointsRow();
   /* right-align text of statics and edits in Arabic */
   for (int i = 0; i < nLI; i++) {
     wchar_t cls[16]; GetClassNameW(LI[i].h, cls, 16);
@@ -501,6 +540,8 @@ static void CreateUI(void) {
   AddL(l6, 32, 200, 190, 20);   AddL(hCount, 230, 196, 52, 24); AddL(l7, 290, 200, 34, 20);
 
   AddL(g2, 16, 232, 528, 250);
+  g_row[0] = lx; g_row[1] = hX; g_row[2] = ly; g_row[3] = hY;
+  g_row[4] = lw; g_row[5] = hWait; g_row[6] = l8; g_row[7] = hAdd;
   AddL(lx, 32, 258, 14, 20);    AddL(hX, 48, 254, 52, 24);
   AddL(ly, 108, 258, 14, 20);   AddL(hY, 124, 254, 52, 24);
   AddL(lw, 184, 258, 82, 20);   AddL(hWait, 268, 254, 56, 24);
