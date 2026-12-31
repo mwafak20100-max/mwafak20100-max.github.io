@@ -214,7 +214,7 @@ html:not([dir="rtl"]) .ar-i{display:none}
       <ul>
         <li>Real paragraphs, not one long line, and a page break where the PDF had one.</li>
         <li>Headings where the PDF used a bigger font, so the document keeps its shape in Word's navigation pane.</li>
-        <li>Tables stay tables: rows of aligned cells come out as a Word table with borders, in the same column order.</li>
+        <li>Tables: the page tries to lay the cells out as a real Word table. In our own test on a simple Arabic table the cells came out as one paragraph, so check any table before you rely on it.</li>
         <li>Pages written right to left (Arabic, Persian, Hebrew) stay right to left and right aligned, with the joined letters and the spaces put back.</li>
         <li>Scanned pages are read with OCR on your device, so a picture of a page still becomes editable text.</li>
         <li>A normal .docx file: every word in it can be edited, moved or deleted.</li>
@@ -280,7 +280,7 @@ html:not([dir="rtl"]) .ar-i{display:none}
     <h2>اللي مش بيعمله</h2>
     <div class="card">
       <h3>ملف ممسوح ضوئيًا</h3>
-      <p>الملف الممسوح صور ورق: مفيش حروف جواه، فيه بكسلات بس. الصفحة بتقولك كده بوضوح بدل ما تنزّل ملف فاضي. الملفات دي محتاجة OCR، والأداة دي مش بتعمل OCR.</p>
+      <p>الملف الممسوح صور ورق: مفيش حروف جواه، فيه بكسلات بس. الصفحة بتقولك كده بوضوح، وبتعرض تقرا الصفحة بـOCR على جهازك — عربي أو إنجليزي أو الاتنين — وبعدها بتعمل ملف الـWord. القراءة مش مضمونة: الخط اليدوي والتصوير الباهت بيطلع فيهم أخطاء، وأول ٢٠ صفحة ممسوحة بس هي اللي بتتقرا.</p>
       <h3>الأعمدة والجداول ومربعات النص</h3>
       <p>النص بيطلع بترتيب القراءة كفقرات. الصفحة بعمودين أو الجدول بيتحولوا لفقرات عادية، والصور اللي جوه الـPDF مش بتتنقل.</p>
       <h3>نفس الخطوط والمسافات بالظبط</h3>
