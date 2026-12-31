@@ -64,7 +64,7 @@
     <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
   </url>
-  <url>
+<url>
     <loc>https://tools-library.pages.dev/alternatives/canva/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
@@ -81,6 +81,11 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/alternatives/photopea/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/alternatives/photoshop/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
   </url>
