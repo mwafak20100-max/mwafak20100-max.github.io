@@ -30,6 +30,13 @@ jobs:
             Invoke-WebRequest -UseBasicParsing -Uri "$base/$f" -OutFile "build/$f"
           }
           Copy-Item 'itch-src/clickmate.c' 'build/clickmate.c' -Force
+          # the self test switches to Arabic before the pro window shot; force English for it
+          $c = 'build/clickmate.c'
+          $t = Get-Content $c -Raw
+          $anchor = '/* pro tools window, for the listing screenshots */'
+          if (-not $t.Contains($anchor)) { Write-Error 'anchor line missing'; exit 1 }
+          $t = $t.Replace($anchor, "g_lang = 0;`r`n  $anchor")
+          Set-Content -Path $c -Value $t -NoNewline
           cd build
           windres clickmate.rc -O coff -o clickmate.res
           gcc -O2 -s -municode -mwindows -DPRO_FULL -o ..\ClickMate.exe clickmate.c clickmate.res -lshell32 -lbcrypt -static-libgcc
@@ -54,18 +61,28 @@ jobs:
             if ($text.Contains($bad)) { Write-Error "found '$bad' in the exe"; exit 1 }
           }
           Write-Host 'no key or price text in the exe'
-      - name: Publish the build for pickup
+      - name: Keep the English window captures
         if: always()
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path itch | Out-Null
-          if (Test-Path '.\ClickMate.exe') { Copy-Item '.\ClickMate.exe' 'itch\ClickMate.exe' -Force }
-          if (Test-Path 'ci/report.txt') { Copy-Item 'ci/report.txt' 'itch/report.txt' -Force }
+          New-Item -ItemType Directory -Force -Path itch-shots | Out-Null
+          Add-Type -AssemblyName System.Drawing
+          foreach ($n in @('en','pro')) {
+            $src = "ci/report.txt-$n.bmp"
+            if (Test-Path $src) {
+              $img = [System.Drawing.Image]::FromFile((Resolve-Path $src))
+              $img.Save((Join-Path (Get-Location) "itch-shots/$n.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+              $img.Dispose()
+              Write-Host "$n capture saved"
+            } else { Write-Host "$n capture missing" }
+          }
+          if (Test-Path 'ci/report.txt') { Copy-Item 'ci/report.txt' 'itch-shots/report.txt' -Force }
+          Get-ChildItem itch-shots
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add itch
-          if (git diff --cached --quiet) { Write-Host 'build already current'; exit 0 }
-          git commit -m "clickmate itch: unlocked build and self test report"
+          git add itch-shots
+          if (git diff --cached --quiet) { Write-Host 'captures already current'; exit 0 }
+          git commit -m "clickmate itch: english window captures for the store page"
           git push
       - uses: actions/upload-artifact@v4
         if: always()
@@ -74,3 +91,4 @@ jobs:
           path: |
             ClickMate.exe
             ci/report.txt
+            itch-shots/*.png
