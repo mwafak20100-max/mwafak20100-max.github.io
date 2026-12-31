@@ -1,19 +1,18 @@
 name: indexnow
-# Submits URLs to IndexNow (Bing, Yandex, Seznam).
-# Rules (2026-12-31, tightening the 2026-12-26 limit): only the pages the last
-# push actually changed, at most 50 URLs per run, and at most one submission
-# every 24 hours across every trigger, manual runs included (checked against
-# this workflow's own runs). The full sitemap is never sent. sitemap.yml and
-# book-schema.yml do not submit at all; this file is the only sender.
+# Submits the pages each push changed to IndexNow (Bing, Yandex, Seznam).
+# Rules (2026-12-31): every push submits its own changed pages, capped at 45
+# URLs in any rolling 24 hours. The API limit is 50 a day, so 45 leaves room
+# for a manual send. The budget is tracked in .github/indexnow-state.json,
+# which this workflow commits back. The full sitemap is never sent; sitemap.yml
+# and book-schema.yml do not submit at all - this file is the only sender.
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '17 * * * *'
+    paths-ignore:
+      - '.github/indexnow-state.json'
   workflow_dispatch:
 permissions:
-  contents: read
-  actions: read
+  contents: write
 concurrency:
   group: indexnow
   cancel-in-progress: false
@@ -25,53 +24,36 @@ jobs:
         with:
           fetch-depth: 2
       - name: Submit changed URLs to IndexNow
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-          THIS_RUN: ${{ github.run_id }}
         run: |
           python3 - <<'PY'
-          import json, os, re, subprocess, urllib.request, datetime
+          import json, os, subprocess, urllib.request, datetime
 
-          MAX_PER_RUN = 50
-          MIN_GAP_MIN = 1380
+          DAILY_CAP = 45
+          STATE = ".github/indexnow-state.json"
           key = open("indexnow_key.txt", encoding="utf-8").read().strip()
           host = "tools-library.pages.dev"
-          manual = os.environ.get("EVENT_NAME") == "workflow_dispatch"
-          token = os.environ.get("GH_TOKEN", "")
-          repo = os.environ.get("REPO", "")
+          now = datetime.datetime.now(datetime.timezone.utc)
+          cutoff = now - datetime.timedelta(hours=24)
+          stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
-          def last_send_minutes():
-              if not token or not repo:
-                  return None
-              url = "https://api.github.com/repos/%s/actions/workflows/indexnow.yml/runs?per_page=10&status=success" % repo
-              req = urllib.request.Request(url, headers={"Authorization": "token " + token,
-                                                         "Accept": "application/vnd.github+json"})
+          def parse(ts):
+              return datetime.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+
+          try:
+              state = json.load(open(STATE, encoding="utf-8"))
+          except Exception:
+              state = {}
+          sent = []
+          for item in state.get("sent", []):
               try:
-                  with urllib.request.urlopen(req, timeout=25) as r:
-                      data = json.load(r)
-              except Exception as e:
-                  print("throttle check skipped:", e)
-                  return None
-              newest = None
-              for run in data.get("workflow_runs", []):
-                  if str(run.get("id")) == os.environ.get("THIS_RUN"):
-                      continue
-                  ts = run.get("updated_at") or run.get("created_at")
-                  if not ts:
-                      continue
-                  t = datetime.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
-                  if newest is None or t > newest:
-                      newest = t
-              if newest is None:
-                  return None
-              now = datetime.datetime.now(datetime.timezone.utc)
-              return (now - newest).total_seconds() / 60.0
-
-          gap = last_send_minutes()
-          if gap is not None and gap < MIN_GAP_MIN:
-              print("throttled: last submission %.0f min ago, limit one per %d min" % (gap, MIN_GAP_MIN))
+                  if parse(item["ts"]) > cutoff:
+                      sent.append(item)
+              except Exception:
+                  continue
+          budget = DAILY_CAP - len(sent)
+          print("in the last 24h: %d sent, budget %d" % (len(sent), budget))
+          if budget <= 0:
+              print("daily budget used up; nothing sent")
               raise SystemExit(0)
 
           urls = []
@@ -88,11 +70,10 @@ jobs:
                   continue
               slug = path[:-len("index.html")] if path.endswith("index.html") else path
               urls.append("https://%s/%s" % (host, slug.lstrip("/")))
-          urls = sorted(set(urls))
-
-          urls = urls[:MAX_PER_RUN]
+          already = {s.get("url") for s in sent}
+          urls = [u for u in sorted(set(urls)) if u not in already][:budget]
           if not urls:
-              print("nothing to submit")
+              print("nothing new to submit")
               raise SystemExit(0)
 
           payload = {"host": host, "key": key,
@@ -101,9 +82,34 @@ jobs:
           req = urllib.request.Request("https://api.indexnow.org/indexnow",
                                        data=json.dumps(payload).encode(),
                                        headers={"Content-Type": "application/json; charset=utf-8"})
+          ok = False
           try:
               r = urllib.request.urlopen(req, timeout=30)
               print("status", r.status, "urls", len(urls))
+              ok = 200 <= r.status < 300
           except Exception as e:
               print("error", e)
+          if not ok:
+              raise SystemExit(0)
+
+          for u in urls:
+              sent.append({"url": u, "ts": stamp})
+          os.makedirs(os.path.dirname(STATE), exist_ok=True)
+          json.dump({"sent": sent}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print("recorded %d urls; %d in the last 24h now" % (len(urls), len(sent)))
           PY
+      - name: Save the 24h budget
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/indexnow-state.json 2>/dev/null || exit 0
+          if git diff --cached --quiet; then
+            echo "state unchanged"
+            exit 0
+          fi
+          git commit -m "indexnow: record the last 24h of submissions"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            git push && break
+            sleep 5
+          done
