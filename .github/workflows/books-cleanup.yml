@@ -1,0 +1,57 @@
+name: books-cleanup
+# One-off: GitHub's upload widget renamed the staged copies of the enriched
+# book pages to "index (N).html". This moves each staged copy over the real
+# index.html and removes the stray file, in a single commit.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/books-cleanup.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: books-cleanup
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Move staged copies over index.html
+        run: |
+          python3 - <<'PY'
+          import os, re
+          books = [
+            "crime-and-punishment","pride-and-prejudice","dracula","the-great-gatsby",
+            "meditations","alice-in-wonderland","moby-dick","jane-eyre","little-women",
+            "the-picture-of-dorian-gray","frankenstein",
+          ]
+          for b in books:
+              d = os.path.join("books", b)
+              if not os.path.isdir(d):
+                  print("missing dir", b); continue
+              strays = sorted(f for f in os.listdir(d) if re.match(r"index \(\d+\)\.html$", f))
+              if not strays:
+                  print("no stray", b); continue
+              stray = strays[0]
+              src = os.path.join(d, stray)
+              dst = os.path.join(d, "index.html")
+              data = open(src, encoding="utf-8").read()
+              if "كتب شبهه" not in data:
+                  print("skip (no related block)", b); continue
+              open(dst, "w", encoding="utf-8").write(data)
+              os.remove(src)
+              print("fixed", b, "from", stray)
+              for extra in strays[1:]:
+                  os.remove(os.path.join(d, extra)); print("removed extra", extra)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "books: apply enriched pages from staged uploads, remove stray copies"
+          for i in 1 2 3; do git pull --rebase --autostash origin main || true; git push && break; sleep 5; done
