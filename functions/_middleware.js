@@ -1284,6 +1284,13 @@ export async function onRequest(context) {
     if (patched.indexOf('name="mnd-ver"') === -1) {
       patched = patched.replace(/<\/head>/i, '<meta name="mnd-ver" content="nllsvyfdjfdk8lfm1mgla">\n</head>');
     }
+    /* Microsoft Clarity: free session recordings and heatmaps. One script in the
+       head of every HTML page; input and sensitive text are masked by default.
+       Project id 101p5xrn9kk. Deleting this block removes Clarity completely. */
+    if (patched.indexOf("clarity.ms/tag") === -1) {
+      patched = patched.replace(/<\/head>/i,
+        '<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","101p5xrn9kk");</script>\n</head>');
+    }
     /* Some page generators rewrite the header and drop the nav stylesheet, so
        the bar renders unstyled. Put the one line back: only where a sitenav
        exists, only when the page does not already ask for nav.css, and never
