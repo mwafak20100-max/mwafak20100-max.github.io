@@ -520,7 +520,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools-library.pages.dev/compress-pdf/100kb/ar</loc>
+    <loc>https://tools-library.pages.dev/compress-pdf/100kb/ar/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/compress-pdf/500kb/ar/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
   </url>
