@@ -1287,7 +1287,8 @@ export async function onRequest(context) {
     /* Microsoft Clarity: free session recordings and heatmaps. One script in the
        head of every HTML page; input and sensitive text are masked by default.
        Project id 101p5xrn9kk. Deleting this block removes Clarity completely. */
-    if (patched.indexOf("clarity.ms/tag") === -1) {
+    const noClarityPath = /^\/(islamic|islamic-books|quran|prayer-times|adhkar)(\/|$)/.test(path);
+    if (!noClarityPath && patched.indexOf("clarity.ms/tag") === -1) {
       patched = patched.replace(/<\/head>/i,
         '<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","101p5xrn9kk");</script>\n</head>');
     }
