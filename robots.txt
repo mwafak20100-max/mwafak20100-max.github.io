@@ -27,6 +27,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /s/
 
 User-agent: OAI-SearchBot
 Allow: /
