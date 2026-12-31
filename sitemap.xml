@@ -69,6 +69,11 @@
     <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/alternatives/pdf24/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/alternatives/removebg/</loc>
     <lastmod>2026-12-31</lastmod>
@@ -79,7 +84,7 @@
     <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
   </url>
-  <url>
+<url>
     <loc>https://tools-library.pages.dev/alternatives/tinypng/</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
