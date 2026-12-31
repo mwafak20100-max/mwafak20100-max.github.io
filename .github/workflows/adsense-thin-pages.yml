@@ -1,0 +1,87 @@
+name: adsense thin pages
+# One-off: mark the thin auto-generated pages as noindex,follow and take them
+# out of the sitemaps. Nothing is deleted: every page keeps working for anyone
+# who lands on it, and the links inside the book pages keep pointing at them.
+#   - books/authors/<slug>/index.html  (a name and one or two book titles)
+#   - menu/index.html                  (the demo cafe menu, not a real page)
+on:
+  push:
+    paths:
+      - '.github/workflows/adsense-thin-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: adsense-thin-pages
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: noindex the thin pages and drop them from the sitemaps
+        run: |
+          python3 - <<'PY'
+          import os, re, glob
+          BASE = "https://tools-library.pages.dev"
+          META = '<meta name="robots" content="noindex,follow">'
+          targets = sorted(glob.glob("books/authors/*/index.html")) + ["menu/index.html"]
+          changed = []
+          for p in targets:
+              if not os.path.exists(p):
+                  continue
+              s = open(p, encoding="utf-8").read()
+              if re.search(r'name="robots"[^>]*noindex', s):
+                  continue
+              if "</title>" in s:
+                  s = s.replace("</title>", "</title>\n" + META, 1)
+              elif "<head>" in s:
+                  s = s.replace("<head>", "<head>\n" + META, 1)
+              else:
+                  print("no head:", p)
+                  continue
+              open(p, "w", encoding="utf-8").write(s)
+              changed.append(p)
+          print("noindex added:", len(changed))
+
+          def strip(path, urls):
+              if not os.path.exists(path):
+                  return
+              original = open(path, encoding="utf-8").read()
+              blocks = re.findall(r"<url>.*?</url>", original, re.S)
+              if not blocks:
+                  print("no url blocks in", path)
+                  return
+              head = original[:original.index(blocks[0])]
+              tail = original[original.rindex(blocks[-1]) + len(blocks[-1]):]
+              drop = {x.rstrip("/") for x in urls}
+              keep, removed = [], 0
+              for b in blocks:
+                  m = re.search(r"<loc>([^<]+)</loc>", b)
+                  u = (m.group(1) if m else "").replace(BASE, "") or "/"
+                  if u.rstrip("/") in drop:
+                      removed += 1
+                      continue
+                  keep.append(b)
+              open(path, "w", encoding="utf-8").write(head + "\n".join(keep) + tail)
+              print(path, "removed", removed)
+
+          author_urls = {"/books/authors/" + p.split("/")[2] + "/" for p in changed if p.startswith("books/authors/")}
+          strip("sitemap-books.xml", author_urls)
+          strip("sitemap.xml", {"/menu"})
+          PY
+      - name: The sitemaps must still be valid XML
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          for f in ("sitemap.xml", "sitemap-books.xml"):
+              ET.parse(f)
+              print(f, "ok")
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "AdSense: noindex the thin author pages and the menu demo, drop them from the sitemaps" || echo "nothing to commit"
+          git push
