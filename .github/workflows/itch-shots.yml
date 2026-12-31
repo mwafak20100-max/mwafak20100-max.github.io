@@ -1,0 +1,66 @@
+name: itch shots
+# Builds the Pro build from this branch, runs its self test on real Windows and
+# keeps the English window captures in itch-shots/. Manual only; it does not
+# touch the website files.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the Pro executable
+        shell: pwsh
+        run: |
+          $p = 'clickmate/src/clickmate.c'
+          $t = Get-Content $p -Raw
+          $anchor = '/* pro tools window, for the listing screenshots */'
+          if (-not $t.Contains($anchor)) { Write-Error 'anchor line not found in clickmate.c'; exit 1 }
+          # the self test switches to Arabic before the pro window shot; force English for it
+          $t = $t.Replace($anchor, "g_lang = 0;`r`n  $anchor")
+          Set-Content -Path $p -Value $t -NoNewline
+          $env:PATH = 'C:\msys64\mingw64\bin;' + $env:PATH
+          Push-Location clickmate/src
+          windres clickmate.rc -O coff -o clickmate.res
+          gcc -O2 -s -municode -mwindows -o "$env:RUNNER_TEMP\ClickMate.exe" clickmate.c clickmate.res -lshell32 -lbcrypt -static-libgcc
+          Pop-Location
+          Get-Item "$env:RUNNER_TEMP\ClickMate.exe" | Select-Object Length
+          (Get-FileHash "$env:RUNNER_TEMP\ClickMate.exe" -Algorithm SHA256).Hash
+
+      - name: Self test and captures
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path ci | Out-Null
+          $log = Join-Path (Get-Location) 'ci\report.txt'
+          $p = Start-Process -FilePath "$env:RUNNER_TEMP\ClickMate.exe" -ArgumentList '--selftest', $log -PassThru
+          if (-not $p.WaitForExit(180000)) { $p.Kill(); Write-Host 'selftest timed out' }
+          Write-Host "exit code: $($p.ExitCode)"
+          if (Test-Path $log) { Get-Content $log }
+
+      - name: Keep the captures
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path itch-shots | Out-Null
+          Add-Type -AssemblyName System.Drawing
+          if (Test-Path 'ci/report.txt') { Copy-Item 'ci/report.txt' 'itch-shots/report.txt' -Force }
+          foreach ($n in @('en','pro')) {
+            $src = "ci/report.txt-$n.bmp"
+            if (Test-Path $src) {
+              $img = [System.Drawing.Image]::FromFile((Resolve-Path $src))
+              $img.Save((Join-Path (Get-Location) "itch-shots/$n.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+              $img.Dispose()
+              Write-Host "$n saved"
+            } else { Write-Host "$n missing" }
+          }
+          Get-ChildItem itch-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add itch-shots
+          if (git diff --cached --quiet) { Write-Host 'nothing new'; exit 0 }
+          git commit -m "clickmate pro: english window captures for the store page"
+          git push
