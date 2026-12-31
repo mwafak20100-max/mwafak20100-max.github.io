@@ -1288,6 +1288,13 @@ export async function onRequest(context) {
        head of every HTML page; input and sensitive text are masked by default.
        Project id 101p5xrn9kk. Deleting this block removes Clarity completely. */
     const noClarityPath = /^\/(islamic|islamic-books|quran|prayer-times|adhkar)(\/|$)/.test(path);
+    /* Every "alternatives" page states the same true thing about this site's own
+       tools, once, right above the first section: free, no account, nothing
+       renews, and the file is handled on the visitor's device. */
+    if (/^\/alternatives\//.test(path) && patched.indexOf('id="tl-free-line"') === -1) {
+      const freeLine = '<p id="tl-free-line" style="margin:20px 0;padding:12px 14px;border-left:3px solid #0f5132;background:#f3f8f4;border-radius:0 8px 8px 0;font-size:15.5px;line-height:1.85">Every tool on this site is free and runs in your browser: no account, no subscription, nothing renews automatically, and your file is processed on your own device, not on a server.</p>';
+      patched = patched.replace(/<h2/i, freeLine + '<h2');
+    }
     if (!noClarityPath && patched.indexOf("clarity.ms/tag") === -1) {
       patched = patched.replace(/<\/head>/i,
         '<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","101p5xrn9kk");</script>\n</head>');
