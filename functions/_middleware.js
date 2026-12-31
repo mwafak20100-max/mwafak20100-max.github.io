@@ -1004,6 +1004,26 @@ function injectNavShare(html) {
   return html.replace(/<\/body>/i, block + "\n</body>");
 }
 
+/* One footer line on every page: who we are, the privacy policy, how to reach
+   us, and the full page list. Most of the older pages had no footer at all, so
+   a visitor (or an AdSense reviewer) who landed on a book or a research page
+   had no way to reach the policy or the contact form. Pages that already carry
+   a privacy link keep their own footer and get nothing added. */
+function injectFooter(html) {
+  const ar = /<html[^>]+lang="ar"/i.test(html);
+  const t = ar
+    ? { about: "\u0645\u0646 \u0646\u062d\u0646", privacy: "\u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629", contact: "\u062a\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627", all: "\u0643\u0644 \u0627\u0644\u0635\u0641\u062d\u0627\u062a", home: "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629" }
+    : { about: "About", privacy: "Privacy", contact: "Contact", all: "All pages", home: "Home" };
+  const block = '<style>#tl-foot{margin:40px 0 104px;padding:16px 10px 0;border-top:1px solid rgba(15,81,50,.16);font-size:13.5px;line-height:2.1;color:#5d6b7a;text-align:center}#tl-foot a{color:#0f5132;text-decoration:none;margin:0 9px;white-space:nowrap}#tl-foot a:hover{text-decoration:underline}</style>' +
+    '<div id="tl-foot">' +
+    '<a href="/">' + t.home + '</a>' +
+    '<a href="/about/">' + t.about + '</a>' +
+    '<a href="' + (ar ? "/privacy-ar" : "/privacy") + '">' + t.privacy + '</a>' +
+    '<a href="/contact/">' + t.contact + '</a>' +
+    '<a href="/all/">' + t.all + '</a></div>';
+  return html.replace(/<\/body>/i, block + "\n</body>");
+}
+
 async function rewriteDownloadLinks(html, baseUrl, db) {
   if (!db) return html;
   const hasDownloads = /href\s*=\s*(["'])(?:https?:\/\/github\.com\/mwafak20100-max\/mwafak20100-max\.github\.io\/releases\/download\/library-pdfs\/[^"']+\.pdf|\/(?:books|templates)\/files\/[^"']+\.(?:pdf|docx|xlsx)|[^"']*\.(?:exe|msi|zip|apk))["']/i.test(html);
@@ -1282,6 +1302,10 @@ export async function onRequest(context) {
        of the bar get the same room as the injected one. */
     if (patched.indexOf('id="tl-ns"') !== -1 && patched.indexOf("padding-bottom:80px") === -1) {
       patched = patched.replace("</body>", "<style>body{padding-bottom:80px}</style>\n</body>");
+    }
+    /* The footer line, on every HTML page, whatever its section. */
+    if (!/^\/s\//.test(path) && patched.indexOf('id="tl-foot"') === -1 && !/href="[^"]*privacy/i.test(patched)) {
+      patched = injectFooter(patched);
     }
     if (!relevantPath) {
       const plainHeaders = new Headers(response.headers);
