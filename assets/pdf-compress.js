@@ -312,7 +312,13 @@
       var tgt = document.createElement('p');
       tgt.className = 'meta';
       tgt.style.margin = '8px 0 0';
-      tgt.textContent = info.met
+      tgt.textContent = !smaller
+        ? t('The file you loaded is already smaller than any copy this page can make, ' +
+            'so the ' + kbT + ' KB target does not change anything: the original in your ' +
+            'hands is the smallest file you have.',
+            'الملف اللي حمّلته أصغر من أي نسخة الصفحة دي تقدر تعملها، فهدف ' + kbT +
+            ' كيلو بايت مش بيغيّر حاجة: الأصل اللي في إيدك هو أصغر ملف عندك.')
+        : info.met
         ? t(fmt(after) + ' fits your ' + kbT + ' KB target.',
             fmt(after) + ' دخل في ' + kbT + ' كيلو بايت اللي طلبتهم.')
         : t('The smallest version made here is ' + fmt(after) + ', still above ' + kbT +
