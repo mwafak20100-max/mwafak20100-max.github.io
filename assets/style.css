@@ -174,3 +174,8 @@ body.reading .bka,body.reading .bkm{font-size:14px}
 @media (max-width:760px){
   table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 }
+
+/* A page that already shows the live upload widget does not need the product
+   screenshot of that same widget right above it: on a wide screen it read as
+   two stacked upload boxes. (2027-01-01) */
+main:has(input[type="file"]) img.shot{display:none}
