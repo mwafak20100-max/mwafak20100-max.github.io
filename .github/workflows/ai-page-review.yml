@@ -1,0 +1,53 @@
+name: ai page review
+# A model reads the text of the pages that changed and says what a visitor
+# would be harmed by: a claim the page cannot back up, Arabic that reads
+# wrong, English that reads machine-written, a promise the page does not keep,
+# a broken heading, anything that costs the page trust.
+#
+# It fails the check only on those six things. Style opinions are printed as
+# notes and never fail. Cloudflare Pages publishes on its own, so this gate
+# reports on the commit; it does not hold the deploy.
+#
+# The weekly run walks the whole site in slices, so no page goes unreviewed
+# and one run cannot spend the whole Workers AI daily allowance.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+  schedule:
+    - cron: '41 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: 'Pages to review, space separated. Empty = this week slice of the site.'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: ai-page-review
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Review the pages
+        env:
+          CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PAGES: ${{ github.event.inputs.pages }}
+        run: |
+          set -o pipefail
+          if [ -n "$PAGES" ]; then
+            python3 scripts/page-review.py $PAGES
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            # only the pages this push touched; a push that cannot be diffed
+            # falls back to the files in the last commit
+            python3 scripts/page-review.py --changed "${{ github.event.before }}" --max-pages 60 --jobs 3
+          else
+            python3 scripts/page-review.py --all --max-pages 300 --rotate --budget-chars 250000 --jobs 3 --strict
+          fi
