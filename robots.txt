@@ -1,44 +1,5 @@
-User-agent: Mediapartners-Google
-Allow: /
-
-User-agent: AdsBot-Google
-Allow: /
-
-User-agent: AdsBot-Google-Mobile
-Allow: /
-
-# Search and AI answer engines are welcome to read the pages.
-User-agent: GPTBot
-Allow: /
-User-agent: OAI-SearchBot
-Allow: /
-User-agent: ChatGPT-User
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: Google-Extended
-Allow: /
-User-agent: Applebot-Extended
-Allow: /
-User-agent: meta-externalagent
-Allow: /
-
 User-agent: *
 Allow: /
-Disallow: /s/
-
-# Build artefacts, logs and fragments: kept in the repo for the workflows that
-# use them, never meant to be read as pages. They answer with X-Robots-Tag
-# noindex too, see _headers.
-Disallow: /logs/
-Disallow: /testmedia/
-Disallow: /scripts/
-Disallow: /.audit/
-Disallow: /src/
-Disallow: /_partials/
-Disallow: /menu/admin/
 
 User-agent: OAI-SearchBot
 Allow: /
