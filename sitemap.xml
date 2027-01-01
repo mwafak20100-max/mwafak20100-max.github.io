@@ -6,12 +6,12 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>1.0</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/7zip/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -26,41 +26,51 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/age-calculator/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ai/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ai/en/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ai/summarize/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ai/summarize/en/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ai/translate/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ai/translate/en/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/all/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/all/all</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/all/en/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
@@ -116,207 +126,207 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/check-phone/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/etisalat/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/etisalat/money/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/orange/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/orange/balance/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/orange/bundles/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/orange/calls/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/orange/cash/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/safety/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/stopped/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/vodafone/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/vodafone/balance/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/vodafone/cash/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/vodafone/roaming/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/vodafone/services/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/we/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/we/balance/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/we/pay/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/codes/we/services/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/age-of-empires-1/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/age-of-empires-2/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/age-of-mythology/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/counter-strike-2/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/doom/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/gta-3/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/gta-4/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/gta-5/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/gta-san-andreas/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/gta-vice-city/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/heroes-3/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/minecraft/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/simcity-4/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/skyrim/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/starcraft/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/the-sims-3/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/the-sims-4/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/warcraft-1/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/warcraft-2/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/ar/game-codes/warcraft-3/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
@@ -404,22 +414,22 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/auto-clicker/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/auto-clicker/ar</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/barcode-generator/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/barcode-generator/ar</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -429,47 +439,47 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/blog/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/blog/compress-pdf-without-losing-quality/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/blog/en/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/blog/en/compress-pdf-without-losing-quality/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/blog/en/merge-pdf-on-your-phone/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/blog/en/open-heic-photos-on-windows/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/blog/en/word-document-to-pdf/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/blog/merge-pdf-on-your-phone/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/blog/open-heic-photos-on-windows/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -509,17 +519,17 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/blog/word-document-to-pdf/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/bmi-calculator/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/calorie-calculator/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -529,7 +539,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/case-converter/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -608,7 +618,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/contact/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -792,12 +802,12 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/gpa-calculator/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/gpa-calculator/en</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -812,7 +822,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/handbrake/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -833,12 +843,12 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/heic-windows/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/heic-windows/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -923,157 +933,157 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/al-aqida-al-wasitiyya/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/al-arbaun-al-nawawiyya/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/al-bidaya-wa-al-nihaya/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/al-fawaid/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/al-itqan/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/al-kamil-fi-al-tarikh/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/al-mughni/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/al-shifa/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/al-sira-al-nabawiyya/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/al-targhib-wa-al-tarhib/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/al-wabil-al-sayyib/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/bidayat-al-mujtahid/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/fath-al-bari/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/hisn-al-muslim/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/majmu-al-fatawa/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/musnad-ahmad/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/riyad-al-salihin/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/sahih-al-bukhari/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/sahih-muslim/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/sayd-al-khatir/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/siyar-alam-al-nubala/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/sunan-abi-dawud/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/sunan-al-nasai/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/sunan-ibn-majah/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/tafsir-al-jalalayn/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/tafsir-al-qurtubi/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/tafsir-al-sadi/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/tafsir-al-tabari/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/tafsir-ibn-kathir/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/tarikh-al-tabari/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic-books/umdat-al-ahkam/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
@@ -1088,17 +1098,17 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/arbaeen/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/azkar/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/dua/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -1108,32 +1118,32 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/en/arbaeen/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/en/azkar/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/en/dua/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/en/names/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/en/qibla/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/en/tasbih/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -1143,12 +1153,12 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/names/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/qibla/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -1163,7 +1173,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/islamic/tasbih/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -1183,12 +1193,12 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/json-errors/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/json-errors/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -1206,12 +1216,12 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/learn/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/learn/accounting/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
   </url>
 <url>
@@ -1221,7 +1231,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/learn/engineering/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
   </url>
 <url>
@@ -1231,7 +1241,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/learn/medicine/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
   </url>
 <url>
@@ -1290,12 +1300,12 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/password-generator/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/password-generator/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -1397,7 +1407,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/percentage-calculator/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
@@ -1407,142 +1417,142 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/alexandria</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/arish</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/assiut</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/aswan</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/banha</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/beni-suef</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/cairo</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/damanhour</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/damietta</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/fayoum</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/giza</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/hurghada</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/ismailia</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/kafr-el-sheikh</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/kharga</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/luxor</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/mansoura</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/marsa-matrouh</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/minya</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/port-said</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/qena</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/sharm-el-sheikh</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/shebin-el-kom</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/sohag</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/suez</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/tanta</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/zagazig</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pregnancy-calculator/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
@@ -1627,163 +1637,163 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/ai-tools-for-study/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/apa-citation/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/bahth-amn-siberani/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/bahth-dhakaa-istinaai/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/bahth-fann-islami/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/bahth-harb-oktober/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/bahth-tadkhin/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/bahth-taghayyurat-munakhiya/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/bahth-talawwuth/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/bahth-tanammur/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/bahth-tanmiya-mustadama/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/bahth-tawasul-ijtimai/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/canva-guide/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/cover-letter-guide/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/data-analysis-roadmap/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/diabetes-guide/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/egypt-passport/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/egypt-social-insurance/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/excel-functions/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/feasibility-study-guide/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/first-aid-guide/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/free-course-sites/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/free-research-sites/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/freelance-beginners/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/graduation-projects-cs/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/graduation-projects-engineering/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/h-pylori/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/how-to-write-research/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/icdl-guide/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/ielts-or-toefl/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/interview-questions-accountant/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/interview-questions-civil-engineer/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/interview-questions-general/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
@@ -1792,37 +1802,37 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/learn-english-plan/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/learn-excel/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/learn-programming-roadmap/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/learn-python/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/learn-sql/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/masters-thesis-guide/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/mental-health-when-to-seek/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
@@ -1831,59 +1841,59 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/plagiarism-types/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/predatory-journals/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/projects-architecture/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/projects-civil/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/projects-communications/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/projects-electrical/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/projects-mechanical/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/read-scientific-paper/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/ready-made-projects/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/research-methods-types/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/research-proposal/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/research-topics/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-canada/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
@@ -1893,12 +1903,12 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-china/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-daad/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
@@ -1908,48 +1918,48 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-fulbright/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-germany/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-gulf/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-hungary/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-italy/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-iti/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-japan/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-russia/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-saudi/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships-turkey/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/scholarships/</loc>
@@ -1957,16 +1967,16 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/small-projects-egypt/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/study-abroad/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/study-techniques/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
@@ -1976,27 +1986,27 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/summary-rich-dad/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/summary-subtle-art/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/thesis-defense/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/toefl-guide/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/research/work-from-home-jobs/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
@@ -2131,7 +2141,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/rufus/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -2225,17 +2235,17 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/unit-converter/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/unit-converter/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/vat-calculator/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -2312,7 +2322,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/word-counter/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -2325,11 +2335,5 @@
     <loc>https://tools-library.pages.dev/word-to-pdf/ar</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/today/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>
