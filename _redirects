@@ -120,3 +120,7 @@
 # The names pages are merged: /islamic/asma/ now lives on /islamic/names/.
 /islamic/asma   /islamic/names/   301
 /islamic/asma/  /islamic/names/   301
+
+# The pictures-to-PDF tool lives at /images-to-pdf/.
+/pictures-to-pdf   /images-to-pdf/   301
+/pictures-to-pdf/  /images-to-pdf/   301
