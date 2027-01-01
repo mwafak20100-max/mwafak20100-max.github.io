@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار مؤقت: مسار فشل تحميل اللعبة</title>
+<meta name="description" content="العب لودو ضد الكمبيوتر. اتحرك بالزهر، خد قطع الخصم، ووصل قطعك للهدف وارفع علمك. مستويات متدرجة من السهل للصعب.">
+<link rel="icon" href="/assets/img/icon-64-v2.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/nav.css?v=1">
+<link rel="canonical" href="https://tools-library.pages.dev/ar/games/failtest/">
+<link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/ar/games/flag-rush/">
+<link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/ar/games/flag-rush/">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مكتبة تولز">
+<meta property="og:title" content="فلاج راش (Flag Rush) — العبها مجانًا في المتصفح من غير تحميل | مكتبة تولز">
+<meta property="og:description" content="العب لودو ضد الكمبيوتر. اتحرك بالزهر، خد قطع الخصم، ووصل قطعك للهدف وارفع علمك. مستويات متدرجة من السهل للصعب.">
+<meta property="og:url" content="https://tools-library.pages.dev/ar/games/flag-rush/">
+<meta property="og:image" content="https://tools-library.pages.dev/ar/games/img/og/flag-rush.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فلاج راش (Flag Rush) — العبها مجانًا في المتصفح من غير تحميل | مكتبة تولز">
+<meta name="twitter:description" content="العب لودو ضد الكمبيوتر. اتحرك بالزهر، خد قطع الخصم، ووصل قطعك للهدف وارفع علمك. مستويات متدرجة من السهل للصعب.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/ar/games/img/og/flag-rush.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "VideoGame",
+   "@id": "https://tools-library.pages.dev/ar/games/flag-rush/#game",
+   "name": "Flag Rush",
+   "alternateName": "فلاج راش",
+   "url": "https://tools-library.pages.dev/ar/games/flag-rush/",
+   "description": "العب لودو ضد الكمبيوتر. اتحرك بالزهر، خد قطع الخصم، ووصل قطعك للهدف وارفع علمك. مستويات متدرجة من السهل للصعب.",
+   "image": "https://tools-library.pages.dev/ar/games/img/og/flag-rush.jpg",
+   "genre": "لودو",
+   "gamePlatform": "Web browser",
+   "applicationCategory": "Game",
+   "operatingSystem": "Any (browser)",
+   "playMode": "SinglePlayer",
+   "inLanguage": "ar",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "مكتبة تولز",
+    "url": "https://tools-library.pages.dev/"
+   },
+   "author": {
+    "@type": "Organization",
+    "name": "مكتبة تولز",
+    "url": "https://tools-library.pages.dev/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://tools-library.pages.dev/ar"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "ألعاب مجانية",
+     "item": "https://tools-library.pages.dev/ar/games/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "فلاج راش",
+     "item": "https://tools-library.pages.dev/ar/games/flag-rush/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+.gplay{margin:18px 0 0}
+.gplay-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.gplay-bar b{font-size:17px}
+.gplay-btns{display:flex;gap:8px;flex-wrap:wrap}
+.gplay-btns a,.gplay-btns button{border:1px solid #e5e7eb;background:#fff;color:#1f2328;border-radius:9px;
+ padding:9px 13px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none}
+.gwrap{position:relative;width:100%;background:#0b1020;border-radius:14px;overflow:hidden;border:1px solid #d9dee7;
+ height:min(74vh,660px)}
+.gwrap.full{height:calc(100dvh - 210px);min-height:420px}
+.gwrap iframe{width:100%;height:100%;border:0;display:block;background:#0b1020}
+.gover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#c7d2fe;
+ font-size:15px;background:#0b1020;gap:10px}
+.gover[hidden],.gerr[hidden]{display:none}
+.gover .spin{width:16px;height:16px;border-radius:50%;border:2px solid #3b4a6b;border-top-color:#c7d2fe;
+ animation:gsp .8s linear infinite}
+@keyframes gsp{to{transform:rotate(360deg)}}
+.gerr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:12px;background:#0b1020;color:#e5e7eb;text-align:center;padding:22px}
+.gerr p{margin:0;max-width:34em;line-height:1.9;font-size:15px;color:#fca5a5}
+.gerr-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.gerr-btns a,.gerr-btns button{background:#1d4ed8;color:#fff;border:0;border-radius:9px;padding:10px 14px;
+ font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none}
+.gerr-btns a.alt,.gerr-btns button.alt{background:#1f2937;border:1px solid #374151}
+.gsteps{margin:6px 0 0;padding:0 18px 0 0;line-height:2;font-size:15.5px;color:#374151}
+.gmeta{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0;padding:0;list-style:none}
+.gmeta li{background:#f1f5f9;border-radius:999px;padding:4px 10px;font-size:12.5px;color:#475569}
+.grel{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0;padding:0;list-style:none}
+.grel a{display:inline-block;border:1px solid #e5e7eb;border-radius:999px;padding:7px 12px;font-size:13.5px;
+ text-decoration:none;color:#1f2328;background:#fff}
+@media(max-width:640px){.gwrap{height:66vh;border-radius:12px}.gwrap.full{height:calc(100dvh - 170px)}}
+</style></head>
+<body class="reading">
+<div class="wrap">
+  <header>
+    <a class="brand" href="/ar" style="text-decoration:none;color:inherit"><img src="/assets/img/icon-64-v2.png" alt="مكتبة تولز">مكتبة تولز</a>
+    <a class="langbtn" href="/ar/games/">كل الألعاب</a>
+  </header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/services/">الخدمات</a>
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+<a href="/drivers/">التعريفات</a>
+<a href="/ar/game-codes/">أكواد الألعاب</a>
+<a href="/ar/games/">الألعاب</a>
+</nav></div>
+
+  <main class="ar">
+    <p class="crumbs"><a href="/ar">الرئيسية</a> › <a href="/ar/games/">ألعاب مجانية</a> › فلاج راش</p>
+    <div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px">صفحة اختبار مؤقتة: رابط اللعبة فيها مكسور عمدًا عشان نتأكد إن رسالة الفشل بتظهر وزرار «جرّب تاني» بيشتغل. هتتشال بعد الاختبار.</div><h1>فلاج راش (Flag Rush) — العب مجانًا في المتصفح</h1>
+    <p class="lead">العب لودو ضد الكمبيوتر. اتحرك بالزهر، خد قطع الخصم، ووصل قطعك للهدف وارفع علمك. مستويات متدرجة من السهل للصعب.</p>
+    <ul class="gmeta"><li>لودو</li><li>ضد الكمبيوتر</li><li>جولات قصيرة</li><li>مجانية بالكامل</li><li>من صنع مكتبة تولز</li></ul>
+
+    <section class="gplay">
+      <div class="gplay-bar">
+        <b>فلاج راش (Flag Rush)</b>
+        <div class="gplay-btns">
+          <button id="gfull" type="button">ملء الشاشة</button>
+          <a href="https://mwafak20100-max.github.io/flag-rush/web/" target="_blank" rel="noopener">فتح في تاب جديد</a>
+          <a href="/ar/games/">كل الألعاب</a>
+        </div>
+      </div>
+      <div class="gwrap full" id="gwrap">
+        <iframe id="gf" data-src="https://no-such-host-failtest.invalid/game/" title="فلاج راش — Flag Rush: لعبة في المتصفح" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope"></iframe>
+        <div class="gover" id="gover"><span class="spin"></span><span>اللعبة بتتحمّل…</span></div>
+        <div class="gerr" id="gerr" hidden>
+          <p id="gerrmsg">اللعبة مش بتفتح.</p>
+          <div class="gerr-btns">
+            <button id="gretry" type="button">جرّب تاني</button>
+            <a class="alt" href="https://mwafak20100-max.github.io/flag-rush/web/" target="_blank" rel="noopener">افتحها في تاب جديد</a>
+            <a class="alt" href="/ar/games/">ارجع لكل الألعاب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 style="font-size:19px;margin:24px 0 8px">إزاي تلعب</h2>
+    <ol class="gsteps"><li>دوس على الزهرة لما يجي دورك</li>
+<li>اختار القطعة اللي عايز تحركها</li>
+<li>القطعة اللي بتوصل للهدف بتتحول لعلم — أول واحد يرفع علمه بيكسب</li></ol>
+
+    <h2 style="font-size:19px;margin:24px 0 8px">عن اللعبة</h2>
+      <p style="margin:0 0 10px">لودو كامل ضد ٣ دول بيليعبوا معاك في نفس الجولة. الهدف إنك تطلع قطعك من البيت، تلف بيها الجولة، وتوصلها للهدف وترفع علمك قبلهم.</p>
+      <p style="margin:0 0 10px">كل مستوى بيزوّد الصعوبة: عدد القطع اللي محتاجها، وعدد القطع اللي الخصم بيقدر يخرجها. لو خدت قطعة خصم، بترجع لبيته.</p>
+
+    <h2 style="font-size:19px;margin:24px 0 8px">تقدمك بيتحفظ فين</h2>
+    <p style="margin:0">المستويات المفتوحة والنجوم بيتحفظوا في ذاكرة المتصفح على جهازك، فبتلاقيهم لما ترجع. مفيش حساب ومفيش سيرفر بيستقبل حاجة من اللعبة. <a href="/privacy-ar">التفاصيل في صفحة الخصوصية</a>.</p>
+
+    <div class="card faq" style="margin-top:22px">
+      <h2 style="font-size:19px;margin:0 0 6px">أسئلة عن فلاج راش</h2>
+      <h3 style="font-size:17px;margin:16px 0 4px">Flag Rush كام مستوى؟</h3><p style="margin:0">٦ مستويات من السهل للصعب، وبتفتح اللي بعدها لما تخلص اللي قبلها.</p>
+      <h3 style="font-size:17px;margin:16px 0 4px">بتلعب لوحدي؟</h3><p style="margin:0">أيوة، ضد الكمبيوتر: ٣ دول بتلعب معاك في نفس الجولة، مش لاعبين حقيقيين.</p>
+    </div>
+
+    <h2 style="font-size:19px;margin:24px 0 8px">ألعاب تانية على نفس الموقع</h2>
+    <ul class="grel">
+        <li><a href="/ar/games/prism-pop/">بريزم بوب (Prism Pop)</a></li>
+        <li><a href="/ar/games/ember-sudoku/">إمبر سودوكو (Ember Sudoku)</a></li>
+        <li><a href="/ar/games/jetbolt-arena/">جتبولت أرينا (Jetbolt Arena)</a></li>
+        <li><a href="/ar/games/subway-rush/">صب واي راش (Subway Rush)</a></li>
+        <li><a href="/ar/games/shadowstep/">شادو ستيب (Shadowstep)</a></li>
+        <li><a href="/ar/games/bumble-bolt/">بامبل بولت (Bumble Bolt)</a></li>
+    </ul>
+
+    <div class="card" style="margin-top:22px">
+      <h2 style="font-size:18px;margin:0 0 8px">الألعاب دي من صنع مين؟</h2>
+      <p style="margin:0">كل الألعاب في القسم ده من صنع <b>مكتبة تولز</b> نفسها: مفيش ألعاب متاخدة من مواقع تانية، ومفيش حقوق لأي حد تاني عليها. مجانية بالكامل، من غير حساب ولا دفع ولا تحميل — بتفتح وبتلعب.</p>
+    </div>
+  </main>
+  <footer>
+    <span class="ar">ألعاب مجانية في المتصفح — من صنع مكتبة تولز، من غير تحميل ولا تسجيل. <a href="/ar/games/">كل الألعاب</a> · <a href="/ar">كل الأدوات</a> · <a href="/privacy-ar">الخصوصية</a></span>
+  </footer>
+</div>
+<script src="/assets/adslot.js?v=33"></script>
+
+<script>
+(function(){
+  var wrap=document.getElementById('gwrap'), f=document.getElementById('gf'),
+      ov=document.getElementById('gover'), err=document.getElementById('gerr'),
+      msg=document.getElementById('gerrmsg'), retry=document.getElementById('gretry');
+  if(!f) return;
+  var url=f.getAttribute('data-src'), tmo=null, settled=false, slow=false;
+  function showErr(t){ if(settled) return; settled=true; clearTimeout(tmo); ov.hidden=true;
+    msg.textContent=t; err.hidden=false; }
+  function ok(){ if(settled) return; settled=true; clearTimeout(tmo); ov.hidden=true; err.hidden=true; }
+  f.addEventListener('load', function(){ if(f.src && f.src.indexOf('about:blank')===-1) ok(); });
+  function load(){
+    settled=false; slow=false; err.hidden=true; ov.hidden=false;
+    f.src='about:blank';
+    clearTimeout(tmo);
+    tmo=setTimeout(function(){ showErr('اللعبة واخدة وقت أطول من المعتاد — يمكن النت بطيء أو اللعبة مش متاحة دلوقتي.'); }, 20000);
+    try{
+      var ac=('AbortController' in window)? new AbortController():null;
+      var t2=setTimeout(function(){ slow=true; if(ac) ac.abort(); }, 9000);
+      fetch(url,{mode:'no-cors',cache:'no-store',signal:ac?ac.signal:undefined}).then(function(){
+        clearTimeout(t2);
+      }, function(e){
+        clearTimeout(t2);
+        if(e && e.name==='AbortError') return;
+        showErr('مقدرناش نوصل لسيرفر اللعبة. اتأكد من الاتصال بالنت وجرّب تاني.');
+      });
+    }catch(e){}
+    setTimeout(function(){ f.src=url; }, 30);
+  }
+  if(retry) retry.addEventListener('click', load);
+  var fb=document.getElementById('gfull');
+  if(fb) fb.addEventListener('click', function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); return; }
+    if(wrap.requestFullscreen){ wrap.requestFullscreen().catch(function(){ window.open(url,'_blank'); }); }
+    else if(wrap.webkitRequestFullscreen){ wrap.webkitRequestFullscreen(); }
+    else { window.open(url,'_blank'); }
+  });
+  load();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Flag Rush كام مستوى؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "٦ مستويات من السهل للصعب، وبتفتح اللي بعدها لما تخلص اللي قبلها."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "بتلعب لوحدي؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "أيوة، ضد الكمبيوتر: ٣ دول بتلعب معاك في نفس الجولة، مش لاعبين حقيقيين."
+   }
+  }
+ ]
+}
+</script>
+</body>
+</html>
