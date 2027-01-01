@@ -104,6 +104,8 @@ Categories, and nothing else:
   result nobody can guarantee.
 
 Never report:
+- a title, a tagline or a headline that says the thing is good or useful, with no figure,
+  guarantee or comparison in it ("gifts that actually get used", "tools you will love");
 - a target or a goal the tool helps the user reach ("compress to under 100 KB", "60-90%
   smaller at quality 80", "as many pages as your phone can hold"): that describes the
   feature, it is not a claim about results;
