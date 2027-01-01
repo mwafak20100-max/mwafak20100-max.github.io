@@ -41,8 +41,6 @@
 
 # The programs list lives on the home page; a guessed /programs/ URL should
 # land there instead of a 404.
-/programs/  /#programs  301
-/programs  /#programs  301
 
 # Yandex Webmaster verification file must answer 200 at its .html URL.
 /yandex_7f51d16a3631d5fa.html  /yandex_7f51d16a3631d5fa  200
@@ -114,13 +112,7 @@
 
 # PassportSnap pages are gone but the root URL is still in Google's index,
 # so keep it alive and point it at the closest live tool.
-/passportsnap   /image-crop/   301
-/passportsnap/  /image-crop/   301
 
 # The names pages are merged: /islamic/asma/ now lives on /islamic/names/.
 /islamic/asma   /islamic/names/   301
 /islamic/asma/  /islamic/names/   301
-
-# The pictures-to-PDF tool lives at /images-to-pdf/.
-/pictures-to-pdf   /images-to-pdf/   301
-/pictures-to-pdf/  /images-to-pdf/   301
