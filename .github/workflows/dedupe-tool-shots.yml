@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+# retry-2: first run stalled at checkout
 concurrency:
   group: dedupe-tool-shots
   cancel-in-progress: true
