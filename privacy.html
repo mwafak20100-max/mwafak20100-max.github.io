@@ -153,6 +153,13 @@
     the result, because the picture is redrawn before it is saved. That is deliberate: a photo you
     post publicly should not carry the place it was taken.</p>
 
+    <h2 style="font-size:19px;margin:24px 0 8px">The browser games (/ar/games/)</h2>
+    <p>The seven games in the games section are made by this site itself: no third-party titles, no account, no payment and no download. A game runs in an iframe inside the page.</p>
+    <p><b>Name and progress:</b> a game stores your progress (levels unlocked, stars, coins, best score) and the name you type in a game that asks for one in your browser's storage on your device (localStorage). That data is never sent to a server and we never see it; clearing the site data in your browser removes it.</p>
+    <p><b>Does anything reach a server?</b> The games have no server. Each game page is hosted on GitHub Pages and loads from there, and that host may log the request as any web server does. Inside a game, your name, your progress and your score are not sent anywhere.</p>
+    <p><b>Ads inside the games:</b> two games (Ember Sudoku and Bumble Bolt) load an Adsgram ad script that the game uses inside Telegram; that script reaches adsgram.ai and Adsgram's own privacy policy governs that data, and outside Telegram no ad appeared in our testing. The pages themselves load the site's own ad box (Google AdSense) when ads are on, like the other content pages.</p>
+    <p><b>Tracking on the page:</b> the games pages load the same visitor counter (Cloudflare Web Analytics) and session recording (Microsoft Clarity) as the rest of the site. That sees the page and the clicks on it, not the content inside the game frame.</p>
+
     <h2 style="font-size:19px;margin:24px 0 8px">Visitor counts</h2>
     <p>The content pages (home, guide pages, program pages) load Cloudflare Web Analytics, a script
     from Cloudflare that counts page views and visits. It sets no cookies, does not fingerprint you,
@@ -160,6 +167,8 @@
     what any web request carries, such as your IP address, and reports back only totals: how many
     visits, and which pages were opened. The tool pages do not load it, because those pages keep
     their promise that a file you pick never leaves your device.</p>
+    <p>The same pages also load <b>Microsoft Clarity</b> (clarity.ms), which records visits as sessions: mouse movement, clicks, scrolling and screenshots of the page, so we can see what is unclear on it. Clarity sets its own cookies and Microsoft's policy governs that data. The religious pages (Quran, adhkar, prayer times, Islamic books) do not load it.</p>
+
 
     <h2 style="font-size:19px;margin:24px 0 8px">Hosting logs</h2>
     <p>If these pages are served from a static host such as GitHub Pages, that host may log the
