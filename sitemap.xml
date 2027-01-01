@@ -553,7 +553,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/compress/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/compress/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/compress/"/>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
@@ -561,7 +561,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/compress/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/compress/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/compress/"/>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -1242,6 +1242,16 @@
     <lastmod>2026-12-28</lastmod>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/passportsnap/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/passportsnap/ar</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/passportsnap/privacy/</loc>
     <lastmod>2026-12-27</lastmod>
@@ -1549,6 +1559,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/privacy"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/privacy-ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/privacy"/>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/programs/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tools-library.pages.dev/programs/ar</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
@@ -2306,11 +2326,5 @@
     <loc>https://tools-library.pages.dev/word-to-pdf/ar</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/today/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>
