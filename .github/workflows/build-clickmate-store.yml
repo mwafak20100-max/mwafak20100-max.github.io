@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Cross compiler
         run: |
@@ -104,7 +104,7 @@ jobs:
           echo "store build clean: no ad strip or purchase UI"
 
       - name: Upload Store executable for Windows packaging
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: clickmate-store-exe
           path: clickmate/store/ClickMate.exe
@@ -115,10 +115,10 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download the Store executable
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: clickmate-store-exe
           path: dist
@@ -214,7 +214,7 @@ jobs:
           Write-Output 'Windows self-test and English/Arabic screenshot capture passed.'
 
       - name: Upload MSIX and Windows screenshots
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: clickmate-store-msix
           path: |

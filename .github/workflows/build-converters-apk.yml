@@ -9,7 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Put conversion pages, libraries, and the hidden smoke page into the app
         shell: bash
@@ -86,7 +86,7 @@ jobs:
           VERSION_CODE="6" VERSION_NAME="1.0.6" ./build.sh
 
       - name: Upload the built APK for verification and Android testing
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: converters-apk-built-1.0.6
           path: android-converters/converters.apk
@@ -99,10 +99,10 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download the built APK artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: converters-apk-built-1.0.6
           path: artifact
@@ -152,7 +152,7 @@ jobs:
           PY
 
       - name: Keep the manifest-verified APK for the Android test and release
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: converters-apk-verified-1.0.6
           path: artifact/converters.apk
@@ -166,10 +166,10 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download the exact manifest-verified build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: converters-apk-verified-1.0.6
           path: artifact
@@ -212,7 +212,7 @@ jobs:
 
       - name: Keep the test report, screenshots, and emulator logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: converters-apk-1.0.6-android11-test
           path: test-results/converters-1.0.6-android11/
@@ -227,7 +227,7 @@ jobs:
       actions: read
     steps:
       - name: Download the same APK that passed Android 11
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: converters-apk-verified-1.0.6
           path: artifact

@@ -8,7 +8,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Capture Rufus windows
         shell: pwsh
         run: |
@@ -132,7 +132,7 @@ jobs:
           Get-ChildItem assets/img/tools -Filter "rufus-*.png" | ForEach-Object { git add -f $_.FullName }
           if (Test-Path logs/rufus-capture.txt) { git add -f logs/rufus-capture.txt } 2>$null
           if (-not (git diff --cached --quiet)) { git commit -m "rufus: صور الشباك الحقيقي"; git pull --rebase; git push }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: rufus-shots

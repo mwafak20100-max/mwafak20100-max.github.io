@@ -8,7 +8,7 @@ jobs:
   patch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Point download at 1.0.4 and drop older APKs
         run: |
           python3 - <<'PY'

@@ -8,7 +8,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Capture 7-Zip windows
         shell: pwsh
         run: |
@@ -268,7 +268,7 @@ jobs:
           if (Test-Path assets/img/tools) { Get-ChildItem assets/img/tools -Filter "7zip-*.png" | ForEach-Object { git add -f $_.FullName } }
           if (Test-Path logs) { Get-ChildItem logs -Filter "7zip-*" | ForEach-Object { git add -f $_.FullName } }
           if (-not (git diff --cached --quiet)) { git commit -m "7zip: صور الشباك الحقيقي [shots]"; git pull --rebase; git push }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: 7zip-shots

@@ -10,7 +10,7 @@ jobs:
   fix:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Add the audio section to the site nav
         run: |
           cat > /tmp/nav_audio.py <<'PY'

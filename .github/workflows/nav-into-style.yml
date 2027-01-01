@@ -9,7 +9,7 @@ jobs:
   s:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: The nav rules live in style.css, which every page already loads
         run: |
           set -e

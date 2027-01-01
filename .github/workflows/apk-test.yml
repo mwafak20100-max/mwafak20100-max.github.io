@@ -10,7 +10,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: App assets and icons (same steps as build-converters-apk, without the test pages)
         run: |
           set -euo pipefail
@@ -44,7 +44,7 @@ jobs:
           cd android-converters; chmod +x build.sh
           KEYSTORE="$RUNNER_TEMP/k.jks" VERSION_CODE=6 VERSION_NAME=1.0.6 ./build.sh
           rm -f "$RUNNER_TEMP/k.jks"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: apk
           path: android-converters/converters.apk
@@ -57,8 +57,8 @@ jobs:
       matrix:
         api: [28, 30, 34]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: apk
           path: new
@@ -82,7 +82,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: python3 apktest/run.py new/converters.apk out/api${{ matrix.api }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: out-${{ matrix.api }}
@@ -92,12 +92,12 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: out-*
           path: results
           merge-multiple: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: apk
           path: results/apk

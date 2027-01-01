@@ -9,7 +9,7 @@ jobs:
   editions:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Different title, description and a line saying what differs
         run: |
           set -e

@@ -10,7 +10,7 @@ jobs:
   clean:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Drop author pages that no longer have books
         run: |
           for d in edward-gibbon emily-bronte emma-helen-blair hjalmar-hjorth-boyesen john-c-john-caldwell-calhoun lafcadio-hearn mary-mapes-dodge oliver-wendell-holmes stendhal stewart-edward-white titus-lucretius-carus william-dean-howells; do

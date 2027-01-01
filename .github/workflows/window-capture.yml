@@ -18,7 +18,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Capture the window of each shipped program
         shell: pwsh
@@ -70,7 +70,7 @@ jobs:
 
       - name: Upload the captures
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: window-captures
           path: logs/window-*.png

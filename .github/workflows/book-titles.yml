@@ -9,7 +9,7 @@ jobs:
   titles:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Title and description in search form
         run: |
           set -e

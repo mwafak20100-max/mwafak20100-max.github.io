@@ -10,7 +10,7 @@ jobs:
   fix:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Opaque sticky bar
         run: |
           cat > /tmp/fix.py <<'PY'
