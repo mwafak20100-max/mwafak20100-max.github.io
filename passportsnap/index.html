@@ -17,9 +17,25 @@
 <meta property="og:title" content="Make passport and visa photos — PassportSnap Photo Studio for Windows | Tools Library">
 <meta property="og:description" content="Turn an ordinary photo into a passport, visa or ID photo that meets the printed and digital size rules. PassportSnap Photo Studio is a Windows app that works offline, and it is on the Microsoft Store.">
 <meta property="og:url" content="https://tools-library.pages.dev/passportsnap/">
+<meta property="og:image" content="https://tools-library.pages.dev/passportsnap/img/ps-after.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="664">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Make passport and visa photos — PassportSnap Photo Studio">
+<meta name="twitter:description" content="A Windows app that turns an ordinary photo into a passport, visa or ID photo at the official size. Offline, no account.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/passportsnap/img/ps-after.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication",
+"name":"PassportSnap Photo Studio",
+"applicationCategory":"MultimediaApplication",
+"operatingSystem":"Windows 10, Windows 11",
+"url":"https://tools-library.pages.dev/passportsnap/",
+"description":"Makes passport, visa and ID photos at the printed and digital size a document requires, checks the head height, and lays out print sheets. Works offline.",
+"image":"https://tools-library.pages.dev/passportsnap/img/ps-after.jpg",
+"featureList":["Official printed and pixel sizes per document","Head-height check against the document rule","Print sheets on 4x6, 5x7, A4 and US Letter","JPEG or PNG at the exact pixel size, 300 dpi","Works offline, no account, no upload"],
+"sameAs":"https://apps.microsoft.com/detail/9p570c12s3mm"}
+</script>
 </head>
 <body><div class="wrap">
 <header>
@@ -43,35 +59,150 @@
 <a href="/drivers/en/">Drivers</a> <a href="/quran/">Quran</a> <a href="/prayer-times/">Prayer times</a> <a href="/islamic/en/">Adhkar</a> </nav></div>
 <p class="crumbs"><a href="/">Home</a> / <span>Programs</span> / <span>PassportSnap</span></p>
 <main class="en">
-<style>.storebtn{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:700;font-size:17px}.storebtn:hover{background:#1d4ed8}.note{color:#6b7280;font-size:14px;margin-top:10px}</style>
-<h1>A passport or visa photo that passes the size rules</h1>
-    <p class="meta"><b>PassportSnap Photo Studio</b> &middot; free portable Windows program</p>
-<p class="lead">A Windows app that turns an ordinary photo into a passport, visa or ID photo that meets the printed and digital size rules, without uploading your face to a website.</p>
-<p><a class="storebtn" href="https://apps.microsoft.com/detail/9p570c12s3mm" rel="noopener">Get it on the Microsoft Store</a></p>
-<p class="note">Windows 10 and 11. The Store page has the current price and the system requirements.</p>
+<style>
+  .storebtn{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:700;font-size:17px}
+  .storebtn:hover{background:#1d4ed8}
+  .note{color:#6b7280;font-size:14px;margin-top:10px}
+  .pss-hero{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 8px}
+  .pss-hero figure,.pss-fig{margin:0}
+  .pss-hero img,.pss-fig img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #e5e7eb;background:#0f1115}
+  .pss-hero figcaption,.pss-fig figcaption{font-size:13.5px;color:#6b7280;margin-top:7px;line-height:1.55}
+  .pss-hero figcaption b,.pss-fig figcaption b{color:#1f2328}
+  .pss-steps{list-style:none;padding:0;margin:14px 0 0}
+  .pss-steps li{display:flex;gap:14px;margin:16px 0}
+  .pss-num{flex:0 0 32px;height:32px;border-radius:50%;background:#e8efff;color:#1d4ed8;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .pss-steps b{display:block;margin-bottom:3px}
+  .pss-steps p{margin:0;color:#374151}
+  table.pss-specs{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0 6px}
+  table.pss-specs th,table.pss-specs td{text-align:left;padding:9px 10px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+  table.pss-specs th{font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:#6b7280;font-weight:700;background:#f9fafb}
+  table.pss-specs td a{color:#2563eb}
+  table.pss-specs tr:last-child td{border-bottom:0}
+  .pss-wrap{max-width:100%;overflow-x:auto}
+  .pss-req{list-style:none;padding:0;margin:10px 0 0}
+  .pss-req li{padding:7px 0;border-bottom:1px dashed #e5e7eb;display:flex;gap:10px;flex-wrap:wrap}
+  .pss-req li:last-child{border-bottom:0}
+  .pss-req span:first-child{flex:0 0 190px;color:#6b7280}
+  .pss-warn{border-left:4px solid #f0b429;background:#fffaeb;padding:14px 16px;border-radius:10px;margin:18px 0;font-size:15.5px;line-height:1.7}
+  .pss-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;color:#6b7280;margin:8px 0 0}
+  .pss-meta b{color:#1f2328}
+  @media (max-width:760px){
+    .pss-hero{grid-template-columns:1fr}
+    .pss-wrap{overflow-x:visible}
+    table.pss-specs{display:block;width:100%;overflow:visible;border-collapse:separate}
+    table.pss-specs thead{display:none}
+    table.pss-specs tbody,table.pss-specs tr,table.pss-specs td{display:block;width:100%}
+    table.pss-specs tr{border:1px solid #e5e7eb;border-radius:12px;padding:10px 13px;margin:0 0 10px;background:#fff}
+    table.pss-specs td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+    table.pss-specs td::before{content:attr(data-l);color:#6b7280;font-size:12.5px;flex:0 0 auto;font-weight:600}
+    table.pss-specs td:first-child{font-weight:700;border-bottom:1px solid #eef1f6;margin-bottom:5px;padding-bottom:6px;display:block}
+    table.pss-specs td:first-child::before{display:none}
+    .pss-req span:first-child{flex:0 0 100%}
+  }
+</style>
 
-<h2>What it does</h2>
+<h1>A passport or visa photo that passes the size rules</h1>
+<p class="meta"><b>PassportSnap Photo Studio</b> &middot; a Windows program that works offline</p>
+
+<p><a class="storebtn" href="https://apps.microsoft.com/detail/9p570c12s3mm" rel="noopener">Get it on the Microsoft Store</a></p>
+<p class="note">Windows 10 and 11. The Store page shows the current price and the requirements.</p>
+
+<div class="pss-hero">
+  <figure>
+    <img src="/passportsnap/img/ps-before.jpg" width="900" height="664" alt="The app's crop screen: the source photo with the crown, eye-line and chin guides, and the crop frame at the document's aspect ratio.">
+    <figcaption><b>Before.</b> Your own photo. Drag the crown and chin guides, and the app reads the head height as a percentage and says whether it is inside the range.</figcaption>
+  </figure>
+  <figure>
+    <img src="/passportsnap/img/ps-after.jpg" width="900" height="664" alt="The app's result screen: the finished photo at 600 by 600 pixels and 300 dpi, ready to save.">
+    <figcaption><b>After.</b> The finished photo at the pixel size the document asks for, with the print resolution written into the file.</figcaption>
+  </figure>
+</div>
+<p class="note">Both pictures are screenshots of the app itself, not a mock-up.</p>
+
 <div class="card">
 <ul>
-<li><b>Official sizes for each country.</b> Every document carries its printed size in millimetres, the digital pixel size, the head-height range and the background rule, with the source of each specification so you can check it against the issuing authority.</li>
-<li><b>Measure the head, not just the frame.</b> Two guides for the top of the head and the chin, plus the eye line, and the app tells you whether the head height is inside the range.</li>
-<li><b>Print sheet and digital file.</b> Export a 4×6 or A4 sheet with the photo repeated at the right size, or a single file for an online upload.</li>
-<li><b>Offline.</b> The photo stays on your device: there is no upload and no account.</li>
+<li><b>Sizes come from the document, not from a guess.</b> Each document in the list carries its printed size in millimetres, its pixel size, the head-height range and the background rule, with a link to the official source so you can check it before you apply.</li>
+<li><b>It measures the head, not just the frame.</b> The crown and chin guides, plus the eye-line band, turn into a percentage: the app tells you whether the head height is inside the range the document requires.</li>
+<li><b>One file for an online form, or a sheet for a printer.</b> Save a single JPEG or PNG at the exact pixel size, or lay the same photo out on a 4&times;6 in, 5&times;7 in, A4 or US Letter sheet with cut guides.</li>
+<li><b>Nothing leaves your device.</b> The app has no upload, no account, no ads and no telemetry, and it works with no internet connection.</li>
 </ul>
 </div>
 
-<p class="note">The app produces the photo at the official size and pixel size the document requires, and checks the head height against that document's rule. Whether a photo is accepted is decided by the authority that receives your document, not by this app.</p>
+<h2>How it works</h2>
+<ol class="pss-steps">
+  <li><span class="pss-num">1</span><div><b>Pick the document.</b><p>Search the list or scroll to the document you are applying for. The printed size, the pixel size, the head-height range and the background rule appear with the link to the official source.</p></div></li>
+  <li><span class="pss-num">2</span><div><b>Line up the head.</b><p>Open your photo and drag the two guides to the top of the head and the chin. The app shows the head height as a percentage of the photo and whether it is inside the range, and the eye line has its own band.</p></div></li>
+  <li><span class="pss-num">3</span><div><b>Export.</b><p>Save the single file at the exact pixel size with 300 dpi written into it, or export a print sheet and print it at 100% (actual size). If the form has a size limit, set the maximum file size and the app keeps the highest quality that still fits.</p></div></li>
+</ol>
+<figure class="pss-fig">
+  <img src="/passportsnap/img/ps-sheet.jpg" width="900" height="664" alt="The app's print sheet screen: the same photo repeated on a 4 by 6 inch sheet at true size, with cut guides." loading="lazy">
+  <figcaption>The print sheet: the same photo repeated at its true size on photo paper, printed at 100% and cut along the guides.</figcaption>
+</figure>
+
+<h2>Sizes and documents</h2>
+<p class="lead">Printed size, digital size and head-height range for every document in the app, each with the official page it comes from. Requirements are set by each issuing authority and do change, so check the linked page before you submit.</p>
+<div class="pss-wrap">
+<table class="pss-specs">
+<thead><tr><th>Document</th><th>Printed size</th><th>Digital size</th><th>Head height</th><th>Official source</th></tr></thead>
+<tbody>
+<tr><td data-l="Document">United States passport</td><td data-l="Printed">50.8 &times; 50.8 mm</td><td data-l="Digital">600 &times; 600 px</td><td data-l="Head height">50&ndash;69%</td><td data-l="Source"><a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html" rel="noopener nofollow">travel.state.gov</a></td></tr>
+<tr><td data-l="Document">United States visa</td><td data-l="Printed">50.8 &times; 50.8 mm</td><td data-l="Digital">600 &times; 600 px</td><td data-l="Head height">50&ndash;69%</td><td data-l="Source"><a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html" rel="noopener nofollow">travel.state.gov</a></td></tr>
+<tr><td data-l="Document">United States DV lottery entry</td><td data-l="Printed">50.8 &times; 50.8 mm</td><td data-l="Digital">600 &times; 600 px, max 240 KB</td><td data-l="Head height">50&ndash;69%</td><td data-l="Source"><a href="https://dvprogram.state.gov/" rel="noopener nofollow">dvprogram.state.gov</a></td></tr>
+<tr><td data-l="Document">United Kingdom passport (print)</td><td data-l="Printed">35 &times; 45 mm</td><td data-l="Digital">413 &times; 531 px</td><td data-l="Head height">64&ndash;76%</td><td data-l="Source"><a href="https://www.gov.uk/photos-for-passports" rel="noopener nofollow">gov.uk</a></td></tr>
+<tr><td data-l="Document">United Kingdom passport (digital upload)</td><td data-l="Printed">35 &times; 45 mm</td><td data-l="Digital">600 &times; 750 px</td><td data-l="Head height">64&ndash;76%</td><td data-l="Source"><a href="https://www.gov.uk/photos-for-passports" rel="noopener nofollow">gov.uk</a></td></tr>
+<tr><td data-l="Document">Schengen visa</td><td data-l="Printed">35 &times; 45 mm</td><td data-l="Digital">413 &times; 531 px</td><td data-l="Head height">70&ndash;80%</td><td data-l="Source"><a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en" rel="noopener nofollow">europa.eu</a></td></tr>
+<tr><td data-l="Document">Canada passport</td><td data-l="Printed">50 &times; 70 mm</td><td data-l="Digital">591 &times; 827 px</td><td data-l="Head height">44.3&ndash;51.4%</td><td data-l="Source"><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" rel="noopener nofollow">canada.ca</a></td></tr>
+<tr><td data-l="Document">Australia passport</td><td data-l="Printed">35 &times; 45 mm</td><td data-l="Digital">413 &times; 531 px</td><td data-l="Head height">71&ndash;80%</td><td data-l="Source"><a href="https://www.passports.gov.au/photo-guidelines" rel="noopener nofollow">passports.gov.au</a></td></tr>
+<tr><td data-l="Document">India passport</td><td data-l="Printed">51 &times; 51 mm</td><td data-l="Digital">600 &times; 600 px</td><td data-l="Head height">50&ndash;69%</td><td data-l="Source"><a href="https://www.passportindia.gov.in/" rel="noopener nofollow">passportindia.gov.in</a></td></tr>
+<tr><td data-l="Document">China visa</td><td data-l="Printed">33 &times; 48 mm</td><td data-l="Digital">390 &times; 567 px</td><td data-l="Head height">58&ndash;69%</td><td data-l="Source"><a href="https://www.visaforchina.cn/" rel="noopener nofollow">visaforchina.cn</a></td></tr>
+<tr><td data-l="Document">Japan passport</td><td data-l="Printed">35 &times; 45 mm</td><td data-l="Digital">413 &times; 531 px</td><td data-l="Head height">68&ndash;76%</td><td data-l="Source"><a href="https://www.mofa.go.jp/" rel="noopener nofollow">mofa.go.jp</a></td></tr>
+<tr><td data-l="Document">Brazil passport</td><td data-l="Printed">50 &times; 70 mm</td><td data-l="Digital">591 &times; 827 px</td><td data-l="Head height">45&ndash;55%</td><td data-l="Source"><a href="https://www.gov.br/pf/pt-br" rel="noopener nofollow">gov.br</a></td></tr>
+<tr><td data-l="Document">Turkey visa</td><td data-l="Printed">50 &times; 60 mm</td><td data-l="Digital">591 &times; 709 px</td><td data-l="Head height">60&ndash;72%</td><td data-l="Source"><a href="https://www.evisa.gov.tr/" rel="noopener nofollow">evisa.gov.tr</a></td></tr>
+<tr><td data-l="Document">United Arab Emirates visa</td><td data-l="Printed">43 &times; 55 mm</td><td data-l="Digital">508 &times; 650 px</td><td data-l="Head height">60&ndash;72%</td><td data-l="Source"><a href="https://u.ae/" rel="noopener nofollow">u.ae</a></td></tr>
+<tr><td data-l="Document">Saudi Arabia visa</td><td data-l="Printed">40 &times; 60 mm</td><td data-l="Digital">472 &times; 709 px</td><td data-l="Head height">58&ndash;70%</td><td data-l="Source"><a href="https://visa.mofa.gov.sa/" rel="noopener nofollow">visa.mofa.gov.sa</a></td></tr>
+<tr><td data-l="Document">Nigeria passport</td><td data-l="Printed">35 &times; 45 mm</td><td data-l="Digital">413 &times; 531 px</td><td data-l="Head height">60&ndash;72%</td><td data-l="Source"><a href="https://immigration.gov.ng/" rel="noopener nofollow">immigration.gov.ng</a></td></tr>
+<tr><td data-l="Document">Pakistan passport / NICOP</td><td data-l="Printed">35 &times; 45 mm</td><td data-l="Digital">413 &times; 531 px</td><td data-l="Head height">60&ndash;72%</td><td data-l="Source"><a href="https://www.nadra.gov.pk/" rel="noopener nofollow">nadra.gov.pk</a></td></tr>
+<tr><td data-l="Document">Philippines passport</td><td data-l="Printed">35 &times; 45 mm</td><td data-l="Digital">413 &times; 531 px</td><td data-l="Head height">60&ndash;72%</td><td data-l="Source"><a href="https://dfa.gov.ph/" rel="noopener nofollow">dfa.gov.ph</a></td></tr>
+<tr><td data-l="Document">Indonesia passport</td><td data-l="Printed">35 &times; 45 mm</td><td data-l="Digital">413 &times; 531 px</td><td data-l="Head height">60&ndash;72%</td><td data-l="Source"><a href="https://imigrasi.go.id/" rel="noopener nofollow">imigrasi.go.id</a></td></tr>
+<tr><td data-l="Document">Russia visa</td><td data-l="Printed">35 &times; 45 mm</td><td data-l="Digital">413 &times; 531 px</td><td data-l="Head height">70&ndash;80%</td><td data-l="Source"><a href="https://evisa.kdmid.ru/" rel="noopener nofollow">evisa.kdmid.ru</a></td></tr>
+<tr><td data-l="Document">Custom size</td><td data-l="Printed">any</td><td data-l="Digital">any</td><td data-l="Head height">optional</td><td data-l="Source">for anything not in the list</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>System requirements</h2>
+<ul class="pss-req">
+<li><span>Operating system</span><span>Windows 10 version 1809 (build 17763) or later, or Windows 11</span></li>
+<li><span>Processor</span><span>64-bit (x64)</span></li>
+<li><span>Disk space</span><span>About 25 MB</span></li>
+<li><span>Internet</span><span>Only to install it from the Microsoft Store. The app itself works offline.</span></li>
+<li><span>Account</span><span>A Microsoft account to install from the Store. The app has no sign-up of its own.</span></li>
+</ul>
+
+<h2>Version and updates</h2>
+<div class="pss-meta">
+  <span><b>Version</b> 1.0.0</span>
+  <span><b>Store listing last updated</b> 1 January 2027</span>
+  <span><b>Requirements last checked</b> 1 January 2027</span>
+</div>
+
+<h2>What the app does not decide</h2>
+<div class="pss-warn">
+  The app produces the photo at the printed size and pixel size the document asks for, and checks the head height against that document's rule. Whether a photo is accepted is decided by the authority that receives your application, not by this app. Requirements change without notice, so check the official page linked in the table above before you submit. PassportSnap is not affiliated with any government or issuing authority.
+</div>
 
 <h2>Questions</h2>
 <details><summary>Is my photo uploaded anywhere?</summary><p>No. The app works on your device, and it has no network connection.</p></details>
-<details><summary>Which documents are covered?</summary><p>US passport, US visa, US DV lottery, UK passport (print and digital), Schengen visa, Canada, Australia, India, China visa, Japan, Brazil, Turkey visa, UAE visa, Saudi Arabia visa, Nigeria, Pakistan passport and NICOP, Philippines, Indonesia and Russia visa, plus a custom size for anything not in the list.</p></details>
-<details><summary>Does it run on a Mac?</summary><p>No. It is a Windows app, sold through the Microsoft Store.</p></details>
-
-<details><summary>How do I print the photo at home?</summary><p>Export a 4×6 in, 5×7 in, A4 or US Letter sheet, print it at 100% (actual size) on photo paper, and cut along the guides. Six 2&times;2 in photos fit on one 4×6 print.</p></details>
+<details><summary>Which documents are covered?</summary><p>Every document in the table above, plus a custom size for anything not in the list. The table shows each one with its printed size, pixel size, head-height range and the official page it comes from.</p></details>
+<details><summary>Does it run on a Mac?</summary><p>No. It is a Windows app, installed from the Microsoft Store.</p></details>
+<details><summary>How do I print the photo at home?</summary><p>Export a 4&times;6 in, 5&times;7 in, A4 or US Letter sheet, print it at 100% (actual size) on photo paper, and cut along the guides. Several copies of the same photo fit on one sheet.</p></details>
 <details><summary>Which file do I send to an online form?</summary><p>The single digital file: JPEG or PNG at the exact pixel size for that document, with 300 dpi written into the file. If the form has a size limit, set the maximum file size in the app and it keeps the highest quality that still fits.</p></details>
 <details><summary>Something is wrong, or I need help.</summary><p>Write to <a href="mailto:Mwafak20100@gmail.com">Mwafak20100@gmail.com</a> and say what you tried and what happened.</p></details>
 
-<p class="lead">Privacy of the app: <a href="/passportsnap/privacy/">the app's privacy page</a>.</p>
+<p style="margin:26px 0 6px"><a class="storebtn" href="https://apps.microsoft.com/detail/9p570c12s3mm" rel="noopener">Get it on the Microsoft Store</a></p>
+<p class="note">Windows 10 and 11 &middot; offline &middot; no account, no ads.</p>
+
+<p class="lead" style="margin-top:22px">Privacy of the app: <a href="/passportsnap/privacy/">the app's privacy page</a>.</p>
 <p class="lead">Support: <a href="mailto:Mwafak20100@gmail.com">Mwafak20100@gmail.com</a>.</p>
 
 </main>
