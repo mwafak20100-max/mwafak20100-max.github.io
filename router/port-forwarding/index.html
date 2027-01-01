@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فتح البورتات على الراوتر: خطوات وأمان ومشكلة CGNAT</title>
+<meta name="description" content="إزاي تفتح بورت على الراوتر خطوة بخطوة: IP ثابت للجهاز، إعداد Port Forwarding، المسار في كل ماركة، وليه الفتح ممكن ميفتحش بسبب CGNAT.">
+<link rel="icon" href="/assets/img/icon-64-v2.png">
+<link rel="stylesheet" href="/assets/style.css?v=2">
+<link rel="stylesheet" href="/assets/nav.css?v=1">
+<link rel="canonical" href="https://tools-library.pages.dev/router/port-forwarding/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="مكتبة تولز">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://tools-library.pages.dev/router/port-forwarding/">
+<meta property="og:title" content="فتح البورتات على الراوتر: خطوات وأمان ومشكلة CGNAT">
+<meta property="og:description" content="إزاي تفتح بورت على الراوتر خطوة بخطوة: IP ثابت للجهاز، إعداد Port Forwarding، المسار في كل ماركة، وليه الفتح ممكن ميفتحش بسبب CGNAT.">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/router.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="فتح البورتات على الراوتر: خطوات وأمان ومشكلة CGNAT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فتح البورتات على الراوتر: خطوات وأمان ومشكلة CGNAT">
+<meta name="twitter:description" content="إزاي تفتح بورت على الراوتر خطوة بخطوة: IP ثابت للجهاز، إعداد Port Forwarding، المسار في كل ماركة، وليه الفتح ممكن ميفتحش بسبب CGNAT.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/router.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://tools-library.pages.dev/router/port-forwarding/#webpage", "url": "https://tools-library.pages.dev/router/port-forwarding/", "name": "فتح البورتات على الراوتر: خطوات وأمان ومشكلة CGNAT", "description": "إزاي تفتح بورت على الراوتر خطوة بخطوة: IP ثابت للجهاز، إعداد Port Forwarding، المسار في كل ماركة، وليه الفتح ممكن ميفتحش بسبب CGNAT.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://tools-library.pages.dev/#website", "name": "مكتبة تولز", "url": "https://tools-library.pages.dev/"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://tools-library.pages.dev/assets/img/og/router.png", "width": 1200, "height": 630}, "breadcrumb": {"@id": "https://tools-library.pages.dev/router/port-forwarding/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://tools-library.pages.dev/router/port-forwarding/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://tools-library.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "ضبط الراوتر", "item": "https://tools-library.pages.dev/router/"}, {"@type": "ListItem", "position": 3, "name": "فتح البورتات على الراوتر", "item": "https://tools-library.pages.dev/router/port-forwarding/"}]}]}</script>
+<style>
+h2{font-size:19px;margin:26px 0 6px}
+h3{font-size:16px;margin:18px 0 4px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.lead{font-size:17px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
+ol,ul{padding-inline-start:22px} li{margin:8px 0;line-height:1.8}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:#f6f7f9;font-weight:600}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.back{display:inline-block;margin-top:18px;color:var(--muted);text-decoration:none;font-size:14px}
+.footline{color:var(--muted);font-size:12.5px;margin-top:26px;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
+.card b{display:block;font-size:15px;margin-bottom:4px}
+.card span{color:var(--muted);font-size:13px;line-height:1.6}
+@media (max-width:520px){table{font-size:13.5px}th,td{padding:7px 8px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "فتح البورتات (Port Forwarding) على الراوتر", "inLanguage": "ar", "url": "https://tools-library.pages.dev/router/port-forwarding/", "step": [{"@type": "HowToStep", "position": 1, "text": "اعرف البورت اللي محتاجه والبروتوكول (TCP أو UDP أو الاتنين). البرنامج أو اللعبة أو الكاميرا بتقولك."}, {"@type": "HowToStep", "position": 2, "text": "ثبّت IP الجهاز اللي هيستقبل البورت: من إعدادات الراوتر اربط عنوان MAC الجهاز بعنوان IP ثابت (DHCP Reservation / Address Reservation). من غير كده العنوان بيتغير والفتح بيبوظ."}, {"@type": "HowToStep", "position": 3, "text": "افتح صفحة الراوتر، وسجّل الدخول."}, {"@type": "HowToStep", "position": 4, "text": "روح لإعدادات Port Forwarding (المسار لكل ماركة في الجدول تحت)."}, {"@type": "HowToStep", "position": 5, "text": "اعمل قاعدة جديدة: اسم، البورت الخارجي، البورت الداخلي (نفسه عادة)، IP الجهاز، والبروتوكول."}, {"@type": "HowToStep", "position": 6, "text": "احفظ، وبعدها اختبر من برّه الشبكة (مثلاً من بيانات الموبايل) — الاختبار من نفس الشبكة مش بيثبت حاجة."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "هل فتح البورت خطر؟", "acceptedAnswer": {"@type": "Answer", "text": "الفتح بحد ذاته مش خطر، بس كل بورت مفتوح بيوسّع السطح اللي أي حد على الإنترنت يقدر يوصله. افتح اللي محتاجه بس، وغيّر الباسورد الافتراضي للخدمة."}}, {"@type": "Question", "name": "البورت مفتوح عندي وبيفتح من جوّه الشبكة بس", "acceptedAnswer": {"@type": "Answer", "text": "ده غالباً CGNAT أو جدار حماية على الجهاز نفسه. شوف الخطوات فوق، وراجع فايروول ويندوز كمان."}}, {"@type": "Question", "name": "محتاج IP ثابت من المشغل؟", "acceptedAnswer": {"@type": "Answer", "text": "مش لازم يكون ثابت، المهم يكون عام (Public). أغلب الخطوط بتحصل على IP عام متغير، والفتح بيفضل شغال."}}]}</script>
+</head><body class="reading"><div class="wrap">
+<header><div class="brand"><img src="/assets/img/icon-64-v2.png" alt="">مكتبة تولز</div><a class="langbtn" href="/books/">كل الكتب</a></header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/services/">الخدمات</a>
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+<a href="/drivers/">التعريفات</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/router/">ضبط الراوتر</a> / <span>فتح البورتات (Port Forwarding) على الراوتر</span></p>
+<h1>فتح البورتات (Port Forwarding) على الراوتر</h1>
+<p class="lead">إزاي تفتح بورت على الراوتر خطوة بخطوة: IP ثابت للجهاز، إعداد Port Forwarding، المسار في كل ماركة، وليه الفتح ممكن ميفتحش بسبب CGNAT.</p>
+<h2>الخطوات</h2>
+<ol><li>اعرف البورت اللي محتاجه والبروتوكول (TCP أو UDP أو الاتنين). البرنامج أو اللعبة أو الكاميرا بتقولك.</li><li>ثبّت IP الجهاز اللي هيستقبل البورت: من إعدادات الراوتر اربط عنوان MAC الجهاز بعنوان IP ثابت (DHCP Reservation / Address Reservation). من غير كده العنوان بيتغير والفتح بيبوظ.</li><li>افتح صفحة الراوتر، وسجّل الدخول.</li><li>روح لإعدادات Port Forwarding (المسار لكل ماركة في الجدول تحت).</li><li>اعمل قاعدة جديدة: اسم، البورت الخارجي، البورت الداخلي (نفسه عادة)، IP الجهاز، والبروتوكول.</li><li>احفظ، وبعدها اختبر من برّه الشبكة (مثلاً من بيانات الموبايل) — الاختبار من نفس الشبكة مش بيثبت حاجة.</li></ol>
+<h2>المسار داخل صفحة كل ماركة</h2><div class="tw"><table><tr><th>الماركة</th><th>فتح البورتات</th></tr><tr><td><a href="/router/tp-link/">TP-Link</a></td><td>Advanced ← NAT Forwarding ← Virtual Servers (القديمة: Forwarding ← Virtual Servers)</td></tr><tr><td><a href="/router/tp-link-deco/">TP-Link Deco</a></td><td>Advanced ← Port Forwarding (أو التطبيق ← Advanced ← Port Forwarding)</td></tr><tr><td><a href="/router/d-link/">D-Link</a></td><td>Advanced ← Port Forwarding / Virtual Server</td></tr><tr><td><a href="/router/huawei/">Huawei</a></td><td>Security ← NAT Service، أو Forwarding ← Port Forwarding</td></tr><tr><td><a href="/router/tenda/">Tenda</a></td><td>Advanced ← Port Forwarding / Virtual Server</td></tr><tr><td><a href="/router/zte/">ZTE</a></td><td>Application ← Port Forwarding، أو Security ← Port Forwarding</td></tr><tr><td><a href="/router/mercusys/">Mercusys</a></td><td>Advanced ← Virtual Server / Port Forwarding</td></tr><tr><td><a href="/router/netgear/">NETGEAR</a></td><td>Advanced ← Advanced Setup ← Port Forwarding / Port Triggering</td></tr><tr><td><a href="/router/xiaomi/">Xiaomi</a></td><td>Advanced ← Port Forwarding</td></tr><tr><td><a href="/router/technicolor/">Technicolor</a></td><td>Toolbox ← Port Forwarding، أو NAT ← Virtual Servers</td></tr></table></div>
+<h2>مشكلة CGNAT: أشهر سبب إن الفتح ميفتحش</h2><p>كتير من خطوط البيت في مصر والخليج بتبقى ورا CGNAT، يعني الراوتر نفسه مالوش عنوان IP عام. في الحالة دي الفتح بيشتغل جوّه الشبكة بس، ومش بيتشاف من الإنترنت.</p><p>إزاي تعرف: قارن عنوان WAN في صفحة حالة الراوتر بعنوان IP اللي بيظهر في أي موقع بيقولك «IP بتاعي». لو مختلفين، أو عنوان WAN في مدى 100.64.x.x، يبقى انت ورا CGNAT. الحل: تطلب من المشغل IP عام (مدفوع في الغالب)، أو تستخدم خدمة نفق زي Tailscale، أو تشغّل الخدمة على سيرفر برّه.</p><h2>أمان</h2><p>افتح البورت اللي محتاجه بس. متستخدمش DMZ إلا للاختبار ولوقت قصير. اقفل UPnP لو مش محتاجه. ولو الخدمة فيها باسورد افتراضي (كاميرا، NAS)، غيّره قبل ما تفتح البورت.</p><h2>بدائل أسهل من الفتح</h2><p>للكاميرات: تطبيق الشركة بيعمل الاتصال لوحده من غير فتح بورت. للألعاب: بورتات قليلة بس هي اللي محتاجة. لملفاتك: خدمة سحابية أسهل من فتح الراوتر للإنترنت.</p>
+<h2>أسئلة شائعة</h2>
+<h3>هل فتح البورت خطر؟</h3><p>الفتح بحد ذاته مش خطر، بس كل بورت مفتوح بيوسّع السطح اللي أي حد على الإنترنت يقدر يوصله. افتح اللي محتاجه بس، وغيّر الباسورد الافتراضي للخدمة.</p><h3>البورت مفتوح عندي وبيفتح من جوّه الشبكة بس</h3><p>ده غالباً CGNAT أو جدار حماية على الجهاز نفسه. شوف الخطوات فوق، وراجع فايروول ويندوز كمان.</p><h3>محتاج IP ثابت من المشغل؟</h3><p>مش لازم يكون ثابت، المهم يكون عام (Public). أغلب الخطوط بتحصل على IP عام متغير، والفتح بيفضل شغال.</p>
+
+<a class="back" href="/router/">← كل صفحات ضبط الراوتر</a>
+</div></body></html>

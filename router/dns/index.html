@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تغيير DNS على الراوتر: الخطوات وأفضل عناوين</title>
+<meta name="description" content="إزاي تغيّر DNS من الراوتر لكل الأجهزة مرة واحدة: عناوين Cloudflare وGoogle وQuad9، والمسار داخل كل ماركة، وهل بيسرّع النت فعلًا.">
+<link rel="icon" href="/assets/img/icon-64-v2.png">
+<link rel="stylesheet" href="/assets/style.css?v=2">
+<link rel="stylesheet" href="/assets/nav.css?v=1">
+<link rel="canonical" href="https://tools-library.pages.dev/router/dns/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="مكتبة تولز">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://tools-library.pages.dev/router/dns/">
+<meta property="og:title" content="تغيير DNS على الراوتر: الخطوات وأفضل عناوين">
+<meta property="og:description" content="إزاي تغيّر DNS من الراوتر لكل الأجهزة مرة واحدة: عناوين Cloudflare وGoogle وQuad9، والمسار داخل كل ماركة، وهل بيسرّع النت فعلًا.">
+<meta property="og:image" content="https://tools-library.pages.dev/assets/img/og/router.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تغيير DNS على الراوتر: الخطوات وأفضل عناوين">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تغيير DNS على الراوتر: الخطوات وأفضل عناوين">
+<meta name="twitter:description" content="إزاي تغيّر DNS من الراوتر لكل الأجهزة مرة واحدة: عناوين Cloudflare وGoogle وQuad9، والمسار داخل كل ماركة، وهل بيسرّع النت فعلًا.">
+<meta name="twitter:image" content="https://tools-library.pages.dev/assets/img/og/router.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://tools-library.pages.dev/router/dns/#webpage", "url": "https://tools-library.pages.dev/router/dns/", "name": "تغيير DNS على الراوتر: الخطوات وأفضل عناوين", "description": "إزاي تغيّر DNS من الراوتر لكل الأجهزة مرة واحدة: عناوين Cloudflare وGoogle وQuad9، والمسار داخل كل ماركة، وهل بيسرّع النت فعلًا.", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "@id": "https://tools-library.pages.dev/#website", "name": "مكتبة تولز", "url": "https://tools-library.pages.dev/"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://tools-library.pages.dev/assets/img/og/router.png", "width": 1200, "height": 630}, "breadcrumb": {"@id": "https://tools-library.pages.dev/router/dns/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://tools-library.pages.dev/router/dns/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://tools-library.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "ضبط الراوتر", "item": "https://tools-library.pages.dev/router/"}, {"@type": "ListItem", "position": 3, "name": "تغيير DNS على الراوتر", "item": "https://tools-library.pages.dev/router/dns/"}]}]}</script>
+<style>
+h2{font-size:19px;margin:26px 0 6px}
+h3{font-size:16px;margin:18px 0 4px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.lead{font-size:17px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
+ol,ul{padding-inline-start:22px} li{margin:8px 0;line-height:1.8}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:#f6f7f9;font-weight:600}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.back{display:inline-block;margin-top:18px;color:var(--muted);text-decoration:none;font-size:14px}
+.footline{color:var(--muted);font-size:12.5px;margin-top:26px;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
+.card b{display:block;font-size:15px;margin-bottom:4px}
+.card span{color:var(--muted);font-size:13px;line-height:1.6}
+@media (max-width:520px){table{font-size:13.5px}th,td{padding:7px 8px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "تغيير DNS على الراوتر", "inLanguage": "ar", "url": "https://tools-library.pages.dev/router/dns/", "step": [{"@type": "HowToStep", "position": 1, "text": "افتح صفحة الراوتر وسجّل الدخول."}, {"@type": "HowToStep", "position": 2, "text": "روح لإعدادات DNS: في الأغلب جوه إعدادات DHCP (لأن الراوتر بيوزّع DNS على الأجهزة) أو في إعدادات الإنترنت (WAN)."}, {"@type": "HowToStep", "position": 3, "text": "اكتب عنوانين: أساسي واحتياطي."}, {"@type": "HowToStep", "position": 4, "text": "احفظ، وبعدها اعمل تجديد للاتصال على الأجهزة (أو أعد تشغيل الواي فاي) عشان تاخد الإعداد الجديد."}, {"@type": "HowToStep", "position": 5, "text": "اتأكد من جهاز: على ويندوز من CMD اكتب nslookup google.com — العنوان اللي بيرد لازم يكون اللي كتبته."}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "النت وقف بعد ما غيّرت DNS", "acceptedAnswer": {"@type": "Answer", "text": "ارجع للاختيار «تلقائي» أو اكتب عنوان مزود الخدمة تاني. غالباً العنوان اتكتب غلط أو الشبكة بتمنع DNS خارجي."}}, {"@type": "Question", "name": "إيه أسرع DNS في مصر أو السعودية؟", "acceptedAnswer": {"@type": "Answer", "text": "مفيش إجابة واحدة: جرب Cloudflare وGoogle لمدة يوم لكل واحد، وقيس بموقع DNS benchmark أو بسرعة فتح المواقع اللي بتستخدمها."}}, {"@type": "Question", "name": "تغيير DNS بيمنع المواقع؟", "acceptedAnswer": {"@type": "Answer", "text": "مش بيمنع، إلا لو انت اختارت مزود DNS بيحجب (زي عائلي). المواقع المحجوبة من الشبكة نفسها بتفضل محجوبة مهما غيّرت DNS."}}]}</script>
+</head><body class="reading"><div class="wrap">
+<header><div class="brand"><img src="/assets/img/icon-64-v2.png" alt="">مكتبة تولز</div><a class="langbtn" href="/books/">كل الكتب</a></header>
+<div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
+<a href="/services/">الخدمات</a>
+<a href="/books/">الكتب</a>
+<a href="/islamic-books/">كتب دين</a>
+<a href="/school/">المدرسة</a>
+<a href="/learn/">التعلّم</a>
+<a href="/research/">الأبحاث</a>
+<a href="/templates/">القوالب</a>
+<a href="/ar/codes/">أكواد المشغلين</a>
+<a href="/audio/">الصوتيات</a>
+<a href="/sport/">الرياضة</a>
+<a href="/sport/today/">ماتشات النهاردة</a>
+<a href="/#tools">الأدوات</a>
+<a href="/ai/">أدوات AI</a>
+<a href="/#programs">البرامج</a>
+<a href="/drivers/">التعريفات</a>
+</nav></div>
+<p class="crumbs"><a href="/">الرئيسية</a> / <a href="/router/">ضبط الراوتر</a> / <span>تغيير DNS على الراوتر</span></p>
+<h1>تغيير DNS على الراوتر</h1>
+<p class="lead">إزاي تغيّر DNS من الراوتر لكل الأجهزة مرة واحدة: عناوين Cloudflare وGoogle وQuad9، والمسار داخل كل ماركة، وهل بيسرّع النت فعلًا.</p>
+<h2>الخطوات</h2>
+<ol><li>افتح صفحة الراوتر وسجّل الدخول.</li><li>روح لإعدادات DNS: في الأغلب جوه إعدادات DHCP (لأن الراوتر بيوزّع DNS على الأجهزة) أو في إعدادات الإنترنت (WAN).</li><li>اكتب عنوانين: أساسي واحتياطي.</li><li>احفظ، وبعدها اعمل تجديد للاتصال على الأجهزة (أو أعد تشغيل الواي فاي) عشان تاخد الإعداد الجديد.</li><li>اتأكد من جهاز: على ويندوز من CMD اكتب nslookup google.com — العنوان اللي بيرد لازم يكون اللي كتبته.</li></ol>
+<h2>المسار داخل صفحة كل ماركة</h2><div class="tw"><table><tr><th>الماركة</th><th>تغيير DNS</th></tr><tr><td><a href="/router/tp-link/">TP-Link</a></td><td>Network ← DHCP Server ← Primary/Secondary DNS (القديمة: DHCP ← DHCP Settings)</td></tr><tr><td><a href="/router/tp-link-deco/">TP-Link Deco</a></td><td>Advanced ← DHCP Server ← DNS</td></tr><tr><td><a href="/router/d-link/">D-Link</a></td><td>Setup ← Internet Setup ← Manual DNS، أو Setup ← Network Settings</td></tr><tr><td><a href="/router/huawei/">Huawei</a></td><td>Network ← LAN ← DHCP Server، أو DHCP Settings</td></tr><tr><td><a href="/router/tenda/">Tenda</a></td><td>Advanced ← DNS Settings، أو Network ← DHCP</td></tr><tr><td><a href="/router/zte/">ZTE</a></td><td>Network ← LAN ← DHCP Server</td></tr><tr><td><a href="/router/mercusys/">Mercusys</a></td><td>Network ← DHCP Server</td></tr><tr><td><a href="/router/netgear/">NETGEAR</a></td><td>Internet Setup ← Domain Name Server (DNS) Address</td></tr><tr><td><a href="/router/xiaomi/">Xiaomi</a></td><td>Advanced ← DHCP / DNS</td></tr><tr><td><a href="/router/technicolor/">Technicolor</a></td><td>Network ← LAN ← DHCP، أو DNS</td></tr></table></div>
+<h2>أشهر عناوين DNS</h2><ul><li>Cloudflare: <span class="ltr">1.1.1.1</span> و<span class="ltr">1.0.0.1</span></li><li>Google: <span class="ltr">8.8.8.8</span> و<span class="ltr">8.8.4.4</span></li><li>Quad9 (بحجب مواقع ضارة): <span class="ltr">9.9.9.9</span> و<span class="ltr">149.112.112.112</span></li><li>مزود الخدمة نفسه: العنوان بيظهر في صفحة الراوتر لو الاختيار «تلقائي».</li></ul><h2>هل تغيير DNS بيسرّع النت؟</h2><p>مش هيزوّد سرعة التحميل. اللي بيتحسن هو سرعة فتح الموقع أول مرة (ترجمة الاسم لعنوان). لو المشكلة في السرعة نفسها، الحل في الخط أو في تقسيم السرعة بين الأجهزة، مش في DNS.</p><h2>DNS على الراوتر ولا على الجهاز؟</h2><p>الراوتر بيوزّع الإعداد على كل الأجهزة المتصلة، وده الأسهل. على الجهاز بتقدر تغيّره لجهاز واحد بس (مفيد لو عايز إعداد مختلف للموبايل).</p><p>ملاحظة: المتصفحات الحديثة بتستخدم DNS مشفّر (DoH) وبتتخطى إعداد الراوتر أحياناً — بيتقفل من إعدادات المتصفح.</p>
+<h2>أسئلة شائعة</h2>
+<h3>النت وقف بعد ما غيّرت DNS</h3><p>ارجع للاختيار «تلقائي» أو اكتب عنوان مزود الخدمة تاني. غالباً العنوان اتكتب غلط أو الشبكة بتمنع DNS خارجي.</p><h3>إيه أسرع DNS في مصر أو السعودية؟</h3><p>مفيش إجابة واحدة: جرب Cloudflare وGoogle لمدة يوم لكل واحد، وقيس بموقع DNS benchmark أو بسرعة فتح المواقع اللي بتستخدمها.</p><h3>تغيير DNS بيمنع المواقع؟</h3><p>مش بيمنع، إلا لو انت اختارت مزود DNS بيحجب (زي عائلي). المواقع المحجوبة من الشبكة نفسها بتفضل محجوبة مهما غيّرت DNS.</p>
+
+<a class="back" href="/router/">← كل صفحات ضبط الراوتر</a>
+</div></body></html>

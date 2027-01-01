@@ -112,3 +112,16 @@ The Islamic tools have English versions under `/islamic/en/`, for example [Adhka
 - [Sitemap](https://tools-library.pages.dev/sitemap.xml): the main index of the site.
 - [All pages](https://tools-library.pages.dev/all/): every page on one list, in Arabic and English.
 - [English home](https://tools-library.pages.dev/en/): the English front page. The Arabic front page is [tools-library.pages.dev](https://tools-library.pages.dev/).
+
+## Router setup guides (Arabic)
+
+- [Router setup hub](https://tools-library.pages.dev/router/): admin address, login and first settings for each brand, plus guides for the Wi-Fi password, port forwarding, DNS and bandwidth limits.
+- [Change the Wi-Fi password](https://tools-library.pages.dev/router/wifi-password/): steps for the main router brands, from a phone.
+- [Port forwarding](https://tools-library.pages.dev/router/port-forwarding/): how to open a port, and why CGNAT blocks it on many home lines.
+- [Change DNS](https://tools-library.pages.dev/router/dns/): Cloudflare, Google and Quad9 addresses, and where the setting lives on each brand.
+- [Split the bandwidth](https://tools-library.pages.dev/router/speed-limit/): bandwidth control and QoS per device.
+- [192.168.1.1](https://tools-library.pages.dev/router/192-168-1-1/): finding your router's real address when 192.168.1.1 does not open.
+- [No internet but the router is on](https://tools-library.pages.dev/router/no-internet/): the diagnosis order, from the line LED to the provider.
+- [Weak Wi-Fi](https://tools-library.pages.dev/router/weak-wifi/): placement, channels, 2.4 vs 5 GHz, and when a repeater or mesh actually helps.
+- Brand pages: TP-Link, TP-Link Deco, D-Link, Huawei, ZTE, Tenda, Mercusys, NETGEAR, Xiaomi, Technicolor.
+- Provider routers: WE, Orange, Vodafone, Etisalat, STC, Mobily.
