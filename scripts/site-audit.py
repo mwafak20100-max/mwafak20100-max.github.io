@@ -311,6 +311,7 @@ def main():
     if os.path.isdir(os.path.join(repo, ".github")):
         allowed_root = {
             "404.html", "BingSiteAuth.xml", "README.md", "_headers", "_redirects",
+            "_routes.json",
             "ads.txt", "ar.html", "books-manifest.json", "books-religious.json",
             "favicon.ico", "index.html", "indexnow_key.txt", "llms.txt",
             "manifest.json", "og-books.png", "privacy-ar.html", "privacy.html",
