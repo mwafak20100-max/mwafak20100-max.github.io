@@ -372,21 +372,6 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://tools-library.pages.dev/audio/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/audio/quran/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/audio/tts/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://tools-library.pages.dev/audiomate/</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>

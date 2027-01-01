@@ -84,6 +84,11 @@ jobs:
                   u = loc(b).replace(BASE, "") or "/"
                   have.setdefault(u, b)
           have.pop("/ar", None)
+          # The audio pages are advertised by audio/sitemap.xml alone; keeping them
+          # here too put the same URL in two sitemaps.
+          audio_urls = {loc(b).replace(BASE, "") or "/" for b in blocks(read("audio/sitemap.xml"))}
+          for u in [u for u in have if u in audio_urls]:
+              have.pop(u, None)
           def fix_alt(u, b):
               if u not in ("/", "/en/"):
                   return b
@@ -161,7 +166,7 @@ jobs:
                   refresh(u, p)
           new = 0
           for u in sorted(pages):
-              if u in have:
+              if u in have or u in audio_urls:
                   continue
               have[u] = ("  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n"
                          "    <priority>%s</priority>\n  </url>" % (BASE, u, lastmod(pages[u]), prio(u)))
