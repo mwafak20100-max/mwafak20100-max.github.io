@@ -52,10 +52,10 @@
     x.textAlign = "center"; x.direction = "rtl";
     x.fillStyle = "#0f5132";
     x.font = "700 40px 'Noto Naskh Arabic','Amiri',serif";
-    x.fillText(document.body.getAttribute("data-app-title") || "أذكار الصباح والمساء", W / 2, 132);
+    x.fillText("أذكار الصباح والمساء", W / 2, 132);
     x.fillStyle = "#8a7a4a";
     x.font = "400 26px 'Noto Naskh Arabic','Amiri',serif";
-    x.fillText(document.body.getAttribute("data-app-sub") || "أسماء الله الحسنى والأدعية", W / 2, 176);
+    x.fillText("أسماء الله الحسنى والأدعية", W / 2, 176);
     x.beginPath(); x.moveTo(pad, 210); x.lineTo(W - pad, 210); x.strokeStyle = "#e4ddcc"; x.lineWidth = 2; x.stroke();
 
     var size = 42, lh = size * 2.0, maxW = W - pad * 2;
@@ -75,7 +75,7 @@
       x.fillText(title, W / 2, H - 170);
     }
     x.fillStyle = "#8a7a4a"; x.font = "400 26px 'Noto Naskh Arabic','Amiri',serif";
-    x.fillText(foot || "tools-library.pages.dev/islamic", W / 2, H - 110);
+    x.fillText(foot || "mwafak-tools.pages.dev/islamic", W / 2, H - 110);
     return c;
   }
   function share(title, body, foot) {
@@ -474,4 +474,3 @@
     });
   });
 })();
-
