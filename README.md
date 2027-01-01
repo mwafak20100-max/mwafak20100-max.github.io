@@ -45,13 +45,13 @@ Everything here is built and maintained from this repository. Four parts do reac
 
 ## AI tools
 
-Text in, answer out: [summarise](https://tools-library.pages.dev/ai/summarize/) and [translate](https://tools-library.pages.dev/ai/translate/). These are the only tools that send anything to a server; no file is involved and the text is not kept.
+Text in, answer out: [summarise](https://tools-library.pages.dev/ai/summarize/) and [translate](https://tools-library.pages.dev/ai/translate/). These are the only two tools that send your text to a model; no file is involved and the text is not kept.
 
 ## Windows programs
 
-27 programs, no account. Each page links straight to the download, shows the size and the SHA-256 of the file, and gives its requirements, its version and how to get support. 26 of them are a single portable .exe with no installer; Transcribe is the one exception and ships as a Windows installer:
+22 programs, no account. Each page links straight to the download, shows the size and the SHA-256 of the file, and gives its requirements, its version and how to get support. 21 of them are a single portable .exe with no installer; Transcribe is the one exception and ships as a Windows installer. The pages of programs that were merged into a neighbour stay reachable through a permanent redirect.
 
-ClickMate (auto clicker) · DupFinder and DupShift (duplicate files) · NameShift (bulk rename) · ShredMate (delete for good) · InvoiceMate (invoices) · JPG2PDF and PicsToPdf (images into one PDF) · PDFMate · PdfSlim · PdfPages · PdfToImages · PdfTarget · AudioMate · AudioShift · CueShift (subtitles) · VideoTrim · VideoSqueeze · VideoGif · ToneClip · ImageMate · ResizeMate · SqueezeMate · SizeFit · GridSplit · CollageKit · Transcribe (audio to text)
+AudioMate (audio out of a video) · AudioShift (convert audio) · ClickMate (auto clicker) · CollageKit (photo collage) · CueShift (subtitles) · DupFinder (duplicate files) · GridSplit (split a photo into a grid) · ImageMate (convert a folder of images) · InvoiceMate (invoices) · JPG2PDF (images into one PDF) · NameShift (bulk rename) · PDFMate (merge, split, rotate) · PdfTarget (a PDF under a size) · PdfToImages (PDF pages as pictures) · ResizeMate (resize many photos) · ShredMate (delete for good) · SizeFit (a photo at an exact size) · ToneClip (cut an MP3) · Transcribe (audio to text) · VideoGif (video to GIF) · VideoSqueeze (smaller video) · VideoTrim (cut a video)
 
 [All programs](https://tools-library.pages.dev/#programs)
 
