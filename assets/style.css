@@ -6,7 +6,7 @@
   header{display:flex;align-items:center;gap:12px;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:10px;font-weight:600}
   .brand img{width:28px;height:28px}
-  h1{font-size:30px;line-height:1.25;margin:22px 0 6px;letter-spacing:-.5px}
+  h1,.h1{font-size:30px;line-height:1.25;margin:22px 0 6px;letter-spacing:-.5px}
   .lead{color:var(--muted);margin:0 0 22px}
   .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
   .drop{border:2px dashed #c7cdd8;border-radius:14px;padding:34px 20px;text-align:center;background:#fbfcfe;cursor:pointer}
