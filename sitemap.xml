@@ -846,11 +846,6 @@
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://tools-library.pages.dev/id-photo/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <priority>0.6</priority>
-  </url>
 <url>
     <loc>https://tools-library.pages.dev/id-photo/ar/</loc>
     <lastmod>2027-01-01</lastmod>
@@ -2281,12 +2276,12 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/voice-recorder/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/voice-recorder/privacy</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
