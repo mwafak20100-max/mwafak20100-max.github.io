@@ -66,11 +66,7 @@
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
   </url>
-<url>
-    <loc>https://tools-library.pages.dev/books/alice-s-adventures-in-wonderland/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.7</priority>
-  </url>
+
 <url>
     <loc>https://tools-library.pages.dev/books/all/</loc>
     <lastmod>2026-12-27</lastmod>
@@ -106,7 +102,7 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://tools-library.pages.dev/books/book-12/</loc>
+    <loc>https://tools-library.pages.dev/islamic-books/tarikh-al-tabari/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
   </url>
@@ -131,12 +127,12 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://tools-library.pages.dev/books/book-17/</loc>
+    <loc>https://tools-library.pages.dev/islamic-books/sahih-al-bukhari/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://tools-library.pages.dev/books/book-18/</loc>
+    <loc>https://tools-library.pages.dev/islamic-books/sahih-muslim/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
   </url>
@@ -190,13 +186,9 @@
     <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
   </url>
+
 <url>
-    <loc>https://tools-library.pages.dev/books/book-28/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/books/book-29/</loc>
+    <loc>https://tools-library.pages.dev/islamic-books/sunan-abi-dawud/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
   </url>
@@ -246,7 +238,7 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://tools-library.pages.dev/books/book-6/</loc>
+    <loc>https://tools-library.pages.dev/islamic-books/al-bidaya-wa-al-nihaya/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
   </url>
@@ -260,11 +252,7 @@
     <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
   </url>
-<url>
-    <loc>https://tools-library.pages.dev/books/book/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.7</priority>
-  </url>
+
 <url>
     <loc>https://tools-library.pages.dev/books/crime-and-punishment/</loc>
     <lastmod>2026-12-31</lastmod>
@@ -291,15 +279,11 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://tools-library.pages.dev/books/frankenstein-or-the-modern-prometheus/</loc>
+    <loc>https://tools-library.pages.dev/books/frankenstein/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
   </url>
-<url>
-    <loc>https://tools-library.pages.dev/books/frankenstein/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <priority>0.9</priority>
-  </url>
+
 <url>
     <loc>https://tools-library.pages.dev/books/great-expectations/</loc>
     <lastmod>2026-12-27</lastmod>
@@ -336,15 +320,11 @@
     <priority>0.7</priority>
   </url>
 <url>
-    <loc>https://tools-library.pages.dev/books/king-lear-2/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.7</priority>
-  </url>
-<url>
     <loc>https://tools-library.pages.dev/books/king-lear/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
   </url>
+
 <url>
     <loc>https://tools-library.pages.dev/books/latin-for-beginners/</loc>
     <lastmod>2026-12-27</lastmod>
@@ -480,11 +460,7 @@
     <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
   </url>
-<url>
-    <loc>https://tools-library.pages.dev/books/the-adventures-of-sherlock-holmes/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.7</priority>
-  </url>
+
 <url>
     <loc>https://tools-library.pages.dev/books/the-art-of-war/</loc>
     <lastmod>2026-12-31</lastmod>

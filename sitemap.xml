@@ -730,17 +730,8 @@
     <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
   </url>
-<url>
-    <loc>https://tools-library.pages.dev/dupshift/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/dupshift/ar</loc>
-    <lastmod>2026-12-28</lastmod>
-    <priority>0.6</priority>
-  </url>
+
+
 <url>
     <loc>https://tools-library.pages.dev/en/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/"/>
@@ -1343,30 +1334,11 @@
     <lastmod>2026-12-28</lastmod>
     <priority>0.6</priority>
   </url>
-<url>
-    <loc>https://tools-library.pages.dev/pdfpages/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/pdfpages/ar</loc>
-    <lastmod>2027-01-01</lastmod>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/pdfslim/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <priority>0.8</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/pdfslim/ar</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
+
+
 <url>
     <loc>https://tools-library.pages.dev/pdftarget/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
@@ -1374,6 +1346,8 @@
     <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
   </url>
+
+
 <url>
     <loc>https://tools-library.pages.dev/pdftoimages/</loc>
     <lastmod>2027-01-01</lastmod>
@@ -1390,17 +1364,8 @@
     <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
-<url>
-    <loc>https://tools-library.pages.dev/picstopdf/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-<url>
-    <loc>https://tools-library.pages.dev/picstopdf/ar</loc>
-    <lastmod>2026-12-28</lastmod>
-    <priority>0.6</priority>
-  </url>
+
+
 <url>
     <loc>https://tools-library.pages.dev/prayer-times/</loc>
     <lastmod>2026-12-26</lastmod>
