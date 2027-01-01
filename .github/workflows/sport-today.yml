@@ -43,13 +43,6 @@ jobs:
           PITCH_API_KEY: ${{ secrets.PITCH_API_KEY }}
         run: python3 scripts/sport_today.py
 
-      - name: Post the day's matches to Telegram
-        if: github.event.schedule == '10 4 * * *'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 scripts/sport_telegram.py
-
       - name: Commit the page
         if: always()
         run: |
