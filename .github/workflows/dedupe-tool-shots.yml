@@ -1,0 +1,72 @@
+name: dedupe tool shots
+# On pages that already contain the live upload widget, the product screenshot
+# of that same widget sat right above it: two identical upload boxes stacked.
+# This removes the screenshot on those pages only, and adds a redirect for the
+# old /pictures-to-pdf/ URL. One-shot: it removes itself in the same commit.
+on:
+  push:
+    paths:
+      - '.github/workflows/dedupe-tool-shots.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dedupe-tool-shots
+  cancel-in-progress: true
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the duplicated screenshot on pages with a live widget
+        run: |
+          python3 - <<'PY'
+          import os, re
+          pat = re.compile(r'[ \t]*<img\s+class="shot"[^>]*>\s*\n?', re.I | re.S)
+          changed = 0
+          for root, dirs, files in os.walk('.'):
+              if '/.git' in root:
+                  continue
+              for f in files:
+                  if not f.endswith('.html'):
+                      continue
+                  p = os.path.join(root, f)
+                  try:
+                      b = open(p, encoding='utf-8', errors='ignore').read()
+                  except Exception:
+                      continue
+                  if 'class="shot"' not in b or 'type="file"' not in b:
+                      continue
+                  nb = pat.sub('', b)
+                  if nb != b:
+                      open(p, 'w', encoding='utf-8').write(nb)
+                      changed += 1
+          print('pages fixed', changed)
+
+          rd = open('_redirects', encoding='utf-8').read()
+          if 'pictures-to-pdf' not in rd:
+              rd = rd.rstrip('\n') + '''
+
+          # The pictures-to-PDF tool lives at /images-to-pdf/.
+          /pictures-to-pdf   /images-to-pdf/   301
+          /pictures-to-pdf/  /images-to-pdf/   301
+          '''
+              open('_redirects', 'w', encoding='utf-8').write(rd)
+              print('redirect added')
+          PY
+      - name: Commit and remove this workflow
+        run: |
+          git rm -q .github/workflows/dedupe-tool-shots.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+            exit 0
+          fi
+          git commit -q -m "tool pages: drop the screenshot that repeated the live upload box; /pictures-to-pdf/ redirect"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            git push && break
+            sleep 5
+          done
