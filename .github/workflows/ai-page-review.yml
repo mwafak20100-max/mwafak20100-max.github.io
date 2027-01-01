@@ -47,7 +47,7 @@ jobs:
           elif [ "${{ github.event_name }}" = "push" ]; then
             # only the pages this push touched; a push that cannot be diffed
             # falls back to the files in the last commit
-            python3 scripts/page-review.py --changed "${{ github.event.before }}" --max-pages 60 --jobs 3
+            python3 scripts/page-review.py --changed "${{ github.event.before }}" --max-pages 60 --jobs 2
           else
-            python3 scripts/page-review.py --all --jobs 3 --budget-chars 900000 --strict
+            python3 scripts/page-review.py --all --jobs 2 --budget-chars 1500000 --strict
           fi

@@ -104,6 +104,9 @@ Categories, and nothing else:
   result nobody can guarantee.
 
 Never report:
+- anything about how a list is written: an author page or a catalogue that repeats the same
+  label, category name or layout for every item is not a finding, and a repeated label is not
+  a contradiction;
 - a title, a tagline or a headline that says the thing is good or useful, with no figure,
   guarantee or comparison in it ("gifts that actually get used", "tools you will love");
 - a target or a goal the tool helps the user reach ("compress to under 100 KB", "60-90%
@@ -338,6 +341,32 @@ def review_batch(account, token, models, batch):
             last = "HTTP %s from %s" % (exc.code, model)
             if exc.code in (401, 403):
                 return {}, "the Workers AI token was refused (" + last + ")", 0
+            if exc.code == 429:
+                time.sleep(20)
+                try:
+                    answer = call_model(account, token, model, messages, 900)
+                except Exception:
+                    return {}, "the model is rate limiting this account (HTTP 429)", 0
+                parsed = parse_json(answer)
+                if parsed and isinstance(parsed.get("pages"), list):
+                    found = {}
+                    for row in parsed["pages"]:
+                        if not isinstance(row, dict):
+                            continue
+                        items = []
+                        for f in row.get("findings") or []:
+                            if not isinstance(f, dict):
+                                continue
+                            cat = str(f.get("category", "")).strip().lower()
+                            fix = " ".join(str(f.get("fix", "")).split())
+                            quote = " ".join(str(f.get("quote", "")).split())
+                            if not fix or not quote_found(quote, texts.get(str(row.get("id", "")), "")):
+                                dropped += 1
+                                continue
+                            items.append({"category": cat, "quote": quote[:120], "fix": fix[:300]})
+                        found[str(row.get("id", ""))] = items
+                    return found, "", dropped
+                return {}, "the model is rate limiting this account (HTTP 429)", 0
             continue
         except Exception as exc:  # network, timeout, bad JSON
             last = "%s: %s" % (model, str(exc)[:200])
@@ -542,8 +571,9 @@ def main():
     out = []
     out.append("## AI page review")
     out.append("")
-    out.append("%d page(s) reviewed, %d with something to fix, %d with a note only, %d skipped, %d characters sent."
-               % (len(records), len(failing), len(noted), len(skipped), sent_chars))
+    reviewed = 0 if args.dry_run else sum(len(b) for b in runnable)
+    out.append("%d page(s) sent to the model of %d picked up, %d with something to fix, %d with a note only, %d skipped, %d characters."
+               % (reviewed, len(records), len(failing), len(noted), len(skipped), sent_chars))
     if unverified:
         out.append("")
         out.append("%d suggestion(s) were dropped because the words they quoted are not on the page."
