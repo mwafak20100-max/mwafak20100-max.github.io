@@ -1,10 +1,10 @@
 # Tools Library — مكتبة تولز
 
-Free tools that run in your browser, and small portable programs for Windows. The file you pick is never uploaded, and nothing needs an account.
+Free tools that run in your browser, and small programs for Windows. The file you pick is never uploaded, and nothing needs an account.
 
 **https://tools-library.pages.dev/**
 
-Everything here is built and maintained from this repository. Two parts do reach a server and they are named on the [privacy page](https://tools-library.pages.dev/privacy): the AI tools, which send the text you paste to a model, and the contact and services forms, which store the message you send.
+Everything here is built and maintained from this repository. Four parts do reach a server and they are named on the [privacy page](https://tools-library.pages.dev/privacy): the AI tools, which send the text you paste to a model; the contact and services forms, which store the message you send; the book-request form on the [school page](https://tools-library.pages.dev/school/), which stores the title, stage and note you type; and the [link shortener](https://tools-library.pages.dev/shortener), which stores the link and its open count. No tool uploads a file.
 
 ## PDF tools (in the browser)
 
@@ -49,7 +49,7 @@ Text in, answer out: [summarise](https://tools-library.pages.dev/ai/summarize/) 
 
 ## Windows programs
 
-Portable single-file programs, no installer, no account. Each page links straight to the .exe:
+27 programs, no account. Each page links straight to the download, shows the size and the SHA-256 of the file, and gives its requirements, its version and how to get support. 26 of them are a single portable .exe with no installer; Transcribe is the one exception and ships as a Windows installer:
 
 ClickMate (auto clicker) · DupFinder and DupShift (duplicate files) · NameShift (bulk rename) · ShredMate (delete for good) · InvoiceMate (invoices) · JPG2PDF and PicsToPdf (images into one PDF) · PDFMate · PdfSlim · PdfPages · PdfToImages · PdfTarget · AudioMate · AudioShift · CueShift (subtitles) · VideoTrim · VideoSqueeze · VideoGif · ToneClip · ImageMate · ResizeMate · SqueezeMate · SizeFit · GridSplit · CollageKit · Transcribe (audio to text)
 

@@ -29,6 +29,17 @@ User-agent: *
 Allow: /
 Disallow: /s/
 
+# Build artefacts, logs and fragments: kept in the repo for the workflows that
+# use them, never meant to be read as pages. They answer with X-Robots-Tag
+# noindex too, see _headers.
+Disallow: /logs/
+Disallow: /testmedia/
+Disallow: /scripts/
+Disallow: /.audit/
+Disallow: /src/
+Disallow: /_partials/
+Disallow: /menu/admin/
+
 User-agent: OAI-SearchBot
 Allow: /
 

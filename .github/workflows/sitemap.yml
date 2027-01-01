@@ -179,6 +179,103 @@ jobs:
           open("sitemap-sport.xml", "w", encoding="utf-8").write(head + "\n".join(sport) + "\n</urlset>\n")
           print("pages", len(pages), "added", new, "main", len(main), "books", len(books), "school", len(school), "sport", len(sport))
           PY
+      # A page that never reaches a sitemap is a page nobody finds. The rebuild
+      # above adds every page it can see, so a page missing here means it was
+      # skipped for a reason: a noindex it should not have, a canonical pointing
+      # somewhere else, or a path the rebuild does not walk. Fail loudly instead
+      # of shipping the gap.
+      - name: Fail when a page is missing from the sitemaps
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          BASE = "https://tools-library.pages.dev"
+          SITEMAPS = ("sitemap.xml", "sitemap-books.xml", "sitemap-school.xml",
+                      "sitemap-sport.xml", "audio/sitemap.xml")
+          SKIP = re.compile(r"^(404\.html|google|0be5|yandex_)")
+
+          listed = set()
+          for f in SITEMAPS:
+              if not os.path.exists(f):
+                  continue
+              for u in re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read()):
+                  listed.add(u.replace(BASE, "") or "/")
+
+          def head(p):
+              return open(p, encoding="utf-8", errors="ignore").read()
+
+          def canonical(s):
+              m = re.search(r'<link[^>]+rel="canonical"[^>]+href="([^"]+)"', s)
+              return m.group(1) if m else ""
+
+          def alternates(s):
+              out = []
+              for tag in re.findall(r'<link[^>]+rel="alternate"[^>]*>', s):
+                  h = re.search(r'href="([^"]+)"', tag)
+                  l = re.search(r'hreflang="([^"]+)"', tag)
+                  if h and l:
+                      out.append(h.group(1))
+              return out
+
+          def sibling(p):
+              if p.endswith("/ar.html") or p.endswith("/en.html"):
+                  return p[:-7] + "/index.html"
+              if p == "index.html":
+                  return "en/index.html"
+              if p.endswith("/index.html"):
+                  return p[:-11] + "/ar.html"
+              return None
+
+          pages = {}
+          for root, dirs, files in os.walk("."):
+              if "/.git" in root or root.startswith("./.github") or root.startswith("./functions"):
+                  continue
+              for f in files:
+                  if f.endswith(".html"):
+                      p = os.path.join(root, f)[2:]
+                      pages[p] = True
+
+          missing, elsewhere, hreflang = [], [], []
+          for p in sorted(pages):
+              if SKIP.match(p) or p.startswith("_partials/"):
+                  continue
+              s = head(p)
+              if re.search(r'name="robots"[^>]*noindex', s):
+                  continue
+              can = canonical(s)
+              if can and not can.startswith(BASE):
+                  elsewhere.append("%s is canonicalised to %s" % (p, can))
+                  continue
+              if can:
+                  u = can.replace(BASE, "") or "/"
+                  if p.endswith("/index.html") and not u.endswith("/"):
+                      u += "/"
+              elif p == "index.html":
+                  u = "/"
+              elif p.endswith("/index.html"):
+                  u = "/" + p[:-11] + "/"
+              else:
+                  u = "/" + p[:-5]
+              if u not in listed:
+                  missing.append("%s (%s) is in no sitemap" % (u, p))
+                  continue
+              sib = sibling(p)
+              if sib and sib in pages:
+                  target = canonical(head(sib))
+                  if target and target not in alternates(s):
+                      hreflang.append("%s has no hreflang link to %s" % (p, target))
+
+          for line in elsewhere:
+              print("note:", line)
+          if hreflang:
+              print("\n".join(hreflang))
+          if missing or hreflang:
+              print("\n".join(missing))
+              print("sitemap check failed: %d page(s) missing, %d hreflang gap(s)"
+                    % (len(missing), len(hreflang)))
+              sys.exit(1)
+          print("sitemap check passed: every indexable page is listed")
+          PY
+
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"

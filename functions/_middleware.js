@@ -287,6 +287,7 @@ const CREATE_ERRORS = {
   shortener_chain: ["Links to another shortener are refused, so a short link cannot hide another one.", "اللينك لمختصر تاني مرفوض، عشان المختصر ما يخفّيش مختصر تاني."],
   blocked: ["That link was refused by the safety check.", "اللينك اترفض من فحص الأمان."],
   daily_limit: ["The daily limit for new links has been reached. Try again tomorrow.", "وصلنا الحد اليومي للينكات الجديدة. جرّب بكرة."],
+  rate: ["Too many new links from this connection just now. Try again in a few minutes.", "لينكات كتير من نفس الاتصال في وقت قصير. جرّب تاني بعد شوية."],
   storage: ["Storage is not ready yet.", "التخزين لسه مش جاهز."]
 };
 
@@ -295,11 +296,43 @@ function createError(code, status) {
   return json({ ok: false, error: code, message_en: pair[0], message_ar: pair[1] }, status || 400);
 }
 
+/* Creating a short link costs nothing and needs no account, so the endpoint is
+   an easy target for a script that wants to fill the table or burn the daily
+   cap before real visitors get there. Two guards, and neither stores anything
+   about the visitor: a POST that a browser sends from another site is refused
+   (a page on this site always sends its own Origin), and each instance keeps a
+   small counter per address that disappears when the instance does. The site
+   still stores no IP address and no cookie, see the page's own privacy note. */
+const CREATE_WINDOW_MS = 10 * 60 * 1000;
+const CREATE_PER_WINDOW = 20;
+const createCounts = new Map();
+
+function createAllowed(request) {
+  const origin = request.headers.get("origin");
+  if (origin) {
+    let host = "";
+    try { host = new URL(origin).hostname.toLowerCase(); } catch (e) { return false; }
+    if (host !== SELF_HOST && !OLD_HOSTS.has(host)) return false;
+  }
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const now = Date.now();
+  const entry = createCounts.get(ip);
+  if (!entry || now - entry.start > CREATE_WINDOW_MS) {
+    if (createCounts.size > 5000) createCounts.clear(); /* a flood must not grow the map forever */
+    createCounts.set(ip, { start: now, n: 1 });
+    return true;
+  }
+  if (entry.n >= CREATE_PER_WINDOW) return false;
+  entry.n += 1;
+  return true;
+}
+
 async function handleCreate(request, env) {
   if (request.method !== "POST") {
     return json({ ok: false, error: "method" }, 405, { allow: "POST" });
   }
   if (!env.DB) return createError("storage", 503);
+  if (!createAllowed(request)) return createError("rate", 429);
 
   const length = Number(request.headers.get("content-length") || "0");
   if (length > 8192) return createError("too_long", 413);

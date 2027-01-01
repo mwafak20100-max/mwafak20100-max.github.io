@@ -33,6 +33,23 @@
   Content-Disposition: attachment
   Cache-Control: public, max-age=0, must-revalidate
 
+# Not site content: build logs, test media, scripts, fragments, the café menu's
+# admin page. They stay reachable for the workflows but never get indexed.
+/logs/*
+  X-Robots-Tag: noindex, nofollow
+/testmedia/*
+  X-Robots-Tag: noindex, nofollow
+/scripts/*
+  X-Robots-Tag: noindex, nofollow
+/.audit/*
+  X-Robots-Tag: noindex, nofollow
+/src/*
+  X-Robots-Tag: noindex, nofollow
+/_partials/*
+  X-Robots-Tag: noindex, nofollow
+/menu/admin/*
+  X-Robots-Tag: noindex, nofollow
+
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
