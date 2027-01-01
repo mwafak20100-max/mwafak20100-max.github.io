@@ -1,8 +1,21 @@
 {
- "generated_at": "2026-12-31T21:50:15Z",
- "date": "2026-12-31",
+ "generated_at": "2027-01-01T00:19:29Z",
+ "date": "2027-01-01",
  "timezone": "Africa/Cairo",
- "count": 0,
+ "count": 1,
  "failed_leagues": [],
- "matches": []
+ "matches": [
+  {
+   "league": "epl",
+   "label": "البريميرليج",
+   "home": "Leeds United",
+   "away": "Everton",
+   "kickoff_utc": "2027-01-01T20:00:00Z",
+   "kickoff_local": "22:00",
+   "status": "not_started",
+   "score": "",
+   "channel": "بي إن سبورت",
+   "page": "/sport/premier-league/"
+  }
+ ]
 }
