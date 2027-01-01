@@ -1,0 +1,161 @@
+name: hreflang normalize
+# Two mechanical problems across the site, fixed in one pass:
+#   1) some pages carry hreflang links with a relative href ("ar", "/en/").
+#      Google needs an absolute URL there, so a relative one is ignored.
+#   2) pages that do have an Arabic/English twin sometimes list only one side,
+#      and the pair must be reciprocal to count.
+# Only existing translations are declared: a page with no twin gets nothing.
+on:
+  push:
+    paths:
+      - '.github/workflows/hreflang-normalize.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hreflang-normalize
+  cancel-in-progress: true
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Normalize and complete hreflang
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          BASE = "https://tools-library.pages.dev"
+
+          def url_of(p):
+              # p is a repo-relative path like "compress/index.html"
+              d = p[:-len("index.html")].rstrip("/")
+              return BASE + ("/" + d + "/" if d else "/")
+
+          pages = {}
+          for root, dirs, files in os.walk("."):
+              if "/.git" in root or root.startswith("./.github") or root.startswith("./functions") or root.startswith("./node_modules"):
+                  continue
+              if "index.html" in files:
+                  p = os.path.join(root, "index.html")[2:]
+                  pages[p] = url_of(p)
+          # the site also keeps a few flat pages (privacy.html, privacy-ar.html)
+          for root, dirs, files in os.walk("."):
+              if "/.git" in root or root.startswith("./.github") or root.startswith("./functions"):
+                  continue
+              for f in files:
+                  if f.endswith(".html") and f != "index.html":
+                      p = os.path.join(root, f)[2:]
+                      pages[p] = BASE + "/" + p[:-5]
+
+          def twin(p):
+              """return (ar_path, en_path) when this page has a translation, else None"""
+              if p.endswith("/index.html"):
+                  d = p[:-len("/index.html")]
+              elif p == "index.html":
+                  d = ""
+              else:
+                  stem = p[:-5]
+                  if stem.endswith("-ar"):
+                      other = stem[:-3] + ".html"
+                      return (p, other) if other in pages else None
+                  if stem.endswith("-en"):
+                      return None
+                  other = stem + "-ar.html"
+                  return (other, p) if other in pages else None
+              if d.endswith("/ar"):
+                  ar = p
+                  en_cands = [d[:-3] + "/index.html" if d[:-3] else "index.html"]
+              elif d == "en":
+                  return ("index.html", p)
+              elif d.startswith("en/"):
+                  return (d[3:] + "/index.html", p)
+              elif d.endswith("/en"):
+                  return (d[:-3] + "/index.html", p)
+              else:
+                  # the site uses two shapes: /x/ + /x/en/  and  /x/ + /x/ar/
+                  ar = p
+                  en_cands = [d + "/en/index.html" if d else "en/index.html"]
+                  for c in en_cands:
+                      if c in pages:
+                          return (ar, c)
+                  ar_side = (d + "/ar/index.html") if d else "ar/index.html"
+                  if ar_side in pages:
+                      return (ar_side, p)
+                  return None
+              for c in en_cands:
+                  if c in pages:
+                      return (ar, c)
+              return None
+
+          changed = 0
+          rel_fixed = [0]
+          added = 0
+          for p, u in pages.items():
+              try:
+                  raw = Path(p).read_text(encoding="utf-8", errors="ignore")
+              except Exception:
+                  continue
+              if 'hreflang' not in raw and not twin(p):
+                  continue
+              orig = raw
+
+              # 1) absolute hrefs on every hreflang link
+              def absfix(m):
+                  tag = m.group(0)
+                  hm = re.search(r'hreflang="([^"]+)"', tag)
+                  xm = re.search(r'href="([^"]+)"', tag)
+                  if not hm or not xm:
+                      return tag
+                  href = xm.group(1)
+                  if href.startswith("http"):
+                      return tag
+                  rel_fixed[0] += 1
+                  if href in ("ar", "en"):
+                      fixed = BASE + u.replace(BASE, "") + ("ar/" if href == "ar" else "en/")
+                  else:
+                      fixed = BASE + "/" + href.lstrip("/")
+                  return tag.replace(xm.group(0), 'href="%s"' % fixed)
+              raw = re.sub(r'<link[^>]+hreflang="[^"]+"[^>]*>', absfix, raw)
+
+              # 2) complete the pair when a twin exists
+              tw = twin(p)
+              if tw:
+                  ar_p, en_p = tw
+                  ar_u, en_u = pages[ar_p], pages[en_p]
+                  want = []
+                  if not re.search(r'hreflang="ar"[^>]*href="%s"' % re.escape(ar_u), raw):
+                      want.append('<link rel="alternate" hreflang="ar" href="%s">' % ar_u)
+                  if not re.search(r'hreflang="en"[^>]*href="%s"' % re.escape(en_u), raw):
+                      want.append('<link rel="alternate" hreflang="en" href="%s">' % en_u)
+                  if not re.search(r'hreflang="x-default"', raw):
+                      want.append('<link rel="alternate" hreflang="x-default" href="%s">' % ar_u)
+                  if want:
+                      block = "\n".join(want)
+                      m = re.search(r'<link[^>]+rel="canonical"[^>]*>', raw)
+                      if m:
+                          raw = raw[:m.end()] + "\n" + block + raw[m.end():]
+                      elif "</head>" in raw:
+                          raw = raw.replace("</head>", block + "\n</head>", 1)
+                      added += len(want)
+
+              if raw != orig:
+                  Path(p).write_text(raw, encoding="utf-8")
+                  changed += 1
+          print("pages", len(pages), "changed", changed, "relative hrefs fixed", rel_fixed[0], "links added", added)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+            exit 0
+          fi
+          git commit -q -m "hreflang: absolute hrefs everywhere, and complete ar/en pairs where a twin exists"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            git push && break
+            sleep 5
+          done
