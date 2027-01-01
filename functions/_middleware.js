@@ -27,7 +27,7 @@ const CODE_LENGTH = 7;
 const AD_ZONE_KEY = "fb7d16e1cf41b5620476c60b5db81935";
 const AD_ZONE_KEY_MOBILE = "21950d481f07bec2c03ace3a24223dc7";
 const AD_ZONE_KEY_BOTTOM = "97fa7f49a6c265852e165461c9ca6adb";
-const AD_ON_REDIRECT = false;
+const AD_ON_REDIRECT = true;
 
 /* The site's own programs. The download button on a program page points
    straight at the .exe, so each file gets a short code that resolves to it
@@ -287,7 +287,6 @@ const CREATE_ERRORS = {
   shortener_chain: ["Links to another shortener are refused, so a short link cannot hide another one.", "اللينك لمختصر تاني مرفوض، عشان المختصر ما يخفّيش مختصر تاني."],
   blocked: ["That link was refused by the safety check.", "اللينك اترفض من فحص الأمان."],
   daily_limit: ["The daily limit for new links has been reached. Try again tomorrow.", "وصلنا الحد اليومي للينكات الجديدة. جرّب بكرة."],
-  rate: ["Too many new links from this connection just now. Try again in a few minutes.", "لينكات كتير من نفس الاتصال في وقت قصير. جرّب تاني بعد شوية."],
   storage: ["Storage is not ready yet.", "التخزين لسه مش جاهز."]
 };
 
@@ -296,43 +295,11 @@ function createError(code, status) {
   return json({ ok: false, error: code, message_en: pair[0], message_ar: pair[1] }, status || 400);
 }
 
-/* Creating a short link costs nothing and needs no account, so the endpoint is
-   an easy target for a script that wants to fill the table or burn the daily
-   cap before real visitors get there. Two guards, and neither stores anything
-   about the visitor: a POST that a browser sends from another site is refused
-   (a page on this site always sends its own Origin), and each instance keeps a
-   small counter per address that disappears when the instance does. The site
-   still stores no IP address and no cookie, see the page's own privacy note. */
-const CREATE_WINDOW_MS = 10 * 60 * 1000;
-const CREATE_PER_WINDOW = 20;
-const createCounts = new Map();
-
-function createAllowed(request) {
-  const origin = request.headers.get("origin");
-  if (origin) {
-    let host = "";
-    try { host = new URL(origin).hostname.toLowerCase(); } catch (e) { return false; }
-    if (host !== SELF_HOST && !OLD_HOSTS.has(host)) return false;
-  }
-  const ip = request.headers.get("cf-connecting-ip") || "unknown";
-  const now = Date.now();
-  const entry = createCounts.get(ip);
-  if (!entry || now - entry.start > CREATE_WINDOW_MS) {
-    if (createCounts.size > 5000) createCounts.clear(); /* a flood must not grow the map forever */
-    createCounts.set(ip, { start: now, n: 1 });
-    return true;
-  }
-  if (entry.n >= CREATE_PER_WINDOW) return false;
-  entry.n += 1;
-  return true;
-}
-
 async function handleCreate(request, env) {
   if (request.method !== "POST") {
     return json({ ok: false, error: "method" }, 405, { allow: "POST" });
   }
   if (!env.DB) return createError("storage", 503);
-  if (!createAllowed(request)) return createError("rate", 429);
 
   const length = Number(request.headers.get("content-length") || "0");
   if (length > 8192) return createError("too_long", 413);
@@ -403,14 +370,14 @@ function shell(options) {
 ${options.description ? `<meta name="description" content="${esc(options.description)}">` : ""}
 ${options.canonical ? `<link rel="canonical" href="${esc(options.canonical)}">` : ""}
 <meta name="robots" content="${options.robots || "index,follow"}">
-<link rel="icon" href="/assets/img/icon-64-v2.png">
+<link rel="icon" href="/assets/img/icon-64.png">
 <link rel="stylesheet" href="/assets/style.css">
 ${options.head || ""}
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><img src="/assets/img/icon-64-v2.png" alt="${lang === "ar" ? "مكتبة تولز" : "Tools Library"}">${lang === "ar" ? "مكتبة تولز" : "Tools Library"}</div>
+    <div class="brand"><img src="/assets/img/icon-64.png" alt="${lang === "ar" ? "مكتبة تولز" : "Tools Library"}">${lang === "ar" ? "مكتبة تولز" : "Tools Library"}</div>
     ${options.langSwitch || ""}
   </header>
 ${options.body}
@@ -600,10 +567,6 @@ function toolPage(lang) {
     title: t.title,
     description: t.description,
     canonical: "https://" + SELF_HOST + (lang === "ar" ? "/shortener/ar" : "/shortener"),
-    /* The shortener is a working tool, not an article: it should not sit in
-       the index next to the real pages. The ad page on the way is already
-       noindex; this makes the tool page itself consistent with it. */
-    robots: "noindex,follow",
     langSwitch: `<a class="langbtn" href="/shortener${other === "ar" ? "/ar" : ""}" hreflang="${other}" lang="${other}">${other === "ar" ? "العربية" : "English"}</a>`,
     body,
     scripts
@@ -637,67 +600,6 @@ function prettyBytes(n) {
   return n + " B";
 }
 
-/* A short block of real content on the download page: what the file is and
-   how to open it. The page used to be a heading, a button and an ad, which is
-   the "screen without publisher content" AdSense rejects. */
-function downloadNotes(ar, file, host, isTool) {
-  var name = String((file && file.name) || "");
-  var dot = name.lastIndexOf(".");
-  var ext = dot > 0 ? name.slice(dot + 1).toLowerCase() : "";
-  var kind = "book";
-  if (isTool) kind = "tool";
-  else if (ext === "exe" || ext === "msi") kind = "program";
-  else if (ext === "docx" || ext === "xlsx" || ext === "pptx") kind = "template";
-  else if (ext === "pdf" && /game-codes/i.test(host + "/" + name)) kind = "sheet";
-  else if (ext !== "pdf") kind = "other";
-
-  var T = {
-    book: {
-      ar: [["إيه الملف ده", "نسخة PDF كاملة من الكتاب، جاهزة للقراءة أوفلاين على الموبايل أو الكمبيوتر. النص كامل من المصدر المكتوب في صفحة الكتاب، مش ملخص ولا مقتطفات."],
-           ["إزاي تفتحه", "نزّله الأول، وبعدها افتحه من مجلد التحميلات بأي قارئ PDF، أو من المتصفح على طول. على الموبايل كبّر بصباعين، وأغلب القُرّاء فيها خلفية ليل مريحة للعين."]],
-      en: [["What this file is", "The complete PDF of the book, ready to read offline on a phone or a computer. It is the full text from the source named on the book page, not a summary or an excerpt."],
-           ["How to open it", "Save it first, then open it from your Downloads folder with any PDF reader, or straight in the browser. On a phone, pinch to zoom; most readers also offer a night background."]]
-    },
-    program: {
-      ar: [["إيه الملف ده", "برنامج ويندوز محمول في ملف واحد، من غير تثبيت: نزّله في أي فولدر وافتحه من هناك، ومش محتاج صلاحيات أدمن."],
-           ["قبل ما تفتحه", "الملف مش موقّع رقميًا، فوندوز ممكن يعرض تحذير SmartScreen أول مرة: دوس More info وبعدها Run anyway. البرنامج بيشتغل من غير إنترنت."]],
-      en: [["What this file is", "A portable Windows program in a single file, no installer: save it to any folder and run it from there. It does not need admin rights."],
-           ["Before you run it", "The file is not code-signed, so Windows may show the SmartScreen warning once: choose More info, then Run anyway. The program works without an internet connection."]]
-    },
-    template: {
-      ar: [["إيه الملف ده", "قالب جاهز تقدر تعدّل فيه على طول: افتحه في Word أو Google Docs، غيّر البيانات اللي محتاجها، وصدّره PDF لو هتبعته."],
-           ["قبل ما تبعته", "اقرا القالب كله وشيل أي سطر مش مناسب ليك، واتأكد من الاسم والتواريخ والأرقام قبل الإرسال."]],
-      en: [["What this file is", "A ready template you can edit straight away: open it in Word or Google Docs, change the fields you need, and export a PDF if you are sending it on."],
-           ["Before you send it", "Read the whole template, delete any line that does not apply to you, and check names, dates and numbers before sending."]]
-    },
-    sheet: {
-      ar: [["إيه الملف ده", "ورقة أكواد اللعبة بصيغة PDF، الأكواد مرتّبة ومكتوبة بحجم يتقري على الموبايل."],
-           ["إزاي تستخدمها", "افتح اللعبة، سيب الورقة جانبها، واكتب الكود في الشات أو في شاشة الأكواد حسب اللعبة."]],
-      en: [["What this file is", "The game's cheat-code sheet as a PDF, with the codes grouped and set in a size that reads on a phone."],
-           ["How to use it", "Open the game, keep the sheet beside it, and type the code in chat or on the game's code screen."]]
-    },
-    tool: {
-      ar: [["الملف فين", "الملف اللي الأداة عملته محفوظ على جهازك، والصفحة دي مش بتستقبله ولا بتشوفه. اللي بيحصل هنا إنك بتعدّي على صفحة التحميل وخلاص."],
-           ["لو التحميل مظهرش", "لو المتصفح سألك إذن التحميل اقبله، وبعدها هتلاقي الملف في مجلد التحميلات. لو لسه مش نازل، ارجع لصفحة الأداة ودوس تنزيل تاني."]],
-      en: [["Where the file is", "The file your tool made is on your device; this page never receives it and never sees it. All that happens here is that you pass the download page."],
-           ["If the download did not start", "Accept the download prompt if the browser shows one, then look in your Downloads folder. If nothing arrived, go back to the tool page and press download again."]]
-    },
-    other: {
-      ar: [["إيه الملف ده", "ملف جاهز للتحميل من مكتبة الموقع، والنوع والحجم مكتوبين فوق."],
-           ["إزاي تفتحه", "نزّله الأول، وبعدها افتحه بالبرنامج المناسب لنوعه على جهازك."]],
-      en: [["What this file is", "A file from the site's library; its type and size are shown above."],
-           ["How to open it", "Save it first, then open it with the program that handles its type on your device."]]
-    }
-  };
-  var items = (T[kind] || T.other)[ar ? "ar" : "en"];
-  var out = "";
-  for (var i = 0; i < items.length; i++) {
-    out += '<h2 style="font-size:19px;margin:22px 0 8px">' + items[i][0] + "</h2>\n" +
-           '<p style="margin:0 0 10px;line-height:1.8">' + items[i][1] + "</p>\n";
-  }
-  return out;
-}
-
 async function redirectPage(lang, target, code, kind) {
   const ar = lang === "ar";
   const isTool = kind === "tool";
@@ -727,7 +629,6 @@ async function redirectPage(lang, target, code, kind) {
         ? (isTool ? "دوس كمّل والملف هينزل." : "دوس كمّل واللينك هيفتح.")
         : (isTool ? "Press continue and the file downloads." : "Press continue and the link opens.")}</p>
     </div>
-    ${downloadNotes(ar, file, host, isTool)}
     <div class="row" style="margin-top:18px">
       <a class="btn" id="continue" href="${esc(target)}" rel="noopener noreferrer" style="display:block;width:100%;box-sizing:border-box;text-align:center;font-size:18px;font-weight:700;padding:16px 18px">${ar
         ? (isTool ? "كمّل ونزّل الملف" : "كمّل دلوقتي") : (isTool ? "Continue and download" : "Continue to download")}</a>
@@ -969,7 +870,7 @@ async function handleDelete(request, env) {
 /* ---------- router --------------------------------------------------- */
 
 /* Reuse the site's existing Cloudflare Web Analytics beacon only on the requested pages. */
-const analyticsBeacon = "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"939889a9d0994c92aea3a07f983f42c7\"}'></script><!-- End Cloudflare Web Analytics -->";
+const analyticsBeacon = "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"b7903adb534d43debfe998e05844c17d\"}'></script><!-- End Cloudflare Web Analytics -->";
 
 function addAnalyticsBeacon(html) {
   if (html.includes("static.cloudflareinsights.com/beacon.min.js")) return html;
@@ -993,68 +894,6 @@ function downloadTargetKey(raw, baseUrl) {
   // and no ad page in front of it. The ad script on that page was sending
   // visitors off-site instead of handing them the file.
   return bookRelease || localDownload ? target.href : null;
-}
-
-
-
-/* A search box in the header of every page. It posts to /search/, which reads
-   the prebuilt index and matches in the browser: no external service. */
-const searchFormHTML = '<form class="tl-sf" action="/search/" method="get" role="search">' +
-  '<input type="search" name="q" aria-label="{L}" placeholder="{P}" autocomplete="off">' +
-  '<button type="submit" aria-label="{L}">\u2315</button></form>' +
-  '<style>header{flex-wrap:wrap}.tl-sf{flex:1 1 100%;order:9;display:flex;gap:8px;margin:8px 0 0}' +
-  '.tl-sf input{flex:1 1 auto;min-width:0;height:40px;border:1px solid #d7dbe3;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#1f2328}' +
-  '.tl-sf button{height:40px;width:44px;border:1px solid #d7dbe3;border-radius:10px;background:#f6f7fb;color:#1f2328;font-size:17px;cursor:pointer}</style>';
-
-function injectSearchForm(html) {
-  if (html.indexOf('class="tl-sf"') !== -1) return html;
-  const ar = /<html[^>]+lang="ar"/i.test(html);
-  const block = searchFormHTML
-    .replace(/\{L\}/g, ar ? "\u0627\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639" : "Search the site")
-    .replace(/\{P\}/g, ar ? "\u0627\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639" : "Search the site");
-  return html.replace(/<\/header>/i, block + '</header>');
-}
-
-/* Every content page gets one clear way home and one way to share. The five
-   hundred static pages are built by many different workflows, so the control
-   is injected here instead of being copied into every file. */
-const navShareCSS = "<style>#tl-ns{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;gap:6px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.12)}#tl-ns a,#tl-ns button{min-width:44px;height:44px;padding:0 14px;border:0;border-radius:999px;background:#f6f7fb;color:#1f2328;font:600 13.5px/1 system-ui,-apple-system,\"Segoe UI\",Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-decoration:none}#tl-ns a:active,#tl-ns button:active{background:#e8ecf5}#tl-ns-t{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:2147483001;background:#1f2328;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}#tl-ns-t.on{opacity:1}</style>";
-
-function injectNavShare(html) {
-  const ar = /<html[^>]+lang="ar"/i.test(html);
-  const home = ar ? "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629" : "Home";
-  const share = ar ? "\u0645\u0634\u0627\u0631\u0643\u0629" : "Share";
-  const okMsg = ar ? "\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0644\u064a\u0646\u0643 \u2713" : "Link copied \u2713";
-  const failMsg = ar ? "\u0627\u0646\u0633\u062e \u0627\u0644\u0644\u064a\u0646\u0643 \u0645\u0646 \u0634\u0631\u064a\u0637 \u0627\u0644\u0639\u0646\u0648\u0627\u0646" : "Copy the link from the address bar";
-  const block = navShareCSS +
-    '<div id="tl-ns"><a href="/" aria-label="' + home + '" title="' + home + '">\u2302 ' + home + '</a>' +
-    '<button type="button" id="tl-ns-share" aria-label="' + share + '" title="' + share + '">\u2197 ' + share + '</button></div>' +
-    '<p id="tl-ns-t" role="status" aria-live="polite"></p>' +
-    '<script>(function(){var b=document.getElementById("tl-ns-share");if(!b)return;' +
-    'function toast(m){var t=document.getElementById("tl-ns-t");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2600)}' +
-    'function fb(){var a=document.createElement("textarea");a.value=location.href;a.style.position="fixed";a.style.top="-1000px";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("' + okMsg + '")}catch(e){toast("' + failMsg + '")}document.body.removeChild(a)}' +
-    'b.addEventListener("click",function(){var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast("' + okMsg + '")}).catch(fb)}else{fb()}})})();<\/script>';
-  return html.replace(/<\/body>/i, block + "\n</body>");
-}
-
-/* One footer line on every page: who we are, the privacy policy, how to reach
-   us, and the full page list. Most of the older pages had no footer at all, so
-   a visitor (or an AdSense reviewer) who landed on a book or a research page
-   had no way to reach the policy or the contact form. Pages that already carry
-   a privacy link keep their own footer and get nothing added. */
-function injectFooter(html) {
-  const ar = /<html[^>]+lang="ar"/i.test(html);
-  const t = ar
-    ? { about: "\u0645\u0646 \u0646\u062d\u0646", privacy: "\u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629", contact: "\u062a\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627", all: "\u0643\u0644 \u0627\u0644\u0635\u0641\u062d\u0627\u062a", home: "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629" }
-    : { about: "About", privacy: "Privacy", contact: "Contact", all: "All pages", home: "Home" };
-  const block = '<style>#tl-foot{margin:40px 0 104px;padding:16px 10px 0;border-top:1px solid rgba(15,81,50,.16);font-size:13.5px;line-height:2.1;color:#5d6b7a;text-align:center}#tl-foot a{color:#0f5132;text-decoration:none;margin:0 9px;white-space:nowrap}#tl-foot a:hover{text-decoration:underline}</style>' +
-    '<div id="tl-foot">' +
-    '<a href="/">' + t.home + '</a>' +
-    '<a href="/about/">' + t.about + '</a>' +
-    '<a href="' + (ar ? "/privacy-ar" : "/privacy") + '">' + t.privacy + '</a>' +
-    '<a href="/contact/">' + t.contact + '</a>' +
-    '<a href="/all/">' + t.all + '</a></div>';
-  return html.replace(/<\/body>/i, block + "\n</body>");
 }
 
 async function rewriteDownloadLinks(html, baseUrl, db) {
@@ -1166,19 +1005,12 @@ async function handleRequestList(request, url, env) {
   return htmlPage(shell({ lang: "en", title: "Book requests", robots: "noindex", body }), 200, { "cache-control": "no-store" });
 }
 
-
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
   const path = url.pathname;
 
-  /* Search-engine ownership files must stay reachable on the old host with a
-     200, so the old property can still be re-verified after the move. */
-  const verifyName = path.replace(/^\/+/, "");
-  const isVerifyFile = /^google[0-9a-z_-]*\.html$/i.test(verifyName) ||
-    verifyName === "BingSiteAuth.xml" || /^yandex_[0-9a-z]+\.html$/i.test(verifyName) ||
-    /^[0-9a-f]{12,}\.html$/i.test(verifyName);
-  if (OLD_HOSTS.has(url.hostname.toLowerCase()) && !isVerifyFile) {
+  if (OLD_HOSTS.has(url.hostname.toLowerCase())) {
     return new Response(null, {
       status: 301,
       headers: {
@@ -1278,82 +1110,20 @@ export async function onRequest(context) {
     const programPath = /^\/[a-z0-9-]+\/?$/.test(path);
     /* Religious pages carry the one small banner too, so they get the script
        injected even though they are not program or static-content pages. */
-    const religiousPath = /^\/(quran|prayer-times|islamic|islamic-books)(\/|$)/.test(path) || /^\/audio\/quran(\/|$)/.test(path);
+    const religiousPath = /^\/(quran|prayer-times|islamic|islamic-books)(\/|$)/.test(path);
     /* The sport section is a content section: same banner as the other pages. */
     const sportPath = /^\/sport(\/|$)/.test(path);
-    /* The router guides are content pages too: same one banner under the title. */
-    const routerPath = /^\/router(\/|$)/.test(path);
-    /* The gift guide is a content page like the books and the router pages,
-       so it carries the same one ad script. */
-    const giftGuidePath = /^\/gift-guide(\/|$)/.test(path);
     /* The home page carries its own static ad tag, so without this it kept
        an old ?v= of adslot.js and never got the fixes. */
     const homePath = path === "/" || path === "/en" || path === "/en/";
     const type = response.headers.get("content-type") || "";
     if (type.indexOf("text/html") === -1) return response;
-    const relevantPath = staticContentPath || analyticsPath || downloadContentPath || programPath || religiousPath || sportPath || routerPath || homePath;
+    const relevantPath = staticContentPath || analyticsPath || downloadContentPath || programPath || religiousPath || sportPath || homePath;
     let patched = await response.text();
-    /* The AdSense publisher snippet is added further down, once the ad loader
-       is settled: a page that builds no ad box does not pay for the ad code,
-       and the Quran and religious pages never get it. */
-    /* The shared scripts were referenced with no version, so a browser could
-       keep an old copy after a change. They are pinned to the current version
-       here, before any early return, so every HTML page gets them. */
-    patched = patched.replace(/(["'])((?:[^"']*\/)?assets\/common\.js)(["'])/g, function (m, q1, src, q2) {
-      return q1 + src + "?v=2" + q2;
-    });
-    patched = patched.replace(/(["'])((?:[^"']*\/)?assets\/pdf-compress\.js)(["'])/g, function (m, q1, src, q2) {
-      return q1 + src + "?v=3" + q2;
-    });
-    /* The oldest static pages still carry a beacon for a retired analytics
-       token next to the live one Cloudflare injects itself, so those pages
-       were counted twice. The stale copy is removed here and each page keeps
-       exactly one beacon. */
-    if (patched.indexOf("b7903adb534d43debfe998e05844c17d") !== -1) {
-      patched = patched.replace(/<script\b[^>]*beacon\.min\.js[^>]*b7903adb534d43debfe998e05844c17d[^>]*>\s*<\/script>\s*/g, "");
-    }
     /* Mondiad site-ownership check. One meta tag in the head of every page:
        no script, no network call, nothing else. Deleting these lines removes it. */
     if (patched.indexOf('name="mnd-ver"') === -1) {
       patched = patched.replace(/<\/head>/i, '<meta name="mnd-ver" content="nllsvyfdjfdk8lfm1mgla">\n</head>');
-    }
-    /* Microsoft Clarity: free session recordings and heatmaps. One script in the
-       head of every HTML page; input and sensitive text are masked by default.
-       Project id 101p5xrn9kk. Deleting this block removes Clarity completely. */
-    const noClarityPath = /^\/(islamic|islamic-books|quran|prayer-times|adhkar)(\/|$)/.test(path);
-    /* Every "alternatives" page states the same true thing about this site's own
-       tools, once, right above the first section: free, no account, nothing
-       renews, and the file is handled on the visitor's device. */
-    if (/^\/alternatives\//.test(path) && patched.indexOf('id="tl-free-line"') === -1) {
-      const freeLine = '<p id="tl-free-line" style="margin:20px 0;padding:12px 14px;border-left:3px solid #0f5132;background:#f3f8f4;border-radius:0 8px 8px 0;font-size:15.5px;line-height:1.85">Every tool on this site is free and runs in your browser: no account, no subscription, nothing renews automatically, and your file is processed on your own device, not on a server.</p>';
-      patched = patched.replace(/<h2/i, freeLine + '<h2');
-    }
-    if (!noClarityPath && patched.indexOf("clarity.ms/tag") === -1) {
-      patched = patched.replace(/<\/head>/i,
-        '<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","101p5xrn9kk");</script>\n</head>');
-    }
-    /* Some page generators rewrite the header and drop the nav stylesheet, so
-       the bar renders unstyled. Put the one line back: only where a sitenav
-       exists, only when the page does not already ask for nav.css, and never
-       twice. */
-    if (patched.indexOf('class="sitenav"') !== -1 && patched.indexOf('nav.css') === -1) {
-      patched = patched.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/nav.css?v=1">\n</head>');
-    }
-    /* One way home and one way to share on every content page. The Quran reader
-       carries its own controls in its top bar, so it is left alone. */
-    if (!/^\/s\//.test(path)) patched = injectSearchForm(patched);
-    if (!/^\/s\//.test(path) && !/^\/quran(\/|$)/.test(path) && patched.indexOf('id="tl-ns"') === -1) {
-      patched = injectNavShare(patched);
-    }
-    /* The bar is fixed at the bottom of the screen, so the last line of the
-       page must not slide under it. Pages that already carry their own copy
-       of the bar get the same room as the injected one. */
-    if (patched.indexOf('id="tl-ns"') !== -1 && patched.indexOf("padding-bottom:80px") === -1) {
-      patched = patched.replace("</body>", "<style>body{padding-bottom:80px}</style>\n</body>");
-    }
-    /* The footer line, on every HTML page, whatever its section. */
-    if (!/^\/s\//.test(path) && patched.indexOf('id="tl-foot"') === -1 && !/href="[^"]*privacy/i.test(patched)) {
-      patched = injectFooter(patched);
     }
     if (!relevantPath) {
       const plainHeaders = new Headers(response.headers);
@@ -1365,31 +1135,11 @@ export async function onRequest(context) {
       const canonical = "https://" + SELF_HOST + (path.endsWith("/") ? path : path + "/");
       patched = patched.replace("</head>", '<link rel="canonical" href="' + canonical + '">\n</head>');
     }
-    /* The ad script version is the page's own: an older ?v= is bumped to the
-       current one, and a page that already asks for this version or a newer
-       one keeps exactly what it asked for. */
-    if (religiousPath) {
-      /* Religious pages carry no ad at all. The loader is taken out of the
-         page rather than hidden with CSS, and it is never added to them. */
-      patched = patched.replace(/<script[^>]*\/assets\/adslot\.js[^>]*>\s*<\/script>\s*/g, "");
-    } else {
-      patched = patched.replace(/\/assets\/adslot\.js\?v=(\d+)/g, function (m, n) {
-        return parseInt(n, 10) < 33 ? "/assets/adslot.js?v=33" : m;
-      });
-      if ((staticContentPath || sportPath || routerPath || giftGuidePath) && patched.indexOf("/assets/adslot.js") === -1) {
-        patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=33"></script>\n</body>');
-      }
+    patched = patched.replace(/\/assets\/adslot\.js\?v=\d+/g, "/assets/adslot.js?v=25");
+    if ((staticContentPath || religiousPath || sportPath) && patched.indexOf("/assets/adslot.js?v=25") === -1) {
+      patched = patched.replace("</body>", '<script src="/assets/adslot.js?v=25"></script>\n</body>');
     }
-    /* AdSense publisher snippet: only on a page that actually loads the ad
-       loader, and never on the Quran or the other religious pages. Ad units
-       still come from the AdSense account and from AD_ENABLED in adslot.js. */
-    if (!religiousPath && patched.indexOf("/assets/adslot.js") !== -1 &&
-        patched.indexOf("pagead2.googlesyndication.com") === -1 && patched.indexOf("</head>") !== -1) {
-      patched = patched.replace("</head>", '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4106676698992986" crossorigin="anonymous"></script>\n</head>');
-    }
-    /* Cloudflare Pages injects the Web Analytics beacon on static pages, so the
-       middleware only adds it to the pages this function renders itself. */
-    if (path.indexOf("/shortener") === 0) patched = addAnalyticsBeacon(patched);
+    if (analyticsPath) patched = addAnalyticsBeacon(patched);
     const headers = new Headers(response.headers);
     headers.delete("content-length");
     return new Response(patched, { status: response.status, headers });
