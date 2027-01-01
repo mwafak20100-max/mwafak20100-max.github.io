@@ -382,7 +382,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/base64/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -520,7 +520,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/compress-pdf/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/compress-pdf/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/compress-pdf/"/>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -544,7 +544,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/compress-pdf/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/compress-pdf/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/compress-pdf/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -553,7 +553,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/compress/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/compress/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/compress/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
@@ -561,7 +561,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/compress/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/compress/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/compress/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -789,7 +789,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/heic-to-jpg/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/heic-to-jpg/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/heic-to-jpg/"/>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
@@ -797,7 +797,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/heic-to-jpg/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/heic-to-jpg/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/heic-to-jpg/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -823,18 +823,18 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/image-convert/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/image-crop/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/image-crop/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -861,7 +861,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/images-to-pdf/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/images-to-pdf/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/images-to-pdf/"/>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1218,7 +1218,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/merge-pdf/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/merge-pdf/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/merge-pdf/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1227,7 +1227,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/merge-pdf/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/merge-pdf/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/merge-pdf/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1259,24 +1259,24 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-number/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-number/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-pages/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-pages/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -1287,7 +1287,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-sign/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -1298,18 +1298,18 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-text/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-to-images/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-to-images/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -1320,7 +1320,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/pdf-to-word/ar</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -1585,17 +1585,17 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/redact-pdf/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/remove-background/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://tools-library.pages.dev/remove-background/ar</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -2161,7 +2161,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/split-pdf/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/split-pdf/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/split-pdf/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2170,7 +2170,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/split-pdf/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/split-pdf/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/split-pdf/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2275,7 +2275,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/webp/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/webp/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/webp/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
 <url>
@@ -2283,7 +2283,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools-library.pages.dev/webp/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://tools-library.pages.dev/webp/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools-library.pages.dev/webp/"/>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 <url>
@@ -2304,13 +2304,7 @@
   </url>
 <url>
     <loc>https://tools-library.pages.dev/word-to-pdf/ar</loc>
-    <lastmod>2026-12-27</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/today/</loc>
     <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
 </urlset>
