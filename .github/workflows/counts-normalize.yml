@@ -1,0 +1,78 @@
+name: counts normalize
+# The owner's rule: no "how many items" numbers in the public copy (books, codes,
+# games, tools). Specs stay: 604 pages of the mushaf, 42 hadith, 30 reciters,
+# file sizes, USSD codes like *110# — those are not item counts.
+# This pass only touches a number that sits directly in front of an item noun,
+# and it refuses numbers of three digits or more so a USSD code is never eaten.
+on:
+  push:
+    paths:
+      - '.github/workflows/counts-normalize.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: counts-normalize
+  cancel-in-progress: true
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strip item counts from the copy
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+
+          NOUNS = "أكواد|مواضيع|أدوات|ألعاب|برامج|أقسام|مقالات|كتب|كتاب|أداة|لعبة|برنامج|قسم|مقال|موضوع"
+          # one or two digits (Arabic-Indic or Latin), a space, then the noun
+          pat = re.compile(r'(?<![\*#\d٠-٩])([٠-٩0-9]{1,2})\s+(' + NOUNS + r')\b')
+
+          skip_dirs = ('.git', '.github', 'functions', 'node_modules', 'assets')
+          changed = 0
+          edits = 0
+          for root, dirs, files in os.walk('.'):
+              if any(s in root.split(os.sep) for s in skip_dirs):
+                  continue
+              for f in files:
+                  if not f.endswith('.html'):
+                      continue
+                  p = Path(root) / f
+                  try:
+                      raw = p.read_text(encoding='utf-8')
+                  except Exception:
+                      continue
+                  # only inside visible text: never inside a tag
+                  def fix_text(t):
+                      global edits
+                      def sub(m):
+                          global edits
+                          edits += 1
+                          return m.group(2)
+                      return pat.sub(sub, t)
+                  parts = re.split(r'(<[^>]+>)', raw)
+                  out = []
+                  for i, seg in enumerate(parts):
+                      out.append(fix_text(seg) if i % 2 == 0 else seg)
+                  new = ''.join(out)
+                  if new != raw:
+                      p.write_text(new, encoding='utf-8')
+                      changed += 1
+          print('files changed', changed, 'counts removed', edits)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to change"
+            exit 0
+          fi
+          git commit -q -m "copy: remove item counts (books, codes, games, tools); specs and USSD codes stay"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            git push && break
+            sleep 5
+          done
