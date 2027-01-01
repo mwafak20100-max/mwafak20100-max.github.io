@@ -114,6 +114,11 @@ jobs:
                   m = re.search(r'<link[^>]+rel="canonical"[^>]+href="([^"]+)"', s)
                   if m and m.group(1).startswith(BASE):
                       u = m.group(1).replace(BASE, "") or "/"
+                      # A directory page must be advertised with its trailing slash:
+                      # on Cloudflare Pages the slash-less form answers 308, and a
+                      # sitemap entry that redirects is a sitemap error.
+                      if p.endswith("/index.html") and not u.endswith("/"):
+                          u += "/"
                   elif p == "index.html":
                       u = "/"
                   elif p.endswith("/index.html"):
