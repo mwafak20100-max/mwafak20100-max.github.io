@@ -16,7 +16,11 @@ on:
     paths:
       - '**.html'
   schedule:
-    - cron: '41 2 * * 1'
+    # two runs a week, Sunday and Wednesday; each takes every other page, so
+    # together they cover the whole site without one run hammering the free
+    # daily allowance
+    - cron: '41 2 * * 0'
+    - cron: '41 2 * * 3'
   workflow_dispatch:
     inputs:
       pages:
@@ -49,5 +53,6 @@ jobs:
             # falls back to the files in the last commit
             python3 scripts/page-review.py --changed "${{ github.event.before }}" --max-pages 60 --jobs 2
           else
-            python3 scripts/page-review.py --all --jobs 2 --budget-chars 1500000 --strict
+            if [ "${{ github.event.schedule }}" = "41 2 * * 3" ]; then PART=2; else PART=1; fi
+            python3 scripts/page-review.py --all --parts 2 --part $PART --jobs 2 --budget-chars 900000 --strict
           fi

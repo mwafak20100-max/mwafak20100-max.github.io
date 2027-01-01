@@ -451,6 +451,8 @@ def main():
     ap.add_argument("--changed", metavar="BASE", help="review the pages changed since BASE (a push)")
     ap.add_argument("--max-pages", type=int, default=0, help="hard cap on pages in this run")
     ap.add_argument("--rotate", action="store_true", help="with --all, take this week's slice of the site")
+    ap.add_argument("--part", type=int, default=0, help="with --parts, which slice of the site this run takes (1-based)")
+    ap.add_argument("--parts", type=int, default=0, help="split the site into this many runs that together cover it")
     ap.add_argument("--budget-chars", type=int, default=600000, help="hard cap on characters sent to the model")
     ap.add_argument("--summary", metavar="PATH", help="write the markdown report here")
     ap.add_argument("--json-out", metavar="PATH", help="write the findings as JSON here")
@@ -474,6 +476,10 @@ def main():
             continue
         records.append(rec)
 
+    if args.parts and args.part:
+        # Two runs a week, each taking every other page, cover the whole site
+        # without either run pushing the free allowance too hard at once.
+        records = records[args.part - 1::args.parts]
     if args.rotate and args.max_pages and len(records) > args.max_pages:
         week = datetime.date.today().isocalendar()[1]
         start = (week * args.max_pages) % len(records)
