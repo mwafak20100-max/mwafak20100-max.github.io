@@ -84,3 +84,13 @@ body.reading .bka,body.reading .bkm{font-size:14px}
 /* Arabic one-line summary box is an AR-page element: keep it out of the
    English pages, where the page already has its own English lead. */
 .artop{display:none}
+
+/* Phones: the section bar becomes one row that scrolls sideways, so the
+   headline and the tools start on the first screen instead of under five
+   rows of links. Desktop keeps the wrapped rows (2027-01-01). */
+@media(max-width:640px){
+ .sitebar{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .sitebar::-webkit-scrollbar{display:none}
+ .sitenav{flex-wrap:nowrap;gap:6px;padding-bottom:1px}
+ .sitenav a{flex:0 0 auto;background:#fff;border-color:#e5e7eb;padding:7px 12px}
+}
