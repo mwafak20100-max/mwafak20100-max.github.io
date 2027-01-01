@@ -8,8 +8,8 @@ name: ai page review
 # notes and never fail. Cloudflare Pages publishes on its own, so this gate
 # reports on the commit; it does not hold the deploy.
 #
-# The weekly run walks the whole site in slices, so no page goes unreviewed
-# and one run cannot spend the whole Workers AI daily allowance.
+# The weekly run covers the whole site; the character budget is the stop that keeps
+# a runaway from spending the Workers AI daily allowance.
 on:
   push:
     branches: [main]
@@ -49,5 +49,5 @@ jobs:
             # falls back to the files in the last commit
             python3 scripts/page-review.py --changed "${{ github.event.before }}" --max-pages 60 --jobs 3
           else
-            python3 scripts/page-review.py --all --max-pages 300 --rotate --budget-chars 250000 --jobs 3 --strict
+            python3 scripts/page-review.py --all --jobs 3 --budget-chars 900000 --strict
           fi
