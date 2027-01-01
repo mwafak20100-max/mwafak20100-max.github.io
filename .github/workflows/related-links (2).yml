@@ -1,0 +1,30 @@
+name: related links
+# One-off (Jan 2027): add contextual internal links from the tool pages Google
+# already indexes to the newer sections. The workflow file itself is removed by
+# hand afterwards; the bot token cannot touch workflow files.
+on:
+  push:
+    paths:
+      - 'scripts/add-related-links.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the edits
+        run: python3 scripts/add-related-links.py
+      - name: Commit
+        run: |
+          git config user.name "tools-library-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "seo: contextual links from indexed tool pages to the new sections" || echo "nothing to commit"
+          git push
+      - name: Rebuild the sitemaps
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run sitemap.yml --repo "${{ github.repository }}" || true
