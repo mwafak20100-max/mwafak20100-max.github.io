@@ -178,4 +178,4 @@ body.reading .bka,body.reading .bkm{font-size:14px}
 /* A page that already shows the live upload widget does not need the product
    screenshot of that same widget right above it: on a wide screen it read as
    two stacked upload boxes. (2027-01-01) */
-main:has(input[type="file"]) img.shot{display:none}
+body:has(input[type="file"]) img.shot{display:none}
