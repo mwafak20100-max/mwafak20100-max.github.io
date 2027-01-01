@@ -3,8 +3,6 @@ name: site audit
 # كل رابط في الـsitemap، اللينكات الداخلية، ملفات التحميل (الحجم والبصمة)، الصور،
 # ونضافة الريبو. الفشل بيوقف الـrun، والتحذيرات بتتطبع من غير ما تفشّل.
 on:
-  push:
-    branches: [main]
   schedule:
     - cron: '23 4 * * *'
   workflow_dispatch:
