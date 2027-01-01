@@ -54,6 +54,14 @@ html[dir="rtl"] .artop{display:none}
 .tlcard:hover{border-color:#c7d2fe;background:#f8faff}
 .tlcard b{display:block;font-size:15.5px;line-height:1.45;color:#1d4ed8;font-weight:700}
 .tlcard span{display:block;font-size:13.8px;color:#4b5563;margin-top:3px;line-height:1.6}
+.tlutil{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;font-size:14.5px;font-weight:600}
+.tlutil a{color:#1d4ed8;text-decoration:none;border-bottom:1px solid #c7d2fe;padding-bottom:1px}
+.tlutil a:hover{color:#1e40af}
+.tlgo{display:inline-flex;align-items:center;margin-top:10px;background:#2563eb;color:#fff;font-weight:700;
+ font-size:13.5px;line-height:1;padding:9px 15px;border-radius:10px;font-style:normal}
+.tlcard:hover .tlgo{background:#1d4ed8}
+.tlquick{margin-top:22px}
+.tlquick>h2{font-size:19px}
 .tlmore{display:inline-block;margin:12px 0 0;font-size:14px;font-weight:700}
 </style>
 </head>
@@ -62,7 +70,12 @@ html[dir="rtl"] .artop{display:none}
   <header>
     <div class="brand"><img src="/assets/img/icon-64-v2.png" alt="Tools Library">Tools Library</div>
     <a class="langbtn" href="/" hreflang="ar" lang="ar">العربية</a>
-  </header>
+  <form class="tl-sf" action="/search/" method="get" role="search"><input type="search" name="q" aria-label="Search the site" placeholder="Search the site" autocomplete="off"><button type="submit" aria-label="Search the site">⌕</button></form><style>header{flex-wrap:wrap}.tl-sf{flex:1 1 100%;order:9;display:flex;gap:8px;margin:8px 0 0}.tl-sf input{flex:1 1 auto;min-width:0;height:40px;border:1px solid #d7dbe3;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#1f2328}.tl-sf button{height:40px;width:44px;border:1px solid #d7dbe3;border-radius:10px;background:#f6f7fb;color:#1f2328;font-size:17px;cursor:pointer}</style></header>
+  <nav class="tlutil" aria-label="Site information">
+    <a href="/about/en/">About</a>
+    <a href="/contact/en/">Contact</a>
+    <a href="/privacy">Privacy</a>
+  </nav>
 <div class="sitebar"><nav class="sitenav" aria-label="Site sections">
 <a href="/en/services/">Services</a>
 <a href="/books/">Books</a>
@@ -93,22 +106,50 @@ html[dir="rtl"] .artop{display:none}
     </nav>
 
     <span id="tools"></span>
+    <section class="tlgrp tlquick" id="popular">
+      <h2>Most used</h2>
+      <p class="tlsub">The tools people open most. All of them run in the browser, and the file never leaves your device.</p>
+      <div class="tlgrid">
+        <a class="tlcard" href="/compress-pdf/"><b>Compress a PDF</b><span>Make it smaller, see the size before and after, then download.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/merge-pdf/"><b>Merge PDF files</b><span>Add several PDFs, put them in the order you want, download one file.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/heic-to-jpg/"><b>HEIC to JPG</b><span>iPhone photos turned into JPG that opens anywhere, Windows included.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/compress/"><b>Compress an image</b><span>Type the size you need, see the real before and after, download.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/remove-background/"><b>Remove the background</b><span>A transparent PNG, free for five pictures a day, nothing uploaded.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/qr-code-generator/"><b>QR code generator</b><span>A code for a link, text, Wi-Fi or email, downloaded as PNG.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/word-counter/"><b>Word counter</b><span>Words, characters, sentences and reading time as you type.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/invoice/"><b>Invoice generator</b><span>Line items, tax, a logo and a print-ready A4 PDF.</span><i class="tlgo">Try now</i></a>
+      </div>
+    </section>
+
+    <section class="tlgrp tlquick" id="new">
+      <h2>New tools</h2>
+      <p class="tlsub">Added to the site recently.</p>
+      <div class="tlgrid">
+        <a class="tlcard" href="/passportsnap/"><b>PassportSnap — passport and visa photos</b><span>Official document sizes and a 4x6 print sheet, as a Windows program that runs offline.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/id-photo/"><b>480x640 ID photo</b><span>A photo for documents and applications, made in the browser.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/redact-pdf/"><b>Redact a PDF</b><span>Black out anything; the text is removed, not just covered.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/pdf-to-word/"><b>PDF to Word</b><span>An editable .docx with paragraphs, headings and tables kept.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/screenlingo/"><b>ScreenLingo — translate your screen</b><span>Translates any text on an Android screen, offline.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/voice-recorder/"><b>Voice recorder</b><span>Records sound and saves it as a file on your device.</span><i class="tlgo">Try now</i></a>
+      </div>
+    </section>
+
 
     <section class="tlgrp" id="pdf">
       <h2>PDF tools</h2>
       <p class="tlsub">Merge, split, compress and convert — in the browser, and the file is never uploaded to a server.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/merge-pdf/"><b>Merge PDF files</b><span>Add several PDFs, put them in the order you want, download one file.</span></a>
-        <a class="tlcard" href="/split-pdf/"><b>Split a PDF</b><span>Every N pages or your own ranges, each part as its own file.</span></a>
-        <a class="tlcard" href="/compress-pdf/"><b>Compress a PDF</b><span>Make it smaller, see the size before and after, then download.</span></a>
-        <a class="tlcard" href="/images-to-pdf/"><b>Pictures into one PDF</b><span>JPG, PNG, WebP and BMP into one PDF at the page size you choose.</span></a>
-        <a class="tlcard" href="/pdf-to-word/"><b>PDF to Word</b><span>An editable .docx with paragraphs, headings and tables kept.</span></a>
-        <a class="tlcard" href="/word-to-pdf/"><b>Word to PDF</b><span>A .docx turned into a PDF without opening Office.</span></a>
-        <a class="tlcard" href="/pdf-text/"><b>Extract text from a PDF</b><span>Read the text out of the file and save it as plain text.</span></a>
-        <a class="tlcard" href="/pdf-to-images/"><b>PDF to images</b><span>Every page as its own PNG or JPG, with its own download.</span></a>
-        <a class="tlcard" href="/pdf-pages/"><b>Rotate, reorder and delete pages</b><span>Turn a page, change the order, drop what you do not want.</span></a>
-        <a class="tlcard" href="/pdf-number/"><b>Page numbers and watermark</b><span>Numbers and a text watermark, with the corner and start number you pick.</span></a>
-        <a class="tlcard" href="/pdf-sign/"><b>Sign a PDF</b><span>Draw your signature or load a picture of it, and place it.</span></a>
+        <a class="tlcard" href="/merge-pdf/"><b>Merge PDF files</b><span>Add several PDFs, put them in the order you want, download one file.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/split-pdf/"><b>Split a PDF</b><span>Every N pages or your own ranges, each part as its own file.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/compress-pdf/"><b>Compress a PDF</b><span>Make it smaller, see the size before and after, then download.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/images-to-pdf/"><b>Pictures into one PDF</b><span>JPG, PNG, WebP and BMP into one PDF at the page size you choose.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/pdf-to-word/"><b>PDF to Word</b><span>An editable .docx with paragraphs, headings and tables kept.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/word-to-pdf/"><b>Word to PDF</b><span>A .docx turned into a PDF without opening Office.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/pdf-text/"><b>Extract text from a PDF</b><span>Read the text out of the file and save it as plain text.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/pdf-to-images/"><b>PDF to images</b><span>Every page as its own PNG or JPG, with its own download.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/pdf-pages/"><b>Rotate, reorder and delete pages</b><span>Turn a page, change the order, drop what you do not want.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/pdf-number/"><b>Page numbers and watermark</b><span>Numbers and a text watermark, with the corner and start number you pick.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/pdf-sign/"><b>Sign a PDF</b><span>Draw your signature or load a picture of it, and place it.</span><i class="tlgo">Try now</i></a>
       </div>
     </section>
 
@@ -116,12 +157,12 @@ html[dir="rtl"] .artop{display:none}
       <h2>Image tools</h2>
       <p class="tlsub">Convert, compress, crop and remove a background — the photo is handled on your device.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/compress/"><b>Compress an image</b><span>Type the size you need, see the real before and after, download.</span></a>
-        <a class="tlcard" href="/heic-to-jpg/"><b>HEIC to JPG</b><span>iPhone photos turned into JPG that opens anywhere, Windows included.</span></a>
-        <a class="tlcard" href="/webp/"><b>Convert to WebP</b><span>JPG, PNG and WebP in; WebP, JPG or PNG out.</span></a>
-        <a class="tlcard" href="/image-convert/"><b>Convert image format</b><span>JPG, PNG, WebP and BMP, any of the four out, a whole batch at once.</span></a>
-        <a class="tlcard" href="/image-crop/"><b>Crop and rotate</b><span>Drag the box over the part you want and download at its own resolution.</span></a>
-        <a class="tlcard" href="/remove-background/"><b>Remove the background</b><span>A transparent PNG, free for five pictures a day, nothing uploaded.</span></a>
+        <a class="tlcard" href="/compress/"><b>Compress an image</b><span>Type the size you need, see the real before and after, download.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/heic-to-jpg/"><b>HEIC to JPG</b><span>iPhone photos turned into JPG that opens anywhere, Windows included.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/webp/"><b>Convert to WebP</b><span>JPG, PNG and WebP in; WebP, JPG or PNG out.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/image-convert/"><b>Convert image format</b><span>JPG, PNG, WebP and BMP, any of the four out, a whole batch at once.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/image-crop/"><b>Crop and rotate</b><span>Drag the box over the part you want and download at its own resolution.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/remove-background/"><b>Remove the background</b><span>A transparent PNG, free for five pictures a day, nothing uploaded.</span><i class="tlgo">Try now</i></a>
       </div>
     </section>
 
@@ -129,8 +170,8 @@ html[dir="rtl"] .artop{display:none}
       <h2>AI tools</h2>
       <p class="tlsub">Summarise and translate between Arabic and English — no account, and the text is not stored.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/ai/summarize/en/"><b>Summarise a long text</b><span>Paste up to 4,000 characters and get a short summary in the same language.</span></a>
-        <a class="tlcard" href="/ai/translate/en/"><b>Translate between Arabic and English</b><span>A paragraph translated for meaning, not word by word.</span></a>
+        <a class="tlcard" href="/ai/summarize/en/"><b>Summarise a long text</b><span>Paste up to 4,000 characters and get a short summary in the same language.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/ai/translate/en/"><b>Translate between Arabic and English</b><span>A paragraph translated for meaning, not word by word.</span><i class="tlgo">Try now</i></a>
       </div>
     </section>
 
@@ -138,17 +179,17 @@ html[dir="rtl"] .artop{display:none}
       <h2>Text and files</h2>
       <p class="tlsub">The small jobs that take a minute: counting, formatting, codes and an invoice.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/json-formatter/"><b>JSON formatter</b><span>Format or minify, and get the exact line and column of an error.</span></a>
-        <a class="tlcard" href="/qr-code-generator/"><b>QR code generator</b><span>A code for a link, text, Wi-Fi or email, downloaded as PNG.</span></a>
-        <a class="tlcard" href="/barcode-generator/"><b>Barcode generator</b><span>CODE128, EAN-13, CODE39 and ITF-14 as SVG or PNG.</span></a>
-        <a class="tlcard" href="/word-counter/"><b>Word counter</b><span>Words, characters, sentences and reading time as you type.</span></a>
-        <a class="tlcard" href="/case-converter/"><b>Case converter</b><span>UPPER, lower, Title, camelCase, snake_case and kebab-case.</span></a>
-        <a class="tlcard" href="/base64/"><b>Base64 encoder and decoder</b><span>Text to Base64 and back, with a URL-safe option.</span></a>
-        <a class="tlcard" href="/password-generator/"><b>Password generator</b><span>A strong random password with the length and characters you choose.</span></a>
-        <a class="tlcard" href="/unit-converter/"><b>Unit converter</b><span>Length, weight, temperature, area, volume, speed, time and data.</span></a>
-        <a class="tlcard" href="/invoice/"><b>Invoice generator</b><span>Line items, tax, a logo and a print-ready A4 PDF.</span></a>
-        <a class="tlcard" href="/spin/"><b>Spin the wheel</b><span>Eight options, one fair spin using the browser's secure random numbers.</span></a>
-        <a class="tlcard" href="/shortener" id="shortlinks"><b>Link shortener</b><span>A short link on this domain, with one page that says where it goes.</span></a>
+        <a class="tlcard" href="/json-formatter/"><b>JSON formatter</b><span>Format or minify, and get the exact line and column of an error.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/qr-code-generator/"><b>QR code generator</b><span>A code for a link, text, Wi-Fi or email, downloaded as PNG.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/barcode-generator/"><b>Barcode generator</b><span>CODE128, EAN-13, CODE39 and ITF-14 as SVG or PNG.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/word-counter/"><b>Word counter</b><span>Words, characters, sentences and reading time as you type.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/case-converter/"><b>Case converter</b><span>UPPER, lower, Title, camelCase, snake_case and kebab-case.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/base64/"><b>Base64 encoder and decoder</b><span>Text to Base64 and back, with a URL-safe option.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/password-generator/"><b>Password generator</b><span>A strong random password with the length and characters you choose.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/unit-converter/"><b>Unit converter</b><span>Length, weight, temperature, area, volume, speed, time and data.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/invoice/"><b>Invoice generator</b><span>Line items, tax, a logo and a print-ready A4 PDF.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/spin/"><b>Spin the wheel</b><span>Eight options, one fair spin using the browser's secure random numbers.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/shortener" id="shortlinks"><b>Link shortener</b><span>A short link on this domain, with one page that says where it goes.</span><i class="tlgo">Try now</i></a>
       </div>
     </section>
 
@@ -156,29 +197,29 @@ html[dir="rtl"] .artop{display:none}
       <h2>Windows programs</h2>
       <p class="tlsub">One file per program, runs offline, no install and no tracking.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/clickmate/"><b>ClickMate — auto clicker</b><span>Automatic clicks at an interval you set, Arabic and English interface.</span></a>
-        <a class="tlcard" href="/dupfinder/"><b>DupFinder — duplicate files</b><span>Finds files that are really the same, by size then SHA-256.</span></a>
-        <a class="tlcard" href="/jpg2pdf/"><b>JPG2PDF — pictures to PDF</b><span>Order the pictures, choose the page size, save one PDF.</span></a>
-        <a class="tlcard" href="/audiomate/"><b>AudioMate — sound from video</b><span>Takes the audio out of MP4, MKV, MOV and saves it as MP3.</span></a>
-        <a class="tlcard" href="/videogif/"><b>VideoGif — video to GIF</b><span>Pick the start and end, the width and frame rate.</span></a>
-        <a class="tlcard" href="/videosqueeze/"><b>VideoSqueeze — compress video</b><span>A smaller video file at a size you choose, with the result shown first.</span></a>
-        <a class="tlcard" href="/videotrim/"><b>VideoTrim — cut video</b><span>Cut the part you want without re-encoding the whole file.</span></a>
-        <a class="tlcard" href="/audioshift/"><b>AudioShift — audio to MP3 or WAV</b><span>Converts audio formats to MP3 or WAV at the quality you pick.</span></a>
-        <a class="tlcard" href="/toneclip/"><b>ToneClip — cut MP3</b><span>Trim a ringtone or an audio file by start and end.</span></a>
-        <a class="tlcard" href="/cueshift/"><b>CueShift — shift SRT subtitles</b><span>Moves subtitle timing, all of it or part, by exact seconds.</span></a>
-        <a class="tlcard" href="/nameshift/"><b>NameShift — rename files</b><span>Renames a group of files with one pattern and a running number.</span></a>
-        <a class="tlcard" href="/pdftoimages/"><b>PdfToImages — PDF to images</b><span>Every page as an image, on your machine, nothing uploaded.</span></a>
-        <a class="tlcard" href="/pdftarget/"><b>PdfTarget — PDF at a set size</b><span>Set the size you need in KB and the program gets there.</span></a>
-        <a class="tlcard" href="/pdfmate/"><b>PDFMate — PDF toolbox</b><span>Merge, split, compress and rotate in one program.</span></a>
-        <a class="tlcard" href="/imagemate/"><b>ImageMate — convert a folder</b><span>Converts a whole folder of pictures to the format you pick.</span></a>
-        <a class="tlcard" href="/resizemate/"><b>ResizeMate — resize in bulk</b><span>One size for a batch of photos, aspect ratio kept.</span></a>
-        <a class="tlcard" href="/sizefit/"><b>SizeFit — photo at an exact size</b><span>Gets a picture to the size a form or site demands.</span></a>
-        <a class="tlcard" href="/squeezemate/"><b>SqueezeMate — compress a folder</b><span>Compresses a whole folder of photos and frees space.</span></a>
-        <a class="tlcard" href="/collagekit/"><b>CollageKit — photo collage</b><span>Joins several photos into one collage with a layout you choose.</span></a>
-        <a class="tlcard" href="/gridsplit/"><b>GridSplit — split into a grid</b><span>Splits one photo into grid tiles for a post series.</span></a>
-        <a class="tlcard" href="/shredmate/"><b>ShredMate — delete for good</b><span>Erases a file instead of just removing it, so it cannot come back.</span></a>
-        <a class="tlcard" href="/invoicemate/"><b>InvoiceMate — invoices</b><span>Printable invoices on Windows, with no internet needed.</span></a>
-        <a class="tlcard" href="/screenlingo/"><b>ScreenLingo — translate your screen</b><span>Android app: a floating bubble translates text on screen, offline.</span></a>
+        <a class="tlcard" href="/clickmate/"><b>ClickMate — auto clicker</b><span>Automatic clicks at an interval you set, Arabic and English interface.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/dupfinder/"><b>DupFinder — duplicate files</b><span>Finds files that are really the same, by size then SHA-256.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/jpg2pdf/"><b>JPG2PDF — pictures to PDF</b><span>Order the pictures, choose the page size, save one PDF.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/audiomate/"><b>AudioMate — sound from video</b><span>Takes the audio out of MP4, MKV, MOV and saves it as MP3.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/videogif/"><b>VideoGif — video to GIF</b><span>Pick the start and end, the width and frame rate.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/videosqueeze/"><b>VideoSqueeze — compress video</b><span>A smaller video file at a size you choose, with the result shown first.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/videotrim/"><b>VideoTrim — cut video</b><span>Cut the part you want without re-encoding the whole file.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/audioshift/"><b>AudioShift — audio to MP3 or WAV</b><span>Converts audio formats to MP3 or WAV at the quality you pick.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/toneclip/"><b>ToneClip — cut MP3</b><span>Trim a ringtone or an audio file by start and end.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/cueshift/"><b>CueShift — shift SRT subtitles</b><span>Moves subtitle timing, all of it or part, by exact seconds.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/nameshift/"><b>NameShift — rename files</b><span>Renames a group of files with one pattern and a running number.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/pdftoimages/"><b>PdfToImages — PDF to images</b><span>Every page as an image, on your machine, nothing uploaded.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/pdftarget/"><b>PdfTarget — PDF at a set size</b><span>Set the size you need in KB and the program gets there.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/pdfmate/"><b>PDFMate — PDF toolbox</b><span>Merge, split, compress and rotate in one program.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/imagemate/"><b>ImageMate — convert a folder</b><span>Converts a whole folder of pictures to the format you pick.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/resizemate/"><b>ResizeMate — resize in bulk</b><span>One size for a batch of photos, aspect ratio kept.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/sizefit/"><b>SizeFit — photo at an exact size</b><span>Gets a picture to the size a form or site demands.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/squeezemate/"><b>SqueezeMate — compress a folder</b><span>Compresses a whole folder of photos and frees space.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/collagekit/"><b>CollageKit — photo collage</b><span>Joins several photos into one collage with a layout you choose.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/gridsplit/"><b>GridSplit — split into a grid</b><span>Splits one photo into grid tiles for a post series.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/shredmate/"><b>ShredMate — delete for good</b><span>Erases a file instead of just removing it, so it cannot come back.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/invoicemate/"><b>InvoiceMate — invoices</b><span>Printable invoices on Windows, with no internet needed.</span><i class="tlgo">Try now</i></a>
+        <a class="tlcard" href="/screenlingo/"><b>ScreenLingo — translate your screen</b><span>Android app: a floating bubble translates text on screen, offline.</span><i class="tlgo">Try now</i></a>
       </div>
     </section>
 

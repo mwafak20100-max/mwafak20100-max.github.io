@@ -56,8 +56,28 @@
      phone the dock sat on top of that card's button. -->
 <style>#tl-ns{display:none!important}</style>
 <meta name="mnd-ver" content="nllsvyfdjfdk8lfm1mgla">
-<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","101p5xrn9kk");</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4106676698992986" crossorigin="anonymous"></script>
+<script>
+/* Ads and the session recorder load on the first real interaction, or after 15
+   seconds, instead of during page load. They were the slowest thing on this
+   page: the browser spent over a second on them before anything could be
+   tapped. Nothing above the fold needs either of them. The ad unit is still
+   requested from Google with the same client id, and Clarity still records. */
+(function(){
+  var done=false;
+  function start(){
+    if(done) return; done=true;
+    var a=document.createElement('script');
+    a.async=true; a.crossOrigin='anonymous';
+    a.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4106676698992986';
+    document.head.appendChild(a);
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","101p5xrn9kk");
+  }
+  ['scroll','click','keydown','touchstart','pointerdown'].forEach(function(e){
+    window.addEventListener(e,start,{once:true,passive:true});
+  });
+  setTimeout(start,15000);
+})();
+</script>
 
 <style>
 .tljump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
@@ -73,6 +93,14 @@
 .tlcard b{display:block;font-size:15.5px;line-height:1.45;color:#1d4ed8;font-weight:700}
 .tlcard span{display:block;font-size:13.8px;color:#4b5563;margin-top:3px;line-height:1.6}
 .tlmore{display:inline-block;margin:12px 0 0;font-size:14px;font-weight:700}
+.tlutil{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 0;font-size:14.5px;font-weight:600}
+.tlutil a{color:#1d4ed8;text-decoration:none;border-bottom:1px solid #c7d2fe;padding-bottom:1px}
+.tlutil a:hover{color:#1e40af}
+.tlgo{display:inline-flex;align-items:center;margin-top:10px;background:#2563eb;color:#fff;font-weight:700;
+ font-size:13.5px;line-height:1;padding:9px 15px;border-radius:10px;font-style:normal}
+.tlcard:hover .tlgo{background:#1d4ed8}
+.tlquick{margin-top:22px}
+.tlquick>h2{font-size:19px}
 </style>
 </head>
 <body>
@@ -81,6 +109,11 @@
     <div class="brand"><img src="/assets/img/icon-64-v2.png" alt="مكتبة تولز">مكتبة تولز</div>
     <a class="langbtn" href="/en/" hreflang="en" lang="en">English</a>
   <form class="tl-sf" action="/search/" method="get" role="search"><input type="search" name="q" aria-label="ابحث في الموقع" placeholder="ابحث في الموقع" autocomplete="off"><button type="submit" aria-label="ابحث في الموقع">⌕</button></form><style>header{flex-wrap:wrap}.tl-sf{flex:1 1 100%;order:9;display:flex;gap:8px;margin:8px 0 0}.tl-sf input{flex:1 1 auto;min-width:0;height:40px;border:1px solid #d7dbe3;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#1f2328}.tl-sf button{height:40px;width:44px;border:1px solid #d7dbe3;border-radius:10px;background:#f6f7fb;color:#1f2328;font-size:17px;cursor:pointer}</style></header>
+  <nav class="tlutil" aria-label="معلومات الموقع">
+    <a href="/about/">من نحن</a>
+    <a href="/contact/">تواصل معنا</a>
+    <a href="/privacy-ar">سياسة الخصوصية</a>
+  </nav>
 <div class="sitebar"><nav class="sitenav" aria-label="أقسام الموقع">
 <a href="/services/">الخدمات</a>
 <a href="/books/">الكتب</a>
@@ -117,23 +150,51 @@
     </nav>
 
     <span id="tools"></span>
+    <section class="tlgrp tlquick" id="popular">
+      <h2>الأكثر استخدامًا</h2>
+      <p class="tlsub">الأدوات اللي بتتفتح أكتر من غيرها. كلها في المتصفح، والملف مش بيطلع من جهازك.</p>
+      <div class="tlgrid">
+        <a class="tlcard" href="/compress-pdf/ar"><b>ضغط PDF</b><span>قلّل حجم الملف، وشوف الحجم قبل وبعد، وبعدين نزّل.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/merge-pdf/ar"><b>دمج ملفات PDF</b><span>اجمع كذا ملف في ملف واحد بالترتيب اللي تحبه.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/heic-to-jpg/ar"><b>HEIC إلى JPG</b><span>صور الآيفون تتحول JPG يفتح في أي مكان، حتى على ويندوز.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/compress/ar"><b>ضغط صورة</b><span>اختار الجودة، وشوف الحجم الحقيقي قبل وبعد لكل ملف.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/remove-background/ar"><b>شيل خلفية الصورة</b><span>خلفية شفافة PNG، أو بلون أو صورة تختارها — ٥ صور في اليوم.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/qr-code-generator/"><b>مولّد رموز QR</b><span>رمز للينك أو نص أو واي-فاي، بيتنزّل صورة وثابت مش بينتهي.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/word-counter/ar"><b>عدّاد الكلمات والحروف</b><span>كلمات وحروف وجمل ووقت قراءة، بيتحدّث وانت بتكتب.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/invoice/ar"><b>مولّد فواتير</b><span>فاتورة في دقيقة: بنود وضريبة ولوجو، وتنزيل PDF مقاس A4.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+      </div>
+    </section>
+
+    <section class="tlgrp tlquick" id="new">
+      <h2>أحدث الأدوات</h2>
+      <p class="tlsub">اللي اتضاف على الموقع في الفترة الأخيرة.</p>
+      <div class="tlgrid">
+        <a class="tlcard" href="/passportsnap/"><b>صور جواز السفر</b><span>مقاسات الوثائق الرسمية وطباعة على ورق ٤×٦، برنامج ويندوز بيشتغل أوفلاين.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/id-photo/ar"><b>صورة شخصية للمستندات</b><span>مقاس ٤٨٠×٦٤٠ للتقديمات والوثائق، في المتصفح ومن غير تثبيت.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/redact-pdf/"><b>تظليل نص في PDF</b><span>سوّد على اللي عايز تخفيه — النص بيتشال مش بيتغطى.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/pdf-to-word/"><b>PDF إلى Word</b><span>ملف .docx قابل للتعديل، والفقرات والجداول بتفضل زي ما هي.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/screenlingo/"><b>ScreenLingo — ترجمة الشاشة</b><span>يترجم أي نص على شاشة الأندرويد من غير إنترنت.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/voice-recorder/"><b>مسجل الصوت</b><span>يسجّل الصوت ويحفظه ملف على جهازك.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+      </div>
+    </section>
+
 
     <section class="tlgrp" id="pdf">
       <h2>أدوات PDF</h2>
       <p class="tlsub">دمج، تقسيم، ضغط، وتحويل — كله في المتصفح، والملف مش بيترفع على سيرفر.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/merge-pdf/ar"><b>دمج ملفات PDF</b><span>اجمع كذا ملف في ملف واحد بالترتيب اللي تحبه.</span></a>
-        <a class="tlcard" href="/split-pdf/ar"><b>تقسيم PDF</b><span>ملف لكل صفحة أو أجزاء بمديات تكتبها بنفسك.</span></a>
-        <a class="tlcard" href="/compress-pdf/ar"><b>ضغط PDF</b><span>قلّل حجم الملف، وشوف الحجم قبل وبعد، وبعدين نزّل.</span></a>
-        <a class="tlcard" href="/images-to-pdf/ar"><b>صور إلى PDF</b><span>صور JPG وPNG وWebP في ملف PDF واحد بمقاس تختاره.</span></a>
-        <a class="tlcard" href="/pdf-to-word/"><b>PDF إلى Word</b><span>ملف .docx قابل للتعديل، والفقرات والجداول بتفضل زي ما هي.</span></a>
-        <a class="tlcard" href="/word-to-pdf/"><b>Word إلى PDF</b><span>حوّل ملف .docx لـPDF من غير ما تفتح برنامج.</span></a>
-        <a class="tlcard" href="/pdf-text/"><b>استخراج نص من PDF</b><span>النص اللي جوه الملف يطلعلك على الصفحة وفي ملف نصي.</span></a>
-        <a class="tlcard" href="/pdf-to-images/"><b>PDF إلى صور</b><span>كل صفحة تطلع صورة PNG أو JPG لوحدها.</span></a>
-        <a class="tlcard" href="/pdf-pages/"><b>تعديل صفحات PDF</b><span>لفّ الصفحة، رتّبها، أو احذف اللي مش عايزه.</span></a>
-        <a class="tlcard" href="/pdf-number/"><b>ترقيم صفحات PDF</b><span>أرقام صفحات وعلامة مائية، وتختار المكان ورقم البداية.</span></a>
-        <a class="tlcard" href="/pdf-sign/"><b>توقيع PDF</b><span>ارسم توقيعك أو ارفع صورته وحطه على الصفحة.</span></a>
-        <a class="tlcard" href="/redact-pdf/"><b>تظليل نص في PDF</b><span>سوّد على اللي عايز تخفيه — النص بيتشال مش بيتغطى.</span></a>
+        <a class="tlcard" href="/merge-pdf/ar"><b>دمج ملفات PDF</b><span>اجمع كذا ملف في ملف واحد بالترتيب اللي تحبه.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/split-pdf/ar"><b>تقسيم PDF</b><span>ملف لكل صفحة أو أجزاء بمديات تكتبها بنفسك.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/compress-pdf/ar"><b>ضغط PDF</b><span>قلّل حجم الملف، وشوف الحجم قبل وبعد، وبعدين نزّل.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/images-to-pdf/ar"><b>صور إلى PDF</b><span>صور JPG وPNG وWebP في ملف PDF واحد بمقاس تختاره.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/pdf-to-word/"><b>PDF إلى Word</b><span>ملف .docx قابل للتعديل، والفقرات والجداول بتفضل زي ما هي.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/word-to-pdf/"><b>Word إلى PDF</b><span>حوّل ملف .docx لـPDF من غير ما تفتح برنامج.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/pdf-text/"><b>استخراج نص من PDF</b><span>النص اللي جوه الملف يطلعلك على الصفحة وفي ملف نصي.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/pdf-to-images/"><b>PDF إلى صور</b><span>كل صفحة تطلع صورة PNG أو JPG لوحدها.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/pdf-pages/"><b>تعديل صفحات PDF</b><span>لفّ الصفحة، رتّبها، أو احذف اللي مش عايزه.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/pdf-number/"><b>ترقيم صفحات PDF</b><span>أرقام صفحات وعلامة مائية، وتختار المكان ورقم البداية.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/pdf-sign/"><b>توقيع PDF</b><span>ارسم توقيعك أو ارفع صورته وحطه على الصفحة.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/redact-pdf/"><b>تظليل نص في PDF</b><span>سوّد على اللي عايز تخفيه — النص بيتشال مش بيتغطى.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
       </div>
     </section>
 
@@ -141,12 +202,12 @@
       <h2>أدوات الصور</h2>
       <p class="tlsub">تحويل، ضغط، قص، وشيل خلفية — الصورة بتتعالج على جهازك ومش بتترفع.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/compress/ar"><b>ضغط صورة</b><span>اختار الجودة، وشوف الحجم الحقيقي قبل وبعد لكل ملف.</span></a>
-        <a class="tlcard" href="/heic-to-jpg/ar"><b>HEIC إلى JPG</b><span>صور الآيفون تتحول JPG يفتح في أي مكان، حتى على ويندوز.</span></a>
-        <a class="tlcard" href="/webp/ar"><b>تحويل إلى WebP</b><span>JPG وPNG تدخل، WebP أو JPG أو PNG تخرج، بملفات أصغر.</span></a>
-        <a class="tlcard" href="/image-convert/"><b>تحويل صيغة الصور</b><span>JPG وPNG وWebP وBMP — أي صيغة لأي صيغة، ودُفعة واحدة.</span></a>
-        <a class="tlcard" href="/image-crop/"><b>قص الصور</b><span>اقصص الجزء اللي عايزه ولفّ الصورة، وبمقاسها الأصلي.</span></a>
-        <a class="tlcard" href="/remove-background/ar"><b>شيل خلفية الصورة</b><span>خلفية شفافة PNG، أو بلون أو صورة تختارها — ٥ صور في اليوم.</span></a>
+        <a class="tlcard" href="/compress/ar"><b>ضغط صورة</b><span>اختار الجودة، وشوف الحجم الحقيقي قبل وبعد لكل ملف.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/heic-to-jpg/ar"><b>HEIC إلى JPG</b><span>صور الآيفون تتحول JPG يفتح في أي مكان، حتى على ويندوز.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/webp/ar"><b>تحويل إلى WebP</b><span>JPG وPNG تدخل، WebP أو JPG أو PNG تخرج، بملفات أصغر.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/image-convert/"><b>تحويل صيغة الصور</b><span>JPG وPNG وWebP وBMP — أي صيغة لأي صيغة، ودُفعة واحدة.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/image-crop/"><b>قص الصور</b><span>اقصص الجزء اللي عايزه ولفّ الصورة، وبمقاسها الأصلي.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/remove-background/ar"><b>شيل خلفية الصورة</b><span>خلفية شفافة PNG، أو بلون أو صورة تختارها — ٥ صور في اليوم.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
       </div>
     </section>
 
@@ -154,8 +215,8 @@
       <h2>أدوات الذكاء الاصطناعي</h2>
       <p class="tlsub">تلخيص وترجمة بالعربي والإنجليزي، من غير حساب، والنص مش بيتخزن.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/ai/summarize/"><b>لخّص نص طويل</b><span>الصق لحد ٤٠٠٠ حرف واطلع بملخص قصير بنفس لغة النص.</span></a>
-        <a class="tlcard" href="/ai/translate/"><b>ترجم بين العربي والإنجليزي</b><span>ترجمة فقرة بنفس المعنى، مش كلمة بكلمة.</span></a>
+        <a class="tlcard" href="/ai/summarize/"><b>لخّص نص طويل</b><span>الصق لحد ٤٠٠٠ حرف واطلع بملخص قصير بنفس لغة النص.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/ai/translate/"><b>ترجم بين العربي والإنجليزي</b><span>ترجمة فقرة بنفس المعنى، مش كلمة بكلمة.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
       </div>
     </section>
 
@@ -163,13 +224,13 @@
       <h2>الحاسبات</h2>
       <p class="tlsub">حاسبات بسيطة بتديك النتيجة والشرح، والحساب على جهازك.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/bmi-calculator/"><b>حاسبة كتلة الجسم BMI</b><span>وزنك وطولك، والمؤشر وتصنيفه والوزن الصحي لطولك.</span></a>
-        <a class="tlcard" href="/age-calculator/"><b>حاسبة العمر</b><span>عمرك بالسنين والشهور والأيام، وكم يوم باقي لعيد ميلادك.</span></a>
-        <a class="tlcard" href="/percentage-calculator/"><b>حاسبة النسبة المئوية</b><span>نسبة من رقم، ونسبة الزيادة أو النقصان بين رقمين.</span></a>
-        <a class="tlcard" href="/gpa-calculator/"><b>حاسبة المعدل التراكمي GPA</b><span>درجاتك وساعات كل مادة، ومعدل الفصل والتراكمي على ٤.٠٠.</span></a>
-        <a class="tlcard" href="/vat-calculator/"><b>حاسبة ضريبة القيمة المضافة</b><span>أضف الضريبة على مبلغ أو استخرجها من مبلغ شامل.</span></a>
-        <a class="tlcard" href="/calorie-calculator/"><b>حاسبة السعرات الحرارية</b><span>احتياجك اليومي، وسعرات الإنقاص والزيادة حسب نشاطك.</span></a>
-        <a class="tlcard" href="/pregnancy-calculator/"><b>حاسبة الحمل والتبويض</b><span>موعد الولادة المتوقع من آخر دورة، وأيام الخصوبة.</span></a>
+        <a class="tlcard" href="/bmi-calculator/"><b>حاسبة كتلة الجسم BMI</b><span>وزنك وطولك، والمؤشر وتصنيفه والوزن الصحي لطولك.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/age-calculator/"><b>حاسبة العمر</b><span>عمرك بالسنين والشهور والأيام، وكم يوم باقي لعيد ميلادك.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/percentage-calculator/"><b>حاسبة النسبة المئوية</b><span>نسبة من رقم، ونسبة الزيادة أو النقصان بين رقمين.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/gpa-calculator/"><b>حاسبة المعدل التراكمي GPA</b><span>درجاتك وساعات كل مادة، ومعدل الفصل والتراكمي على ٤.٠٠.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/vat-calculator/"><b>حاسبة ضريبة القيمة المضافة</b><span>أضف الضريبة على مبلغ أو استخرجها من مبلغ شامل.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/calorie-calculator/"><b>حاسبة السعرات الحرارية</b><span>احتياجك اليومي، وسعرات الإنقاص والزيادة حسب نشاطك.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/pregnancy-calculator/"><b>حاسبة الحمل والتبويض</b><span>موعد الولادة المتوقع من آخر دورة، وأيام الخصوبة.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
       </div>
     </section>
 
@@ -177,15 +238,15 @@
       <h2>نصوص وملفات ورموز</h2>
       <p class="tlsub">أدوات بتخلّص في ثانية: عدّ، تنسيق، رموز، وفاتورة.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/word-counter/ar"><b>عدّاد الكلمات والحروف</b><span>كلمات وحروف وجمل ووقت قراءة، بيتحدّث وانت بتكتب.</span></a>
-        <a class="tlcard" href="/password-generator/ar"><b>مولّد كلمات مرور قوية</b><span>كلمة سر عشوائية بطول تختاره، وبتتولد على جهازك.</span></a>
-        <a class="tlcard" href="/unit-converter/ar"><b>محوّل الوحدات</b><span>طول ووزن وحرارة ومساحة وحجم وسرعة ووقت وبيانات.</span></a>
-        <a class="tlcard" href="/json-formatter/"><b>منسّق JSON</b><span>نسّق أو صغّر، ولو فيه خطأ بتعرف السطر والعمود.</span></a>
-        <a class="tlcard" href="/qr-code-generator/"><b>مولّد رموز QR</b><span>رمز للينك أو نص أو واي-فاي، بيتنزّل صورة وثابت مش بينتهي.</span></a>
-        <a class="tlcard" href="/barcode-generator/ar"><b>مولّد باركود شريطي</b><span>Code128 وEAN-13 وCode39، وتنزّله SVG أو PNG.</span></a>
-        <a class="tlcard" href="/invoice/ar"><b>مولّد فواتير</b><span>فاتورة في دقيقة: بنود وضريبة ولوجو، وتنزيل PDF مقاس A4.</span></a>
-        <a class="tlcard" href="/spin/"><b>عجلة الحظ</b><span>تمانية اختيارات ودوسة واحدة، والفايز بيتحدد عشوائي بأمان.</span></a>
-        <a class="tlcard" href="/shortener/ar" id="shortlinks"><b>مختصر اللينكات</b><span>لينك قصير على نفس الدومين، وصفحة بتقول رايح فين.</span></a>
+        <a class="tlcard" href="/word-counter/ar"><b>عدّاد الكلمات والحروف</b><span>كلمات وحروف وجمل ووقت قراءة، بيتحدّث وانت بتكتب.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/password-generator/ar"><b>مولّد كلمات مرور قوية</b><span>كلمة سر عشوائية بطول تختاره، وبتتولد على جهازك.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/unit-converter/ar"><b>محوّل الوحدات</b><span>طول ووزن وحرارة ومساحة وحجم وسرعة ووقت وبيانات.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/json-formatter/"><b>منسّق JSON</b><span>نسّق أو صغّر، ولو فيه خطأ بتعرف السطر والعمود.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/qr-code-generator/"><b>مولّد رموز QR</b><span>رمز للينك أو نص أو واي-فاي، بيتنزّل صورة وثابت مش بينتهي.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/barcode-generator/ar"><b>مولّد باركود شريطي</b><span>Code128 وEAN-13 وCode39، وتنزّله SVG أو PNG.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/invoice/ar"><b>مولّد فواتير</b><span>فاتورة في دقيقة: بنود وضريبة ولوجو، وتنزيل PDF مقاس A4.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/spin/"><b>عجلة الحظ</b><span>تمانية اختيارات ودوسة واحدة، والفايز بيتحدد عشوائي بأمان.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/shortener/ar" id="shortlinks"><b>مختصر اللينكات</b><span>لينك قصير على نفس الدومين، وصفحة بتقول رايح فين.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
       </div>
     </section>
 
@@ -193,28 +254,28 @@
       <h2>برامج ويندوز</h2>
       <p class="tlsub">ملف واحد لكل برنامج، شغال أوفلاين، من غير تثبيت ومن غير تتبّع.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/clickmate/"><b>ClickMate — أوتو كليكر</b><span>دوسات تلقائية بمعدّل تحدده، بواجهة عربي وإنجليزي.</span></a>
-        <a class="tlcard" href="/dupfinder/"><b>DupFinder — الملفات المكررة</b><span>بيلاقي الملفات اللي هي فعلًا نفس الحاجة بالحجم والبصمة.</span></a>
-        <a class="tlcard" href="/jpg2pdf/"><b>JPG2PDF — صور لملف PDF</b><span>ترتّب الصور وتختار المقاس وتطلع PDF واحد.</span></a>
-        <a class="tlcard" href="/audiomate/"><b>AudioMate — صوت من الفيديو</b><span>يطلع الصوت من MP4 وMKV وMOV ويحفظه MP3.</span></a>
-        <a class="tlcard" href="/videogif/"><b>VideoGif — فيديو إلى GIF</b><span>تحدد البداية والنهاية والعرض، ويطلع GIF بحجمه الحقيقي.</span></a>
-        <a class="tlcard" href="/videosqueeze/"><b>VideoSqueeze — ضغط الفيديو</b><span>ملف فيديو أصغر بحجم تختاره، وتشوف الناتج قبل الحفظ.</span></a>
-        <a class="tlcard" href="/videotrim/"><b>VideoTrim — قص الفيديو</b><span>تقص الجزء اللي عايزه من الفيديو من غير إعادة ترميز.</span></a>
-        <a class="tlcard" href="/audioshift/"><b>AudioShift — صوت إلى MP3 أو WAV</b><span>تحويل صيغ الصوت لـMP3 أو WAV بجودة تختارها.</span></a>
-        <a class="tlcard" href="/toneclip/"><b>ToneClip — قص MP3</b><span>تقص نغمة أو ملف صوتي وتحدد البداية والنهاية.</span></a>
-        <a class="tlcard" href="/cueshift/"><b>CueShift — تعديل ترجمة SRT</b><span>تزحزح توقيت الترجمة كلها أو جزء منها بثواني محددة.</span></a>
-        <a class="tlcard" href="/nameshift/"><b>NameShift — إعادة تسمية ملفات</b><span>تسمية مجموعة ملفات بنمط واحد وترقيم متسلسل.</span></a>
-        <a class="tlcard" href="/pdftoimages/"><b>PdfToImages — PDF إلى صور</b><span>كل صفحة تطلع صورة على جهازك من غير رفع.</span></a>
-        <a class="tlcard" href="/pdftarget/"><b>PdfTarget — PDF بحجم محدد</b><span>تحدد الحجم المطلوب بالكيلوبايت والبرنامج يوصّله.</span></a>
-        <a class="tlcard" href="/pdfmate/"><b>PDFMate — أدوات PDF</b><span>دمج وتقسيم وضغط وتدوير في برنامج واحد.</span></a>
-        <a class="tlcard" href="/imagemate/"><b>ImageMate — تحويل مجلد صور</b><span>يحوّل مجلد صور كامل لصيغة تختارها مرة واحدة.</span></a>
-        <a class="tlcard" href="/resizemate/"><b>ResizeMate — تصغير صور بالجملة</b><span>مقاس واحد لمجموعة صور، مع الحفاظ على النسبة.</span></a>
-        <a class="tlcard" href="/sizefit/"><b>SizeFit — صورة بحجم محدد</b><span>توصّل الصورة للحجم اللي الموقع أو الفورم بيطلبه.</span></a>
-        <a class="tlcard" href="/squeezemate/"><b>SqueezeMate — ضغط مجلد صور</b><span>يضغط مجلد صور كامل ويوفّر مساحة على الجهاز.</span></a>
-        <a class="tlcard" href="/collagekit/"><b>CollageKit — كولاج صور</b><span>يجمع كذا صورة في كولاج واحد بتقسيم تختاره.</span></a>
-        <a class="tlcard" href="/gridsplit/"><b>GridSplit — تقسيم صورة شبكة</b><span>يقسّم صورة شبكة لتشغيلها بوست أو منشور متسلسل.</span></a>
-        <a class="tlcard" href="/shredmate/"><b>ShredMate — حذف نهائي للملفات</b><span>يمسح الملف مش بس يشيله، ويمنع استرجاعه.</span></a>
-        <a class="tlcard" href="/invoicemate/"><b>InvoiceMate — فواتير</b><span>فواتير للطباعة على ويندوز من غير إنترنت.</span></a>
+        <a class="tlcard" href="/clickmate/"><b>ClickMate — أوتو كليكر</b><span>دوسات تلقائية بمعدّل تحدده، بواجهة عربي وإنجليزي.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/dupfinder/"><b>DupFinder — الملفات المكررة</b><span>بيلاقي الملفات اللي هي فعلًا نفس الحاجة بالحجم والبصمة.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/jpg2pdf/"><b>JPG2PDF — صور لملف PDF</b><span>ترتّب الصور وتختار المقاس وتطلع PDF واحد.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/audiomate/"><b>AudioMate — صوت من الفيديو</b><span>يطلع الصوت من MP4 وMKV وMOV ويحفظه MP3.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/videogif/"><b>VideoGif — فيديو إلى GIF</b><span>تحدد البداية والنهاية والعرض، ويطلع GIF بحجمه الحقيقي.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/videosqueeze/"><b>VideoSqueeze — ضغط الفيديو</b><span>ملف فيديو أصغر بحجم تختاره، وتشوف الناتج قبل الحفظ.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/videotrim/"><b>VideoTrim — قص الفيديو</b><span>تقص الجزء اللي عايزه من الفيديو من غير إعادة ترميز.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/audioshift/"><b>AudioShift — صوت إلى MP3 أو WAV</b><span>تحويل صيغ الصوت لـMP3 أو WAV بجودة تختارها.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/toneclip/"><b>ToneClip — قص MP3</b><span>تقص نغمة أو ملف صوتي وتحدد البداية والنهاية.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/cueshift/"><b>CueShift — تعديل ترجمة SRT</b><span>تزحزح توقيت الترجمة كلها أو جزء منها بثواني محددة.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/nameshift/"><b>NameShift — إعادة تسمية ملفات</b><span>تسمية مجموعة ملفات بنمط واحد وترقيم متسلسل.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/pdftoimages/"><b>PdfToImages — PDF إلى صور</b><span>كل صفحة تطلع صورة على جهازك من غير رفع.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/pdftarget/"><b>PdfTarget — PDF بحجم محدد</b><span>تحدد الحجم المطلوب بالكيلوبايت والبرنامج يوصّله.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/pdfmate/"><b>PDFMate — أدوات PDF</b><span>دمج وتقسيم وضغط وتدوير في برنامج واحد.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/imagemate/"><b>ImageMate — تحويل مجلد صور</b><span>يحوّل مجلد صور كامل لصيغة تختارها مرة واحدة.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/resizemate/"><b>ResizeMate — تصغير صور بالجملة</b><span>مقاس واحد لمجموعة صور، مع الحفاظ على النسبة.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/sizefit/"><b>SizeFit — صورة بحجم محدد</b><span>توصّل الصورة للحجم اللي الموقع أو الفورم بيطلبه.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/squeezemate/"><b>SqueezeMate — ضغط مجلد صور</b><span>يضغط مجلد صور كامل ويوفّر مساحة على الجهاز.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/collagekit/"><b>CollageKit — كولاج صور</b><span>يجمع كذا صورة في كولاج واحد بتقسيم تختاره.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/gridsplit/"><b>GridSplit — تقسيم صورة شبكة</b><span>يقسّم صورة شبكة لتشغيلها بوست أو منشور متسلسل.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/shredmate/"><b>ShredMate — حذف نهائي للملفات</b><span>يمسح الملف مش بس يشيله، ويمنع استرجاعه.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/invoicemate/"><b>InvoiceMate — فواتير</b><span>فواتير للطباعة على ويندوز من غير إنترنت.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
       </div>
     </section>
 
@@ -244,12 +305,12 @@
       <h2>صفحات بتفيدك</h2>
       <p class="tlsub">محتوى مكتوب جنب الأدوات: إسلاميات، مقالات، وبدائل للبرامج المدفوعة.</p>
       <div class="tlgrid">
-        <a class="tlcard" href="/prayer-times/"><b>مواقيت الصلاة والتاريخ الهجري</b><span>مواقيت مدينتك محسوبة على جهازك، وبتشتغل من غير إنترنت.</span></a>
-        <a class="tlcard" href="/islamic/"><b>أذكار وأدعية وأسماء الله الحسنى</b><span>أذكار الصباح والمساء وحصن المسلم، في صفحات خفيفة.</span></a>
-        <a class="tlcard" href="/alternatives/"><b>بدائل مجانية للبرامج المدفوعة</b><span>مقارنات لبرامج PDF وتحرير الصور: الخطة المجانية بتسمح بإيه.</span></a>
-        <a class="tlcard" href="/blog/"><b>المقالات</b><span>شرح خطوة بخطوة لمشاكل الملفات والصور والراوتر.</span></a>
-        <a class="tlcard" href="/audio/"><b>المكتبة الصوتية</b><span>قارئ نصوص عربي وتلاوات، وتنزيل MP3.</span></a>
-        <a class="tlcard" href="/services/"><b>الخدمات</b><span>خدمات مدفوعة اختيارية لمن عايز شغل مخصوص.</span></a>
+        <a class="tlcard" href="/prayer-times/"><b>مواقيت الصلاة والتاريخ الهجري</b><span>مواقيت مدينتك محسوبة على جهازك، وبتشتغل من غير إنترنت.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/islamic/"><b>أذكار وأدعية وأسماء الله الحسنى</b><span>أذكار الصباح والمساء وحصن المسلم، في صفحات خفيفة.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/alternatives/"><b>بدائل مجانية للبرامج المدفوعة</b><span>مقارنات لبرامج PDF وتحرير الصور: الخطة المجانية بتسمح بإيه.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/blog/"><b>المقالات</b><span>شرح خطوة بخطوة لمشاكل الملفات والصور والراوتر.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/audio/"><b>المكتبة الصوتية</b><span>قارئ نصوص عربي وتلاوات، وتنزيل MP3.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
+        <a class="tlcard" href="/services/"><b>الخدمات</b><span>خدمات مدفوعة اختيارية لمن عايز شغل مخصوص.</span><i class="tlgo">جرّب دلوقتي ←</i></a>
       </div>
     </section>
 </main>
