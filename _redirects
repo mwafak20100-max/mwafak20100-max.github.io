@@ -50,7 +50,7 @@
 /compress-photo/                               /compress/                               301
 /compress-photo                                /compress/                               301
 /compress-photo/index.html                     /compress/                               301
-/ar/compress-photo/                            /compress/                               301
+/ar/compress-photo/                            /compress/ar                             301
 /compress-photo/ar                             /compress/ar                             301
 /compress-photo/ar                             /compress/ar                             301
 /compress-photo/arindex.html                   /compress/ar                             301
@@ -58,7 +58,7 @@
 /dupshift/                                     /dupfinder/                              301
 /dupshift                                      /dupfinder/                              301
 /dupshift/index.html                           /dupfinder/                              301
-/ar/dupshift/                                  /dupfinder/                              301
+/ar/dupshift/                                  /dupfinder/ar                            301
 /dupshift/ar                                   /dupfinder/ar                            301
 /dupshift/ar                                   /dupfinder/ar                            301
 /dupshift/arindex.html                         /dupfinder/ar                            301
@@ -66,7 +66,7 @@
 /image-compress/                               /compress/                               301
 /image-compress                                /compress/                               301
 /image-compress/index.html                     /compress/                               301
-/ar/image-compress/                            /compress/                               301
+/ar/image-compress/                            /compress/ar                             301
 /image-compress/ar                             /compress/ar                             301
 /image-compress/ar                             /compress/ar                             301
 /image-compress/arindex.html                   /compress/ar                             301
@@ -74,7 +74,7 @@
 /pdfpages/                                     /pdfmate/                                301
 /pdfpages                                      /pdfmate/                                301
 /pdfpages/index.html                           /pdfmate/                                301
-/ar/pdfpages/                                  /pdfmate/                                301
+/ar/pdfpages/                                  /pdfmate/ar                              301
 /pdfpages/ar                                   /pdfmate/ar                              301
 /pdfpages/ar                                   /pdfmate/ar                              301
 /pdfpages/arindex.html                         /pdfmate/ar                              301
@@ -82,7 +82,7 @@
 /pdfslim/                                      /pdftarget/                              301
 /pdfslim                                       /pdftarget/                              301
 /pdfslim/index.html                            /pdftarget/                              301
-/ar/pdfslim/                                   /pdftarget/                              301
+/ar/pdfslim/                                   /pdftarget/ar                            301
 /pdfslim/ar                                    /pdftarget/ar                            301
 /pdfslim/ar                                    /pdftarget/ar                            301
 /pdfslim/arindex.html                          /pdftarget/ar                            301
@@ -90,7 +90,7 @@
 /picstopdf/                                    /jpg2pdf/                                301
 /picstopdf                                     /jpg2pdf/                                301
 /picstopdf/index.html                          /jpg2pdf/                                301
-/ar/picstopdf/                                 /jpg2pdf/                                301
+/ar/picstopdf/                                 /jpg2pdf/ar                              301
 /picstopdf/ar                                  /jpg2pdf/ar                              301
 /picstopdf/ar                                  /jpg2pdf/ar                              301
 /picstopdf/arindex.html                        /jpg2pdf/ar                              301
@@ -113,18 +113,18 @@
 # /ar/<tool>/ path would 404. Send each one to the real Arabic page.
 /ar  /  301
 /ar/index.html  /  301
-/ar/heic-to-jpg/  /heic-to-jpg/ar  301
-/ar/compress/  /compress/ar  301
-/ar/webp/  /webp/ar  301
-/ar/qr-code-generator/  /qr-code-generator/ar  301
-/ar/json-formatter/  /json-formatter/ar  301
-/ar/merge-pdf/  /merge-pdf/ar  301
-/ar/split-pdf/  /split-pdf/ar  301
-/ar/compress-pdf/  /compress-pdf/ar  301
-/ar/images-to-pdf/  /images-to-pdf/ar  301
-/ar/clickmate/  /clickmate/  301
-/ar/dupfinder/  /dupfinder/  301
-/ar/jpg2pdf/  /jpg2pdf/  301
+/ar/heic-to-jpg/                               /heic-to-jpg/ar                          301
+/ar/compress/                                  /compress/ar                             301
+/ar/webp/                                      /webp/ar                                 301
+/ar/qr-code-generator/                         /qr-code-generator/ar                    301
+/ar/json-formatter/                            /json-formatter/ar                       301
+/ar/merge-pdf/                                 /merge-pdf/ar                            301
+/ar/split-pdf/                                 /split-pdf/ar                            301
+/ar/compress-pdf/                              /compress-pdf/ar                         301
+/ar/images-to-pdf/                             /images-to-pdf/ar                        301
+/ar/clickmate/                                 /clickmate/ar                            301
+/ar/dupfinder/                                 /dupfinder/ar                            301
+/ar/jpg2pdf/                                   /jpg2pdf/ar                              301
 # Arabic code pages are real files under /ar/codes/ - serve them, don't
 # let the catch-all below send them to /ar.
 /ar/codes/*  /ar/codes/:splat  200
