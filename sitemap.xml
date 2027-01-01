@@ -601,6 +601,11 @@
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://tools-library.pages.dev/contact/en/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+  </url>
 <url>
     <loc>https://tools-library.pages.dev/cueshift/</loc>
     <lastmod>2027-01-01</lastmod>
@@ -2320,11 +2325,5 @@
     <loc>https://tools-library.pages.dev/word-to-pdf/ar</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://tools-library.pages.dev/sport/today/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>
