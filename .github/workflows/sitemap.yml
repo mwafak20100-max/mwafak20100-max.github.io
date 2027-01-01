@@ -133,6 +133,10 @@ jobs:
           # Drop deleted pages and keep only URLs represented by a current page.
           have = {u: b for u, b in have.items()
                   if u in pages and not u.startswith("/_partials")}
+          # Refresh lastmod for pages that changed since the entry was written.
+          def refresh(u, p):
+              have[u] = re.sub(r"<lastmod>[^<]*</lastmod>",
+                               "<lastmod>%s</lastmod>" % lastmod(p), have[u], count=1)
           def lastmod(p):
               try:
                   r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", p],
@@ -152,6 +156,9 @@ jobs:
               if u.startswith("/ar/game-codes/"):
                   return "0.8"
               return "0.6"
+          for u, p in pages.items():
+              if u in have:
+                  refresh(u, p)
           new = 0
           for u in sorted(pages):
               if u in have:
@@ -187,3 +194,4 @@ jobs:
             git push && break
             sleep 5
           done
+
