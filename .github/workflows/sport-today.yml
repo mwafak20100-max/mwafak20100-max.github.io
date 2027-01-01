@@ -1,13 +1,9 @@
 name: sport-today
 
-# Builds /sport/today/ (today's matches) from the PitchAPI free plan, and on the
-# morning run posts the day's fixtures to the Telegram channel. No server: the
-# page is static and Cloudflare Pages picks the commit up.
-#
+# Builds the sport/today page from the PitchAPI free plan. The page is static and Cloudflare Pages picks the commit up.#
 # The crons are UTC. Cairo is UTC+2 in winter and UTC+3 in summer, so the page
 # refreshes through the day. GitHub delays or drops scheduled runs, so there are
-# seven slots and the page only changes when the fixtures change. Only the first
-# one posts to Telegram.
+# seven slots and the page only changes when the fixtures change.
 on:
   schedule:
     - cron: '10 4 * * *'
