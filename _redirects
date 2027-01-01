@@ -2,101 +2,6 @@
 /google9e200be5aff2150d.html  /google9e200be5aff2150d  200
 /0be5aff2150d.html  /0be5aff2150d  200
 
-# One page per book / per job: duplicates merged into the surviving page (301).
-/books/alice-s-adventures-in-wonderland/       /books/alice-in-wonderland/              301
-/books/alice-s-adventures-in-wonderland        /books/alice-in-wonderland/              301
-/books/alice-s-adventures-in-wonderland/index.html /books/alice-in-wonderland/              301
-/ar/books/alice-s-adventures-in-wonderland/    /books/alice-in-wonderland/              301
-/books/book-12/                                /islamic-books/tarikh-al-tabari/         301
-/books/book-12                                 /islamic-books/tarikh-al-tabari/         301
-/books/book-12/index.html                      /islamic-books/tarikh-al-tabari/         301
-/ar/books/book-12/                             /islamic-books/tarikh-al-tabari/         301
-/books/book-17/                                /islamic-books/sahih-al-bukhari/         301
-/books/book-17                                 /islamic-books/sahih-al-bukhari/         301
-/books/book-17/index.html                      /islamic-books/sahih-al-bukhari/         301
-/ar/books/book-17/                             /islamic-books/sahih-al-bukhari/         301
-/books/book-18/                                /islamic-books/sahih-muslim/             301
-/books/book-18                                 /islamic-books/sahih-muslim/             301
-/books/book-18/index.html                      /islamic-books/sahih-muslim/             301
-/ar/books/book-18/                             /islamic-books/sahih-muslim/             301
-/books/book-28/                                /books/book-2/                           301
-/books/book-28                                 /books/book-2/                           301
-/books/book-28/index.html                      /books/book-2/                           301
-/ar/books/book-28/                             /books/book-2/                           301
-/books/book-29/                                /islamic-books/sunan-abi-dawud/          301
-/books/book-29                                 /islamic-books/sunan-abi-dawud/          301
-/books/book-29/index.html                      /islamic-books/sunan-abi-dawud/          301
-/ar/books/book-29/                             /islamic-books/sunan-abi-dawud/          301
-/books/book-6/                                 /islamic-books/al-bidaya-wa-al-nihaya/   301
-/books/book-6                                  /islamic-books/al-bidaya-wa-al-nihaya/   301
-/books/book-6/index.html                       /islamic-books/al-bidaya-wa-al-nihaya/   301
-/ar/books/book-6/                              /islamic-books/al-bidaya-wa-al-nihaya/   301
-/books/book/                                   /books/book-44/                          301
-/books/book                                    /books/book-44/                          301
-/books/book/index.html                         /books/book-44/                          301
-/ar/books/book/                                /books/book-44/                          301
-/books/frankenstein-or-the-modern-prometheus/  /books/frankenstein/                     301
-/books/frankenstein-or-the-modern-prometheus   /books/frankenstein/                     301
-/books/frankenstein-or-the-modern-prometheus/index.html /books/frankenstein/                     301
-/ar/books/frankenstein-or-the-modern-prometheus/ /books/frankenstein/                     301
-/books/king-lear-2/                            /books/king-lear/                        301
-/books/king-lear-2                             /books/king-lear/                        301
-/books/king-lear-2/index.html                  /books/king-lear/                        301
-/ar/books/king-lear-2/                         /books/king-lear/                        301
-/books/the-adventures-of-sherlock-holmes/      /books/sherlock-holmes/                  301
-/books/the-adventures-of-sherlock-holmes       /books/sherlock-holmes/                  301
-/books/the-adventures-of-sherlock-holmes/index.html /books/sherlock-holmes/                  301
-/ar/books/the-adventures-of-sherlock-holmes/   /books/sherlock-holmes/                  301
-/compress-photo/                               /compress/                               301
-/compress-photo                                /compress/                               301
-/compress-photo/index.html                     /compress/                               301
-/ar/compress-photo/                            /compress/ar                             301
-/compress-photo/ar                             /compress/ar                             301
-/compress-photo/ar                             /compress/ar                             301
-/compress-photo/arindex.html                   /compress/ar                             301
-/ar/compress-photo/ar/                         /compress/ar                             301
-/dupshift/                                     /dupfinder/                              301
-/dupshift                                      /dupfinder/                              301
-/dupshift/index.html                           /dupfinder/                              301
-/ar/dupshift/                                  /dupfinder/ar                            301
-/dupshift/ar                                   /dupfinder/ar                            301
-/dupshift/ar                                   /dupfinder/ar                            301
-/dupshift/arindex.html                         /dupfinder/ar                            301
-/ar/dupshift/ar/                               /dupfinder/ar                            301
-/image-compress/                               /compress/                               301
-/image-compress                                /compress/                               301
-/image-compress/index.html                     /compress/                               301
-/ar/image-compress/                            /compress/ar                             301
-/image-compress/ar                             /compress/ar                             301
-/image-compress/ar                             /compress/ar                             301
-/image-compress/arindex.html                   /compress/ar                             301
-/ar/image-compress/ar/                         /compress/ar                             301
-/pdfpages/                                     /pdfmate/                                301
-/pdfpages                                      /pdfmate/                                301
-/pdfpages/index.html                           /pdfmate/                                301
-/ar/pdfpages/                                  /pdfmate/ar                              301
-/pdfpages/ar                                   /pdfmate/ar                              301
-/pdfpages/ar                                   /pdfmate/ar                              301
-/pdfpages/arindex.html                         /pdfmate/ar                              301
-/ar/pdfpages/ar/                               /pdfmate/ar                              301
-/pdfslim/                                      /pdftarget/                              301
-/pdfslim                                       /pdftarget/                              301
-/pdfslim/index.html                            /pdftarget/                              301
-/ar/pdfslim/                                   /pdftarget/ar                            301
-/pdfslim/ar                                    /pdftarget/ar                            301
-/pdfslim/ar                                    /pdftarget/ar                            301
-/pdfslim/arindex.html                          /pdftarget/ar                            301
-/ar/pdfslim/ar/                                /pdftarget/ar                            301
-/picstopdf/                                    /jpg2pdf/                                301
-/picstopdf                                     /jpg2pdf/                                301
-/picstopdf/index.html                          /jpg2pdf/                                301
-/ar/picstopdf/                                 /jpg2pdf/ar                              301
-/picstopdf/ar                                  /jpg2pdf/ar                              301
-/picstopdf/ar                                  /jpg2pdf/ar                              301
-/picstopdf/arindex.html                        /jpg2pdf/ar                              301
-/ar/picstopdf/ar/                              /jpg2pdf/ar                              301
-
-
 # Build scripts and logs are not site content: keep them out of the public
 # site. They stay in the repo for the workflows that run them. These sit at the
 # top because _redirects is first-match-wins and /ar/game-codes/* below would
@@ -113,24 +18,27 @@
 # /ar/<tool>/ path would 404. Send each one to the real Arabic page.
 /ar  /  301
 /ar/index.html  /  301
-/ar/heic-to-jpg/                               /heic-to-jpg/ar                          301
-/ar/compress/                                  /compress/ar                             301
-/ar/webp/                                      /webp/ar                                 301
-/ar/qr-code-generator/                         /qr-code-generator/ar                    301
-/ar/json-formatter/                            /json-formatter/ar                       301
-/ar/merge-pdf/                                 /merge-pdf/ar                            301
-/ar/split-pdf/                                 /split-pdf/ar                            301
-/ar/compress-pdf/                              /compress-pdf/ar                         301
-/ar/images-to-pdf/                             /images-to-pdf/ar                        301
-/ar/clickmate/                                 /clickmate/ar                            301
-/ar/dupfinder/                                 /dupfinder/ar                            301
-/ar/jpg2pdf/                                   /jpg2pdf/ar                              301
+/ar/heic-to-jpg/  /heic-to-jpg/ar  301
+/ar/compress/  /compress/ar  301
+/ar/webp/  /webp/ar  301
+/ar/qr-code-generator/  /qr-code-generator/ar  301
+/ar/json-formatter/  /json-formatter/ar  301
+/ar/merge-pdf/  /merge-pdf/ar  301
+/ar/split-pdf/  /split-pdf/ar  301
+/ar/compress-pdf/  /compress-pdf/ar  301
+/ar/images-to-pdf/  /images-to-pdf/ar  301
+/ar/clickmate/  /clickmate/  301
+/ar/dupfinder/  /dupfinder/  301
+/ar/jpg2pdf/  /jpg2pdf/  301
 # Arabic code pages are real files under /ar/codes/ - serve them, don't
 # let the catch-all below send them to /ar.
 /ar/codes/*  /ar/codes/:splat  200
 # Game code pages are real files under /ar/game-codes/.
 /ar/game-codes/*  /ar/game-codes/:splat  200
-# The games section is a real page too.
+# The games section is a real page too. The index needs its own rule: the
+# wildcard alone rewrote /ar/games/ to itself and the edge kept serving the
+# old copy of the page.
+/ar/games/  /ar/games/index.html  200
 /ar/games/*  /ar/games/:splat  200
 /ar/*  /  301
 
