@@ -141,8 +141,16 @@ function json(body, status = 200, headers = {}) {
   });
 }
 
+function injectTelegramFooter(markup) {
+  if (typeof markup !== "string" || markup.indexOf('id="site-telegram-link"') !== -1) return markup;
+  const button = '<div style="display:flex;justify-content:center;margin:12px 0;"><a id="site-telegram-link" href="https://t.me/tools_apps_library" target="_blank" rel="noopener noreferrer" aria-label="Telegram channel" title="Telegram" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;box-sizing:border-box;padding:9px 14px;border-radius:999px;background:#229ED9;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg><span>Telegram</span></a></div>';
+  if (/<\/footer\s*>/i.test(markup)) return markup.replace(/<\/footer\s*>/i, button + "</footer>");
+  if (/<\/body\s*>/i.test(markup)) return markup.replace(/<\/body\s*>/i, button + "</body>");
+  return markup + button;
+}
+
 function htmlPage(markup, status = 200, headers = {}) {
-  return new Response(markup, {
+  return new Response(injectTelegramFooter(markup), {
     status,
     headers: Object.assign({
       "content-type": "text/html; charset=utf-8",
@@ -1120,6 +1128,7 @@ export async function onRequest(context) {
     if (type.indexOf("text/html") === -1) return response;
     const relevantPath = staticContentPath || analyticsPath || downloadContentPath || programPath || religiousPath || sportPath || homePath;
     let patched = await response.text();
+    patched = injectTelegramFooter(patched);
     /* Mondiad site-ownership check. One meta tag in the head of every page:
        no script, no network call, nothing else. Deleting these lines removes it. */
     if (patched.indexOf('name="mnd-ver"') === -1) {
